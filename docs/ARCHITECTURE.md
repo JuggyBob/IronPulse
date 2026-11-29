@@ -35,7 +35,7 @@ MainViewModel (facade)
 FitnessRepository / PlanRepository
       │
       ▼
-Room DAOs ── SQLite (schema 19)
+Room DAOs ── SQLite (schema 20)
 ```
 
 Preferences are stored in DataStore. AI providers are accessed through the provider-independent
@@ -76,6 +76,6 @@ through Android's Storage Access Framework with read-back verification and five-
 
 - Kotlin 2.2 + Jetpack Compose + Material 3.
 - Min SDK 24; target SDK 36.
-- 906 JVM tests across 120 suites, using JUnit and Robolectric.
+- 1,043 JVM tests across 143 suites, using JUnit and Robolectric.
 - Release signing inputs are read from environment variables by the existing Gradle configuration;
   no key or password is stored in the repository.

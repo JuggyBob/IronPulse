@@ -6,6 +6,7 @@
  */
 package com.example.data.backup
 
+import com.example.R
 import com.example.data.model.BodyWeightLog
 import com.example.data.model.ChatMessageEntity
 import com.example.data.model.ChatSession
@@ -17,6 +18,7 @@ import com.example.data.model.ScheduleDaySlot
 import com.example.data.model.SchedulePlan
 import com.example.data.model.ScheduledWorkoutDay
 import com.example.data.model.WorkoutAiSummary
+import com.example.data.DisplayText
 import com.example.data.model.WorkoutSession
 
 /** Converts the runtime snapshot to frozen v1 DTOs and back. */
@@ -75,7 +77,7 @@ object BackupMapper {
         return result
     }
 
-    fun fromPayload(payload: ArchivePayload): UserDataSnapshot {
+    fun fromPayload(payload: ArchivePayload, display: DisplayText = DisplayText.ForBackupTests): UserDataSnapshot {
         val profile = BackupJson.parse(payload.sections.getValue(BackupFormat.SECTION_PROFILE), ProfileSectionV1::class.java)
         val parsedPreferences = BackupJson.parse(payload.sections.getValue(BackupFormat.SECTION_PREFERENCES), PreferencesSectionV1::class.java)
         val preferences = parsedPreferences.copy(
@@ -102,13 +104,13 @@ object BackupMapper {
             dashboard.photoArchivePath != widgetFile.path
         ) {
             throw BackupException(
-                "The Home photo reference in the backup does not match its manifest.",
+                display(R.string.data_err_home_photo_manifest_mismatch),
                 BackupErrorCode.INVALID_MANIFEST
             )
         }
         val widgetPhoto = widgetFile?.let { entry ->
             val bytes = payload.files[entry.path]
-                ?: throw BackupException("The backup is missing its widget photo.", BackupErrorCode.MISSING_SECTION)
+                ?: throw BackupException(display(R.string.data_err_widget_photo_missing), BackupErrorCode.MISSING_SECTION)
             val extension = when {
                 entry.mediaType == "image/png" -> "png"
                 entry.mediaType == "image/webp" -> "webp"

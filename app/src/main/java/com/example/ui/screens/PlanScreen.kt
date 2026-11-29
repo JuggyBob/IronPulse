@@ -105,16 +105,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.text.KeyboardOptions
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.PlanGoals
 import com.example.data.model.EffortDisplay
@@ -159,7 +165,12 @@ fun PlanScreen(
     var lastEditorTarget by remember { mutableStateOf<PlanEditorTarget?>(null) }
     var createRoutineForAssignment by remember { mutableStateOf<Pair<Long, Int>?>(null) }
     var pendingAssignment by remember { mutableStateOf<Pair<Long, Int>?>(null) }
-    val pages = listOf("Schedules", "Routines")
+    val pages = listOf(
+        stringResource(R.string.plan_tab_schedules),
+        stringResource(R.string.plan_tab_routines)
+    )
+    // Stable, non-localizable tag parts: testTags must not change with the selected language.
+    val pageTags = listOf("schedules", "routines")
     val routinesListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val schedulesListState = androidx.compose.foundation.lazy.rememberLazyListState()
 
@@ -171,6 +182,7 @@ fun PlanScreen(
         Column(modifier = Modifier.fillMaxSize()) {
             PlanSelector(
                 pages = pages,
+                pageTags = pageTags,
                 selected = selectedPage,
                 onSelected = { selectedPage = it }
             )
@@ -232,7 +244,12 @@ fun PlanScreen(
 }
 
 @Composable
-private fun PlanSelector(pages: List<String>, selected: Int, onSelected: (Int) -> Unit) {
+private fun PlanSelector(
+    pages: List<String>,
+    pageTags: List<String>,
+    selected: Int,
+    onSelected: (Int) -> Unit
+) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
@@ -264,7 +281,7 @@ private fun PlanSelector(pages: List<String>, selected: Int, onSelected: (Int) -
                         .weight(1f)
                         .clickable { onSelected(index) }
                         .padding(vertical = 12.dp, horizontal = 4.dp)
-                        .testTag("plan_page_${page.lowercase()}"),
+                        .testTag("plan_page_${pageTags[index]}"),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -310,6 +327,7 @@ private fun RoutinesPage(
     var selectedRoutineIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
     var batchDeleteOpen by remember { mutableStateOf(false) }
     val expanded = remember { mutableStateMapOf<Long, Boolean>() }
+    val largeFont = LocalDensity.current.fontScale >= 1.5f
 
     LazyColumn(
         state = listState,
@@ -320,22 +338,23 @@ private fun RoutinesPage(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        if (selectionMode) "Select Routines" else "My Routines (${routines.size})",
-                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        if (selectionMode) "Tap routines to select" else "Each Routine is one individual workout",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (selectionMode && selectedRoutineIds.isNotEmpty()) ElectricCyan else TextMuted
-                    )
-                }
+            // Large fonts squeeze the heading into a narrow column next to the select/add
+            // controls; give the heading full-width lines and move the controls below it.
+            val titleAndIntro: @Composable () -> Unit = {
+                Text(
+                    if (selectionMode) stringResource(R.string.plan_routines_select)
+                    else stringResource(R.string.plan_routines_my_count, routines.size),
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = TextWhite
+                )
+                Text(
+                    if (selectionMode) stringResource(R.string.plan_routines_tap_to_select)
+                    else stringResource(R.string.plan_routines_one_workout),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (selectionMode && selectedRoutineIds.isNotEmpty()) ElectricCyan else TextMuted
+                )
+            }
+            val selectButton: @Composable () -> Unit = {
                 if (routines.isNotEmpty()) {
                     TextButton(
                         onClick = {
@@ -345,12 +364,15 @@ private fun RoutinesPage(
                         modifier = Modifier.testTag("plan_select_routines")
                     ) {
                         Text(
-                            if (selectionMode) "Cancel" else "Select",
+                            if (selectionMode) stringResource(R.string.plan_action_cancel)
+                            else stringResource(R.string.plan_action_select),
                             color = if (selectionMode) TextMuted else ElectricCyan,
                             fontWeight = FontWeight.Bold
                         )
                     }
                 }
+            }
+            val addButton: @Composable () -> Unit = {
                 if (!selectionMode) {
                     IconButton(
                         onClick = onCreate,
@@ -359,8 +381,37 @@ private fun RoutinesPage(
                             .size(44.dp)
                             .testTag("plan_create_routine")
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = "Create Routine", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Add,
+                            contentDescription = stringResource(R.string.plan_create_routine),
+                            tint = ElectricCyan
+                        )
                     }
+                }
+            }
+            if (largeFont) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    titleAndIntro()
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        selectButton()
+                        addButton()
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        titleAndIntro()
+                    }
+                    selectButton()
+                    addButton()
                 }
             }
         }
@@ -380,7 +431,11 @@ private fun RoutinesPage(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "${selectedRoutineIds.size} selected",
+                        pluralStringResource(
+                            R.plurals.plan_selected_count,
+                            selectedRoutineIds.size,
+                            selectedRoutineIds.size
+                        ),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = if (selectedRoutineIds.isEmpty()) TextMuted else TextWhite,
                         modifier = Modifier.weight(1f)
@@ -400,7 +455,7 @@ private fun RoutinesPage(
                     ) {
                         Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text("Delete", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.plan_action_delete), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -409,9 +464,9 @@ private fun RoutinesPage(
         if (routines.isEmpty()) {
             item {
                 EmptyPlanCard(
-                    title = "No Routines yet",
-                    body = "A Routine is a single reusable workout: one exercise list, one set of targets. Create one here, then assign it to any days of a Schedule.",
-                    action = "Create Routine",
+                    title = stringResource(R.string.plan_routines_empty_title),
+                    body = stringResource(R.string.plan_routines_empty_body),
+                    action = stringResource(R.string.plan_create_routine),
                     onAction = onCreate
                 )
             }
@@ -421,6 +476,7 @@ private fun RoutinesPage(
                 RoutineCard(
                     routine = routine,
                     exercises = RoutineParser.parseSingleWorkout(routine.exercisesJson, allExercises),
+                    allExercises = allExercises,
                     expanded = isExpanded,
                     selectionMode = selectionMode,
                     selected = routine.id in selectedRoutineIds,
@@ -451,8 +507,11 @@ private fun RoutinesPage(
 
     deleteTarget?.let { routine ->
         ConfirmDeleteDialog(
-            title = "Delete Routine?",
-            message = "“${routine.name}” will be removed from every Schedule that references it. Those days will become rest days. Completed workout history is not changed.",
+            title = stringResource(R.string.plan_routines_delete_title),
+            message = stringResource(
+                R.string.plan_routines_delete_message,
+                routine.name
+            ),
             onConfirm = {
                 viewModel.deleteRoutine(routine)
                 deleteTarget = null
@@ -463,11 +522,19 @@ private fun RoutinesPage(
 
     if (batchDeleteOpen) {
         val selected = routines.filter { it.id in selectedRoutineIds }
+        val bullets = ArrayList<String>()
+        for (routine in selected) {
+            bullets.add(stringResource(R.string.plan_list_bullet, routine.name))
+        }
         ConfirmDeleteDialog(
-            title = "Delete ${selected.size} Routine${if (selected.size == 1) "" else "s"}?",
+            title = pluralStringResource(
+                R.plurals.plan_routines_delete_multiple_title,
+                selected.size,
+                selected.size
+            ),
             message = buildString {
-                append(selected.joinToString("\n") { "• ${it.name}" })
-                append("\n\nEvery Schedule that references these Routines will turn those days into rest days. Completed workout history is kept.")
+                append(bullets.joinToString("\n"))
+                append(stringResource(R.string.plan_routines_batch_delete_message))
             },
             onConfirm = {
                 viewModel.deleteRoutines(selected) {
@@ -485,6 +552,7 @@ private fun RoutinesPage(
 private fun RoutineCard(
     routine: SavedRoutine,
     exercises: List<RoutineExerciseItem>,
+    allExercises: List<Exercise>,
     expanded: Boolean,
     selectionMode: Boolean,
     selected: Boolean,
@@ -501,6 +569,9 @@ private fun RoutineCard(
         animationSpec = tween(220),
         label = "routine_arrow"
     )
+    // At large font scales the Start label shares a row with four fixed-width icon buttons and
+    // gets ellipsized to "Sta...". Give it a full-width row and move the icon actions below.
+    val largeFont = LocalDensity.current.fontScale >= 1.5f
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -531,7 +602,11 @@ private fun RoutineCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        "One workout • ${exercises.size} exercise${if (exercises.size == 1) "" else "s"}",
+                        pluralStringResource(
+                            R.plurals.plan_routine_exercise_count,
+                            exercises.size,
+                            exercises.size
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = ElectricCyan
                     )
@@ -540,7 +615,9 @@ private fun RoutineCard(
                     IconButton(onClick = onToggle) {
                         Icon(
                             Icons.Default.ArrowDropDown,
-                            contentDescription = if (expanded) "Collapse" else "Expand",
+                            contentDescription = stringResource(
+                                if (expanded) R.string.plan_action_collapse else R.string.plan_action_expand
+                            ),
                             tint = ElectricCyan,
                             modifier = Modifier.rotate(arrow)
                         )
@@ -553,7 +630,9 @@ private fun RoutineCard(
                     routine.description,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
-                    maxLines = if (expanded) 4 else 2,
+                    // Keep the collapsed/expanded affordance but show more of the meta text at
+                    // large font scales, where two lines cut off mid-word ("... 4 tra...").
+                    maxLines = if (expanded) 8 else 4,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -565,26 +644,25 @@ private fun RoutineCard(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Spacer(Modifier.height(8.dp))
                     if (exercises.isEmpty()) {
-                        Text("No exercises in this Routine.", color = TextMuted)
+                        Text(
+                            stringResource(R.string.plan_routine_no_exercises),
+                            color = TextMuted
+                        )
                     } else {
                         exercises.forEachIndexed { index, item ->
-                            ExerciseLine(index + 1, item)
+                            ExerciseLine(index + 1, item, allExercises)
                         }
                     }
                 }
             }
             if (!selectionMode) {
                 Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                // Shared content keeps the compact and stacked layouts identical apart from
+                // how the primary action and icon actions are arranged.
+                val startButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                     Button(
                         onClick = onStart,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(46.dp),
+                        modifier = buttonModifier.height(46.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricCyan,
                             contentColor = OnAccent
@@ -595,13 +673,15 @@ private fun RoutineCard(
                         Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            "Start",
+                            stringResource(R.string.plan_action_start),
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             softWrap = false,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                }
+                val iconActions: @Composable () -> Unit = {
                     IconButton(
                         onClick = onExport,
                         modifier = Modifier
@@ -609,7 +689,11 @@ private fun RoutineCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_export_routine_${routine.id}")
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = "Export Routine", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Share,
+                            contentDescription = stringResource(R.string.plan_routine_export_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onCopy,
@@ -618,7 +702,11 @@ private fun RoutineCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_copy_routine_${routine.id}")
                     ) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy Routine", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.ContentCopy,
+                            contentDescription = stringResource(R.string.plan_routine_copy_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onEdit,
@@ -627,7 +715,11 @@ private fun RoutineCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_edit_routine_${routine.id}")
                     ) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit Routine", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.plan_routine_edit_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onDelete,
@@ -636,7 +728,34 @@ private fun RoutineCard(
                             .background(CoralOrange.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
                             .testTag("plan_delete_routine_${routine.id}")
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete Routine", tint = CoralOrange)
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.plan_routine_delete_a11y),
+                            tint = CoralOrange
+                        )
+                    }
+                }
+                if (largeFont) {
+                    // Primary action owns a full-width row; icon actions move to the row below
+                    // so the Start label no longer competes with four fixed-width buttons.
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        startButton(Modifier.fillMaxWidth())
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            iconActions()
+                        }
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        startButton(Modifier.weight(1f))
+                        iconActions()
                     }
                 }
             }
@@ -645,7 +764,18 @@ private fun RoutineCard(
 }
 
 @Composable
-private fun ExerciseLine(index: Int, item: RoutineExerciseItem) {
+private fun ExerciseLine(
+    index: Int,
+    item: RoutineExerciseItem,
+    allExercises: List<Exercise>
+) {
+    // The routine row keeps the canonical snapshot for logic; only the visible name is localized.
+    val exercise = remember(item.exerciseId, item.exerciseName, allExercises) {
+        allExercises.firstOrNull {
+            it.id == item.exerciseId || it.name.equals(item.exerciseName, ignoreCase = true)
+        }
+    }
+    val displayName = if (exercise != null) exercise.localized().name else item.exerciseName
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -661,15 +791,34 @@ private fun ExerciseLine(index: Int, item: RoutineExerciseItem) {
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                item.exerciseName,
+                displayName,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = TextWhite
             )
             Text(
-                buildString {
-                    append("${item.targetSets} sets x ")
-                    if (item.targetHoldSeconds > 0) append("${item.targetHoldSeconds}s") else append("${item.targetReps} reps")
-                    if (item.restSeconds > 0) append(" • rest ${item.restSeconds}s")
+                text = when {
+                    item.targetHoldSeconds > 0 && item.restSeconds > 0 -> stringResource(
+                        R.string.plan_routine_exercise_line_hold_rest,
+                        item.targetSets,
+                        item.targetHoldSeconds,
+                        item.restSeconds
+                    )
+                    item.targetHoldSeconds > 0 -> stringResource(
+                        R.string.plan_routine_exercise_line_hold,
+                        item.targetSets,
+                        item.targetHoldSeconds
+                    )
+                    item.restSeconds > 0 -> stringResource(
+                        R.string.plan_routine_exercise_line_reps_rest,
+                        item.targetSets,
+                        item.targetReps,
+                        item.restSeconds
+                    )
+                    else -> stringResource(
+                        R.string.plan_routine_exercise_line_reps,
+                        item.targetSets,
+                        item.targetReps
+                    )
                 },
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
@@ -677,9 +826,9 @@ private fun ExerciseLine(index: Int, item: RoutineExerciseItem) {
         }
         if (item.targetAddedWeightKg > 0 || item.targetWeight > 0) {
             val load = if (item.targetAddedWeightKg > 0) {
-                "+${item.targetAddedWeightKg} kg"
+                stringResource(R.string.plan_exercise_added_weight, item.targetAddedWeightKg)
             } else {
-                "${item.targetWeight} kg"
+                stringResource(R.string.plan_exercise_weight, item.targetWeight)
             }
             Text(load, style = MaterialTheme.typography.labelSmall, color = ElectricCyan)
         }
@@ -714,6 +863,7 @@ private fun SchedulesPage(
     var starterError by remember { mutableStateOf<String?>(null) }
     val copyFeedbackScope = androidx.compose.runtime.rememberCoroutineScope()
     val expanded = remember { mutableStateMapOf<Long, Boolean>() }
+    val largeFont = LocalDensity.current.fontScale >= 1.5f
     val routineById = remember(routines) { routines.associateBy { it.id } }
     val weekdayOrder = remember(weekStartsOnMonday) { Weekday.ordered(weekStartsOnMonday) }
 
@@ -734,19 +884,23 @@ private fun SchedulesPage(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        if (selectionMode) "Select Schedules" else "My Schedules (${schedules.size})",
-                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        if (selectionMode) "Tap schedules to select" else "A Schedule assigns one Routine to each weekday",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (selectionMode && selectedScheduleIds.isNotEmpty()) ElectricCyan else TextMuted
-                    )
-                }
+            // Same large-font treatment as the routines header: full-width heading lines with
+            // the select/add controls in a separate row below instead of a squeezed side column.
+            val titleAndIntro: @Composable () -> Unit = {
+                Text(
+                    if (selectionMode) stringResource(R.string.plan_schedules_select)
+                    else stringResource(R.string.plan_schedules_my_count, schedules.size),
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = TextWhite
+                )
+                Text(
+                    if (selectionMode) stringResource(R.string.plan_schedules_tap_to_select)
+                    else stringResource(R.string.plan_schedules_one_routine),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (selectionMode && selectedScheduleIds.isNotEmpty()) ElectricCyan else TextMuted
+                )
+            }
+            val selectButton: @Composable () -> Unit = {
                 if (schedules.isNotEmpty()) {
                     TextButton(
                         onClick = {
@@ -756,12 +910,15 @@ private fun SchedulesPage(
                         modifier = Modifier.testTag("plan_select_schedules")
                     ) {
                         Text(
-                            if (selectionMode) "Cancel" else "Select",
+                            if (selectionMode) stringResource(R.string.plan_action_cancel)
+                            else stringResource(R.string.plan_action_select),
                             color = if (selectionMode) TextMuted else ElectricCyan,
                             fontWeight = FontWeight.Bold
                         )
                     }
                 }
+            }
+            val addButton: @Composable () -> Unit = {
                 if (!selectionMode) {
                     IconButton(
                         onClick = { createDialog = true },
@@ -770,8 +927,34 @@ private fun SchedulesPage(
                             .size(44.dp)
                             .testTag("plan_create_schedule")
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = "Create Schedule", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Add,
+                            contentDescription = stringResource(R.string.plan_create_schedule),
+                            tint = ElectricCyan
+                        )
                     }
+                }
+            }
+            if (largeFont) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    titleAndIntro()
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        selectButton()
+                        addButton()
+                    }
+                }
+            } else {
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        titleAndIntro()
+                    }
+                    selectButton()
+                    addButton()
                 }
             }
         }
@@ -791,7 +974,11 @@ private fun SchedulesPage(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "${selectedScheduleIds.size} selected",
+                        pluralStringResource(
+                            R.plurals.plan_selected_count,
+                            selectedScheduleIds.size,
+                            selectedScheduleIds.size
+                        ),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = if (selectedScheduleIds.isEmpty()) TextMuted else TextWhite,
                         modifier = Modifier.weight(1f)
@@ -811,7 +998,7 @@ private fun SchedulesPage(
                     ) {
                         Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text("Delete", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.plan_action_delete), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -820,9 +1007,9 @@ private fun SchedulesPage(
         if (schedules.isEmpty()) {
             item {
                 EmptyPlanCard(
-                    title = "No Schedules yet",
-                    body = "A Schedule is a recurring week of seven weekday slots. Copy a starter template below, or build one from your own Routines.",
-                    action = "Create Schedule",
+                    title = stringResource(R.string.plan_schedules_empty_title),
+                    body = stringResource(R.string.plan_schedules_empty_body),
+                    action = stringResource(R.string.plan_create_schedule),
                     onAction = { createDialog = true }
                 )
             }
@@ -900,19 +1087,25 @@ private fun SchedulesPage(
                         Spacer(Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Starter Schedules",
+                                stringResource(R.string.plan_starter_schedules_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite
                             )
                             Text(
-                                "${ScheduleTemplates.all.size} ready-made weekly plans",
+                                stringResource(
+                                    R.string.plan_starter_ready_made_count,
+                                    ScheduleTemplates.all.size
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
                         }
                         Icon(
                             Icons.Default.ArrowDropDown,
-                            contentDescription = if (starterExpanded) "Collapse starters" else "Expand starters",
+                            contentDescription = stringResource(
+                                if (starterExpanded) R.string.plan_starters_collapse_a11y
+                                else R.string.plan_starters_expand_a11y
+                            ),
                             tint = ElectricCyan,
                             modifier = Modifier
                                 .size(24.dp)
@@ -929,7 +1122,7 @@ private fun SchedulesPage(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                "Copies create independent Schedules and Routines that you can edit.",
+                                stringResource(R.string.plan_starters_copy_note),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted
                             )
@@ -1001,8 +1194,11 @@ private fun SchedulesPage(
     }
     deleteSchedule?.let { schedule ->
         ConfirmDeleteDialog(
-            title = "Delete Schedule?",
-            message = "“${schedule.name}” will be deleted. Its Routines and completed workout history are kept.",
+            title = stringResource(R.string.plan_schedule_delete_title),
+            message = stringResource(
+                R.string.plan_schedule_delete_message,
+                schedule.name
+            ),
             onConfirm = {
                 viewModel.deleteSchedule(schedule.id)
                 deleteSchedule = null
@@ -1037,13 +1233,21 @@ private fun SchedulesPage(
 
     if (batchDeleteOpen) {
         val selected = schedules.filter { it.id in selectedScheduleIds }
+        val bullets = ArrayList<String>()
+        for (schedule in selected) {
+            bullets.add(stringResource(R.string.plan_list_bullet, schedule.name))
+        }
         ConfirmDeleteDialog(
-            title = "Delete ${selected.size} Schedule${if (selected.size == 1) "" else "s"}?",
+            title = pluralStringResource(
+                R.plurals.plan_schedules_delete_multiple_title,
+                selected.size,
+                selected.size
+            ),
             message = buildString {
-                append(selected.joinToString("\n") { "• ${it.name}" })
-                append("\n\nThe Schedule records are removed. Their Routines remain available, and completed workout history is kept.")
+                append(bullets.joinToString("\n"))
+                append(stringResource(R.string.plan_schedules_batch_delete_message))
                 if (selected.any { it.id == activeId }) {
-                    append("\n\nThe active Schedule will be cleared.")
+                    append(stringResource(R.string.plan_schedules_batch_delete_active_note))
                 }
             },
             onConfirm = {
@@ -1100,11 +1304,15 @@ private fun ScheduleCard(
     onCopy: () -> Unit,
     onDayClick: (Int) -> Unit
 ) {
+    val context = LocalContext.current
     val arrow by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = tween(220),
         label = "schedule_arrow"
     )
+    // Large fonts make the two half-width action buttons grow tall and risk clipping their
+    // labels; stack them full-width at that scale. Also used to keep the title/badge apart.
+    val largeFont = LocalDensity.current.fontScale >= 1.5f
     val trainingDays = days.count { (_, slot) ->
         slot?.routineId?.let(routineById::get) != null
     }
@@ -1139,13 +1347,15 @@ private fun ScheduleCard(
                             schedule.name,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            maxLines = if (largeFont) 4 else 2,
+                            overflow = TextOverflow.Ellipsis,
+                            // A weighted title wraps instead of squeezing the active badge.
+                            modifier = Modifier.weight(1f)
                         )
                         if (active) {
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                "ACTIVE",
+                                stringResource(R.string.plan_schedule_active_badge),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = OnAccent,
                                 modifier = Modifier
@@ -1155,7 +1365,12 @@ private fun ScheduleCard(
                         }
                     }
                     Text(
-                        "$trainingDays training day${if (trainingDays == 1) "" else "s"} • ${schedule.goal}",
+                        pluralStringResource(
+                            R.plurals.plan_schedule_training_days_goal,
+                            trainingDays,
+                            trainingDays,
+                            PlanGoals.label(context, schedule.goal)
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = ElectricCyan
                     )
@@ -1164,7 +1379,9 @@ private fun ScheduleCard(
                     IconButton(onClick = onToggle) {
                         Icon(
                             Icons.Default.ArrowDropDown,
-                            contentDescription = if (expanded) "Collapse" else "Expand",
+                            contentDescription = stringResource(
+                                if (expanded) R.string.plan_action_collapse else R.string.plan_action_expand
+                            ),
                             tint = ElectricCyan,
                             modifier = Modifier.rotate(arrow)
                         )
@@ -1177,7 +1394,9 @@ private fun ScheduleCard(
                     schedule.description,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
-                    maxLines = if (expanded) 4 else 2,
+                    // More lines keep the meta text readable at large font scales; the header
+                    // arrow still toggles the expanded state.
+                    maxLines = if (expanded) 8 else 4,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -1205,13 +1424,18 @@ private fun ScheduleCard(
                                 modifier = Modifier.width(48.dp)
                             )
                             Text(
-                                routine?.name ?: "Rest Day",
+                                routine?.name ?: stringResource(R.string.plan_rest_day),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = if (routine == null) TextMuted else TextWhite,
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
-                                if (routine == null) "REST" else "${RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size} ex",
+                                if (routine == null) stringResource(R.string.plan_schedule_rest_label)
+                                else pluralStringResource(
+                                    R.plurals.plan_ex_count,
+                                    RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size,
+                                    RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (routine == null) TextMuted else ElectricCyan
                             )
@@ -1222,24 +1446,19 @@ private fun ScheduleCard(
             if (trainingDays == 0 && !selectionMode) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "No workouts assigned yet. Tap a day to add a Routine.",
+                    stringResource(R.string.plan_schedule_no_workouts),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
             }
             if (!selectionMode) {
                 Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                // Shared button bodies keep the compact and stacked layouts in sync.
+                val startWorkoutButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                     Button(
                         onClick = onStartSchedule,
                         enabled = trainingDays > 0,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("plan_start_schedule_${schedule.id}"),
+                        modifier = buttonModifier.testTag("plan_start_schedule_${schedule.id}"),
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricCyan,
@@ -1251,20 +1470,46 @@ private fun ScheduleCard(
                     ) {
                         Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(17.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text("Start Workout", fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.plan_start_workout),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
-                    if (!active) {
-                        OutlinedButton(
-                            onClick = onActivate,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(10.dp),
-                            border = BorderStroke(1.dp, ElectricCyan),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
-                            contentPadding = PaddingValues(vertical = 10.dp)
-                        ) {
-                            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(5.dp))
-                            Text("Set active", fontWeight = FontWeight.Bold)
+                }
+                val setActiveButton: @Composable (Modifier) -> Unit = { buttonModifier ->
+                    OutlinedButton(
+                        onClick = onActivate,
+                        modifier = buttonModifier,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, ElectricCyan),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
+                        contentPadding = PaddingValues(vertical = 10.dp)
+                    ) {
+                        Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text(
+                            stringResource(R.string.plan_schedule_set_active),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                if (largeFont) {
+                    // Same treatment as routine cards: each primary action gets a full-width row.
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        startWorkoutButton(Modifier.fillMaxWidth())
+                        if (!active) {
+                            setActiveButton(Modifier.fillMaxWidth())
+                        }
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        startWorkoutButton(Modifier.weight(1f))
+                        if (!active) {
+                            setActiveButton(Modifier.weight(1f))
                         }
                     }
                 }
@@ -1279,7 +1524,11 @@ private fun ScheduleCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_export_schedule_${schedule.id}")
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = "Export Schedule", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Share,
+                            contentDescription = stringResource(R.string.plan_schedule_export_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onCopy,
@@ -1287,7 +1536,11 @@ private fun ScheduleCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_copy_schedule_${schedule.id}")
                     ) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy Schedule", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.ContentCopy,
+                            contentDescription = stringResource(R.string.plan_schedule_copy_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onEdit,
@@ -1295,7 +1548,11 @@ private fun ScheduleCard(
                             .background(DarkSurfaceVariant, RoundedCornerShape(10.dp))
                             .testTag("plan_edit_schedule_${schedule.id}")
                     ) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit Schedule", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.plan_schedule_edit_a11y),
+                            tint = ElectricCyan
+                        )
                     }
                     IconButton(
                         onClick = onDelete,
@@ -1303,7 +1560,11 @@ private fun ScheduleCard(
                             .background(CoralOrange.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
                             .testTag("plan_delete_schedule_${schedule.id}")
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete Schedule", tint = CoralOrange)
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.plan_schedule_delete_a11y),
+                            tint = CoralOrange
+                        )
                     }
                 }
             }
@@ -1319,6 +1580,7 @@ private fun TemplateCard(
     copyEnabled: Boolean,
     onCopy: () -> Unit
 ) {
+    val context = LocalContext.current
     val copyScale by animateFloatAsState(
         targetValue = if (copied) 1.16f else 1f,
         animationSpec = spring(
@@ -1345,7 +1607,12 @@ private fun TemplateCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(template.name, color = TextWhite, fontWeight = FontWeight.Bold)
                 Text(
-                    "${template.trainingDays} days • ${template.goal}",
+                    pluralStringResource(
+                        R.plurals.plan_template_days_goal,
+                        template.trainingDays,
+                        template.trainingDays,
+                        PlanGoals.label(context, template.goal)
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -1379,12 +1646,12 @@ private fun TemplateCard(
                     )
                     copied -> Icon(
                         Icons.Default.Check,
-                        contentDescription = "Template copied",
+                        contentDescription = stringResource(R.string.plan_template_copied_a11y),
                         tint = MintGreen
                     )
                     else -> Icon(
                         Icons.Default.ContentCopy,
-                        contentDescription = "Copy template",
+                        contentDescription = stringResource(R.string.plan_template_copy_a11y),
                         tint = if (copyEnabled) ElectricCyan else TextMuted
                     )
                 }
@@ -1426,6 +1693,7 @@ private fun ScheduleInfoDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String) -> Unit
 ) {
+    val context = LocalContext.current
     var name by remember { mutableStateOf(existing?.name.orEmpty()) }
     var description by remember { mutableStateOf(existing?.description.orEmpty()) }
     var goal by remember { mutableStateOf(existing?.goal ?: PlanGoals.all.first()) }
@@ -1490,18 +1758,25 @@ private fun ScheduleInfoDialog(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    if (existing == null) "Create Schedule" else "Edit Schedule",
+                                    stringResource(
+                                        if (existing == null) R.string.plan_create_schedule
+                                        else R.string.plan_edit_schedule
+                                    ),
                                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 Text(
-                                    "Seven weekday slots and one goal strategy",
+                                    stringResource(R.string.plan_schedule_info_subtitle),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
                             }
                             IconButton(onClick = { closeWithAnimation() }) {
-                                Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                                Icon(
+                                    Icons.Default.Close,
+                                    contentDescription = stringResource(R.string.plan_action_close),
+                                    tint = TextMuted
+                                )
                             }
                         }
 
@@ -1513,7 +1788,7 @@ private fun ScheduleInfoDialog(
                             OutlinedTextField(
                                 value = name,
                                 onValueChange = { name = it },
-                                label = { Text("Schedule Name *") },
+                                label = { Text(stringResource(R.string.plan_schedule_name_label)) },
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
                                 colors = planFieldColors(),
@@ -1524,31 +1799,37 @@ private fun ScheduleInfoDialog(
                             OutlinedTextField(
                                 value = description,
                                 onValueChange = { description = it },
-                                label = { Text("Description (optional)") },
-                                placeholder = { Text("What is this weekly plan for?") },
+                                label = { Text(stringResource(R.string.plan_description_optional)) },
+                                placeholder = { Text(stringResource(R.string.plan_schedule_description_hint)) },
                                 minLines = 2,
                                 maxLines = 4,
                                 shape = RoundedCornerShape(12.dp),
                                 colors = planFieldColors(),
                                 modifier = Modifier.fillMaxWidth()
                             )
+                            val goalLabels = PlanGoals.all.associateWith {
+                                PlanGoals.label(context, it)
+                            }
                             AnimatedDropdownField(
-                                label = "Goal Strategy *",
-                                value = goal,
+                                label = stringResource(R.string.plan_goal_strategy_label),
+                                value = goalLabels[goal] ?: PlanGoals.label(context, goal),
                                 icon = Icons.Default.Flag,
                                 accent = ElectricCyan,
-                                options = PlanGoals.all,
+                                options = goalLabels.values.toList(),
                                 expanded = goalOpen,
                                 onExpandedChange = { goalOpen = it },
-                                onOptionSelected = {
-                                    goal = it
+                                onOptionSelected = { displayed ->
+                                    goalLabels.entries
+                                        .firstOrNull { it.value == displayed }
+                                        ?.key
+                                        ?.let { goal = it }
                                     goalOpen = false
                                 },
                                 fieldTestTag = "schedule_goal_dropdown",
                                 optionTestTagPrefix = "schedule_goal_option"
                             )
                             Text(
-                                text = PlanGoals.description(goal),
+                                text = PlanGoals.description(context, goal),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted,
                                 lineHeight = 16.sp,
@@ -1566,7 +1847,7 @@ private fun ScheduleInfoDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             TextButton(onClick = { closeWithAnimation() }) {
-                                Text("Cancel", color = TextMuted)
+                                Text(stringResource(R.string.plan_action_cancel), color = TextMuted)
                             }
                             Spacer(modifier = Modifier.width(6.dp))
                             Button(
@@ -1584,7 +1865,10 @@ private fun ScheduleInfoDialog(
                                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
                                 modifier = Modifier.testTag("schedule_info_save")
                             ) {
-                                Text("Save", fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_action_save),
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -1601,6 +1885,7 @@ private fun StartScheduleDialog(
     onSelect: (Int, SavedRoutine) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
@@ -1608,7 +1893,7 @@ private fun StartScheduleDialog(
         title = {
             Column {
                 Text(
-                    "Start a workout",
+                    stringResource(R.string.plan_start_a_workout),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
@@ -1624,7 +1909,7 @@ private fun StartScheduleDialog(
         text = {
             if (assignedDays.isEmpty()) {
                 Text(
-                    "This Schedule has no assigned workouts yet. Assign a Routine to at least one weekday first.",
+                    stringResource(R.string.plan_start_schedule_no_days),
                     color = TextMuted
                 )
             } else {
@@ -1635,7 +1920,7 @@ private fun StartScheduleDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        "Choose a weekday workout. This will not change your active Schedule.",
+                        stringResource(R.string.plan_start_schedule_choose_day),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -1675,14 +1960,22 @@ private fun StartScheduleDialog(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    "$exerciseCount exercise${if (exerciseCount == 1) "" else "s"} • ${schedule.goal}",
+                                    pluralStringResource(
+                                        R.plurals.plan_start_schedule_exercise_goal,
+                                        exerciseCount,
+                                        exerciseCount,
+                                        PlanGoals.label(context, schedule.goal)
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
                             }
                             Icon(
                                 Icons.Default.PlayArrow,
-                                contentDescription = "Start ${routine.name}",
+                                contentDescription = stringResource(
+                                    R.string.plan_start_routine_a11y,
+                                    routine.name
+                                ),
                                 tint = ElectricCyan
                             )
                         }
@@ -1691,7 +1984,9 @@ private fun StartScheduleDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close", color = TextMuted) }
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.plan_action_close), color = TextMuted)
+            }
         }
     )
 }
@@ -1711,21 +2006,31 @@ private fun AssignRoutineDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
         shape = RoundedCornerShape(18.dp),
-        title = { Text("${Weekday.name(weekday)} in ${schedule.name}", color = TextWhite, fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                stringResource(
+                    R.string.plan_assign_day_title,
+                    Weekday.name(weekday),
+                    schedule.name
+                ),
+                color = TextWhite,
+                fontWeight = FontWeight.Bold
+            )
+        },
         text = {
             if (routines.isEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        "Create a Routine first, then come back and assign it to this day.",
+                        stringResource(R.string.plan_assign_no_routines),
                         color = TextMuted,
                         style = MaterialTheme.typography.bodySmall
                     )
                     Button(
                         onClick = onCreateRoutine,
                         colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent)
-                    ) { Text("Create Routine") }
+                    ) { Text(stringResource(R.string.plan_create_routine)) }
                     OutlinedButton(onClick = onOpenRoutines, border = BorderStroke(1.dp, ElectricCyan)) {
-                        Text("Open Routines", color = ElectricCyan)
+                        Text(stringResource(R.string.plan_open_routines), color = ElectricCyan)
                     }
                 }
             } else {
@@ -1749,7 +2054,11 @@ private fun AssignRoutineDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(routine.name, color = TextWhite, fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size.toString() + " exercises",
+                                    pluralStringResource(
+                                        R.plurals.plan_exercise_count,
+                                        RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size,
+                                        RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -1760,13 +2069,18 @@ private fun AssignRoutineDialog(
                         }
                     }
                     TextButton(onClick = { onSelect(null) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Clear this day (Rest Day)", color = CoralOrange)
+                        Text(
+                            stringResource(R.string.plan_assign_clear_day),
+                            color = CoralOrange
+                        )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close", color = TextMuted) }
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.plan_action_close), color = TextMuted)
+            }
         }
     )
 }
@@ -1785,9 +2099,15 @@ private fun ConfirmDeleteDialog(
         title = { Text(title, color = TextWhite, fontWeight = FontWeight.Bold) },
         text = { Text(message, color = TextMuted) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text("Delete", color = CoralOrange, fontWeight = FontWeight.Bold) }
+            TextButton(onClick = onConfirm) {
+                Text(
+                    stringResource(R.string.plan_action_delete),
+                    color = CoralOrange,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = TextMuted) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.plan_action_cancel), color = TextMuted) } }
     )
 }
 
@@ -1799,6 +2119,7 @@ private fun RoutineEditorScreen(
     onSaved: () -> Unit
 ) {
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycleCompat()
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     val unit by viewModel.weightUnit.collectAsStateWithLifecycleCompat()
     val effortDisplay by viewModel.appSettings
         .map { it.effortDisplay }
@@ -1810,6 +2131,7 @@ private fun RoutineEditorScreen(
     var description by remember { mutableStateOf(routine?.description.orEmpty()) }
     var showExerciseSearch by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    val standaloneGoal = stringResource(R.string.plan_standalone_workout)
     var expandedExerciseIndex by remember { mutableStateOf<Int?>(null) }
     var supersetDialogIndex by remember { mutableStateOf<Int?>(null) }
     val routineItems = remember(routine?.id) {
@@ -1868,7 +2190,7 @@ private fun RoutineEditorScreen(
                 name = name,
                 description = description,
                 daysPerWeek = 1,
-                goal = "Standalone Workout",
+                goal = standaloneGoal,
                 exercises = normalizedItems,
                 onSaved = {
                     saving = false
@@ -1898,61 +2220,94 @@ private fun RoutineEditorScreen(
             .fillMaxSize()
             .background(DarkBg)
     ) {
-        Row(
+        // At large font scales the title used to be ellipsized to "Rou..." while the save
+        // button competed for the same row. Let the title wrap over two full-width lines and
+        // move save to a full-width line of its own below.
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(DarkSurface)
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 8.dp, vertical = 8.dp)
         ) {
-            IconButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("plan_routine_close")
-            ) {
-                Icon(Icons.Default.Close, contentDescription = "Back", tint = ElectricCyan)
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    if (routine == null) "Create New Routine" else "Edit Routine",
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    "${routineItems.value.size} exercise${if (routineItems.value.size == 1) "" else "s"} added",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (routineItems.value.isEmpty()) TextMuted else MintGreen
-                )
-            }
-            Button(
-                onClick = { saveRoutine() },
-                enabled = canSave,
-                shape = RoundedCornerShape(11.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = ElectricCyan,
-                    contentColor = OnAccent,
-                    disabledContainerColor = DarkSurfaceVariant,
-                    disabledContentColor = TextMuted
-                ),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                modifier = Modifier.testTag("plan_routine_save")
-            ) {
-                if (saving) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        color = OnAccent,
-                        strokeWidth = 2.dp
-                    )
-                } else {
+            val titleColumn: @Composable (Modifier) -> Unit = { titleModifier ->
+                Column(
+                    modifier = titleModifier,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Text(
-                        if (routine == null) "Save" else "Update",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        stringResource(
+                            if (routine == null) R.string.plan_create_new_routine
+                            else R.string.plan_edit_routine
+                        ),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        color = TextWhite,
+                        maxLines = if (largeText) 2 else 1,
+                        overflow = if (largeText) TextOverflow.Visible else TextOverflow.Ellipsis
+                    )
+                    Text(
+                        pluralStringResource(
+                            R.plurals.plan_routine_exercises_added,
+                            routineItems.value.size,
+                            routineItems.value.size
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (routineItems.value.isEmpty()) TextMuted else MintGreen
                     )
                 }
+            }
+            val saveButton: @Composable (Modifier) -> Unit = { buttonModifier ->
+                Button(
+                    onClick = { saveRoutine() },
+                    enabled = canSave,
+                    shape = RoundedCornerShape(11.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ElectricCyan,
+                        contentColor = OnAccent,
+                        disabledContainerColor = DarkSurfaceVariant,
+                        disabledContentColor = TextMuted
+                    ),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                    modifier = buttonModifier.testTag("plan_routine_save")
+                ) {
+                    if (saving) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            color = OnAccent,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text(
+                            stringResource(
+                                if (routine == null) R.string.plan_action_save
+                                else R.string.plan_action_update
+                            ),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("plan_routine_close")
+                ) {
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = stringResource(R.string.plan_routine_back_a11y),
+                        tint = ElectricCyan
+                    )
+                }
+                titleColumn(Modifier.weight(1f))
+                if (!largeText) {
+                    saveButton(Modifier)
+                }
+            }
+            if (largeText) {
+                Spacer(Modifier.height(8.dp))
+                saveButton(Modifier.fillMaxWidth())
             }
         }
 
@@ -1973,15 +2328,15 @@ private fun RoutineEditorScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            "ROUTINE DETAILS",
+                            stringResource(R.string.plan_routine_details_header),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan
                         )
                         OutlinedTextField(
                             value = name,
                             onValueChange = { name = it },
-                            label = { Text("Routine Name *") },
-                            placeholder = { Text("e.g. Push Day") },
+                            label = { Text(stringResource(R.string.plan_routine_name_label)) },
+                            placeholder = { Text(stringResource(R.string.plan_routine_name_hint)) },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             colors = planFieldColors(),
@@ -1992,8 +2347,8 @@ private fun RoutineEditorScreen(
                         OutlinedTextField(
                             value = description,
                             onValueChange = { description = it },
-                            label = { Text("Description (optional)") },
-                            placeholder = { Text("What does this workout train?") },
+                            label = { Text(stringResource(R.string.plan_description_optional)) },
+                            placeholder = { Text(stringResource(R.string.plan_routine_description_hint)) },
                             minLines = 2,
                             maxLines = 4,
                             shape = RoundedCornerShape(12.dp),
@@ -2005,33 +2360,58 @@ private fun RoutineEditorScreen(
             }
 
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            "WORKOUT EXERCISES (${routineItems.value.size})",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = ElectricCyan
-                        )
-                        Text(
-                            "Use set defaults to edit targets, rest and drop sets",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = TextMuted
-                        )
-                    }
+                // The heading and note used to share a narrow column with the add button and
+                // wrapped every few characters. At large fonts they own full-width lines and
+                // the button moves below them.
+                val sectionTexts: @Composable (Modifier) -> Unit = { textModifier ->
+                    Text(
+                        stringResource(
+                            R.string.plan_routine_exercises_header,
+                            routineItems.value.size
+                        ),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = ElectricCyan,
+                        modifier = textModifier
+                    )
+                    Text(
+                        stringResource(R.string.plan_routine_set_defaults_note),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                        modifier = textModifier
+                    )
+                }
+                val addExerciseButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                     OutlinedButton(
                         onClick = { showExerciseSearch = true },
                         shape = RoundedCornerShape(11.dp),
                         border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.7f)),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        modifier = Modifier.testTag("plan_add_exercises")
+                        modifier = buttonModifier.testTag("plan_add_exercises")
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text("Add Exercise", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
+                        Text(
+                            stringResource(R.string.plan_add_exercise),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                }
+                if (largeText) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        sectionTexts(Modifier.fillMaxWidth())
+                        Spacer(Modifier.height(8.dp))
+                        addExerciseButton(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            sectionTexts(Modifier)
+                        }
+                        addExerciseButton(Modifier)
                     }
                 }
             }
@@ -2065,13 +2445,13 @@ private fun RoutineEditorScreen(
                             }
                             Spacer(Modifier.height(12.dp))
                             Text(
-                                "No exercises added yet",
+                                stringResource(R.string.plan_routine_no_exercises_added),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite
                             )
                             Spacer(Modifier.height(3.dp))
                             Text(
-                                "Search the full catalog and build this workout one exercise at a time.",
+                                stringResource(R.string.plan_routine_search_catalog_note),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
                                 textAlign = TextAlign.Center
@@ -2087,7 +2467,10 @@ private fun RoutineEditorScreen(
                             ) {
                                 Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Search Exercises", fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_search_exercises),
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -2143,7 +2526,8 @@ private fun RoutineEditorScreen(
                     isSuperset = !item.supersetGroupId.isNullOrBlank(),
                     showSupersetAction = routineItems.value.size > 1,
                     onSuperset = { requestRoutineSuperset(index) },
-                    effortDisplay = effortDisplay
+                    effortDisplay = effortDisplay,
+                    allExercises = allExercises
                 )
             }
         }
@@ -2221,12 +2605,12 @@ private fun SupersetEditorDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Superset",
+                            text = stringResource(R.string.plan_superset_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
-                            text = "Link this exercise with an adjacent exercise. Each keeps its own sets.",
+                            text = stringResource(R.string.plan_superset_explanation),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -2237,7 +2621,7 @@ private fun SupersetEditorDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close superset dialog",
+                            contentDescription = stringResource(R.string.plan_superset_close_a11y),
                             tint = TextMuted,
                             modifier = Modifier.size(18.dp)
                         )
@@ -2250,26 +2634,32 @@ private fun SupersetEditorDialog(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         SupersetEditorAction(
-                            "Link previous",
+                            stringResource(R.string.plan_superset_link_previous),
                             modifier = Modifier.weight(1f)
                         ) { onLink(-1) }
                         SupersetEditorAction(
-                            "Link following",
+                            stringResource(R.string.plan_superset_link_following),
                             modifier = Modifier.weight(1f)
                         ) { onLink(1) }
                     }
                 } else {
                     if (canPrevious) {
-                        SupersetEditorAction("Link previous", Modifier.fillMaxWidth()) { onLink(-1) }
+                        SupersetEditorAction(
+                            stringResource(R.string.plan_superset_link_previous),
+                            Modifier.fillMaxWidth()
+                        ) { onLink(-1) }
                     }
                     if (canNext) {
-                        SupersetEditorAction("Link following", Modifier.fillMaxWidth()) { onLink(1) }
+                        SupersetEditorAction(
+                            stringResource(R.string.plan_superset_link_following),
+                            Modifier.fillMaxWidth()
+                        ) { onLink(1) }
                     }
                 }
                 if (linked) {
                     Spacer(modifier = Modifier.height(10.dp))
                     SupersetEditorAction(
-                        "Unlink superset",
+                        stringResource(R.string.plan_superset_unlink),
                         Modifier.fillMaxWidth(),
                         CoralOrange,
                         onUnlink

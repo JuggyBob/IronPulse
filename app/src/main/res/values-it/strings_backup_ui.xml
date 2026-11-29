@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup">Backup cloud</string>
+    <string name="backup_ui_description">Salva lo stesso backup .ironpulse che puoi esportare manualmente in una cartella scelta da te, come Google Drive o OneDrive. I backup automatici vengono eseguiti dopo un allenamento, dopo un ripristino e una volta al giorno come rete di sicurezza.</string>
+    <string name="backup_ui_choose_folder">Scegli cartella</string>
+    <string name="backup_ui_provider_hint">Google Drive, OneDrive e altri provider di documenti compaiono nel selettore di sistema quando sono installati. Scegli una cartella in cui puoi scrivere.</string>
+    <string name="backup_ui_selected_folder">Cartella selezionata</string>
+    <string name="backup_ui_change_folder">Cambia cartella</string>
+    <string name="backup_ui_disconnect">Disconnetti</string>
+    <string name="backup_ui_permission_error">IronPulse non ha più l\'autorizzazione a scrivere in questa cartella. Selezionala di nuovo o scegline un\'altra.</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled">Backup automatici disabilitati</string>
+    <string name="backup_ui_auto_paused">Backup automatici in pausa</string>
+    <string name="backup_ui_auto_enabled">Backup automatici abilitati</string>
+    <string name="backup_ui_auto_detail_disabled">Attiva per salvare dopo gli allenamenti e una volta al giorno. I backup manuali funzionano comunque.</string>
+    <string name="backup_ui_auto_detail_paused">Scegli una cartella valida per riprendere i backup automatici.</string>
+    <string name="backup_ui_auto_detail_enabled">Salvataggio dopo gli allenamenti, dopo un ripristino e una volta al giorno.</string>
+
+    <string name="backup_ui_last_backup">Ultimo backup cloud</string>
+    <string name="backup_ui_no_backup_pending">Nessun backup cloud è stato completato. Il primo inizierà a breve.</string>
+    <string name="backup_ui_no_backup">Nessun backup cloud ancora. Attiva i backup automatici oppure usa \'Esegui backup ora\'.</string>
+    <string name="backup_ui_auto_in_progress">Backup automatico in corso</string>
+    <string name="backup_ui_backing_up">Backup in corso</string>
+    <string name="backup_ui_back_up_now">Esegui backup ora</string>
+    <string name="backup_ui_auto_failed">L\'ultimo backup automatico non è riuscito. Prova \'Esegui backup ora\' o controlla la cartella.</string>
+    <string name="backup_ui_privacy_note">I backup cloud contengono dati personali e non sono crittografati. Scegli una cartella privata. Chiavi API, foto del profilo e immagini/GIF degli esercizi non vengono mai inclusi. IronPulse conserva i cinque backup cloud più recenti e non sovrascrive mai un backup più vecchio con un tentativo fallito.</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved">Backup cloud salvato</string>
+    <string name="backup_ui_auto_off">Backup automatici disattivati</string>
+    <string name="backup_ui_status_disconnected">Backup cloud disconnesso</string>
+    <string name="backup_ui_status_needs_attention">Il backup cloud richiede attenzione</string>
+</resources>

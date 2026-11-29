@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the first-run onboarding pages. English is the
+        authoritative default. The fitness-level labels shown on the final form are display strings;
+        the values written into the profile remain the existing English tokens so saved data and the
+        existing unit/level logic are unaffected.
+    -->
+
+    <!-- Navigation -->
+    <string name="onboarding_skip" translatable="true">跳过</string>
+    <string name="onboarding_previous" translatable="true">上一步</string>
+    <string name="onboarding_next" translatable="true">下一步</string>
+    <string name="onboarding_start_training" translatable="true">开始训练</string>
+    <string name="onboarding_dismiss" translatable="true">关闭</string>
+
+    <!-- Welcome page -->
+    <string name="onboarding_welcome_title" translatable="true">欢迎使用 IronPulse</string>
+    <string name="onboarding_welcome_subtitle" translatable="true">让训练数据井井有条的记录工具</string>
+    <string name="onboarding_welcome_bullet_exercises" translatable="true">内置 1,300 多个动作，每个都有动作动画演示。</string>
+    <string name="onboarding_welcome_bullet_library" translatable="true">动作库按肌群、器械和动作类型分类，按身体部位搜索就能找到你练过的内容。</string>
+    <string name="onboarding_welcome_bullet_routine" translatable="true">为每项训练创建训练方案，再组合成每周计划，休息日随你安排。</string>
+    <string name="onboarding_welcome_bullet_local" translatable="true">所有数据都保存在手机本地，无需注册账号，除非使用 AI 功能，否则不会上传任何内容。</string>
+
+    <!-- Log page -->
+    <string name="onboarding_log_title" translatable="true">记录训练</string>
+    <string name="onboarding_log_subtitle" translatable="true">根据训练内容，三种记录方式</string>
+    <string name="onboarding_log_bullet_quick" translatable="true">快速训练：开始后点选做过的动作，逐组勾选完成。</string>
+    <string name="onboarding_log_bullet_routine" translatable="true">已保存的训练方案：直接执行已建好的方案，并选择对应星期。</string>
+    <string name="onboarding_log_bullet_ready" translatable="true">三套现成的训练方案，让你在创建自己的方案前就能开始。</string>
+    <string name="onboarding_log_bullet_timer" translatable="true">训练时自动处理休息计时和组数重新编号。</string>
+    <string name="onboarding_log_bullet_preview" translatable="true">组间点击动作名称即可查看动作演示，无需退出训练。</string>
+
+    <!-- Progress page -->
+    <string name="onboarding_progress_title" translatable="true">查看你的进度</string>
+    <string name="onboarding_progress_subtitle" translatable="true">这个月到底有哪些变化</string>
+    <string name="onboarding_progress_bullet_volume" translatable="true">训练量、预估一次最大重量（1RM）和训练连续天数，全部来自你记录的组数据。</string>
+    <string name="onboarding_progress_bullet_sets" translatable="true">每一组都会记录重量和次数；有氧训练则记录距离。</string>
+    <string name="onboarding_progress_bullet_weigh_ins" translatable="true">在个人资料页记录体重，并生成随时间变化的曲线。</string>
+    <string name="onboarding_progress_bullet_summary" translatable="true">月度总结基于你的真实记录，而非猜测。</string>
+    <string name="onboarding_progress_bullet_search" translatable="true">训练历史支持搜索和按动作筛选，方便查看单个动作的趋势。</string>
+
+    <!-- AI page -->
+    <string name="onboarding_ai_title" translatable="true">需要时再启用 AI</string>
+    <string name="onboarding_ai_subtitle" translatable="true">完全可选，默认不上传你的数据</string>
+    <string name="onboarding_ai_bullet_import" translatable="true">粘贴任意格式的训练计划，即可生成结构化的训练方案。</string>
+    <string name="onboarding_ai_bullet_goal" translatable="true">描述你的目标，应用会根据现有动作生成计划。</string>
+    <string name="onboarding_ai_bullet_chat" translatable="true">教练对话可回答你刚记录的训练相关问题。</string>
+    <string name="onboarding_ai_bullet_privacy" translatable="true">除非你在设置中开启共享，否则不会发送任何个人信息；该选项默认关闭。</string>
+    <string name="onboarding_ai_bullet_key" translatable="true">由你提供自己的 API 密钥，AI 功能只在你启用时生效。</string>
+
+    <!-- Media page -->
+    <string name="onboarding_media_title" translatable="true">查看动作演示</string>
+    <string name="onboarding_media_subtitle" translatable="true">几乎所有动作都有动画演示</string>
+    <string name="onboarding_media_bullet_tap" translatable="true">记录前点击任意动作即可观看演示。</string>
+    <string name="onboarding_media_bullet_own" translatable="true">对于自定义动作，你可以附上自己版本的照片或视频。</string>
+    <string name="onboarding_media_bullet_stream" translatable="true">动画按需加载，因此应用体积保持轻巧。</string>
+    <string name="onboarding_media_bullet_list" translatable="true">动作列表保持静态，打开某个动作后才会播放动画。</string>
+    <string name="onboarding_media_bullet_autoplay" translatable="true">更喜欢手动点击？可在设置中关闭自动播放。</string>
+
+    <!-- Data page -->
+    <string name="onboarding_data_title" translatable="true">导入你的数据</string>
+    <string name="onboarding_data_subtitle" translatable="true">可选，之后都能修改</string>
+    <string name="onboarding_data_intro" translatable="true">如果已有 IronPulse 备份，现在即可恢复，不必完成设置后再去设置里翻找。你还可以连接云盘文件夹实现自动备份。</string>
+    <string name="onboarding_data_import_title" translatable="true">导入备份</string>
+    <string name="onboarding_data_import_description" translatable="true">选择 .ironpulse 文件，并在覆盖任何内容前查看其中包含的数据。</string>
+    <string name="onboarding_data_choose_backup" translatable="true">选择备份</string>
+    <string name="onboarding_data_later_note" translatable="true">暂时不需要？继续下一页即可。这些选项也位于设置的「数据管理」中。</string>
+    <string name="onboarding_transfer_restoring" translatable="true">正在恢复备份</string>
+    <string name="onboarding_transfer_saving" translatable="true">正在保存备份</string>
+
+    <!-- "About you" profile form. %1$s = the selected weight-unit suffix. -->
+    <string name="onboarding_profile_title" translatable="true">关于你</string>
+    <string name="onboarding_profile_subtitle" translatable="true">应用需要这些信息来展示你的进度和进步</string>
+    <string name="onboarding_field_name" translatable="true">姓名</string>
+    <string name="onboarding_field_age" translatable="true">年龄</string>
+    <string name="onboarding_field_height" translatable="true">身高（cm）</string>
+    <string name="onboarding_field_current_weight" translatable="true">当前体重（%1$s）</string>
+    <string name="onboarding_field_target_weight" translatable="true">目标体重（%1$s）</string>
+    <string name="onboarding_fitness_level_label" translatable="true">体能水平</string>
+    <string name="onboarding_level_beginner" translatable="true">初学者</string>
+    <string name="onboarding_level_intermediate" translatable="true">中级</string>
+    <string name="onboarding_level_advanced" translatable="true">高级</string>
+    <string name="onboarding_profile_note" translatable="true">你的当前体重也会作为第一次称重记录，让进度页有起点。之后可在个人资料页随时修改。</string>
+</resources>

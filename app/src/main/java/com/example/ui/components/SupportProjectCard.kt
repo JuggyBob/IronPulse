@@ -36,9 +36,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.DarkSurfaceVariant
@@ -48,6 +51,12 @@ import com.example.ui.theme.TextWhite
 
 private val YouTubeRed = Color(0xFFFF0000)
 private val YouTubeButtonRed = Color(0xFFCC0000)
+
+/** Light GitHub UI foreground, used for the mark and its tinted circular container. */
+private val GitHubMarkTint = Color(0xFFE6EDF3)
+
+/** GitHub's dark button surface, paired with white content for contrast. */
+private val GitHubButtonColor = Color(0xFF2D333B)
 
 /**
  * Opens [url] with an explicit ACTION_VIEW intent so the link always goes to the device's default
@@ -67,13 +76,24 @@ private fun openExternalUrl(context: Context, url: String) {
 }
 
 /**
- * "Support the Project" card.
+ * "Support the Project" section.
  *
  * It lives on the Profile page: it is the one part of the old profile that is not athlete data, and
  * it belongs with the identity of the person using the app rather than buried in the settings.
  */
 @Composable
 fun SupportProjectCard(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        YoutubeSupportCard()
+        GitHubSupportCard()
+    }
+}
+
+@Composable
+private fun YoutubeSupportCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     Card(
@@ -102,7 +122,7 @@ fun SupportProjectCard(modifier: Modifier = Modifier) {
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Support the Project",
+                    text = stringResource(R.string.common_support_project),
                     style = androidx.compose.material3.MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold
                     ),
@@ -113,7 +133,7 @@ fun SupportProjectCard(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Subscribing to my 2 channels would help keep the project going and subscribing is very much appreciated.",
+                text = stringResource(R.string.common_support_description),
                 style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 lineHeight = 20.sp
@@ -143,7 +163,7 @@ fun SupportProjectCard(modifier: Modifier = Modifier) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Subscribe to Main Channel (@juggybob)",
+                        text = stringResource(R.string.common_subscribe_main_channel),
                         color = TextWhite,
                         style = androidx.compose.material3.MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold
@@ -172,13 +192,92 @@ fun SupportProjectCard(modifier: Modifier = Modifier) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Subscribe to Coding Channel (@juggycode)",
+                        text = stringResource(R.string.common_subscribe_coding_channel),
                         color = TextWhite,
                         style = androidx.compose.material3.MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold
                         )
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GitHubSupportCard(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("github_star_card"),
+        colors = CardDefaults.cardColors(containerColor = DarkSurface),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, DarkBorder)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            // Top alignment keeps the icon next to the first title line when the title wraps.
+            Row(verticalAlignment = Alignment.Top) {
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(GitHubMarkTint.copy(alpha = 0.15f), CircleShape)
+                        .border(1.dp, GitHubMarkTint.copy(alpha = 0.4f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_github),
+                        contentDescription = stringResource(R.string.common_github_content_desc),
+                        tint = GitHubMarkTint,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = stringResource(R.string.common_github_title),
+                    style = androidx.compose.material3.MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = TextWhite,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = stringResource(R.string.common_github_description),
+                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                color = TextMuted,
+                lineHeight = 20.sp
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Button(
+                onClick = { openExternalUrl(context, "https://github.com/JuggyBob/IronPulse") },
+                colors = ButtonDefaults.buttonColors(containerColor = GitHubButtonColor),
+                shape = RoundedCornerShape(10.dp),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("github_star_button")
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_github),
+                    contentDescription = null, // the button label already names the action
+                    tint = TextWhite,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.common_github_button),
+                    color = TextWhite,
+                    style = androidx.compose.material3.MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = FontWeight.Bold
+                    )
+                )
             }
         }
     }

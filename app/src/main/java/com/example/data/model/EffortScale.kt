@@ -1,5 +1,7 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -111,5 +113,50 @@ object EffortScale {
         rpe == null -> "None"
         preference == EffortDisplay.RIR && repetitionBased -> display(rpe, preference, true)
         else -> display(rpe, EffortDisplay.RPE, repetitionBased)
+    }
+
+    // ---- Display-only resource path -------------------------------------------------------
+    // The no-context functions above are kept for exports, AI payloads and tests, where the
+    // canonical RPE/RIR wording must stay stable. UI surfaces can use these overloads instead:
+    // the abbreviations and numbers are unchanged tokens, only the descriptive words are
+    // translated.
+
+    /** Localized counterpart of [display]. */
+    fun display(
+        context: Context,
+        rpe: Double?,
+        preference: EffortDisplay,
+        repetitionBased: Boolean
+    ): String {
+        val safe = normalize(rpe) ?: return context.getString(R.string.exercise_effort_not_logged)
+        return if (preference == EffortDisplay.RIR && repetitionBased) {
+            val rir = rpeToRir(safe)
+                ?: return context.getString(R.string.exercise_effort_not_logged)
+            if (rir >= 4) {
+                context.getString(R.string.exercise_effort_rir_max)
+            } else {
+                context.getString(R.string.exercise_effort_rir_value, rir.toString())
+            }
+        } else {
+            val text = if (abs(safe - safe.roundToInt()) < 0.01) {
+                safe.roundToInt().toString()
+            } else {
+                String.format(java.util.Locale.US, "%.1f", safe)
+            }
+            context.getString(R.string.exercise_effort_rpe_value, text)
+        }
+    }
+
+    /** Localized counterpart of [labelForTarget]. */
+    fun labelForTarget(
+        context: Context,
+        rpe: Double?,
+        preference: EffortDisplay,
+        repetitionBased: Boolean
+    ): String = when {
+        rpe == null -> context.getString(R.string.exercise_effort_none)
+        preference == EffortDisplay.RIR && repetitionBased ->
+            display(context, rpe, preference, true)
+        else -> display(context, rpe, EffortDisplay.RPE, repetitionBased)
     }
 }

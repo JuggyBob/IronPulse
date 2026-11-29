@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress / analytics screen: Japanese translation of the authoritative English file. -->
+    <string name="progress_title_analytics_progress">分析&amp;進捗</string>
+    <string name="progress_subtitle_analytics_progress">トレーニング、体重、エクササイズの進歩</string>
+    <string name="progress_title_exercise_progression">エクササイズの進捗</string>
+    <string name="progress_subtitle_exercise_progression">選択したエクササイズの分析、履歴、AIサマリー</string>
+    <string name="progress_cd_back_to_progress">進捗に戻る</string>
+    <string name="progress_cd_export_exercise_history">エクササイズ履歴をエクスポート</string>
+    <string name="progress_cd_workout_history">ワークアウト履歴</string>
+
+    <!-- Searchable exercise selector -->
+    <string name="progress_select_exercise_header">エクササイズを選択</string>
+    <string name="progress_completed_count">完了%1$d件</string>
+    <string name="progress_no_exercises_logged">記録されたエクササイズがありません</string>
+    <string name="progress_select_completed_exercise">完了したエクササイズを選択</string>
+    <string name="progress_cd_open_menu">メニューを開く</string>
+    <string name="progress_cd_close_menu">メニューを閉じる</string>
+    <string name="progress_search_placeholder">完了したエクササイズ%1$d件を検索...</string>
+    <string name="progress_cd_search">検索</string>
+    <string name="progress_cd_clear_search">検索をクリア</string>
+    <string name="progress_no_completed_exercises_yet">完了したエクササイズがまだ記録されていません</string>
+    <string name="progress_no_matching_exercise">\"%1$s\"に一致する完了エクササイズはありません</string>
+    <string name="progress_cd_selected">選択済み</string>
+
+    <!-- Selected-exercise muscle map card -->
+    <string name="progress_muscles_trained_header">鍛えた筋肉</string>
+    <string name="progress_select_exercise_anatomy">エクササイズを選択すると解剖図が表示されます。</string>
+
+    <!-- Gemini monthly summary card -->
+    <string name="progress_ai_monthly_summary_header">AI月次サマリー</string>
+    <string name="progress_last_n_days">過去%1$d日間</string>
+    <string name="progress_summary_cta_with_selection">\"%2$s\"の過去%1$d日分をAIプロバイダーに送信し、筋力の推移を分析してもらいます。</string>
+    <string name="progress_summary_cta_no_selection">上のエクササイズを選択すると、AIで筋力の推移を分析できます。</string>
+    <string name="progress_ai_monthly_summary">AI月次サマリー</string>
+    <string name="progress_cd_saved_monthly_summaries">保存済みの月次サマリー</string>
+
+    <!-- Isolated added-weight filter -->
+    <string name="progress_isolated_added_weight_header">追加ウエイトタグのみ</string>
+    <string name="progress_isolated_weight_header">ウエイトタグのみ</string>
+    <string name="progress_isolates_weighted_curve">ウエイト付きの曲線のみを表示</string>
+    <string name="progress_isolates_logged_weight">記録したウエイトで絞り込み</string>
+    <string name="progress_all_weights">すべてのウエイト</string>
+    <string name="progress_weight_filter_added">+%1$s %2$s</string>
+    <string name="progress_weight_filter_logged">%1$s %2$s</string>
+    <string name="progress_weight_filter_bodyweight">自重：%1$s %2$s</string>
+
+    <!-- Chart units and summary statistic boxes -->
+    <string name="progress_unit_reps">レップ</string>
+    <string name="progress_unit_total_volume">%1$sレップ</string>
+    <string name="progress_reps_value">%1$dレップ</string>
+    <string name="progress_value_with_unit">%1$s %2$s</string>
+    <string name="progress_stat_all_time_best">全期間最高記録</string>
+    <string name="progress_stat_latest">最新</string>
+    <string name="progress_stat_sets_logged">記録したセット</string>
+
+    <!-- Session history -->
+    <string name="progress_session_history_header">セッション履歴</string>
+    <string name="progress_loading_history">履歴を読み込み中...</string>
+    <plurals name="progress_logged_days">
+        <item quantity="one">記録済みの日が%1$d日</item>
+        <item quantity="other">記録済みの日が%1$d日</item>
+    </plurals>
+    <string name="progress_tap_to_expand">タップして展開</string>
+    <string name="progress_cd_collapse">折りたたむ</string>
+    <string name="progress_cd_expand">展開</string>
+    <string name="progress_no_exercises_history_hint">記録されたエクササイズがありません。ワークアウトを記録し、完了したセットにチェックを入れるとここに表示されます。</string>
+    <string name="progress_no_history_sets">このエクササイズの履歴セットが見つかりません。</string>
+    <string name="progress_no_sets_match_filter">選択したウエイトフィルターに一致するセットがありません。</string>
+    <string name="progress_loading">読み込み中...</string>
+    <string name="progress_load_more">さらに読み込む</string>
+
+    <!-- Monthly-summary dialogs (loading / report / saved list) -->
+    <string name="progress_summary_unavailable">サマリーを利用できません</string>
+    <string name="progress_generated_window">生成日時%1$s • 過去%2$d日間</string>
+    <string name="progress_analysing_summary">\"%2$s\"の過去%1$d日間を分析中...</string>
+    <string name="progress_cancel">キャンセル</string>
+    <string name="progress_ai_analysis">AI分析 • %1$s</string>
+    <string name="progress_cd_close_summary">サマリーを閉じる</string>
+    <string name="progress_done">完了</string>
+    <string name="progress_saved_monthly_summaries">保存済みの月次サマリー</string>
+    <plurals name="progress_coach_reports_stored">
+        <item quantity="one">このデバイスに保存されたコーチレポートが%1$d件あります</item>
+        <item quantity="other">このデバイスに保存されたコーチレポートが%1$d件あります</item>
+    </plurals>
+    <string name="progress_cd_close_summaries">サマリー一覧を閉じる</string>
+    <string name="progress_what_is_monthly_summary">💡 月次サマリーとは？</string>
+    <string name="progress_what_is_summary_body">IronPulseコーチは、1つのエクササイズについて過去%1$d日分の記録されたセットを読み取り、コーチ形式のレポートを作成します：総ボリューム、推定1RM最高記録、進歩の傾向、継続性、次に変えるべきこと。すべてのレポートはこのデバイスにオフラインで保存されるため、いつでも再読できます（\"アプリデータを削除\"すると削除されます）。</string>
+    <string name="progress_no_saved_summaries">保存済みのサマリーはまだありません</string>
+    <string name="progress_pick_exercise_hint">上のエクササイズを選び、\"AIサマリー\"をタップして生成してください。</string>
+    <string name="progress_tap_report_header">レポートをタップして読む</string>
+    <plurals name="progress_summary_meta">
+        <item quantity="one">%1$s • %2$dセット • %3$d日</item>
+        <item quantity="other">%1$s • %2$dセット • %3$d日</item>
+    </plurals>
+    <!-- Quoted to keep the double space before the trend word; %% renders the literal percent sign. -->
+    <string name="progress_summary_trend">"推定1RM %1$s %2$s  推移 %3$s%%"</string>
+    <string name="progress_cd_delete_summary">サマリーを削除</string>
+
+    <!-- Per-day session history rows -->
+    <string name="progress_sets_count">• %1$dセット</string>
+    <string name="progress_cd_session_options">セッションのオプション</string>
+    <string name="progress_export_workout">ワークアウトをエクスポート</string>
+    <string name="progress_delete_all_sets">この日付の%1$dセットをすべて削除</string>
+    <string name="progress_drop_label">D%1$d</string>
+    <string name="progress_set_label">セット%1$d</string>
+    <string name="progress_superset_label">A1·A2</string>
+    <!-- Quoted to keep the leading space of the separator. -->
+    <string name="progress_effort_suffix">" · %1$s"</string>
+    <string name="progress_cd_delete_drop_set">ドロップセットを削除</string>
+    <string name="progress_cd_delete_set">セットを削除</string>
+
+    <!-- Progression line chart -->
+    <string name="progress_chart_no_data">選択したフィルターに一致する進捗データがありません</string>
+    <string name="progress_chart_no_data_hint">ワークアウトのセットを記録するか、追加ウエイトタグを調整するとグラフが表示されます。</string>
+    <string name="progress_chart_value_unit">%1$s %2$s</string>
+    <string name="progress_chart_delta">%1$s%2$s %3$s</string>
+    <string name="progress_chart_date_detail">%1$s • %2$s</string>
+    <string name="progress_chart_latest_hint">最新：%1$s • グラフの点をタップして確認</string>
+
+    <!-- Muscle body map illustration -->
+    <string name="progress_body_parts_in_progress">進行中の部位が%1$dか所</string>
+    <string name="progress_muscles_trained_label">鍛えた筋肉：%1$s</string>
+    <string name="progress_muscles_trained">鍛えた筋肉</string>
+    <string name="progress_tap_muscle_filter">筋肉をタップしてエクササイズを絞り込む</string>
+    <string name="progress_front_label">前面</string>
+    <string name="progress_back_label">背面</string>
+</resources>

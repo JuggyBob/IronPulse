@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the exercise taxonomy, muscle-map labels, effort
+        display and the load/effort text assembled by the workout metrics models.
+
+        These are DISPLAY labels only. The stored identifiers they describe (field ids,
+        body-part/target vocabularies, search aliases, enum names, serialization tokens and
+        effort abbreviations used by exports/AI) stay canonical English in Kotlin and are
+        deliberately not translated. Each stored value that is also shown to the athlete gets
+        its own resource path in the model layer, so translating a label can never rewrite a key.
+    -->
+
+    <!-- Exercise field labels: metadata panels and the workout/editor inputs. -->
+    <string name="exercise_field_reps">Ripetizioni</string>
+    <string name="exercise_field_weight">Peso</string>
+    <string name="exercise_field_weight_unit">Peso (%1$s)</string>
+    <string name="exercise_field_added_weight">Peso aggiunto</string>
+    <string name="exercise_field_added_unit">Aggiunto (%1$s)</string>
+    <string name="exercise_field_hold_seconds">Mantenimento (secondi)</string>
+    <string name="exercise_field_hold_short">Mantenimento (s)</string>
+    <string name="exercise_field_time_seconds">Tempo (minuti)</string>
+    <string name="exercise_field_time_short">Tempo (min)</string>
+    <string name="exercise_field_distance">Distanza</string>
+    <string name="exercise_field_distance_unit">Distanza (%1$s)</string>
+    <string name="exercise_tracked_sets">Serie</string>
+
+    <!-- Body-part display labels. Keys map from the stored canonical Title Case value. -->
+    <string name="exercise_body_part_chest">Torace</string>
+    <string name="exercise_body_part_back">Schiena</string>
+    <string name="exercise_body_part_shoulders">Spalle</string>
+    <string name="exercise_body_part_upper_arms">Braccia superiori</string>
+    <string name="exercise_body_part_lower_arms">Braccia inferiori</string>
+    <string name="exercise_body_part_waist">Vita</string>
+    <string name="exercise_body_part_upper_legs">Gambe superiori</string>
+    <string name="exercise_body_part_lower_legs">Gambe inferiori</string>
+    <string name="exercise_body_part_cardio">Cardio</string>
+    <string name="exercise_body_part_neck">Collo</string>
+
+    <!-- Target-muscle display labels for the exercise editor dropdown. -->
+    <string name="exercise_target_pectorals">Pettorale</string>
+    <string name="exercise_target_lats">Latissimo del dorso</string>
+    <string name="exercise_target_upper_back">Dorso superiore</string>
+    <string name="exercise_target_lower_back">Dorso inferiore</string>
+    <string name="exercise_target_trapezius">Trapezio</string>
+    <string name="exercise_target_deltoids">Deltoide</string>
+    <string name="exercise_target_rotator_cuff">Cuffia dei rotatori</string>
+    <string name="exercise_target_biceps">Bicipite</string>
+    <string name="exercise_target_triceps">Tricipite</string>
+    <string name="exercise_target_forearms">Avambraccio</string>
+    <string name="exercise_target_abdominals">Addominale</string>
+    <string name="exercise_target_obliques">Obliquo</string>
+    <string name="exercise_target_serratus_anterior">Dentato anteriore</string>
+    <string name="exercise_target_hip_flexors">Flessore dell\'anca</string>
+    <string name="exercise_target_adductors">Adduttore</string>
+    <string name="exercise_target_abductors">Abduttore</string>
+    <string name="exercise_target_glutes">Gluteo</string>
+    <string name="exercise_target_hamstrings">Ischiocrurale</string>
+    <string name="exercise_target_quadriceps">Quadricipite</string>
+    <string name="exercise_target_calves">Polpaccio</string>
+    <string name="exercise_target_soleus">Soleo</string>
+    <string name="exercise_target_tibialis">Tibiale</string>
+    <string name="exercise_target_ankles">Caviglia</string>
+    <string name="exercise_target_neck">Collo</string>
+    <string name="exercise_target_cardiovascular_system">Sistema cardiovascolare</string>
+    <string name="exercise_target_full_body">Corpo intero</string>
+
+    <!-- Muscle-group filter chips and muscle-map region labels. -->
+    <string name="exercise_category_chest">Petto</string>
+    <string name="exercise_category_back">Schiena</string>
+    <string name="exercise_category_legs">Gambe</string>
+    <string name="exercise_category_shoulders">Spalle</string>
+    <string name="exercise_category_arms">Braccia</string>
+    <string name="exercise_category_core">Core</string>
+    <string name="exercise_category_calisthenics">Calistenia</string>
+
+    <string name="exercise_muscle_chest">Pettorale</string>
+    <string name="exercise_muscle_back">Schiena</string>
+    <string name="exercise_muscle_shoulders">Spalle</string>
+    <string name="exercise_muscle_arms">Braccia</string>
+    <string name="exercise_muscle_core">Core</string>
+    <string name="exercise_muscle_legs">Gambe</string>
+    <string name="exercise_muscle_glutes">Gluteo</string>
+    <string name="exercise_muscle_traps">Trapezio</string>
+    <string name="exercise_muscle_forearms">Avambraccio</string>
+    <string name="exercise_muscle_full_body">Corpo intero</string>
+
+    <!-- Effort display. RPE/RIR are domain abbreviations kept stable across languages; only
+         the descriptive words are translated. -->
+    <string name="exercise_effort_not_logged">Non registrato</string>
+    <string name="exercise_effort_none">Nessuno</string>
+    <string name="exercise_effort_rpe_value" translatable="false">RPE %1$s</string>
+    <string name="exercise_effort_rir_value" translatable="false">RIR %1$s</string>
+    <string name="exercise_effort_rir_max" translatable="false">RIR 4+</string>
+
+    <!-- Placeholder used when no BMI can be computed. Not a word. -->
+    <string name="exercise_bmi_unavailable" translatable="false">—</string>
+
+    <!-- Load text assembled by WorkoutMetrics. -->
+    <string name="exercise_load_value" translatable="false">%1$s %2$s</string>
+    <string name="exercise_load_added" translatable="false">+%1$s %2$s</string>
+    <!-- Quoted to preserve the leading space before the parenthetical body-weight note. -->
+    <string name="exercise_load_body_weight_note" translatable="false">" (+%1$s %2$s BW)"</string>
+    <string name="exercise_load_body_weight_only" translatable="false">%1$s %2$s BW</string>
+    <string name="exercise_load_own_body_weight">Peso del corpo</string>
+
+    <!-- Recorded-effort text assembled by WorkoutMetrics. -->
+    <string name="exercise_effort_reps">%1$s ripetizioni</string>
+    <string name="exercise_effort_hold">%1$ss di mantenimento</string>
+    <string name="exercise_effort_seconds" translatable="false">%1$ss</string>
+    <string name="exercise_effort_minutes" translatable="false">%1$s min</string>
+    <string name="exercise_effort_minutes_seconds" translatable="false">%1$s:%2$s min</string>
+    <string name="exercise_effort_empty" translatable="false">-</string>
+</resources>

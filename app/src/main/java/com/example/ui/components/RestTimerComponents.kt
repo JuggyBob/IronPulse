@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import com.example.R
 import com.example.data.model.ActiveRestTimerState
 import com.example.data.model.CustomRestTimer
 import com.example.ui.theme.*
@@ -150,9 +152,9 @@ fun RestTimerDockedButton(
 
                         Text(
                             text = when {
-                                activeTimer.hasFinished -> "Done! 📳"
+                                activeTimer.hasFinished -> stringResource(R.string.workout_timer_done)
                                 activeTimer.isRunning -> activeTimer.formattedRemaining
-                                else -> "Rest Timer"
+                                else -> stringResource(R.string.workout_rest_timer_default_name)
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
@@ -185,7 +187,7 @@ fun RestTimerDockedButton(
                     ) {
                         Icon(
                             imageVector = Icons.Default.ChevronLeft,
-                            contentDescription = "Hide timer into border",
+                            contentDescription = stringResource(R.string.workout_hide_timer_a11y),
                             tint = TextMuted,
                             modifier = Modifier.size(18.dp)
                         )
@@ -236,7 +238,7 @@ fun RestTimerDockedButton(
                     }
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
-                        contentDescription = "Expand timer",
+                        contentDescription = stringResource(R.string.workout_expand_timer_a11y),
                         tint = when {
                             activeTimer.hasFinished -> ElectricCyan
                             activeTimer.isRunning -> MintGreen
@@ -274,6 +276,13 @@ fun RestTimerDialog(
     val totalSelectedSeconds = remember(currentMinutes, currentSeconds) {
         ((currentMinutes * 60) + currentSeconds).coerceAtLeast(0)
     }
+    // Resolved in composition so the timer's click callbacks can stay non-composable.
+    val defaultTimerName = stringResource(
+        R.string.workout_custom_timer_default_name,
+        currentMinutes,
+        currentSeconds
+    )
+    val restTimerLabel = stringResource(R.string.workout_rest_timer_default_name)
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -308,7 +317,7 @@ fun RestTimerDialog(
                             modifier = Modifier.size(24.dp)
                         )
                         Text(
-                            text = "Workout Rest Timer",
+                            text = stringResource(R.string.workout_rest_timer_dialog_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
@@ -320,7 +329,7 @@ fun RestTimerDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.workout_close_a11y),
                             tint = TextMuted,
                             modifier = Modifier.size(20.dp)
                         )
@@ -356,7 +365,7 @@ fun RestTimerDialog(
                         onClick = { activeTab = 0 },
                         text = {
                             Text(
-                                "Set Timer",
+                                stringResource(R.string.workout_set_timer_tab),
                                 fontWeight = if (activeTab == 0) FontWeight.Bold else FontWeight.Normal,
                                 fontSize = 13.sp
                             )
@@ -367,7 +376,7 @@ fun RestTimerDialog(
                         onClick = { activeTab = 1 },
                         text = {
                             Text(
-                                "Saved (${savedTimers.size})",
+                                stringResource(R.string.workout_saved_tab, savedTimers.size),
                                 fontWeight = if (activeTab == 1) FontWeight.Bold else FontWeight.Normal,
                                 fontSize = 13.sp
                             )
@@ -458,7 +467,7 @@ fun RestTimerDialog(
                                 }
 
                                 Text(
-                                    text = "Rest Duration",
+                                    text = stringResource(R.string.workout_rest_duration),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -474,7 +483,7 @@ fun RestTimerDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Minutes",
+                                text = stringResource(R.string.workout_minutes),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextWhite
                             )
@@ -491,7 +500,7 @@ fun RestTimerDialog(
                                     label = "min_badge"
                                 ) { mVal ->
                                     Text(
-                                        text = "$mVal min",
+                                        text = stringResource(R.string.workout_minutes_value, mVal),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = MintGreen,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -524,7 +533,7 @@ fun RestTimerDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Seconds",
+                                text = stringResource(R.string.workout_seconds),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextWhite
                             )
@@ -541,7 +550,7 @@ fun RestTimerDialog(
                                     label = "sec_badge"
                                 ) { sVal ->
                                     Text(
-                                        text = "$sVal sec",
+                                        text = stringResource(R.string.workout_seconds_value, sVal),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = ElectricCyan,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -573,11 +582,11 @@ fun RestTimerDialog(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             listOf(
-                                "30s" to 30,
-                                "60s" to 60,
-                                "90s" to 90,
-                                "2m" to 120,
-                                "3m" to 180
+                                stringResource(R.string.workout_preset_30s) to 30,
+                                stringResource(R.string.workout_preset_60s) to 60,
+                                stringResource(R.string.workout_preset_90s) to 90,
+                                stringResource(R.string.workout_preset_2m) to 120,
+                                stringResource(R.string.workout_preset_3m) to 180
                             ).forEach { (label, totalSec) ->
                                 val isSelected = totalSelectedSeconds == totalSec
                                 OutlinedButton(
@@ -619,7 +628,13 @@ fun RestTimerDialog(
                         OutlinedTextField(
                             value = timerNameInput,
                             onValueChange = { timerNameInput = it },
-                            placeholder = { Text("Timer Name (Optional, e.g. Compound)", fontSize = 12.sp, color = TextMuted) },
+                            placeholder = {
+                                Text(
+                                    stringResource(R.string.workout_timer_name_hint),
+                                    fontSize = 12.sp,
+                                    color = TextMuted
+                                )
+                            },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = MintGreen,
@@ -646,9 +661,7 @@ fun RestTimerDialog(
                             // Save Button
                             OutlinedButton(
                                 onClick = {
-                                    val name = timerNameInput.ifBlank {
-                                        "${currentMinutes}m ${currentSeconds}s Rest"
-                                    }
+                                    val name = timerNameInput.ifBlank { defaultTimerName }
                                     viewModel.saveCustomRestTimer(name, totalSelectedSeconds)
                                     timerNameInput = ""
                                 },
@@ -668,7 +681,7 @@ fun RestTimerDialog(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Save",
+                                    text = stringResource(R.string.workout_save),
                                     color = ElectricCyan,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                                 )
@@ -678,7 +691,7 @@ fun RestTimerDialog(
                             Button(
                                 onClick = {
                                     if (totalSelectedSeconds > 0) {
-                                        val name = timerNameInput.ifBlank { "Rest Timer" }
+                                        val name = timerNameInput.ifBlank { restTimerLabel }
                                         viewModel.startRestTimer(totalSelectedSeconds, name)
                                         onDismiss()
                                     }
@@ -699,7 +712,7 @@ fun RestTimerDialog(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Start Timer",
+                                    text = stringResource(R.string.workout_start_timer),
                                     color = OnAccent,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                                 )
@@ -716,7 +729,7 @@ fun RestTimerDialog(
                                 .height(140.dp)
                         ) {
                             Text(
-                                text = "No saved timers yet.\nCustomize and save your preferred rest times above!",
+                                text = stringResource(R.string.workout_no_saved_timers),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
                                 textAlign = TextAlign.Center
@@ -781,7 +794,7 @@ fun RestTimerDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(2.dp))
                                                 Text(
-                                                    text = "Start",
+                                                    text = stringResource(R.string.workout_start),
                                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                     color = OnAccent
                                                 )
@@ -794,7 +807,7 @@ fun RestTimerDialog(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Delete,
-                                                    contentDescription = "Delete",
+                                                    contentDescription = stringResource(R.string.workout_delete_a11y),
                                                     tint = FireRed.copy(alpha = 0.7f),
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -839,7 +852,11 @@ private fun ActiveTimerStatusCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (activeTimer.timerName.isNotBlank()) activeTimer.timerName else "Resting",
+                    text = if (activeTimer.timerName.isNotBlank()) {
+                        activeTimer.timerName
+                    } else {
+                        stringResource(R.string.workout_resting_default_name)
+                    },
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextMuted
                 )
@@ -854,9 +871,9 @@ private fun ActiveTimerStatusCard(
                 ) {
                     Text(
                         text = when {
-                            activeTimer.hasFinished -> "Rest Finished! 📳"
-                            activeTimer.isPaused -> "Paused"
-                            else -> "Resting..."
+                            activeTimer.hasFinished -> stringResource(R.string.workout_rest_finished)
+                            activeTimer.isPaused -> stringResource(R.string.workout_paused)
+                            else -> stringResource(R.string.workout_resting_status)
                         },
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = when {
@@ -912,7 +929,11 @@ private fun ActiveTimerStatusCard(
                     ) {
                         Icon(Icons.Default.PlayArrow, null, tint = MintGreen, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(2.dp))
-                        Text("Resume", color = MintGreen, style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            stringResource(R.string.workout_resume),
+                            color = MintGreen,
+                            style = MaterialTheme.typography.labelSmall
+                        )
                     }
                 } else if (activeTimer.isRunning) {
                     OutlinedButton(
@@ -923,7 +944,11 @@ private fun ActiveTimerStatusCard(
                     ) {
                         Icon(Icons.Default.Pause, null, tint = GoldenAmber, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(2.dp))
-                        Text("Pause", color = GoldenAmber, style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            stringResource(R.string.workout_pause),
+                            color = GoldenAmber,
+                            style = MaterialTheme.typography.labelSmall
+                        )
                     }
                 }
 
@@ -934,7 +959,11 @@ private fun ActiveTimerStatusCard(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                     modifier = Modifier.height(32.dp)
                 ) {
-                    Text("+30s", color = TextWhite, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold))
+                    Text(
+                        stringResource(R.string.workout_add_30s),
+                        color = TextWhite,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                    )
                 }
 
                 // Reset Button

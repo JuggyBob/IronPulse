@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI Coach chat, routine generator, generated/saved routine
+         surfaces, and the shared AI-unavailable dialog. English is the authoritative default. -->
+
+    <!-- Sub-tabs -->
+    <string name="ai_tab_chat" translatable="true">Chat du coach AI</string>
+    <string name="ai_tab_routine_generator" translatable="true">Générateur de routines</string>
+
+    <!-- Chat history drawer -->
+    <string name="ai_chat_history_title" translatable="true">Historique des discussions</string>
+    <string name="ai_close_menu_content_desc" translatable="true">Fermer le menu</string>
+    <string name="ai_new_chat" translatable="true">Nouvelle discussion</string>
+    <string name="ai_previous_conversations" translatable="true">CONVERSATIONS PRÉCÉDENTES</string>
+    <string name="ai_no_saved_chats" translatable="true">Aucune discussion enregistrée</string>
+    <string name="ai_delete_chat_content_desc" translatable="true">Supprimer la discussion</string>
+    <string name="ai_open_chat_menu_content_desc" translatable="true">Ouvrir le menu de discussion</string>
+
+    <!-- Chat header, loading state and composer -->
+    <string name="ai_coach_session_title" translatable="true">Coach IronPulse</string>
+    <string name="ai_analyzing_loading" translatable="true">IronPulse AI analyse la biomécanique...</string>
+    <string name="ai_composer_placeholder" translatable="true">Demandez à IronPulse AI...</string>
+    <string name="ai_send_content_desc" translatable="true">Envoyer</string>
+    <string name="ai_coach_badge_content_desc" translatable="true">Coach IronPulse</string>
+    <string name="ai_copy_message_content_desc" translatable="true">Copier le message</string>
+
+    <!-- Routine-modification approval card -->
+    <string name="ai_modification_title" translatable="true">Modification de routine proposée</string>
+    <string name="ai_modification_unreadable" translatable="true">Impossible de lire cette proposition. Aucune modification n\'a été effectuée.</string>
+    <string name="ai_proposal_day" translatable="true">Jour : %1$s</string>
+    <!-- Quoted to keep the leading space before the parenthetical day title. -->
+    <string name="ai_proposal_day_title_suffix" translatable="true">" (%1$s)"</string>
+    <string name="ai_proposal_remove_replace" translatable="true">Retirer : %1$s\nRemplacer par : %2$s</string>
+    <string name="ai_proposal_new_exercise_suffix" translatable="true">" (nouvel exercice généré par l\'IA)"</string>
+    <string name="ai_proposal_reason" translatable="true">Motif : %1$s</string>
+    <string name="ai_grant_permission" translatable="true">Accorder l\'autorisation</string>
+    <string name="ai_reject" translatable="true">Refuser</string>
+    <string name="ai_modification_access_disabled" translatable="true">L\'accès de l\'IA aux données d\'entraînement est désactivé. Activez-le dans les paramètres avant de traiter cette proposition. Rien n\'a été modifié.</string>
+    <string name="ai_modification_approved" translatable="true">Approuvé et appliqué.</string>
+    <string name="ai_modification_rejected" translatable="true">Refusé. Aucune modification n\'a été effectuée.</string>
+    <string name="ai_modification_expired" translatable="true">Expiré ou invalidé. Aucune modification n\'a été effectuée.</string>
+    <string name="ai_proposal_not_actionable" translatable="true">Cette proposition ne peut pas être traitée.</string>
+
+    <!-- New-routine approval card -->
+    <string name="ai_new_routine_title" translatable="true">Nouvelle routine proposée</string>
+    <string name="ai_new_routine_unreadable" translatable="true">Impossible de lire cette proposition de routine. Rien n\'a été enregistré.</string>
+    <string name="ai_routine_goal" translatable="true">Objectif : %1$s</string>
+    <plurals name="ai_routine_training_days" translatable="true">
+        <item quantity="one">%1$d jour d\'entraînement</item>
+        <item quantity="other">%1$d jours d\'entraînement</item>
+    </plurals>
+    <!-- Quoted to keep the leading space before the bullet. -->
+    <string name="ai_routine_exercise_count" translatable="true">" • %1$d exercices"</string>
+    <!-- Quoted to keep the leading space before the em dash. -->
+    <string name="ai_routine_day_focus_suffix" translatable="true">" — %1$s"</string>
+    <string name="ai_routine_exercise_row" translatable="true">• %1$s — %2$s</string>
+    <string name="ai_save_routine" translatable="true">Enregistrer la routine</string>
+    <string name="ai_new_routine_access_disabled" translatable="true">L\'accès de l\'IA aux données d\'entraînement est désactivé. Activez-le dans les paramètres avant d\'enregistrer ce plan. Rien n\'a été créé.</string>
+    <string name="ai_new_routine_saved" translatable="true">Enregistrée dans vos routines.</string>
+    <string name="ai_new_routine_rejected" translatable="true">Refusé. Rien n\'a été enregistré.</string>
+    <string name="ai_new_routine_expired" translatable="true">Expiré ou invalidé. Rien n\'a été enregistré.</string>
+
+    <!-- Routine generator form and preset chips -->
+    <string name="ai_goal_strength_power" translatable="true">Force &amp; puissance</string>
+    <string name="ai_goal_hypertrophy" translatable="true">Hypertrophie &amp; masse musculaire</string>
+    <string name="ai_goal_calisthenics" translatable="true">Muscle-up &amp; maîtrise de la calisthénie</string>
+    <string name="ai_goal_fat_loss" translatable="true">Perte de graisse &amp; conditionnement</string>
+    <string name="ai_equipment_pullup_dips_dumbbells" translatable="true">Barre de tractions, barres de dips &amp; haltères</string>
+    <string name="ai_equipment_full_gym" translatable="true">Salle complète &amp; poids libres lourds</string>
+    <string name="ai_equipment_bodyweight" translatable="true">Poids du corps pur / Sans équipement</string>
+    <string name="ai_equipment_rings_vest" translatable="true">Anneaux de gymnastique &amp; gilet lesté</string>
+    <string name="ai_routine_generator_title" translatable="true">Générateur de routines AI</string>
+    <string name="ai_prompt_workout_content_desc" translatable="true">Invite pour une routine d\'entraînement</string>
+    <string name="ai_prompt_routine" translatable="true">Invite pour une routine</string>
+    <string name="ai_fitness_goal" translatable="true">OBJECTIF D\'ENTRAÎNEMENT</string>
+    <string name="ai_training_days_per_week" translatable="true">JOURS D\'ENTRAÎNEMENT PAR SEMAINE</string>
+    <string name="ai_days_unit" translatable="true">jours</string>
+    <string name="ai_available_equipment" translatable="true">ÉQUIPEMENT DISPONIBLE</string>
+    <string name="ai_formulating_program" translatable="true">Élaboration du programme...</string>
+    <string name="ai_generate_routine" translatable="true">Générer une routine structurée</string>
+    <string name="ai_parser" translatable="true">Analyseur AI</string>
+
+    <!-- Generated program -->
+    <string name="ai_generated_program_header" translatable="true">PROGRAMME GÉNÉRÉ</string>
+    <string name="ai_generated_name_template" translatable="true">AI %1$s</string>
+    <string name="ai_generated_description_template" translatable="true">Généré par l\'IA pour %1$s avec %2$s</string>
+    <string name="ai_save" translatable="true">Enregistrer</string>
+    <string name="ai_preview_routine_name" translatable="true">AI %1$s (%2$d jours)</string>
+    <string name="ai_session_name_template" translatable="true">Séance AI %1$s</string>
+    <string name="ai_program_protocol" translatable="true">Protocole du programme AI</string>
+    <string name="ai_start_workout" translatable="true">Démarrer l\'entraînement</string>
+
+    <!-- Active-workout confirmation dialog -->
+    <string name="ai_workout_in_progress_title" translatable="true">Entraînement en cours</string>
+    <string name="ai_exit_workout_dialog_body" translatable="true">Un entraînement rapide est en cours. Voulez-vous quitter cet entraînement pour démarrer cette routine ?</string>
+    <string name="ai_exit_start_routine" translatable="true">Quitter &amp; démarrer la routine</string>
+    <string name="ai_keep_current_workout" translatable="true">Conserver l\'entraînement en cours</string>
+
+    <!-- Saved routines list -->
+    <string name="ai_saved_routines_count" translatable="true">Mes routines enregistrées (%1$d)</string>
+    <string name="ai_saved_routines_subtitle" translatable="true">Lancez l\'entraînement avec vos exercices dans l\'ordre prescrit</string>
+    <string name="ai_create_routine_content_desc" translatable="true">Créer une routine</string>
+    <string name="ai_no_saved_routines" translatable="true">Aucune routine enregistrée</string>
+    <string name="ai_saved_routines_empty_help" translatable="true">Créez votre propre routine avec le bouton ci-dessous ou générez-en une avec le coach AI !</string>
+    <string name="ai_create_new_routine" translatable="true">Créer une nouvelle routine</string>
+    <string name="ai_browse_starter_routines_content_desc" translatable="true">Parcourir les routines de départ</string>
+
+    <!-- Delete-routine dialog and saved-routine card -->
+    <string name="ai_delete_routine_title" translatable="true">Supprimer la routine ?</string>
+    <string name="ai_delete_routine_body" translatable="true">\"%1$s\" sera définitivement supprimée de vos routines enregistrées.</string>
+    <string name="ai_delete_routine_irreversible" translatable="true">Cette action est irréversible.</string>
+    <string name="ai_delete" translatable="true">Supprimer</string>
+    <string name="ai_cancel" translatable="true">Annuler</string>
+    <string name="ai_routine_days_per_week" translatable="true">%1$d jours/semaine • %2$s</string>
+    <string name="ai_scheduled_this_week" translatable="true">Planifiée cette semaine</string>
+    <string name="ai_schedule_this_week" translatable="true">Planifier cette semaine</string>
+    <string name="ai_duplicate_routine_content_desc" translatable="true">Dupliquer la routine</string>
+    <string name="ai_edit_routine_content_desc" translatable="true">Modifier la routine</string>
+
+    <!-- Shared AI-unavailable dialog -->
+    <string name="ai_error_dialog_confirm" translatable="true">Compris</string>
+</resources>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MainViewModelが表示するユーザー向け文字列。英語が正規のデフォルト。 -->
+    <!-- 機械トークン、AIプロンプト、JSON/schemaキー、ログメッセージ、testTag、
+         保存されたenum／比較値は意図的にここには載せていない。 -->
+
+    <!-- AIエラーメッセージ内で使う機能名（下の表示マッパー）。 -->
+    <string name="vm_feature_ai_exercise_generator" translatable="true">AIエクササイズ生成機能</string>
+    <string name="vm_feature_ai_exercise" translatable="true">AIエクササイズ生成</string>
+    <string name="vm_feature_post_workout_summary" translatable="true">ワークアウト後のサマリー</string>
+    <string name="vm_feature_monthly_summary" translatable="true">月間サマリー</string>
+    <string name="vm_feature_ai_coach" translatable="true">AIコーチ</string>
+    <string name="vm_feature_ai_coach_reply" translatable="true">AIコーチの返信</string>
+    <string name="vm_feature_ai_routine_generator" translatable="true">AIルーチン生成機能</string>
+    <string name="vm_feature_your_ai_routine" translatable="true">あなたのAIルーチン</string>
+    <string name="vm_feature_ai_parser" translatable="true">AIパーサー</string>
+    <string name="vm_feature_workout_parser" translatable="true">ワークアウトパーサー</string>
+    <string name="vm_feature_ai_routine_prompt" translatable="true">AIルーチンのプロンプト</string>
+    <string name="vm_feature_model_list" translatable="true">モデル一覧</string>
+
+    <!-- エラーダイアログのタイトルと共通のAPIキー未設定メッセージ。 -->
+    <string name="vm_api_key_required" translatable="true">APIキーが必要です</string>
+    <string name="vm_ai_coach_unavailable" translatable="true">AIコーチを利用できません</string>
+    <string name="vm_routine_generation_failed" translatable="true">ルーチンの生成に失敗しました</string>
+    <string name="vm_ai_parser_unavailable" translatable="true">AIパーサーを利用できません</string>
+    <string name="vm_ai_routine_unavailable" translatable="true">AIルーチンを利用できません</string>
+    <string name="vm_missing_api_key_message" translatable="true">AIのAPIキーが設定されていません。プロフィール &amp; 設定を開き、AIプロバイダーを選んでAPIキーを保存してください。</string>
+
+    <!-- AI失敗のマッピング。%1$sはローカライズされた機能名、%2$sはプロバイダーのテキスト。 -->
+    <string name="vm_error_generic_blank" translatable="true">%1$sに失敗しました。もう一度お試しください。</string>
+    <string name="vm_error_generic_with_reason" translatable="true">%1$sに失敗しました：%2$s</string>
+    <string name="vm_error_auth" translatable="true">AIプロバイダーがAPIキーを拒否しました。プロフィール &amp; 設定を開き、%1$s用に保存されたキーを確認してください。</string>
+    <string name="vm_error_permission" translatable="true">保存済みのAPIキーではこのモデルを使用できません。別のモデルを選ぶか、キーの権限を確認してください。</string>
+    <string name="vm_error_rate_limit" translatable="true">AIプロバイダーが現在リクエストを制限しています。1分ほど待ってからもう一度お試しください。</string>
+    <string name="vm_error_model_not_found" translatable="true">選択したモデルまたはエンドポイントが見つかりませんでした。プロフィール &amp; 設定でモデル一覧を更新してください。</string>
+    <string name="vm_error_invalid_request" translatable="true">AIプロバイダーがリクエストを処理できませんでした。%1$s</string>
+    <string name="vm_error_unsupported_capability" translatable="true">選択したモデルはこの機能に対応していません。%1$s</string>
+    <string name="vm_error_network" translatable="true">AIプロバイダーに接続できませんでした。接続状態とエンドポイントURLを確認してください。</string>
+    <string name="vm_error_timeout_provider" translatable="true">AIプロバイダーの応答に時間がかかりすぎました。もう一度お試しください。</string>
+    <string name="vm_error_cancelled" translatable="true">リクエストがキャンセルされました。</string>
+    <string name="vm_error_server" translatable="true">AIプロバイダーが一時的に利用できません。もう一度お試しください。</string>
+    <string name="vm_error_parse" translatable="true">AIプロバイダーからアプリが読み取れない回答が返されました。もう一度お試しください。</string>
+    <string name="vm_ai_coach_timeout" translatable="true">AIコーチへのリクエストが2分の制限を超えました。データは変更されていません。より絞った質問をお試しください。</string>
+
+    <!-- エクササイズカタログの検証と書き込み失敗。 -->
+    <string name="vm_exercise_save_failed" translatable="true">エクササイズを保存できませんでした。もう一度お試しください。</string>
+    <string name="vm_exercise_library_modify_denied" translatable="true">このエクササイズはIronPulseライブラリに含まれており、変更できません。</string>
+    <string name="vm_exercise_library_delete_denied" translatable="true">このエクササイズはIronPulseライブラリに含まれており、削除できません。</string>
+    <string name="vm_exercise_edit_failed" translatable="true">このエクササイズを保存できませんでした。削除された可能性があります。</string>
+
+    <!-- クラウドフォルダーバックアップの状態、通知、エラー。 -->
+    <string name="vm_cloud_auto_on" translatable="true">自動バックアップをオンにしています</string>
+    <string name="vm_cloud_auto_off" translatable="true">自動バックアップをオフにしています。手動バックアップは引き続き利用できます。</string>
+    <string name="vm_cloud_folder_label" translatable="true">選択したフォルダー</string>
+    <string name="vm_cloud_found_archive" translatable="true">%1$sが見つかりました。データを復元するには内容を確認してください。</string>
+    <string name="vm_cloud_folder_connected_auto_on" translatable="true">フォルダーを接続しました。自動バックアップをオンにしています。</string>
+    <string name="vm_cloud_folder_connected_auto_off" translatable="true">フォルダーを接続しました。準備ができたら自動バックアップをオンにしてください。</string>
+    <string name="vm_cloud_folder_rejected" translatable="true">そのフォルダーは使用できませんでした。別のフォルダーを選んでください。</string>
+    <string name="vm_cloud_disconnected" translatable="true">クラウドバックアップの接続を解除しました</string>
+    <string name="vm_cloud_choose_folder_for_auto" translatable="true">自動バックアップをオンにする前にフォルダーを選択してください。</string>
+    <string name="vm_cloud_permission_lost" translatable="true">IronPulseにこのフォルダーへの書き込み権限がなくなりました。再度選択するか、別のフォルダーを選んでください。</string>
+    <string name="vm_cloud_choose_folder_first" translatable="true">まずバックアップ用のフォルダーを選択してください。</string>
+    <string name="vm_cloud_preparing" translatable="true">準備中</string>
+    <string name="vm_cloud_backup_saved" translatable="true">バックアップを%1$sとして保存しました。</string>
+
+    <!-- ワークアウト／月間サマリーと体重タイムライン。 -->
+    <string name="vm_post_workout_summaries_disabled" translatable="true">ワークアウト後のAIサマリーは設定で無効になっています。</string>
+    <string name="vm_monthly_select_exercise" translatable="true">まずエクササイズを選択してください。</string>
+    <plurals name="vm_monthly_not_enough_sets" translatable="true">
+        <item quantity="one">"%1$s"の記録は過去%3$d日間で%2$dセットのみです。サマリーを生成する前に、%4$dセットより多く記録してください。</item>
+        <item quantity="other">"%1$s"の記録は過去%3$d日間で%2$dセットのみです。サマリーを生成する前に、%4$dセットより多く記録してください。</item>
+    </plurals>
+    <string name="vm_monthly_window_label" translatable="true">過去%1$d日間</string>
+    <string name="vm_chat_welcome" translatable="true">こんにちは！私はIronPulse AI、あなたのカリステニクス &amp; 筋力コーチです。マッスルアップのテクニック、プログレッシブオーバーロード、怪我の予防、ルーチン設計について、何でも聞いてください。</string>
+    <string name="vm_weigh_in_fallback" translatable="true">体重測定</string>
+    <string name="vm_starting_weight_note" translatable="true">開始時の体重</string>
+
+    <!-- ホームウィジェットの写真エラー。 -->
+    <string name="vm_widget_image_unreadable" translatable="true">その画像を読み取れませんでした。別の写真を選んでください。</string>
+    <string name="vm_widget_photo_save_failed" translatable="true">写真を保存できませんでした。もう一度お試しください。</string>
+
+    <!-- スタータースケジュールのコピー失敗。 -->
+    <string name="vm_starter_schedule_no_schedule" translatable="true">スタータースケジュールからスケジュールが生成されませんでした。</string>
+    <string name="vm_starter_schedule_copy_failed" translatable="true">スタータースケジュールをコピーできませんでした。もう一度お試しください。</string>
+
+    <!-- ルーチン提案の決定：AIが回答しない場合にチャットに表示されるローカルフォールバック。 -->
+    <string name="vm_access_disabled" translatable="true">AIのワークアウトデータへのアクセスが無効です。</string>
+    <string name="vm_routine_gone" translatable="true">ルーチンは存在しなくなりました。</string>
+    <string name="vm_schedule_changed" translatable="true">有効なスケジュールが変更されました。</string>
+    <string name="vm_proposal_applied_fallback" translatable="true">承認して適用しました：**%1$s**を%3$sで**%2$s**に置き換えました。ルーチンの他の部分は変更されていません。</string>
+    <string name="vm_proposal_apply_failed" translatable="true">その提案は、ルーチンが変更されたか無効になったため適用できませんでした。変更は行われていません。%1$s</string>
+    <string name="vm_proposal_rejected_with_details" translatable="true">変更は行われていません。**%1$s**を%3$sで**%2$s**に置き換えることを提案しました。理由を説明するよう、または別の選択肢を提案するよう依頼できます。</string>
+    <string name="vm_proposal_rejected_generic" translatable="true">変更は行われていません。準備ができたら、別のルーチン案を依頼してください。</string>
+    <string name="vm_new_exercises_created" translatable="true">" 新しいエクササイズを作成しました：%1$s。"</string>
+    <plurals name="vm_new_routine_saved_fallback" translatable="true">
+        <item quantity="one">**%1$s**を%2$dトレーニング日、%3$d件のエクササイズで保存しました。%4$s</item>
+        <item quantity="other">**%1$s**を%2$dトレーニング日、%3$d件のエクササイズで保存しました。%4$s</item>
+    </plurals>
+    <string name="vm_new_routine_save_failed" translatable="true">そのルーチンは、カタログが変更されたか提案が無効になったため保存できませんでした。何も作成・変更されていません。%1$s</string>
+    <string name="vm_new_routine_rejected_with_details" translatable="true">ルーチンは保存されませんでした。**%1$s**を調整するか、別のプランを作成するよう依頼できます。</string>
+    <string name="vm_new_routine_rejected_generic" translatable="true">ルーチンは保存されませんでした。準備ができたら、別のプランを依頼してください。</string>
+    <string name="vm_routine_no_usable_exercise" translatable="true">AIから使用できるエクササイズが返されませんでした。ルーチンをもう一度生成してください。</string>
+
+    <!-- 非構造化ワークアウトプログラムのパーサー：検証、フォールバック内容、エラー。 -->
+    <string name="vm_parser_empty_input" translatable="true">ワークアウトプログラムを入力または貼り付けてください。</string>
+    <string name="vm_parser_no_readable_words" translatable="true">テキストに読み取れる単語やエクササイズ名がありません。実際のワークアウトを入力してください（例：\'腕立て伏せ = 15レップ × 3セット\'）。</string>
+    <string name="vm_parser_gibberish_fallback" translatable="true">ワークアウトのテキストを認識できませんでした。入力内容が読み取れないか、認識できるエクササイズが指定されていません。</string>
+    <string name="vm_imported_exercise_description" translatable="true">インポートしたカスタムエクササイズ</string>
+    <string name="vm_parser_no_exercises" translatable="true">入力されたテキストからエクササイズを抽出できませんでした。エクササイズを確認してもう一度お試しください。</string>
+    <string name="vm_imported_routine_title" translatable="true">インポートしたルーチン</string>
+    <string name="vm_custom_workout_goal" translatable="true">カスタムワークアウト</string>
+    <plurals name="vm_parsed_program_description" translatable="true">
+        <item quantity="one">AI解析プログラム：%1$d件のエクササイズ、%2$dトレーニング日</item>
+        <item quantity="other">AI解析プログラム：%1$d件のエクササイズ、%2$dトレーニング日</item>
+    </plurals>
+    <string name="vm_parser_unreadable_answer" translatable="true">AIの回答をワークアウトプログラムとして読み取れませんでした。もう一度お試しください。</string>
+
+    <!-- カスタムプロンプトによるルーチン生成：検証、フォールバック内容、エラー。 -->
+    <string name="vm_prompt_empty" translatable="true">作成したいワークアウトルーチンを説明するプロンプトを入力してください。</string>
+    <string name="vm_prompt_no_readable_words" translatable="true">プロンプトに読み取れる単語がありません。生成したいワークアウトルーチンを説明してください（例：\'4日間のプッシュ／プル／レッグスプリット\'）。</string>
+    <string name="vm_prompt_gibberish" translatable="true">入力内容がランダムな文字やキーの連打のように見えます。実際のワークアウトルーチンの依頼を入力してください。</string>
+    <string name="vm_prompt_unrecognized" translatable="true">プロンプトからは認識できるワークアウトルーチンの依頼が読み取れません。フィットネス目標、ターゲットの筋肉群、利用できる器具について、より詳しく入力してください。</string>
+    <string name="vm_prompt_no_exercises" translatable="true">このプロンプトからエクササイズを生成できませんでした。ワークアウトの目標をより明確に入力してください。</string>
+    <string name="vm_ai_custom_routine_title" translatable="true">AIカスタムルーチン</string>
+    <string name="vm_custom_workout_goal_prompt" translatable="true">カスタムワークアウトの目標</string>
+    <plurals name="vm_prompt_routine_description" translatable="true">
+        <item quantity="one">AIプロンプトルーチン &#8226; %1$d件のエクササイズ &#8226; %2$dトレーニング日</item>
+        <item quantity="other">AIプロンプトルーチン &#8226; %1$d件のエクササイズ &#8226; %2$dトレーニング日</item>
+    </plurals>
+    <string name="vm_prompt_unreadable_answer" translatable="true">AIの回答をルーチンとして読み取れませんでした。もう一度お試しください。</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aboutシートとアプリバージョンフッター用の機能専用文字列。 -->
+
+    <!-- 製品名はブランドトークンなので、すべての言語で同一のままにする。 -->
+    <string name="about_app_name" translatable="false">IronPulse</string>
+    <string name="about_installed_version" translatable="true">インストール済みのバージョン %1$s</string>
+    <string name="about_latest_release_label" translatable="true">最新リリース</string>
+    <string name="about_latest_version_unavailable" translatable="true">読み取れませんでした</string>
+    <string name="about_published_on" translatable="true">公開日：%1$s</string>
+    <!-- SimpleDateFormatパターン。文字はパターンコードであり単語ではない。月名はLocaleから取得する。 -->
+    <string name="about_release_date_pattern" translatable="false">d MMMM yyyy</string>
+    <string name="about_cached_release_notice" translatable="true">GitHubに接続できなかったため、保存済みのコピーを表示しています</string>
+    <string name="about_update_available" translatable="true">更新があります</string>
+    <string name="about_try_again" translatable="true">再試行</string>
+    <string name="about_whats_new" translatable="true">新機能</string>
+    <string name="about_release_notes_missing" translatable="true">リリースノートが見つかりませんでした。変更内容はすべて公式リリースページにあります。</string>
+    <string name="about_open_release_page" translatable="true">リリースページを開く</string>
+    <string name="about_close" translatable="true">閉じる</string>
+
+    <string name="app_version_footer_label" translatable="true">IronPulse %1$s</string>
+</resources>

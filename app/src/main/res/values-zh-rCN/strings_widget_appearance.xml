@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+         Feature-owned English strings for the launcher-widget appearance screen. These keys are
+         deliberately distinct from the widget_* keys in strings.xml / strings_widgets.xml because
+         those belong to the widget providers and are outside this file's ownership.
+    -->
+
+    <!-- Screen header and instructions -->
+    <string name="widget_appearance_back_content_desc" translatable="true">返回</string>
+    <string name="widget_appearance_title" translatable="true">Android 小组件</string>
+    <string name="widget_appearance_subtitle" translatable="true">每个桌面小组件都有独立外观</string>
+    <string name="widget_appearance_add_title" translatable="true">从桌面添加小组件</string>
+    <string name="widget_appearance_add_body" translatable="true">长按主屏幕并打开小组件选择器，然后选择「训练连续天数」「每周训练概览」或「训练个人资料」。下方选择的主题会应用到该小组件的所有已添加实例。</string>
+    <string name="widget_appearance_profile_fallback" translatable="true">运动员</string>
+    <!-- %1$d = height rounded to whole centimetres. -->
+    <string name="widget_appearance_height_value" translatable="true">%1$d 厘米</string>
+    <!-- SimpleDateFormat pattern for the one-letter weekday labels: the letters are pattern codes. -->
+    <string name="widget_appearance_weekday_pattern" translatable="false">EEE</string>
+
+    <!-- Theme chips -->
+    <string name="widget_appearance_appearance_label" translatable="true">外观</string>
+    <string name="widget_appearance_theme_ironpulse" translatable="true">IronPulse 主题</string>
+    <string name="widget_appearance_amoled_note" translatable="true">AMOLED 主题为小组件背景使用纯黑色。</string>
+    <string name="widget_appearance_theme_note" translatable="true">此选择独立于应用主题和另外两个小组件。</string>
+
+    <!-- Streak preview -->
+    <string name="widget_appearance_streak_title" translatable="true">训练连续天数</string>
+    <string name="widget_appearance_workout_days" translatable="true">训练天数</string>
+    <string name="widget_appearance_streak_broken" translatable="true">连续中断</string>
+    <plurals name="widget_appearance_best" translatable="true">
+        <item quantity="one">最高：%1$d 个训练日</item>
+        <item quantity="other">最高：%1$d 个训练日</item>
+    </plurals>
+
+    <!-- Weekly preview. %1$s = the title of today's workout. -->
+    <string name="widget_appearance_today_workout" translatable="true">今天：%1$s</string>
+    <string name="widget_appearance_today_rest" translatable="true">今天是休息日</string>
+    <string name="widget_appearance_start" translatable="true">开始</string>
+    <string name="widget_appearance_open" translatable="true">打开</string>
+
+    <!-- Profile preview -->
+    <string name="widget_appearance_profile_label" translatable="true">个人资料</string>
+    <string name="widget_appearance_weight_label" translatable="true">体重</string>
+    <string name="widget_appearance_height_label" translatable="true">身高</string>
+    <string name="widget_appearance_bmi_label" translatable="true">BMI</string>
+</resources>

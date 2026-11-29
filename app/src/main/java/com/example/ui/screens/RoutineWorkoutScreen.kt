@@ -64,6 +64,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -71,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.ActiveRoutineWorkoutState
 import com.example.data.model.EffortDisplay
 import com.example.data.model.Exercise
@@ -150,7 +153,7 @@ fun RoutineWorkoutScreen(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "No active routine workout in progress.",
+                text = stringResource(R.string.routine_workout_none_active),
                 color = TextMuted,
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -237,7 +240,7 @@ fun RoutineWorkoutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Exit Workout",
+                                contentDescription = stringResource(R.string.routine_workout_exit_action),
                                 tint = FireRed
                             )
                         }
@@ -257,7 +260,10 @@ fun RoutineWorkoutScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "${workout.exercises.size} exercises • In-Progress",
+                                text = pluralStringResource(
+                                    R.plurals.routine_workout_exercises_in_progress,
+                                    workout.exercises.size, workout.exercises.size
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted,
                                 maxLines = 1
@@ -425,12 +431,15 @@ fun RoutineWorkoutScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "$completedSetsCount / $totalSetsCount Sets Completed",
+                            text = stringResource(
+                                R.string.routine_workout_sets_completed,
+                                completedSetsCount, totalSetsCount
+                            ),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite
                         )
                         Text(
-                            text = "Elapsed: $timerFormatted",
+                            text = stringResource(R.string.routine_workout_elapsed, timerFormatted),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -447,7 +456,7 @@ fun RoutineWorkoutScreen(
                             modifier = Modifier.testTag("routine_exit_bottom_button")
                         ) {
                             Text(
-                                text = "Exit",
+                                text = stringResource(R.string.routine_workout_exit_button),
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                             )
                         }
@@ -468,7 +477,7 @@ fun RoutineWorkoutScreen(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Finish",
+                                text = stringResource(R.string.routine_workout_finish_button),
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = OnAccent
                             )
@@ -521,14 +530,14 @@ fun RoutineWorkoutScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Exit Workout?",
+                    text = stringResource(R.string.routine_workout_exit_dialog_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
             },
             text = {
                 Text(
-                    text = "Are you sure you want to stop this routine workout? Any in-progress sets from this session will be discarded.",
+                    text = stringResource(R.string.routine_workout_exit_dialog_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -544,7 +553,7 @@ fun RoutineWorkoutScreen(
                     modifier = Modifier.testTag("confirm_exit_routine_button")
                 ) {
                     Text(
-                        text = "Exit Workout",
+                        text = stringResource(R.string.routine_workout_exit_action),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = OnDanger
                     )
@@ -556,7 +565,7 @@ fun RoutineWorkoutScreen(
                     modifier = Modifier.testTag("cancel_exit_routine_button")
                 ) {
                     Text(
-                        text = "Continue Workout",
+                        text = stringResource(R.string.routine_workout_continue_button),
                         color = ElectricCyan
                     )
                 }
@@ -571,7 +580,7 @@ fun RoutineWorkoutScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Complete Workout",
+                    text = stringResource(R.string.routine_workout_complete_dialog_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -579,13 +588,16 @@ fun RoutineWorkoutScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "You ticked $completedSetsCount of $totalSetsCount sets as done in $timerFormatted. Only the ticked sets are saved to your profile and appear on the Progress page.",
+                        text = stringResource(
+                            R.string.routine_workout_finish_message,
+                            completedSetsCount, totalSetsCount, timerFormatted
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
                     if (completedSetsCount == 0) {
                         Text(
-                            text = "No sets are ticked, so finishing now will not save a workout.",
+                            text = stringResource(R.string.routine_workout_no_sets_ticked),
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = FireRed
                         )
@@ -593,8 +605,8 @@ fun RoutineWorkoutScreen(
                     OutlinedTextField(
                         value = finishNotes,
                         onValueChange = { finishNotes = it },
-                        label = { Text("Workout Notes (optional)") },
-                        placeholder = { Text("Felt strong, hit target reps...") },
+                        label = { Text(stringResource(R.string.routine_workout_notes_label)) },
+                        placeholder = { Text(stringResource(R.string.routine_workout_notes_placeholder)) },
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = TextWhite,
                             unfocusedTextColor = TextWhite,
@@ -620,7 +632,7 @@ fun RoutineWorkoutScreen(
                     modifier = Modifier.testTag("confirm_finish_routine_button")
                 ) {
                     Text(
-                        text = "Save & Complete",
+                        text = stringResource(R.string.routine_workout_save_complete_button),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = OnAccent
                     )
@@ -632,7 +644,7 @@ fun RoutineWorkoutScreen(
                     modifier = Modifier.testTag("cancel_finish_routine_button")
                 ) {
                     Text(
-                        text = "Cancel",
+                        text = stringResource(R.string.routine_cancel_button),
                         color = TextMuted
                     )
                 }

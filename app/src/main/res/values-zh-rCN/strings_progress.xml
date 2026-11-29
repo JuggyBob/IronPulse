@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress / analytics screen: header -->
+    <string name="progress_title_analytics_progress">分析与进度</string>
+    <string name="progress_subtitle_analytics_progress">训练、体重与动作进步</string>
+    <string name="progress_title_exercise_progression">动作进步</string>
+    <string name="progress_subtitle_exercise_progression">所选动作的分析、历史与 AI 总结</string>
+    <string name="progress_cd_back_to_progress">返回进度</string>
+    <string name="progress_cd_export_exercise_history">导出动作历史</string>
+    <string name="progress_cd_workout_history">训练历史</string>
+
+    <!-- Searchable exercise selector -->
+    <string name="progress_select_exercise_header">选择动作</string>
+    <string name="progress_completed_count">已完成 %1$d 个</string>
+    <string name="progress_no_exercises_logged">暂无已记录的动作</string>
+    <string name="progress_select_completed_exercise">选择已完成的动作</string>
+    <string name="progress_cd_open_menu">打开菜单</string>
+    <string name="progress_cd_close_menu">关闭菜单</string>
+    <string name="progress_search_placeholder">搜索 %1$d 个已完成的动作...</string>
+    <string name="progress_cd_search">搜索</string>
+    <string name="progress_cd_clear_search">清除搜索</string>
+    <string name="progress_no_completed_exercises_yet">尚无已完成的动作记录</string>
+    <string name="progress_no_matching_exercise">没有匹配的已完成动作 \"%1$s\"</string>
+    <string name="progress_cd_selected">已选择</string>
+
+    <!-- Selected-exercise muscle map card -->
+    <string name="progress_muscles_trained_header">训练的肌群</string>
+    <string name="progress_select_exercise_anatomy">选择一个动作以查看其训练肌群。</string>
+
+    <!-- Gemini monthly summary card -->
+    <string name="progress_ai_monthly_summary_header">AI 月度总结</string>
+    <string name="progress_last_n_days">最近 %1$d 天</string>
+    <string name="progress_summary_cta_with_selection">将 \"%2$s\" 最近 %1$d 天的记录发送给你的 AI 服务商，获取力量趋势分析。</string>
+    <string name="progress_summary_cta_no_selection">从上方选择一个动作，用 AI 分析其力量趋势。</string>
+    <string name="progress_ai_monthly_summary">AI 月度总结</string>
+    <string name="progress_cd_saved_monthly_summaries">已保存的月度总结</string>
+
+    <!-- Isolated added-weight filter -->
+    <string name="progress_isolated_added_weight_header">单独筛选额外负重标签</string>
+    <string name="progress_isolated_weight_header">单独筛选重量标签</string>
+    <string name="progress_isolates_weighted_curve">按负重曲线筛选</string>
+    <string name="progress_isolates_logged_weight">按记录的重量筛选</string>
+    <string name="progress_all_weights">所有重量</string>
+    <string name="progress_weight_filter_added">+%1$s %2$s</string>
+    <string name="progress_weight_filter_logged">%1$s %2$s</string>
+    <string name="progress_weight_filter_bodyweight">自重：%1$s %2$s</string>
+
+    <!-- Chart units and summary statistic boxes -->
+    <string name="progress_unit_reps">次</string>
+    <string name="progress_unit_total_volume">%1$s 次</string>
+    <string name="progress_reps_value">%1$d 次</string>
+    <string name="progress_value_with_unit">%1$s %2$s</string>
+    <string name="progress_stat_all_time_best">历史最佳</string>
+    <string name="progress_stat_latest">最新</string>
+    <string name="progress_stat_sets_logged">已记录组数</string>
+
+    <!-- Session history -->
+    <string name="progress_session_history_header">训练记录</string>
+    <string name="progress_loading_history">正在加载记录...</string>
+    <plurals name="progress_logged_days">
+        <item quantity="one">已记录 %1$d 天</item>
+        <item quantity="other">已记录 %1$d 天</item>
+    </plurals>
+    <string name="progress_tap_to_expand">点击展开</string>
+    <string name="progress_cd_collapse">收起</string>
+    <string name="progress_cd_expand">展开</string>
+    <string name="progress_no_exercises_history_hint">暂无已记录的动作。记录一次训练并勾选完成的组，即可在此查看。</string>
+    <string name="progress_no_history_sets">未找到该动作的组记录。</string>
+    <string name="progress_no_sets_match_filter">没有符合所选重量筛选条件的组。</string>
+    <string name="progress_loading">正在加载...</string>
+    <string name="progress_load_more">加载更多</string>
+
+    <!-- Monthly-summary dialogs (loading / report / saved list) -->
+    <string name="progress_summary_unavailable">暂无总结</string>
+    <string name="progress_generated_window">生成于 %1$s • 最近 %2$d 天</string>
+    <string name="progress_analysing_summary">正在分析 \"%2$s\" 最近 %1$d 天的记录...</string>
+    <string name="progress_cancel">取消</string>
+    <string name="progress_ai_analysis">AI 分析 • %1$s</string>
+    <string name="progress_cd_close_summary">关闭总结</string>
+    <string name="progress_done">完成</string>
+    <string name="progress_saved_monthly_summaries">已保存的月度总结</string>
+    <plurals name="progress_coach_reports_stored">
+        <item quantity="one">本机已存储 %1$d 份教练报告</item>
+        <item quantity="other">本机已存储 %1$d 份教练报告</item>
+    </plurals>
+    <string name="progress_cd_close_summaries">关闭总结列表</string>
+    <string name="progress_what_is_monthly_summary">💡 什么是月度总结？</string>
+    <string name="progress_what_is_summary_body">IronPulse 教练会读取你最近 %1$d 天针对某个动作记录的组数据，并生成一份教练风格报告：总训练量、预估 1RM 最佳值、进步趋势、稳定性以及下一步建议。每份报告都离线保存在本机，可随时重新查看（随 \"删除应用数据\" 一并移除）。</string>
+    <string name="progress_no_saved_summaries">尚无已保存的总结</string>
+    <string name="progress_pick_exercise_hint">从上方选择动作，点击 \"AI 总结\" 即可生成。</string>
+    <string name="progress_tap_report_header">点击查看报告</string>
+    <plurals name="progress_summary_meta">
+        <item quantity="one">%1$s • %2$d 组 • %3$d 天</item>
+        <item quantity="other">%1$s • %2$d 组 • %3$d 天</item>
+    </plurals>
+    <!-- Quoted to keep the double space before "trend"; %% renders the literal percent sign. -->
+    <string name="progress_summary_trend">"预估 1RM %1$s %2$s  趋势 %3$s%%"</string>
+    <string name="progress_cd_delete_summary">删除总结</string>
+
+    <!-- Per-day session history rows -->
+    <string name="progress_sets_count">• %1$d 组</string>
+    <string name="progress_cd_session_options">训练选项</string>
+    <string name="progress_export_workout">导出训练</string>
+    <string name="progress_delete_all_sets">删除该日期的全部 %1$d 组</string>
+    <string name="progress_drop_label">D%1$d</string>
+    <string name="progress_set_label">第 %1$d 组</string>
+    <string name="progress_superset_label">A1·A2</string>
+    <!-- Quoted to keep the leading space of the separator. -->
+    <string name="progress_effort_suffix">" · %1$s"</string>
+    <string name="progress_cd_delete_drop_set">删除递减组</string>
+    <string name="progress_cd_delete_set">删除组</string>
+
+    <!-- Progression line chart -->
+    <string name="progress_chart_no_data">所选筛选条件下没有进步数据</string>
+    <string name="progress_chart_no_data_hint">记录训练组或调整额外负重标签，即可查看图表曲线。</string>
+    <string name="progress_chart_value_unit">%1$s %2$s</string>
+    <string name="progress_chart_delta">%1$s%2$s %3$s</string>
+    <string name="progress_chart_date_detail">%1$s • %2$s</string>
+    <string name="progress_chart_latest_hint">最新：%1$s • 点击图表节点查看详情</string>
+
+    <!-- Muscle body map illustration -->
+    <string name="progress_body_parts_in_progress">正在训练 %1$d 个身体部位</string>
+    <string name="progress_muscles_trained_label">训练肌群：%1$s</string>
+    <string name="progress_muscles_trained">训练肌群</string>
+    <string name="progress_tap_muscle_filter">点击肌群筛选动作</string>
+    <string name="progress_front_label">正面</string>
+    <string name="progress_back_label">背面</string>
+</resources>

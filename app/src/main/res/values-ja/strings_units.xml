@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        単位記号。これらは意図的に言語非依存：kg/lbとkm/miの設定はアプリ言語とは独立しているため、
+        言語を変更しても計測単位は変わらず、単位を変更しても言語は変わらない。すべての表示経路が一か所から
+        単位記号を解決できるようにリソースとしているだけで、換算と数値書式設定のロジックはKotlin側にあり、
+        変更しない。
+    -->
+
+    <string name="unit_weight_kg" translatable="false">kg</string>
+    <string name="unit_weight_lb" translatable="false">lb</string>
+    <string name="unit_distance_km" translatable="false">km</string>
+    <string name="unit_distance_mi" translatable="false">mi</string>
+</resources>

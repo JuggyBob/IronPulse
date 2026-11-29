@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        エクササイズの分類、筋肉マップのラベル、努力表示、WorkoutMetricsモデルが組み立てる負荷／努力テキスト用の
+        機能専用英語文字列の日本語訳。
+
+        これらは表示ラベルのみ。記述対象の保存識別子（フィールドID、ボディパート／ターゲット語彙、検索別名、
+        列挙名、シリアライズトークン、エクスポート／AIで使われる努力の略語）はKotlin内で正規の英語のまま、
+        意図的に翻訳しない。選手に表示される保存値はそれぞれモデル層で別のリソースパスを持つため、
+        ラベルを翻訳してもkeyが書き換わることはない。
+    -->
+
+    <!-- エクササイズのフィールドラベル：メタデータパネルとワークアウト／編集画面の入力欄。 -->
+    <string name="exercise_field_reps" translatable="true">レップ</string>
+    <string name="exercise_field_weight" translatable="true">ウエイト</string>
+    <string name="exercise_field_weight_unit" translatable="true">ウエイト（%1$s）</string>
+    <string name="exercise_field_added_weight" translatable="true">追加ウエイト</string>
+    <string name="exercise_field_added_unit" translatable="true">追加（%1$s）</string>
+    <string name="exercise_field_hold_seconds" translatable="true">保持（秒）</string>
+    <string name="exercise_field_hold_short" translatable="true">保持 (s)</string>
+    <string name="exercise_field_time_seconds" translatable="true">時間（分）</string>
+    <string name="exercise_field_time_short" translatable="true">時間 (min)</string>
+    <string name="exercise_field_distance" translatable="true">距離</string>
+    <string name="exercise_field_distance_unit" translatable="true">距離（%1$s）</string>
+    <string name="exercise_tracked_sets" translatable="true">セット</string>
+
+    <!-- ボディパートの表示ラベル。keyは保存された正規のTitle Case値に対応する。 -->
+    <string name="exercise_body_part_chest" translatable="true">胸</string>
+    <string name="exercise_body_part_back" translatable="true">背中</string>
+    <string name="exercise_body_part_shoulders" translatable="true">肩</string>
+    <string name="exercise_body_part_upper_arms" translatable="true">上腕</string>
+    <string name="exercise_body_part_lower_arms" translatable="true">前腕</string>
+    <string name="exercise_body_part_waist" translatable="true">ウエスト</string>
+    <string name="exercise_body_part_upper_legs" translatable="true">大腿</string>
+    <string name="exercise_body_part_lower_legs" translatable="true">下腿</string>
+    <string name="exercise_body_part_cardio" translatable="true">カーディオ</string>
+    <string name="exercise_body_part_neck" translatable="true">首</string>
+
+    <!-- エクササイズ編集画面のターゲット筋表示ラベル。 -->
+    <string name="exercise_target_pectorals" translatable="true">大胸筋</string>
+    <string name="exercise_target_lats" translatable="true">広背筋</string>
+    <string name="exercise_target_upper_back" translatable="true">上背部</string>
+    <string name="exercise_target_lower_back" translatable="true">下背部</string>
+    <string name="exercise_target_trapezius" translatable="true">僧帽筋</string>
+    <string name="exercise_target_deltoids" translatable="true">三角筋</string>
+    <string name="exercise_target_rotator_cuff" translatable="true">回旋筋腱板</string>
+    <string name="exercise_target_biceps" translatable="true">上腕二頭筋</string>
+    <string name="exercise_target_triceps" translatable="true">上腕三頭筋</string>
+    <string name="exercise_target_forearms" translatable="true">前腕</string>
+    <string name="exercise_target_abdominals" translatable="true">腹筋</string>
+    <string name="exercise_target_obliques" translatable="true">腹斜筋</string>
+    <string name="exercise_target_serratus_anterior" translatable="true">前鋸筋</string>
+    <string name="exercise_target_hip_flexors" translatable="true">腸腰筋</string>
+    <string name="exercise_target_adductors" translatable="true">内転筋</string>
+    <string name="exercise_target_abductors" translatable="true">外転筋</string>
+    <string name="exercise_target_glutes" translatable="true">大臀筋</string>
+    <string name="exercise_target_hamstrings" translatable="true">ハムストリングス</string>
+    <string name="exercise_target_quadriceps" translatable="true">大腿四頭筋</string>
+    <string name="exercise_target_calves" translatable="true">下腿三頭筋</string>
+    <string name="exercise_target_soleus" translatable="true">ヒラメ筋</string>
+    <string name="exercise_target_tibialis" translatable="true">脛骨筋</string>
+    <string name="exercise_target_ankles" translatable="true">足首</string>
+    <string name="exercise_target_neck" translatable="true">頸部</string>
+    <string name="exercise_target_cardiovascular_system" translatable="true">心血管系</string>
+    <string name="exercise_target_full_body" translatable="true">全身</string>
+
+    <!-- 筋肉群フィルターチップと筋肉マップの領域ラベル。 -->
+    <string name="exercise_category_chest" translatable="true">胸</string>
+    <string name="exercise_category_back" translatable="true">背中</string>
+    <string name="exercise_category_legs" translatable="true">脚</string>
+    <string name="exercise_category_shoulders" translatable="true">肩</string>
+    <string name="exercise_category_arms" translatable="true">腕</string>
+    <string name="exercise_category_core" translatable="true">コア</string>
+    <string name="exercise_category_calisthenics" translatable="true">カリステニクス</string>
+
+    <string name="exercise_muscle_chest" translatable="true">胸</string>
+    <string name="exercise_muscle_back" translatable="true">背中</string>
+    <string name="exercise_muscle_shoulders" translatable="true">肩</string>
+    <string name="exercise_muscle_arms" translatable="true">腕</string>
+    <string name="exercise_muscle_core" translatable="true">コア</string>
+    <string name="exercise_muscle_legs" translatable="true">脚</string>
+    <string name="exercise_muscle_glutes" translatable="true">大臀筋</string>
+    <string name="exercise_muscle_traps" translatable="true">僧帽筋</string>
+    <string name="exercise_muscle_forearms" translatable="true">前腕</string>
+    <string name="exercise_muscle_full_body" translatable="true">全身</string>
+
+    <!-- 努力表示。RPE/RIRは言語をまたいで安定した専門略語なので保持し、説明語のみ翻訳する。 -->
+    <string name="exercise_effort_not_logged" translatable="true">未記録</string>
+    <string name="exercise_effort_none" translatable="true">なし</string>
+    <string name="exercise_effort_rpe_value" translatable="false">RPE %1$s</string>
+    <string name="exercise_effort_rir_value" translatable="false">RIR %1$s</string>
+    <string name="exercise_effort_rir_max" translatable="false">RIR 4+</string>
+
+    <!-- BMIを計算できない場合のプレースホルダー。単語ではない。 -->
+    <string name="exercise_bmi_unavailable" translatable="false">—</string>
+
+    <!-- WorkoutMetricsが組み立てる負荷テキスト。 -->
+    <string name="exercise_load_value" translatable="false">%1$s %2$s</string>
+    <string name="exercise_load_added" translatable="false">+%1$s %2$s</string>
+    <!-- 自重に関する括弧の前に半角スペースを保持するため引用符で囲む。 -->
+    <string name="exercise_load_body_weight_note" translatable="false">" (+%1$s %2$s BW)"</string>
+    <string name="exercise_load_body_weight_only" translatable="false">%1$s %2$s BW</string>
+    <string name="exercise_load_own_body_weight" translatable="true">自身の体重</string>
+
+    <!-- WorkoutMetricsが組み立てる記録済み努力テキスト。 -->
+    <string name="exercise_effort_reps" translatable="true">%1$sレップ</string>
+    <string name="exercise_effort_hold" translatable="true">保持%1$s秒</string>
+    <string name="exercise_effort_seconds" translatable="false">%1$ss</string>
+    <string name="exercise_effort_minutes" translatable="false">%1$s min</string>
+    <string name="exercise_effort_minutes_seconds" translatable="false">%1$s:%2$s min</string>
+    <string name="exercise_effort_empty" translatable="false">-</string>
+</resources>

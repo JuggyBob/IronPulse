@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        CSV/PDF/XLSXエクスポートデータ層（接頭辞 export_data_）の機能専用文字列。英語が正規。
+        列ヘッダーと見出しはプレビューおよびエクスポートされたドキュメントに表示されます。これらは
+        表示ラベルであり、再インポートされる機械キーではありません。ファイル名の断片、OOXML/XMLトークン、
+        シートパス、日付パターン、スーパーセットID（A1/A2）、セットトークン（D1）はローカライズしません。
+    -->
+
+    <!-- エクスポートシートに表示されるエラー文。 -->
+    <string name="export_data_error_prepare_failed" translatable="true">エクスポートを準備できませんでした。</string>
+    <string name="export_data_error_provider_open_failed" translatable="true">ドキュメントプロバイダーがファイルを開けませんでした。</string>
+    <string name="export_data_error_save_failed" translatable="true">ファイルを保存できませんでした。</string>
+    <string name="export_data_error_routine_missing" translatable="true">ルーチンが存在しなくなりました。</string>
+    <string name="export_data_error_schedule_missing" translatable="true">スケジュールが存在しなくなりました。</string>
+    <string name="export_data_error_workout_missing" translatable="true">ワークアウトが存在しなくなりました。</string>
+
+    <!-- 見出し、セクション名、セルのラベル。 -->
+    <string name="export_data_table_routine" translatable="true">ルーチン</string>
+    <string name="export_data_table_schedule" translatable="true">スケジュール</string>
+    <string name="export_data_table_workout" translatable="true">ワークアウト</string>
+    <string name="export_data_exercise_history" translatable="true">エクササイズ履歴</string>
+    <string name="export_data_heading_exercises" translatable="true">エクササイズ</string>
+    <string name="export_data_rest_day" translatable="true">休養日</string>
+    <string name="export_data_no_target" translatable="true">ターゲットなし</string>
+    <string name="export_data_type_warmup" translatable="true">ウォームアップ</string>
+    <string name="export_data_type_drop" translatable="true">ドロップ</string>
+    <string name="export_data_type_main" translatable="true">メイン</string>
+    <string name="export_data_no_image" translatable="true">画像なし</string>
+    <string name="export_data_instructions_heading" translatable="true">手順</string>
+    <string name="export_data_sets_heading" translatable="true">セット</string>
+    <string name="export_data_column_value" translatable="true">値</string>
+    <string name="export_data_col_exercise" translatable="true">エクササイズ</string>
+    <string name="export_data_col_set" translatable="true">セット</string>
+    <string name="export_data_col_sets" translatable="true">セット数</string>
+    <string name="export_data_col_reps" translatable="true">レップ</string>
+    <string name="export_data_col_load" translatable="true">ウエイト</string>
+    <string name="export_data_col_rest" translatable="true">休憩</string>
+    <string name="export_data_col_target_effort" translatable="true">目標強度</string>
+    <string name="export_data_col_superset" translatable="true">スーパーセット</string>
+    <string name="export_data_col_day" translatable="true">日</string>
+    <string name="export_data_col_routine" translatable="true">ルーチン</string>
+    <string name="export_data_col_date" translatable="true">日付</string>
+    <string name="export_data_col_type" translatable="true">種別</string>
+    <string name="export_data_col_actual_effort" translatable="true">実際の強度</string>
+    <string name="export_data_col_session" translatable="true">セッション</string>
+    <string name="export_data_col_distance" translatable="true">距離</string>
+    <string name="export_data_weekday_monday" translatable="true">月曜日</string>
+    <string name="export_data_weekday_tuesday" translatable="true">火曜日</string>
+    <string name="export_data_weekday_wednesday" translatable="true">水曜日</string>
+    <string name="export_data_weekday_thursday" translatable="true">木曜日</string>
+    <string name="export_data_weekday_friday" translatable="true">金曜日</string>
+    <string name="export_data_weekday_saturday" translatable="true">土曜日</string>
+    <string name="export_data_weekday_sunday" translatable="true">日曜日</string>
+
+    <!-- ブランドトークン：すべての言語で同一。 -->
+    <string name="export_data_brand" translatable="false">IronPulse</string>
+
+    <!-- 書式付き文字列。%1$d / %2$s は Kotlin から渡される位置引数。 -->
+    <string name="export_data_goal" translatable="true">目標：%1$s</string>
+    <string name="export_data_subtitle_saved_routine" translatable="true">保存済みルーチン • %1$s</string>
+    <string name="export_data_subtitle_weekly_schedule" translatable="true">週間スケジュール • %1$s</string>
+    <string name="export_data_subtitle_completed_workout" translatable="true">完了したワークアウト • %1$s</string>
+    <string name="export_data_date_label" translatable="true">日付：%1$s</string>
+    <string name="export_data_notes_label" translatable="true">メモ：%1$s</string>
+    <string name="export_data_history_summary" translatable="true">%1$dセットを%2$dセッションにわたって記録しました。</string>
+    <string name="export_data_superset_label" translatable="true">スーパーセット%1$s</string>
+    <string name="export_data_superset_paired" translatable="true">" · %1$sとペア"</string>
+    <string name="export_data_set_number" translatable="true">セット%1$d</string>
+    <string name="export_data_drop_number" translatable="true">" ドロップ%1$d"</string>
+    <string name="export_data_warmup_suffix" translatable="true">" (ウォームアップ)"</string>
+    <string name="export_data_set_bullet" translatable="true">セット%1$d: </string>
+    <string name="export_data_drop_bullet" translatable="true">ドロップ%1$d: </string>
+    <string name="export_data_default_sheet_name" translatable="true">シート%1$d</string>
+    <string name="export_data_seconds_suffix" translatable="true">%1$ds</string>
+    <string name="export_data_reps_count" translatable="true">%1$dレップ</string>
+    <string name="export_data_distance_km" translatable="true">%1$.2f km</string>
+    <string name="export_data_load_with_unit" translatable="true">%1$.1f %2$s</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">云备份</string>
+    <string name="backup_ui_description" translatable="true">将手动导出的 .ironpulse 备份保存到你选择的文件夹（如 Google Drive 或 OneDrive）。自动备份会在训练后、恢复后以及每天执行一次，作为安全保障。</string>
+    <string name="backup_ui_choose_folder" translatable="true">选择文件夹</string>
+    <string name="backup_ui_provider_hint" translatable="true">安装后，Google Drive、OneDrive 等文档提供商会出现在系统选择器中。请选择可写入的文件夹。</string>
+    <string name="backup_ui_selected_folder" translatable="true">已选文件夹</string>
+    <string name="backup_ui_change_folder" translatable="true">更改文件夹</string>
+    <string name="backup_ui_disconnect" translatable="true">断开连接</string>
+    <string name="backup_ui_permission_error" translatable="true">IronPulse 已失去写入此文件夹的权限。请重新选择或另选文件夹。</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled" translatable="true">自动备份已关闭</string>
+    <string name="backup_ui_auto_paused" translatable="true">自动备份已暂停</string>
+    <string name="backup_ui_auto_enabled" translatable="true">自动备份已开启</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">开启后将在训练后和每天自动保存。手动备份仍可使用。</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">请选择可用的文件夹以恢复自动备份。</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">训练后、恢复后及每天自动保存。</string>
+
+    <string name="backup_ui_last_backup" translatable="true">上次云备份</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">尚无完成的云备份，首次备份即将开始。</string>
+    <string name="backup_ui_no_backup" translatable="true">尚无云备份。请开启自动备份，或点击「立即备份」。</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">自动备份进行中</string>
+    <string name="backup_ui_backing_up" translatable="true">正在备份</string>
+    <string name="backup_ui_back_up_now" translatable="true">立即备份</string>
+    <string name="backup_ui_auto_failed" translatable="true">上次自动备份失败。请尝试「立即备份」或检查文件夹。</string>
+    <string name="backup_ui_privacy_note" translatable="true">云备份包含个人数据且未加密，请选择私密文件夹。备份不会包含 API 密钥、头像及动作图片/GIF。IronPulse 保留最近五份云备份，绝不会用失败的尝试覆盖旧备份。</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved" translatable="true">云备份已保存</string>
+    <string name="backup_ui_auto_off" translatable="true">自动备份已关闭</string>
+    <string name="backup_ui_status_disconnected" translatable="true">云备份已断开</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">云备份需要处理</string>
+</resources>

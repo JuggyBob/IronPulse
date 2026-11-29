@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the Plan screens (Schedules, Routines, routine editor,
+         exercise search, starter routines and the routine prompt/parser dialogs).
+         English is the authoritative default. All keys are plan_-prefixed and owned by
+         strings_plan.xml only; no other resource file defines these keys. -->
+
+    <!-- Shared actions / small labels reused across the plan surfaces -->
+    <string name="plan_action_cancel" translatable="true">取消</string>
+    <string name="plan_action_close" translatable="true">关闭</string>
+    <string name="plan_action_delete" translatable="true">删除</string>
+    <string name="plan_action_save" translatable="true">保存</string>
+    <string name="plan_action_saved" translatable="true">已保存</string>
+    <string name="plan_action_select" translatable="true">选择</string>
+    <string name="plan_action_start" translatable="true">开始</string>
+    <string name="plan_action_update" translatable="true">更新</string>
+    <string name="plan_action_collapse" translatable="true">收起</string>
+    <string name="plan_action_expand" translatable="true">展开</string>
+    <string name="plan_create_routine" translatable="true">创建训练方案</string>
+    <string name="plan_create_schedule" translatable="true">创建计划</string>
+    <string name="plan_edit_schedule" translatable="true">编辑计划</string>
+    <string name="plan_description_optional" translatable="true">描述（可选）</string>
+    <string name="plan_routine_name_optional" translatable="true">方案名称（可选）</string>
+    <string name="plan_error_a11y" translatable="true">错误</string>
+    <string name="plan_tap_to_try_examples" translatable="true">点击试用示例</string>
+    <string name="plan_start_workout_now" translatable="true">立即开始训练</string>
+    <string name="plan_go_to_saved_routines" translatable="true">前往「已保存方案」标签</string>
+    <string name="plan_list_bullet" translatable="true">• %1$s</string>
+    <string name="plan_new_exercise_bullet" translatable="true">• %1$s（%2$s • %3$s）</string>
+    <string name="plan_rest_day" translatable="true">休息日</string>
+    <string name="plan_day_rest" translatable="true">休息</string>
+
+    <plurals name="plan_selected_count" translatable="true">
+        <item quantity="one">已选择 %1$d 项</item>
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <plurals name="plan_added_new_exercises" translatable="true">
+        <item quantity="one">已向本地数据库添加 %1$d 个新动作：</item>
+        <item quantity="other">已向本地数据库添加 %1$d 个新动作：</item>
+    </plurals>
+    <plurals name="plan_ex_count" translatable="true">
+        <item quantity="one">%1$d 次</item>
+        <item quantity="other">%1$d 次</item>
+    </plurals>
+    <plurals name="plan_exercise_count" translatable="true">
+        <item quantity="one">%1$d 个动作</item>
+        <item quantity="other">%1$d 个动作</item>
+    </plurals>
+
+    <!-- Plan page selector -->
+    <string name="plan_tab_schedules" translatable="true">计划</string>
+    <string name="plan_tab_routines" translatable="true">训练方案</string>
+
+    <!-- Routines page -->
+    <string name="plan_routines_select" translatable="true">选择训练方案</string>
+    <string name="plan_routines_my_count" translatable="true">我的方案 (%1$d)</string>
+    <string name="plan_routines_tap_to_select" translatable="true">轻点方案进行选择</string>
+    <string name="plan_routines_one_workout" translatable="true">每个方案就是一次独立的训练</string>
+    <string name="plan_routines_empty_title" translatable="true">暂无训练方案</string>
+    <string name="plan_routines_empty_body" translatable="true">方案是一次可复用的训练：一个动作列表、一组目标。在此创建后，即可分配到计划的任意日期。</string>
+    <string name="plan_routines_delete_title" translatable="true">删除方案？</string>
+    <string name="plan_routines_delete_message" translatable="true">“%1$s” 将从所有引用它的计划中移除，这些日期将变为休息日。已完成的训练历史不受影响。</string>
+    <string name="plan_routines_batch_delete_message" translatable="true">\n\n所有引用这些方案的计划都会将对应日期变为休息日。已完成的训练历史将保留。</string>
+    <string name="plan_routine_no_exercises" translatable="true">此方案中没有动作。</string>
+    <string name="plan_routine_export_a11y" translatable="true">导出方案</string>
+    <string name="plan_routine_copy_a11y" translatable="true">复制方案</string>
+    <string name="plan_routine_edit_a11y" translatable="true">编辑方案</string>
+    <string name="plan_routine_delete_a11y" translatable="true">删除方案</string>
+    <string name="plan_routine_exercise_line_hold" translatable="true">%1$d 组 x %2$d 秒</string>
+    <string name="plan_routine_exercise_line_hold_rest" translatable="true">%1$d 组 x %2$d 秒 • 休息 %3$d 秒</string>
+    <string name="plan_routine_exercise_line_reps" translatable="true">%1$d 组 x %2$d 次</string>
+    <string name="plan_routine_exercise_line_reps_rest" translatable="true">%1$d 组 x %2$d 次 • 休息 %3$d 秒</string>
+    <string name="plan_exercise_added_weight" translatable="true">+%1$s kg</string>
+    <string name="plan_exercise_weight" translatable="true">%1$s kg</string>
+
+    <plurals name="plan_routines_delete_multiple_title" translatable="true">
+        <item quantity="one">删除 %1$d 个方案？</item>
+        <item quantity="other">删除 %1$d 个方案？</item>
+    </plurals>
+    <plurals name="plan_routine_exercise_count" translatable="true">
+        <item quantity="one">一次训练 • %1$d 个动作</item>
+        <item quantity="other">一次训练 • %1$d 个动作</item>
+    </plurals>
+
+    <!-- Schedules page -->
+    <string name="plan_schedules_select" translatable="true">选择计划</string>
+    <string name="plan_schedules_my_count" translatable="true">我的计划 (%1$d)</string>
+    <string name="plan_schedules_tap_to_select" translatable="true">轻点计划进行选择</string>
+    <string name="plan_schedules_one_routine" translatable="true">计划为每个星期指定一个训练方案</string>
+    <string name="plan_schedules_empty_title" translatable="true">暂无计划</string>
+    <string name="plan_schedules_empty_body" translatable="true">计划是每周七天循环的安排。复制下方模板，或用你自己的方案创建一个。</string>
+    <string name="plan_starter_schedules_title" translatable="true">入门计划</string>
+    <string name="plan_starter_ready_made_count" translatable="true">%1$d 套现成的每周计划</string>
+    <string name="plan_starters_collapse_a11y" translatable="true">收起入门计划</string>
+    <string name="plan_starters_expand_a11y" translatable="true">展开入门计划</string>
+    <string name="plan_starters_copy_note" translatable="true">复制后会生成可编辑的独立计划和方案。</string>
+    <string name="plan_schedule_delete_title" translatable="true">删除计划？</string>
+    <string name="plan_schedule_delete_message" translatable="true">“%1$s” 将被删除。其训练方案和已完成的训练历史会保留。</string>
+    <string name="plan_schedules_batch_delete_message" translatable="true">\n\n计划记录将被删除。其训练方案仍然可用，已完成的训练历史会保留。</string>
+    <string name="plan_schedules_batch_delete_active_note" translatable="true">\n\n当前启用的计划将被清除。</string>
+    <string name="plan_schedule_rest_label" translatable="true">休息</string>
+    <string name="plan_schedule_active_badge" translatable="true">启用中</string>
+    <string name="plan_schedule_no_workouts" translatable="true">尚未安排训练。轻点某天添加方案。</string>
+    <string name="plan_start_workout" translatable="true">开始训练</string>
+    <string name="plan_schedule_set_active" translatable="true">设为当前</string>
+    <string name="plan_schedule_export_a11y" translatable="true">导出计划</string>
+    <string name="plan_schedule_copy_a11y" translatable="true">复制计划</string>
+    <string name="plan_schedule_edit_a11y" translatable="true">编辑计划</string>
+    <string name="plan_schedule_delete_a11y" translatable="true">删除计划</string>
+    <string name="plan_schedule_info_subtitle" translatable="true">七天安排和一个目标策略</string>
+    <string name="plan_schedule_name_label" translatable="true">计划名称 *</string>
+    <string name="plan_schedule_description_hint" translatable="true">这个每周计划是为了什么？</string>
+    <string name="plan_goal_strategy_label" translatable="true">目标策略 *</string>
+
+    <string name="plan_goal_strength_muscle_growth_label" translatable="true">力量 &amp; 肌肉增长</string>
+    <string name="plan_goal_strength_power_label" translatable="true">力量 &amp; 爆发力</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_label" translatable="true">肌肥大 &amp; 肌肉增长</string>
+    <string name="plan_goal_calisthenics_mastery_label" translatable="true">自重训练精通</string>
+    <string name="plan_goal_conditioning_fat_loss_label" translatable="true">体能 &amp; 减脂</string>
+
+    <string name="plan_goal_strength_hypertrophy_label" translatable="true">力量 &amp; 肌肥大</string>
+    <string name="plan_goal_hypertrophy_strength_label" translatable="true">肌肥大 &amp; 力量</string>
+    <string name="plan_goal_strength_label" translatable="true">力量</string>
+    <string name="plan_goal_hypertrophy_label" translatable="true">肌肥大</string>
+    <string name="plan_goal_bodyweight_strength_label" translatable="true">自重力量</string>
+
+    <string name="plan_goal_strength_muscle_growth_description" translatable="true">低次数的复合动作，配合足够的训练量来增加肌肉。</string>
+    <string name="plan_goal_strength_power_description" translatable="true">大重量复合组、更长的休息，强调爆发发力意图。</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_description" translatable="true">适中的次数、可控的节奏和更高的周训练量。</string>
+    <string name="plan_goal_calisthenics_mastery_description" translatable="true">自重进阶、静态保持和技巧练习。</string>
+    <string name="plan_goal_conditioning_fat_loss_description" translatable="true">训练密度更高，休息更短，并增加计时训练。</string>
+    <string name="plan_start_a_workout" translatable="true">开始一次训练</string>
+    <string name="plan_start_schedule_no_days" translatable="true">此计划尚未安排训练。请先为至少一个星期指定方案。</string>
+    <string name="plan_start_schedule_choose_day" translatable="true">选择某天的训练。这不会更改你当前启用的计划。</string>
+    <string name="plan_start_routine_a11y" translatable="true">开始 %1$s</string>
+    <string name="plan_assign_day_title" translatable="true">在 %2$s 安排 %1$s</string>
+    <string name="plan_assign_no_routines" translatable="true">请先创建方案，再回来分配到这一天。</string>
+    <string name="plan_open_routines" translatable="true">打开方案列表</string>
+    <string name="plan_assign_clear_day" translatable="true">清除这一天（休息日）</string>
+    <string name="plan_template_copied_a11y" translatable="true">已复制模板</string>
+    <string name="plan_template_copy_a11y" translatable="true">复制模板</string>
+
+    <plurals name="plan_schedules_delete_multiple_title" translatable="true">
+        <item quantity="one">删除 %1$d 个计划？</item>
+        <item quantity="other">删除 %1$d 个计划？</item>
+    </plurals>
+    <plurals name="plan_schedule_training_days_goal" translatable="true">
+        <item quantity="one">每周 %1$d 个训练日 • %2$s</item>
+        <item quantity="other">每周 %1$d 个训练日 • %2$s</item>
+    </plurals>
+    <plurals name="plan_template_days_goal" translatable="true">
+        <item quantity="one">%1$d 天 • %2$s</item>
+        <item quantity="other">%1$d 天 • %2$s</item>
+    </plurals>
+    <plurals name="plan_start_schedule_exercise_goal" translatable="true">
+        <item quantity="one">%1$d 个动作 • %2$s</item>
+        <item quantity="other">%1$d 个动作 • %2$s</item>
+    </plurals>
+
+    <!-- Routine editor -->
+    <string name="plan_standalone_workout" translatable="true">独立训练</string>
+    <string name="plan_routine_back_a11y" translatable="true">返回</string>
+    <string name="plan_create_new_routine" translatable="true">创建新方案</string>
+    <string name="plan_edit_routine" translatable="true">编辑方案</string>
+    <string name="plan_routine_details_header" translatable="true">方案详情</string>
+    <string name="plan_routine_name_label" translatable="true">方案名称 *</string>
+    <string name="plan_routine_name_hint" translatable="true">如：推日</string>
+    <string name="plan_routine_description_hint" translatable="true">这次训练练什么？</string>
+    <string name="plan_routine_exercises_header" translatable="true">训练动作 (%1$d)</string>
+    <string name="plan_routine_set_defaults_note" translatable="true">使用组默认设置编辑目标、休息和递减组</string>
+    <string name="plan_add_exercise" translatable="true">添加动作</string>
+    <string name="plan_routine_no_exercises_added" translatable="true">尚未添加动作</string>
+    <string name="plan_routine_search_catalog_note" translatable="true">搜索完整动作库，逐个动作构建此次训练。</string>
+    <string name="plan_search_exercises" translatable="true">搜索动作</string>
+
+    <plurals name="plan_routine_exercises_added" translatable="true">
+        <item quantity="one">已添加 %1$d 个动作</item>
+        <item quantity="other">已添加 %1$d 个动作</item>
+    </plurals>
+
+    <!-- Superset editor -->
+    <string name="plan_superset_title" translatable="true">超级组</string>
+    <string name="plan_superset_explanation" translatable="true">将此动作与相邻动作关联。每个动作保留各自的组。</string>
+    <string name="plan_superset_close_a11y" translatable="true">关闭超级组对话框</string>
+    <string name="plan_superset_link_previous" translatable="true">关联上一个</string>
+    <string name="plan_superset_link_following" translatable="true">关联下一个</string>
+    <string name="plan_superset_unlink" translatable="true">取消超级组关联</string>
+
+    <!-- Exercise search dialog -->
+    <string name="plan_search_title" translatable="true">添加动作</string>
+    <string name="plan_search_subtitle" translatable="true">搜索完整的 IronPulse 动作库</string>
+    <string name="plan_search_close_a11y" translatable="true">关闭动作搜索</string>
+    <string name="plan_search_placeholder" translatable="true">搜索动作</string>
+    <string name="plan_search_clear_a11y" translatable="true">清除搜索</string>
+    <string name="plan_search_all_count" translatable="true">全部动作 (%1$d)</string>
+    <string name="plan_search_category_count" translatable="true">%1$s (%2$d)</string>
+    <string name="plan_search_tap_add_note" translatable="true">点击「添加」可继续搜索</string>
+    <string name="plan_search_empty_title" translatable="true">没有匹配的动作</string>
+    <string name="plan_search_empty_body" translatable="true">试试其他名称、肌群或器械。</string>
+    <string name="plan_search_done" translatable="true">完成</string>
+    <string name="plan_search_added_to_routine" translatable="true">已添加到方案</string>
+    <string name="plan_search_add_to_routine" translatable="true">添加到方案</string>
+    <string name="plan_search_added" translatable="true">已添加</string>
+    <string name="plan_search_add" translatable="true">添加</string>
+    <string name="plan_search_all_category" translatable="true">全部</string>
+
+    <plurals name="plan_search_result_count" translatable="true">
+        <item quantity="one">%1$d 个结果</item>
+        <item quantity="other">%1$d 个结果</item>
+    </plurals>
+
+    <!-- Day dropdown -->
+    <string name="plan_day_choose_a11y" translatable="true">选择训练日</string>
+
+    <!-- Predefined starter routines sheet -->
+    <string name="plan_predefined_back_a11y" translatable="true">返回列表</string>
+    <string name="plan_predefined_details_title" translatable="true">方案详情</string>
+    <string name="plan_predefined_starter_title" translatable="true">入门方案</string>
+    <string name="plan_predefined_intro" translatable="true">选择一个复制到你的方案中，然后随意编辑。</string>
+    <string name="plan_predefined_suited_to" translatable="true">适合：%1$s</string>
+    <string name="plan_predefined_day_focus" translatable="true">%1$s • %2$s</string>
+    <string name="plan_predefined_copy_routine" translatable="true">复制此方案</string>
+
+    <plurals name="plan_predefined_days_count" translatable="true">
+        <item quantity="one">%1$d 天</item>
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="plan_predefined_days_per_week" translatable="true">
+        <item quantity="one">每周 %1$d 天</item>
+        <item quantity="other">每周 %1$d 天</item>
+    </plurals>
+    <plurals name="plan_predefined_missing_movements" translatable="true">
+        <item quantity="one">有 %1$d 个动作不在动作库中，采用此方案时将作为自定义动作添加。</item>
+        <item quantity="other">有 %1$d 个动作不在动作库中，采用此方案时将作为自定义动作添加。</item>
+    </plurals>
+
+    <!-- Prompt-for-routine dialog -->
+    <string name="plan_example_upper_lower_title" translatable="true">4 天上下肢分化</string>
+    <string name="plan_example_upper_lower_prompt" translatable="true">4 天上下肢分化，含负重双杠臂屈伸与引体向上</string>
+    <string name="plan_example_full_body_title" translatable="true">3 天全身增肌</string>
+    <string name="plan_example_full_body_prompt" translatable="true">3 天全身增肌，使用哑铃 &amp; 龙门架</string>
+    <string name="plan_example_calisthenics_title" translatable="true">自重力量进阶</string>
+    <string name="plan_example_calisthenics_prompt" translatable="true">针对引体爆发 &amp; 前水平的自重力量方案</string>
+    <string name="plan_prompt_routine_title" translatable="true">生成训练方案</string>
+    <string name="plan_prompt_routine_subtitle" translatable="true">用你的 AI 服务商生成自定义方案</string>
+    <string name="plan_prompt_coach_hint" translatable="true">💡 告诉 AI 教练你的需求：</string>
+    <string name="plan_prompt_coach_description" translatable="true">描述你的训练目标、偏好的安排（如 3 天或 4 天分化）、目标肌群或现有器械。AI 教练会利用本地动作库生成结构化方案，并自动补充缺失的动作！</string>
+    <string name="plan_prompt_name_hint" translatable="true">如：4 天力量增肌</string>
+    <string name="plan_prompt_request_label" translatable="true">你的训练需求</string>
+    <string name="plan_prompt_request_hint" translatable="true">如：我想要一个 4 天上下肢分化方案，重点练负重双杠臂屈伸、引体向上和深蹲力量，并用体操吊环做辅助动作...</string>
+    <string name="plan_prompt_error_title" translatable="true">无法生成方案</string>
+    <string name="plan_prompt_error_default" translatable="true">请输入具体的训练需求。</string>
+    <string name="plan_prompt_error_tip" translatable="true">提示：说明你的目标、目标肌群、每周天数或偏好的动作。</string>
+    <string name="plan_prompt_success_title" translatable="true">方案已生成！</string>
+    <string name="plan_prompt_saved_note" translatable="true">方案已保存到「已保存方案」标签！可随时一键启动。</string>
+    <string name="plan_generating_routine" translatable="true">正在生成方案...</string>
+    <string name="plan_generate_routine" translatable="true">生成方案</string>
+
+    <plurals name="plan_prompt_success_summary" translatable="true">
+        <item quantity="one">「%1$s」• %2$d 个动作 • 每周 %3$d 个训练日</item>
+        <item quantity="other">「%1$s」• %2$d 个动作 • 每周 %3$d 个训练日</item>
+    </plurals>
+
+    <!-- Unstructured workout parser dialog -->
+    <string name="plan_example_snippet_bench" translatable="true">卧推 = 8 次 x 4 组，北欧腿弯举 = 6 次 x 3 组</string>
+    <string name="plan_example_snippet_incline" translatable="true">上斜哑铃卧推 3x10，鹈鹕弯举 3x8，龙旗 4x6</string>
+    <string name="plan_example_snippet_weighted" translatable="true">负重双杠臂屈伸 4x6 @ 20kg，泽奇深蹲 3x8，L 型悬垂 3x20s</string>
+    <string name="plan_unstructured_title" translatable="true">AI 训练计划解析器</string>
+    <string name="plan_unstructured_subtitle" translatable="true">将无法识别的训练文本转换为结构化方案</string>
+    <string name="plan_unstructured_hint_title" translatable="true">💡 输入任意训练方案：</string>
+    <string name="plan_unstructured_description" translatable="true">输入或粘贴非结构化的训练内容（如 "exercise a = 8 次 x 4 组"、简写或项目符号笔记）。如果某个动作还不在数据库中，AI 教练会自动生成并注册到本地数据库！</string>
+    <string name="plan_custom_protocol_name" translatable="true">自定义方案 #%1$d</string>
+    <string name="plan_unstructured_name_hint" translatable="true">如：上肢增肌</string>
+    <string name="plan_unstructured_text_label" translatable="true">你的训练文本</string>
+    <string name="plan_unstructured_text_hint" translatable="true">例如：\n动作 a = 8 次 x 4 组\n北欧腿弯举 = 6 次 x 3 组\n上斜哑铃卧推 = 10 次 x 3 组</string>
+    <string name="plan_parse_error_title" translatable="true">解析错误</string>
+    <string name="plan_parse_error_default" translatable="true">文本无法识别或读取。请检查训练内容的格式。</string>
+    <string name="plan_parse_error_tip" translatable="true">提示：确保包含动作名称和组数/次数（如「俯卧撑 = 15 次 x 3 组」）。</string>
+    <string name="plan_parse_success_title" translatable="true">训练解析成功！</string>
+    <string name="plan_parse_new_exercises_note" translatable="true">这些动作已永久保存到你的数据库，并会出现在记录训练的搜索中！</string>
+    <string name="plan_parsing_program" translatable="true">正在解析计划...</string>
+    <string name="plan_parse_save_routine" translatable="true">解析并保存方案</string>
+
+    <plurals name="plan_parse_saved_message" translatable="true">
+        <item quantity="one">已将「%1$s」保存到「已保存方案」，含 %2$d 个动作。</item>
+        <item quantity="other">已将「%1$s」保存到「已保存方案」，含 %2$d 个动作。</item>
+    </plurals>
+</resources>

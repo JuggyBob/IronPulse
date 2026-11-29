@@ -35,8 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.AboutState
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -69,7 +71,10 @@ fun AboutDialog(
     onCheckForUpdates: () -> Unit
 ) {
     val scrollState = rememberScrollState()
-    val dateFormat = remember { SimpleDateFormat("d MMMM yyyy", Locale.getDefault()) }
+    val datePattern = stringResource(R.string.about_release_date_pattern)
+    val dateFormat = remember(datePattern, Locale.getDefault()) {
+        SimpleDateFormat(datePattern, Locale.getDefault())
+    }
 
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
@@ -93,12 +98,12 @@ fun AboutDialog(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "IronPulse",
+                        text = stringResource(R.string.about_app_name),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "Installed version ${state.installedVersion}",
+                        text = stringResource(R.string.about_installed_version, state.installedVersion),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -123,26 +128,30 @@ fun AboutDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "LATEST RELEASE",
+                            text = stringResource(R.string.about_latest_release_label),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextMuted
                         )
                         Text(
-                            text = state.latestVersion ?: "Could not be read",
+                            text = state.latestVersion
+                                ?: stringResource(R.string.about_latest_version_unavailable),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (state.hasUpdate) GoldenAmber else TextWhite
                         )
                         val published = state.latestRelease?.publishedAt
                         if (published != null) {
                             Text(
-                                text = "Published ${dateFormat.format(Date(published))}",
+                                text = stringResource(
+                                    R.string.about_published_on,
+                                    dateFormat.format(Date(published))
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
                         }
                         if (state.isFromCache) {
                             Text(
-                                text = "Saved copy, shown because GitHub could not be reached",
+                                text = stringResource(R.string.about_cached_release_notice),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -175,7 +184,7 @@ fun AboutDialog(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Update available",
+                            text = stringResource(R.string.about_update_available),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             color = OnAccent
                         )
@@ -190,13 +199,13 @@ fun AboutDialog(
                         color = GoldenAmber
                     )
                     TextButton(onClick = onCheckForUpdates) {
-                        Text("Try again", color = ElectricCyan)
+                        Text(stringResource(R.string.about_try_again), color = ElectricCyan)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "WHAT'S NEW",
+                    text = stringResource(R.string.about_whats_new),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan
                 )
@@ -205,8 +214,7 @@ fun AboutDialog(
                 val body = state.latestRelease?.body?.trim().orEmpty()
                 if (body.isEmpty()) {
                     Text(
-                        text = "The release notes could not be found. The official release page has " +
-                            "everything that changed.",
+                        text = stringResource(R.string.about_release_notes_missing),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -237,7 +245,7 @@ fun AboutDialog(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Open the release page",
+                            text = stringResource(R.string.about_open_release_page),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan
                         )
@@ -247,7 +255,7 @@ fun AboutDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.testTag("about_close_button")) {
-                Text("Close", color = ElectricCyan)
+                Text(stringResource(R.string.about_close), color = ElectricCyan)
             }
         }
     )

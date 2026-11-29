@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language selector under Settings > User Preferences. Feature-owned so the translation
+         workstream can add its locale counterparts without touching strings.xml. -->
+    <string name="language_settings_title">Langue</string>
+    <string name="language_settings_subtitle">Choisissez la langue utilisée dans IronPulse. Les unités de mesure restent telles que vous les avez définies.</string>
+    <string name="language_settings_current">Actuelle : %1$s</string>
+    <string name="language_settings_dialog_title">Langue de l\'application</string>
+    <string name="language_settings_dialog_selected">Sélectionnée</string>
+    <string name="language_settings_dialog_cancel">Annuler</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the launcher-widget appearance screen. These keys are
+        deliberately distinct from the widget_* keys in strings.xml / strings_widgets.xml because
+        those belong to the widget providers and are outside this file's ownership.
+    -->
+
+    <!-- Screen header and instructions -->
+    <string name="widget_appearance_back_content_desc" translatable="true">Back</string>
+    <string name="widget_appearance_title" translatable="true">Android Widgets</string>
+    <string name="widget_appearance_subtitle" translatable="true">Each launcher widget has its own appearance</string>
+    <string name="widget_appearance_add_title" translatable="true">Add widgets from your launcher</string>
+    <string name="widget_appearance_add_body" translatable="true">Long-press your home screen and open the widget picker, then choose Workout Streak, Weekly Workout Overview or Workout Profile. The theme selected below applies to every installed copy of that widget.</string>
+    <string name="widget_appearance_profile_fallback" translatable="true">Athlete</string>
+    <!-- %1$d = height rounded to whole centimetres. -->
+    <string name="widget_appearance_height_value" translatable="true">%1$d cm</string>
+    <!-- SimpleDateFormat pattern for the one-letter weekday labels: the letters are pattern codes. -->
+    <string name="widget_appearance_weekday_pattern" translatable="false">EEE</string>
+
+    <!-- Theme chips -->
+    <string name="widget_appearance_appearance_label" translatable="true">Appearance</string>
+    <string name="widget_appearance_theme_ironpulse" translatable="true">IronPulse Theme</string>
+    <string name="widget_appearance_amoled_note" translatable="true">AMOLED uses true black for the widget background.</string>
+    <string name="widget_appearance_theme_note" translatable="true">This choice is independent of the app theme and the other two widgets.</string>
+
+    <!-- Streak preview -->
+    <string name="widget_appearance_streak_title" translatable="true">WORKOUT STREAK</string>
+    <string name="widget_appearance_workout_days" translatable="true">workout days</string>
+    <string name="widget_appearance_streak_broken" translatable="true">streak broken</string>
+    <plurals name="widget_appearance_best" translatable="true">
+        <item quantity="one">Best: %1$d workout day</item>
+        <item quantity="other">Best: %1$d workout days</item>
+    </plurals>
+
+    <!-- Weekly preview. %1$s = the title of today's workout. -->
+    <string name="widget_appearance_today_workout" translatable="true">Today: %1$s</string>
+    <string name="widget_appearance_today_rest" translatable="true">Today is a rest day</string>
+    <string name="widget_appearance_start" translatable="true">Start</string>
+    <string name="widget_appearance_open" translatable="true">Open</string>
+
+    <!-- Profile preview -->
+    <string name="widget_appearance_profile_label" translatable="true">Profile</string>
+    <string name="widget_appearance_weight_label" translatable="true">WEIGHT</string>
+    <string name="widget_appearance_height_label" translatable="true">HEIGHT</string>
+    <string name="widget_appearance_bmi_label" translatable="true">BMI</string>
+</resources>

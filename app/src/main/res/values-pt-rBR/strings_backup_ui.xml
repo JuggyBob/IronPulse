@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">Backup na nuvem</string>
+    <string name="backup_ui_description" translatable="true">Salve o mesmo backup .ironpulse que você pode exportar manualmente em uma pasta escolhida por você, como Google Drive ou OneDrive. Backups automáticos são feitos após um treino, após uma restauração e uma vez por dia como precaução.</string>
+    <string name="backup_ui_choose_folder" translatable="true">Escolher pasta</string>
+    <string name="backup_ui_provider_hint" translatable="true">Google Drive, OneDrive e outros provedores de documentos aparecem no seletor do sistema quando instalados. Escolha qualquer pasta na qual você possa gravar.</string>
+    <string name="backup_ui_selected_folder" translatable="true">Pasta selecionada</string>
+    <string name="backup_ui_change_folder" translatable="true">Alterar pasta</string>
+    <string name="backup_ui_disconnect" translatable="true">Desconectar</string>
+    <string name="backup_ui_permission_error" translatable="true">O IronPulse não tem mais permissão para gravar nesta pasta. Escolha-a novamente ou selecione outra pasta.</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled" translatable="true">Backups automáticos desativados</string>
+    <string name="backup_ui_auto_paused" translatable="true">Backups automáticos pausados</string>
+    <string name="backup_ui_auto_enabled" translatable="true">Backups automáticos ativados</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">Ative para salvar após os treinos e uma vez por dia. Backups manuais continuam funcionando.</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">Escolha uma pasta válida para retomar os backups automáticos.</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">Salvando após os treinos, após uma restauração e uma vez por dia.</string>
+
+    <string name="backup_ui_last_backup" translatable="true">Último backup na nuvem</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">Nenhum backup na nuvem foi concluído ainda. O primeiro começará em breve.</string>
+    <string name="backup_ui_no_backup" translatable="true">Nenhum backup na nuvem ainda. Ative os backups automáticos ou use Fazer backup agora.</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">Backup automático em andamento</string>
+    <string name="backup_ui_backing_up" translatable="true">Fazendo backup agora</string>
+    <string name="backup_ui_back_up_now" translatable="true">Fazer backup agora</string>
+    <string name="backup_ui_auto_failed" translatable="true">O último backup automático falhou. Tente Fazer backup agora ou verifique a pasta.</string>
+    <string name="backup_ui_privacy_note" translatable="true">Backups na nuvem contêm dados pessoais e não são criptografados. Escolha uma pasta privada. Chaves de API, sua foto de perfil e imagens/GIFs de exercícios nunca são incluídos. O IronPulse mantém os cinco backups na nuvem mais recentes e nunca substitui um mais antigo por uma tentativa falha.</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved" translatable="true">Backup na nuvem salvo</string>
+    <string name="backup_ui_auto_off" translatable="true">Backups automáticos desativados</string>
+    <string name="backup_ui_status_disconnected" translatable="true">Backup na nuvem desconectado</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">Backup na nuvem precisa de atenção</string>
+</resources>

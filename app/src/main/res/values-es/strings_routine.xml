@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the routine builder, routine workout, routine cards,
+         exercise editor, custom-exercise dialogs and supported-field selector.
+         English is the authoritative default. All keys use the routine_ prefix so this file
+         never collides with a sibling feature file. -->
+
+    <!-- Shared routine actions -->
+    <string name="routine_cancel_button" translatable="true">Cancelar</string>
+    <string name="routine_ok_button" translatable="true">Aceptar</string>
+    <string name="routine_save_button" translatable="true">Guardar</string>
+    <string name="routine_update_button" translatable="true">Actualizar</string>
+    <string name="routine_add_button" translatable="true">Añadir</string>
+    <string name="routine_add_more_button" translatable="true">Añadir más</string>
+    <string name="routine_clear_button" translatable="true">Borrar</string>
+    <string name="routine_close_button" translatable="true">Cerrar</string>
+    <string name="routine_media_add_button" translatable="true">Añadir</string>
+    <string name="routine_media_remove_button" translatable="true">Quitar</string>
+    <string name="routine_media_replace_button" translatable="true">Reemplazar</string>
+
+    <!-- CreateRoutineScreen - goals -->
+    <string name="routine_goal_strength_muscle_growth" translatable="true">Fuerza &amp; masa muscular</string>
+    <string name="routine_goal_strength_power" translatable="true">Fuerza &amp; potencia</string>
+    <string name="routine_goal_hypertrophy_muscle_growth" translatable="true">Hipertrofia &amp; masa muscular</string>
+    <string name="routine_goal_calisthenics_mastery" translatable="true">Dominio de la calistenia</string>
+    <string name="routine_goal_conditioning_fat_loss" translatable="true">Acondicionamiento &amp; pérdida de grasa</string>
+
+    <!-- CreateRoutineScreen - header, details and week planner -->
+    <string name="routine_media_import_failed_title" translatable="true">No se pudo añadir ese contenido multimedia</string>
+    <string name="routine_media_import_failed_message" translatable="true">No se pudo leer el archivo de tu galería, por lo que no se adjuntó ningún contenido multimedia. Intenta seleccionarlo de nuevo.</string>
+    <string name="routine_ai_created_banner_title" translatable="true">Ejercicio listo</string>
+    <string name="routine_edit_routine_title" translatable="true">Editar rutina</string>
+    <string name="routine_create_routine_title" translatable="true">Crear nueva rutina</string>
+    <plurals name="routine_exercises_added" translatable="true">
+        <item quantity="one">%1$d ejercicio añadido</item>
+        <item quantity="other">%1$d ejercicios añadidos</item>
+    </plurals>
+    <string name="routine_details_section" translatable="true">DETALLES DE LA RUTINA</string>
+    <string name="routine_name_label" translatable="true">Nombre de la rutina *</string>
+    <string name="routine_name_placeholder" translatable="true">p. ej. Fuerza de tren superior &amp; dominadas</string>
+    <string name="routine_goal_label" translatable="true">Estrategia de objetivo *</string>
+    <string name="routine_week_schedule_section" translatable="true">PROGRAMA SEMANAL</string>
+    <string name="routine_rest_day_label" translatable="true">Descanso</string>
+    <string name="routine_week_schedule_hint" translatable="true">Un día sin ejercicios es un día de descanso. Toca un día para abrirlo; los ejercicios nuevos se añadirán al día que toques.</string>
+    <string name="routine_description_label" translatable="true">Descripción / notas de entrenamiento (opcional)</string>
+    <string name="routine_description_placeholder" translatable="true">p. ej. Céntrate en dominadas explosivas y fondos con técnica estricta...</string>
+
+    <!-- CreateRoutineScreen - exercise search and list -->
+    <string name="routine_add_exercises_section" translatable="true">AÑADIR EJERCICIOS DE LA BASE DE DATOS LOCAL</string>
+    <string name="routine_assign_to_label" translatable="true">Asignar los ejercicios añadidos a:</string>
+    <string name="routine_search_placeholder" translatable="true">Buscar entre más de 800 ejercicios</string>
+    <string name="routine_search_content_desc" translatable="true">Buscar</string>
+    <string name="routine_clear_content_desc" translatable="true">Borrar</string>
+    <string name="routine_search_suggestions_label" translatable="true">Sugerencias de búsqueda (%1$d):</string>
+    <string name="routine_exercise_meta" translatable="true">%1$s • %2$s</string>
+    <string name="routine_exercises_section" translatable="true">EJERCICIOS DE LA RUTINA (%1$d)</string>
+    <string name="routine_reorder_hint" translatable="true">Usa las flechas para reordenar</string>
+    <string name="routine_no_exercises_title" translatable="true">Aún no se han añadido ejercicios</string>
+    <string name="routine_no_exercises_message" translatable="true">Escribe en la barra de búsqueda de arriba para encontrar y añadir ejercicios de la base de datos de más de 800, los registrados por IA y tus propios ejercicios personalizados, en el orden que desees.</string>
+    <string name="routine_rest_day_hint" translatable="true">%1$s es un día de descanso en esta rutina. Añade un ejercicio arriba y aparecerá aquí.</string>
+    <string name="routine_update_workout_routine_button" translatable="true">Actualizar rutina de entrenamiento</string>
+    <string name="routine_save_workout_routine_button" translatable="true">Guardar rutina de entrenamiento</string>
+    <string name="routine_no_exercise_found_title" translatable="true">El ejercicio aún no existe.</string>
+    <string name="routine_searched_name_missing" translatable="true">\"%1$s\" aún no está en la base de datos.</string>
+    <string name="routine_ask_ai_action" translatable="true">Preguntar a la IA</string>
+    <string name="routine_create_it_action" translatable="true">Crearlo</string>
+    <string name="routine_ai_creating_message" translatable="true">Tu proveedor de IA está rellenando los campos del ejercicio...</string>
+    <string name="routine_ask_ai_hint" translatable="true">Pide a la IA que lo genere o créalo tú mismo.</string>
+
+    <!-- CreateRoutineScreen - selected exercise row and defaults -->
+    <string name="routine_added_weight_badge" translatable="true">+%1$s %2$s</string>
+    <string name="routine_weight_badge" translatable="true">%1$s %2$s</string>
+    <string name="routine_hide_defaults_content_desc" translatable="true">Ocultar valores predeterminados del ejercicio</string>
+    <string name="routine_exercise_defaults_content_desc" translatable="true">Valores predeterminados del ejercicio</string>
+    <string name="routine_rest_badge" translatable="true">%1$ds de descanso</string>
+    <string name="routine_move_up_content_desc" translatable="true">Subir</string>
+    <string name="routine_move_down_content_desc" translatable="true">Bajar</string>
+    <string name="routine_manage_superset_content_desc" translatable="true">Gestionar superserie</string>
+    <string name="routine_link_superset_content_desc" translatable="true">Vincular superserie</string>
+    <string name="routine_remove_exercise_content_desc" translatable="true">Quitar ejercicio</string>
+    <string name="routine_sets_label" translatable="true">Series</string>
+    <string name="routine_target_effort_label" translatable="true">Esfuerzo objetivo</string>
+    <string name="routine_undo_effort_content_desc" translatable="true">Deshacer el cambio de esfuerzo objetivo</string>
+    <string name="routine_default_added_weight_label" translatable="true">Peso adicional predeterminado</string>
+    <string name="routine_default_added_weight_hint" translatable="true">Se rellena al iniciar esta división. Déjalo vacío para peso corporal.</string>
+    <string name="routine_added_weight_field_label" translatable="true">Peso adicional (%1$s)</string>
+    <string name="routine_default_rest_label" translatable="true">Descanso predeterminado después de cada serie</string>
+    <string name="routine_rest_auto_hint" translatable="true">Se inicia automáticamente cuando marcas una serie en esta rutina. Los cambios manuales del temporizador nunca lo sobrescriben.</string>
+    <string name="routine_rest_manual_hint" translatable="true">Desactivado: el temporizador de descanso sigue siendo manual para este ejercicio.</string>
+    <string name="routine_off_label" translatable="true">Desactivado</string>
+    <string name="routine_rest_seconds_value" translatable="true">%1$ds</string>
+
+    <!-- CreateRoutineScreen - drop sets and field values -->
+    <string name="routine_set_defaults_section" translatable="true">VALORES PREDETERMINADOS DE SERIES &amp; SERIES DESCENDENTES</string>
+    <string name="routine_main_sets_label" translatable="true">Series principales</string>
+    <plurals name="routine_drop_set_count" translatable="true">
+        <item quantity="one">%1$d serie descendente</item>
+        <item quantity="other">%1$d series descendentes</item>
+    </plurals>
+    <string name="routine_collapse_defaults_content_desc" translatable="true">Contraer valores predeterminados de series</string>
+    <string name="routine_expand_defaults_content_desc" translatable="true">Expandir valores predeterminados de series</string>
+    <string name="routine_main_set_label" translatable="true">Serie principal %1$d</string>
+    <string name="routine_collapse_main_set_content_desc" translatable="true">Contraer serie principal</string>
+    <string name="routine_edit_main_set_content_desc" translatable="true">Editar serie principal</string>
+    <string name="routine_add_drop_set_button" translatable="true">Añadir serie descendente</string>
+    <string name="routine_drop_set_label" translatable="true">Serie descendente %1$d</string>
+    <string name="routine_remove_drop_set_content_desc" translatable="true">Quitar serie descendente</string>
+    <string name="routine_collapse_drop_set_content_desc" translatable="true">Contraer serie descendente</string>
+    <string name="routine_expand_drop_set_content_desc" translatable="true">Expandir serie descendente</string>
+    <string name="routine_value_seconds" translatable="true">%1$d s</string>
+    <string name="routine_value_minutes" translatable="true">%1$d min</string>
+    <string name="routine_value_minutes_decimal" translatable="true">%1$.1f min</string>
+    <string name="routine_no_defaults" translatable="true">Sin valores predeterminados</string>
+    <string name="routine_seconds_unit" translatable="true">s</string>
+
+    <!-- RoutineWorkoutScreen -->
+    <string name="routine_workout_none_active" translatable="true">No hay ningún entrenamiento de rutina en curso.</string>
+    <string name="routine_workout_exit_action" translatable="true">Salir del entrenamiento</string>
+    <plurals name="routine_workout_exercises_in_progress" translatable="true">
+        <item quantity="one">%1$d ejercicio • en curso</item>
+        <item quantity="other">%1$d ejercicios • en curso</item>
+    </plurals>
+    <string name="routine_workout_sets_completed" translatable="true">%1$d / %2$d series completadas</string>
+    <string name="routine_workout_elapsed" translatable="true">Tiempo transcurrido: %1$s</string>
+    <string name="routine_workout_exit_button" translatable="true">Salir</string>
+    <string name="routine_workout_finish_button" translatable="true">Finalizar</string>
+    <string name="routine_workout_exit_dialog_title" translatable="true">¿Salir del entrenamiento?</string>
+    <string name="routine_workout_exit_dialog_message" translatable="true">¿Seguro que quieres detener este entrenamiento de rutina? Las series en curso de esta sesión se descartarán.</string>
+    <string name="routine_workout_continue_button" translatable="true">Continuar el entrenamiento</string>
+    <string name="routine_workout_complete_dialog_title" translatable="true">Completar entrenamiento</string>
+    <string name="routine_workout_finish_message" translatable="true">Marcaste %1$d de %2$d series como completadas en %3$s. Solo las series marcadas se guardan en tu perfil y aparecen en la página de Progreso.</string>
+    <string name="routine_workout_no_sets_ticked" translatable="true">No hay series marcadas, así que finalizar ahora no guardará ningún entrenamiento.</string>
+    <string name="routine_workout_notes_label" translatable="true">Notas del entrenamiento (opcional)</string>
+    <string name="routine_workout_notes_placeholder" translatable="true">Me sentí fuerte, alcancé las repeticiones objetivo...</string>
+    <string name="routine_workout_save_complete_button" translatable="true">Guardar &amp; completar</string>
+
+    <!-- RoutineComponents - day picker and saved-routine cards -->
+    <string name="routine_select_training_day_title" translatable="true">Seleccionar día de entrenamiento</string>
+    <plurals name="routine_select_training_day_message" translatable="true">
+        <item quantity="one">Esta rutina entrena %1$d día a la semana. Selecciona qué entrenamiento quieres realizar hoy:</item>
+        <item quantity="other">Esta rutina entrena %1$d días a la semana. Selecciona qué entrenamiento quieres realizar hoy:</item>
+    </plurals>
+    <plurals name="routine_prescribed_exercises" translatable="true">
+        <item quantity="one">%1$d ejercicio prescrito</item>
+        <item quantity="other">%1$d ejercicios prescritos</item>
+    </plurals>
+    <string name="routine_start_button" translatable="true">Iniciar</string>
+    <string name="routine_day_exercise_count_short" translatable="true">%1$s (%2$d ej)</string>
+    <string name="routine_day_preview" translatable="true">Vista previa de %1$s: %2$s</string>
+    <plurals name="routine_prescribed_exercises_preview" translatable="true">
+        <item quantity="one">%1$d ejercicio prescrito: %2$s</item>
+        <item quantity="other">%1$d ejercicios prescritos: %2$s</item>
+    </plurals>
+    <string name="routine_day_exercise_count_compact" translatable="true">• %1$d ej</string>
+    <string name="routine_tap_to_collapse" translatable="true">Toca para contraer ▲</string>
+    <string name="routine_tap_to_expand" translatable="true">Toca para expandir los detalles de la rutina ▼</string>
+    <string name="routine_rest_label" translatable="true">Descanso %1$s</string>
+
+    <!-- ExerciseFieldSelector -->
+    <string name="routine_supported_set_fields_label" translatable="true">CAMPOS DE SERIE ADMITIDOS</string>
+    <string name="routine_use_defaults_button" translatable="true">Usar valores predeterminados</string>
+    <string name="routine_field_selector_help" translatable="true">Los dos primeros se muestran en línea durante una serie; el resto aparece en los detalles de la serie. Cambiar el tipo ya no elimina los campos que elegiste.</string>
+    <string name="routine_fields_inline_label" translatable="true">En línea: %1$s</string>
+    <string name="routine_fields_details_label" translatable="true">"  ·  Detalles: %1$s"</string>
+    <string name="routine_fields_incompatible_warning" translatable="true">El peso y el peso adicional no se pueden combinar. Sostener y tiempo comparten un único valor de duración, así que elige uno.</string>
+    <string name="routine_field_reps_label" translatable="true">Repeticiones</string>
+    <string name="routine_field_weight_label" translatable="true">Peso</string>
+    <string name="routine_field_added_weight_label" translatable="true">Peso adicional</string>
+    <string name="routine_field_hold_seconds_label" translatable="true">Sostener (s)</string>
+    <string name="routine_field_time_minutes_label" translatable="true">Tiempo (min)</string>
+    <string name="routine_field_distance_label" translatable="true">Distancia</string>
+
+    <!-- ExerciseEditorDialog -->
+    <string name="routine_editor_title" translatable="true">Editar ejercicio</string>
+    <string name="routine_editor_library_subtitle" translatable="true">Ejercicio de la biblioteca de IronPulse</string>
+    <string name="routine_editor_saved_subtitle" translatable="true">Guardado en tu base de datos local</string>
+    <string name="routine_editor_name_label" translatable="true">Nombre</string>
+    <string name="routine_editor_muscle_group_label" translatable="true">Etiqueta del grupo muscular *</string>
+    <string name="routine_editor_exercise_type_section" translatable="true">TIPO DE EJERCICIO</string>
+    <string name="routine_editor_exercise_type_hint" translatable="true">Clasificación e insignia. Los campos de entrada admitidos se configuran por separado más abajo.</string>
+    <string name="routine_editor_type_added_weight" translatable="true">Peso adicional</string>
+    <string name="routine_editor_type_bodyweight" translatable="true">Peso corporal</string>
+    <string name="routine_editor_type_cardio" translatable="true">Cardio</string>
+    <string name="routine_editor_type_standard_weight" translatable="true">Peso estándar</string>
+    <string name="routine_editor_type_defaults_added_weight" translatable="true">Predeterminados: peso adicional + repeticiones</string>
+    <string name="routine_editor_type_defaults_reps_hold" translatable="true">Predeterminados: repeticiones + sostener</string>
+    <string name="routine_editor_type_defaults_time_distance" translatable="true">Predeterminados: tiempo + distancia</string>
+    <string name="routine_editor_type_defaults_weight_reps" translatable="true">Predeterminados: peso + repeticiones</string>
+    <string name="routine_editor_equipment_label" translatable="true">Equipo *</string>
+    <string name="routine_editor_body_part_label" translatable="true">Parte del cuerpo *</string>
+    <string name="routine_editor_target_label" translatable="true">Músculo principal trabajado *</string>
+    <string name="routine_editor_secondary_section" translatable="true">MÚSCULOS SECUNDARIOS</string>
+    <string name="routine_editor_secondary_label" translatable="true">Separados por comas</string>
+    <string name="routine_editor_secondary_placeholder" translatable="true">p. ej. Tríceps, hombros</string>
+    <string name="routine_editor_instructions_section" translatable="true">INSTRUCCIONES</string>
+    <string name="routine_editor_instructions_label" translatable="true">Cómo se realiza</string>
+    <string name="routine_editor_instructions_placeholder" translatable="true">Paso a paso, como te lo explicaría el entrenador IA</string>
+    <string name="routine_editor_media_section" translatable="true">TU CONTENIDO MULTIMEDIA</string>
+    <string name="routine_editor_media_empty" translatable="true">No hay ninguna foto ni video adjuntos</string>
+    <string name="routine_editor_media_attached" translatable="true">Tu foto o video se muestra en lugar de la animación integrada</string>
+    <string name="routine_editor_dataset_keys_section" translatable="true">CLAVES DEL CONJUNTO DE DATOS (NO EDITABLES)</string>
+    <string name="routine_editor_dataset_record_label" translatable="true">Registro del conjunto de datos</string>
+    <string name="routine_editor_animation_file_label" translatable="true">Archivo de animación</string>
+    <string name="routine_editor_none_value" translatable="true">ninguno</string>
+    <string name="routine_editor_saved_label" translatable="true">Guardado</string>
+    <string name="routine_library_edit_title" translatable="true">¿Editar la biblioteca original?</string>
+    <string name="routine_library_edit_message" translatable="true">\"%1$s\" forma parte de la biblioteca de ejercicios de IronPulse, no es un ejercicio que hayas creado.</string>
+    <string name="routine_library_edit_bullet_overwrite" translatable="true">Tu cambio sobrescribe lo que incluía la app originalmente.</string>
+    <string name="routine_library_edit_bullet_logging" translatable="true">El registro usará los nuevos campos a partir de ahora.</string>
+    <string name="routine_library_edit_bullet_history" translatable="true">Las series ya registradas conservan los campos con los que se guardaron, por lo que tu historial no cambia.</string>
+    <string name="routine_library_edit_bullet_revert" translatable="true">En Ajustes está \"Revertir a la base de datos original\" si quieres recuperar la fila original.</string>
+    <string name="routine_library_edit_warning" translatable="true">Edítalo solo cuando la biblioteca realmente esté mal.</string>
+    <string name="routine_library_edit_confirm" translatable="true">Editar de todos modos</string>
+    <string name="routine_library_edit_dismiss" translatable="true">Mantener el original</string>
+
+    <!-- CustomExerciseComponents and AnimatedDropdownField -->
+    <string name="routine_custom_type_standard_weight" translatable="true">Peso estándar</string>
+    <string name="routine_custom_type_added_weight" translatable="true">Peso adicional</string>
+    <string name="routine_custom_type_bodyweight" translatable="true">Peso corporal</string>
+    <string name="routine_custom_type_cardio" translatable="true">Cardio</string>
+    <string name="routine_custom_add_title" translatable="true">Añadir ejercicio personalizado</string>
+    <string name="routine_custom_edit_ai_title" translatable="true">Editar ejercicio de IA</string>
+    <string name="routine_custom_edit_own_title" translatable="true">Editar tu ejercicio</string>
+    <string name="routine_custom_ai_subtitle" translatable="true">Generado por IA • guardado en tu base de datos local</string>
+    <string name="routine_custom_name_label" translatable="true">Nombre del ejercicio *</string>
+    <string name="routine_custom_name_placeholder" translatable="true">p. ej. Curl con barra Z</string>
+    <string name="routine_custom_reserved_name_content_desc" translatable="true">Nombre reservado</string>
+    <string name="routine_custom_duplicate_content_desc" translatable="true">Ejercicio duplicado</string>
+    <string name="routine_custom_duplicate_message" translatable="true">La base de datos ya contiene un ejercicio llamado \"%1$s\"</string>
+    <string name="routine_custom_no_description" translatable="true">Sin descripción</string>
+    <string name="routine_custom_duplicate_hint" translatable="true">Usa el existente o elige otro nombre.</string>
+    <string name="routine_custom_type_section_label" translatable="true">Tipo de ejercicio *</string>
+    <string name="routine_custom_description_label" translatable="true">Descripción breve *</string>
+    <string name="routine_custom_description_placeholder" translatable="true">¿Cómo se realiza? p. ej. Agarra la barra más estrecha que el ancho de los hombros...</string>
+    <string name="routine_custom_description_tip" translatable="true">Consejo: una descripción clara ayuda al entrenador IA a darte mejores indicaciones.</string>
+    <string name="routine_custom_media_section" translatable="true">Tu contenido multimedia</string>
+    <string name="routine_custom_media_attached" translatable="true">Foto o video adjunto</string>
+    <string name="routine_custom_media_empty" translatable="true">Aún no hay foto ni video</string>
+    <string name="routine_custom_media_hint" translatable="true">Se muestra en lugar de la animación integrada, para que veas tu propia versión del movimiento.</string>
+    <string name="routine_custom_add_button" translatable="true">Añadir ejercicio</string>
+    <string name="routine_custom_save_button" translatable="true">Guardar cambios</string>
+    <string name="routine_select_placeholder" translatable="true">Seleccionar...</string>
+    <string name="routine_dropdown_close_content_desc" translatable="true">Cerrar</string>
+    <string name="routine_dropdown_open_content_desc" translatable="true">Abrir</string>
+    <string name="routine_delete_ai_title" translatable="true">¿Eliminar ejercicio de IA?</string>
+    <string name="routine_delete_own_title" translatable="true">¿Eliminar tu ejercicio?</string>
+    <string name="routine_delete_message" translatable="true">\"%1$s\" se eliminará de tu base de datos local. El historial de entrenamientos donde lo registraste no se verá afectado.</string>
+    <string name="routine_delete_ai_note" translatable="true">Este ejercicio fue generado por IA, no creado por ti.</string>
+    <string name="routine_delete_button" translatable="true">Eliminar</string>
+</resources>

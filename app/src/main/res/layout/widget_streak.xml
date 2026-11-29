@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:includeFontPadding="false"
-        android:text="WORKOUT STREAK"
+        android:text="@string/widget_streak_title"
         android:textColor="#8B949E"
         android:textSize="8sp"
         android:textStyle="bold" />
@@ -27,7 +27,7 @@
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:layout_marginTop="2dp"
-        android:contentDescription="@string/widget_streak_flame"
+        android:contentDescription="@string/widget_streak_flame_description"
         android:src="@drawable/widget_flame_alive" />
 
     <ViewFlipper
@@ -46,7 +46,7 @@
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="0"
+            android:text="@string/widget_streak_count_placeholder"
             android:textColor="#F0F6FC"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -58,7 +58,7 @@
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="0"
+            android:text="@string/widget_streak_count_placeholder"
             android:textColor="#F0F6FC"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -70,7 +70,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:includeFontPadding="false"
-        android:text="workout days"
+        android:text="@string/widget_streak_days_preview"
         android:textColor="#8B949E"
         android:textSize="10sp" />
 
@@ -80,7 +80,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:includeFontPadding="false"
-        android:text="Best: 0 workout days"
+        android:text="@string/widget_streak_best_preview"
         android:textColor="#8B949E"
         android:textSize="8sp" />
 

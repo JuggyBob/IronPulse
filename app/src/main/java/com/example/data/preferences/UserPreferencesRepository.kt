@@ -13,6 +13,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.EffortDisplay
 import com.example.data.model.UserProfile
 import com.example.ui.theme.AccentColors
+import com.example.ui.theme.AppFont
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -107,6 +108,15 @@ class UserPreferencesRepository(private val context: Context) {
         /** Whether the athlete profile may be sent to Gemini with the AI prompts. */
         val SHARE_ATHLETE_DATA_WITH_AI = booleanPreferencesKey("share_athlete_data_with_ai")
 
+        /**
+         * The app language as a stable BCP-47 tag, written by Settings > User Preferences.
+         *
+         * "en" is the default and is also what an absent key resolves to. The value is applied to
+         * the platform locale APIs and to the process display locale in [com.example.data.locale.AppLocale],
+         * but it never changes [WEIGHT_UNIT] or any stored kilogram value.
+         */
+        val LANGUAGE_TAG = stringPreferencesKey("language_tag")
+
         /** Body weight unit used across the app: "kg" or "lb". */
         val WEIGHT_UNIT = stringPreferencesKey("weight_unit")
 
@@ -153,6 +163,15 @@ class UserPreferencesRepository(private val context: Context) {
          * installations looking exactly as they did before accent customization existed.
          */
         val ACCENT_COLOR = stringPreferencesKey("accent_color")
+
+        /**
+         * The app typeface as a stable storage key rather than an enum ordinal.
+         *
+         * Absent or unknown values resolve to [AppFont.DEFAULT], so adding, renaming or reordering
+         * families can never turn an existing athlete's font into a random one, and an install that
+         * predates this setting keeps the platform typography exactly as before.
+         */
+        val APP_FONT = stringPreferencesKey("app_font")
 
         /** Custom accent colours the athlete saved, as a JSON array of #RRGGBB. */
         val SAVED_CUSTOM_ACCENTS = stringPreferencesKey("saved_custom_accents")
@@ -273,6 +292,8 @@ class UserPreferencesRepository(private val context: Context) {
     // === APP SETTINGS (settings page) ===
 
     data class AppSettings(
+        /** Canonical app-language tag; "en" when the athlete has never chosen one. */
+        val languageTag: String = com.example.data.locale.AppLanguage.DEFAULT_TAG,
         val unit: String = "kg",
         /** Presentation only; historical values are never rewritten when this changes. */
         val effortDisplay: EffortDisplay = EffortDisplay.RIR,
@@ -299,6 +320,8 @@ class UserPreferencesRepository(private val context: Context) {
          * The selected accent as `#RRGGBB`, or blank for the original per-theme IronPulse blue.
          */
         val accentColorHex: String = "",
+        /** The selected app typeface; [AppFont.DEFAULT] keeps the platform font behaviour. */
+        val font: AppFont = AppFont.DEFAULT,
         /**
          * Whether a week is displayed starting on Monday. False means it starts on Sunday.
          *
@@ -320,6 +343,7 @@ class UserPreferencesRepository(private val context: Context) {
 
     val appSettingsFlow: Flow<AppSettings> = context.userDataStore.data.map { prefs ->
         AppSettings(
+            languageTag = com.example.data.locale.AppLanguage.fromTag(prefs[LANGUAGE_TAG]).tag,
             unit = prefs[WEIGHT_UNIT] ?: "kg",
             effortDisplay = EffortDisplay.fromStorage(prefs[EFFORT_DISPLAY]),
             restTimerVibration = prefs[REST_TIMER_VIBRATION_ENABLED] ?: true,
@@ -330,6 +354,7 @@ class UserPreferencesRepository(private val context: Context) {
             fullscreenEnabled = prefs[FULLSCREEN_MODE] ?: true,
             themeMode = ThemeMode.fromStorageKey(prefs[THEME_MODE]),
             accentColorHex = AccentColors.normalizeHex(prefs[ACCENT_COLOR]).orEmpty(),
+            font = AppFont.fromKey(prefs[APP_FONT]),
             weekStartsOnMonday = prefs[WEEK_STARTS_ON_MONDAY] ?: true,
             autoSaveIntervalSeconds = (prefs[AUTO_SAVE_INTERVAL_SECONDS]
                 ?: DEFAULT_AUTO_SAVE_INTERVAL_SECONDS).coerceIn(5, 300),
@@ -379,6 +404,20 @@ class UserPreferencesRepository(private val context: Context) {
             com.example.data.model.AndroidWidgetKind.PROFILE -> ANDROID_WIDGET_THEME_PROFILE
         }
         context.userDataStore.edit { it[key] = mode.storageKey }
+    }
+
+    /**
+     * The language tag on its own, for surfaces that must observe a language change without
+     * recomposing every other setting.
+     */
+    val languageTagFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+        com.example.data.locale.AppLanguage.fromTag(prefs[LANGUAGE_TAG]).tag
+    }
+
+    /** Writes only a canonical tag. Unknown values collapse to English, never to a bad resource. */
+    suspend fun setLanguageTag(tag: String) {
+        val canonical = com.example.data.locale.AppLanguage.fromTag(tag).tag
+        context.userDataStore.edit { it[LANGUAGE_TAG] = canonical }
     }
 
     suspend fun setWeightUnit(unit: String) {
@@ -480,6 +519,20 @@ class UserPreferencesRepository(private val context: Context) {
             val normalized = AccentColors.normalizeHex(hex) ?: return@edit
             prefs[ACCENT_COLOR] = normalized
         }
+    }
+
+    /**
+     * The selected app typeface, exposed on its own like the theme and the accent.
+     *
+     * A corrupt or obsolete key reads back as [AppFont.DEFAULT] instead of crashing the app root.
+     */
+    val fontFlow: Flow<AppFont> = context.userDataStore.data.map { prefs ->
+        AppFont.fromKey(prefs[APP_FONT])
+    }
+
+    /** Persists the stable key of a bundled family, or "default" for the platform font. */
+    suspend fun setFont(font: AppFont) {
+        context.userDataStore.edit { it[APP_FONT] = font.storageKey }
     }
 
     /** The selected launcher icon key; absent means the original icon. */

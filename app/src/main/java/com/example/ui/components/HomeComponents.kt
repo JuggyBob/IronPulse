@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,9 +32,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.DAY_MS
 import com.example.data.model.HomeDashboard
 import com.example.data.model.WeightConversion
@@ -53,93 +59,93 @@ import java.util.Locale
 /**
  * Which of the two metrics the rolling heat map shows.
  */
-enum class HomeHeatmapMetric(val label: String) {
-    VOLUME("Volume"),
-    DURATION("Duration")
+enum class HomeHeatmapMetric(val labelRes: Int) {
+    VOLUME(R.string.home_metric_volume),
+    DURATION(R.string.home_metric_duration)
 }
 
 /**
  * One card of the Home dashboard, in the order the athlete arranged it.
  *
  * The ids are what is written to the preferences and must stay stable: changing one would make a
- * saved order stop matching the widget. [label] is only read aloud by accessibility services and by
- * the reorder handle.
+ * saved order stop matching the widget. [label] is a stable, non-rendered identifier; the displayed
+ * [titleRes] and [descriptionRes] are string resources so the manager can localize them.
  */
 enum class HomeWidget(
     val id: String,
     val label: String,
-    val title: String,
-    val description: String,
+    val titleRes: Int,
+    val descriptionRes: Int,
     val defaultEnabled: Boolean = true,
     val customizable: Boolean = false
 ) {
     TODAY(
         "today",
         "today's workout",
-        "Today's Workout",
-        "Your scheduled session, or the next step when nothing is planned."
+        R.string.home_widget_today_title,
+        R.string.home_widget_today_desc
     ),
     ACTIONS(
         "actions",
         "quick actions",
-        "Quick Actions",
-        "One-tap shortcuts to your saved routines and your progress."
+        R.string.home_widget_actions_title,
+        R.string.home_widget_actions_desc
     ),
     WEEK(
         "week",
         "this week's schedule",
-        "This Week",
-        "The seven-day plan from the routine you are following."
+        R.string.home_widget_week_title,
+        R.string.home_widget_week_desc
     ),
     STREAK(
         "streak",
         "workout streak",
-        "Workout Streak",
-        "Consecutive planned workout days completed, with a schedule-adherence heat map."
+        R.string.home_widget_streak_title,
+        R.string.home_widget_streak_desc
     ),
     STATS(
         "stats",
         "training numbers",
-        "Training Numbers",
-        "Training days, workouts, time and volume for this week."
+        R.string.home_widget_stats_title,
+        R.string.home_widget_stats_desc
     ),
     HEATMAP(
         "heatmap",
         "activity heat map",
-        "Last 7 Days",
-        "A compact heat map of volume or duration for the last seven days."
+        R.string.home_widget_heatmap_title,
+        R.string.home_widget_heatmap_desc
     ),
     WEIGHT(
         "weight",
         "body weight",
-        "Body Weight",
-        "Your latest weigh-in, the change and a quick log button."
+        R.string.home_widget_weight_title,
+        R.string.home_widget_weight_desc
     ),
     RECENT(
         "recent",
         "last workout",
-        "Last Workout",
-        "The most recent session with its sets and totals."
+        R.string.home_widget_recent_title,
+        R.string.home_widget_recent_desc
     ),
     QUOTE(
         "quote",
         "today's line",
-        "Today's Line",
-        "A short training line that changes with the day."
+        R.string.home_widget_quote_title,
+        R.string.home_widget_quote_desc
     ),
     PHOTO(
         "photo",
         "motivation photo",
-        "Motivation Photo",
-        "A picture from your gallery, cropped to fill the card.",
+        R.string.home_widget_photo_title,
+        R.string.home_widget_photo_desc,
         defaultEnabled = false,
         customizable = true
     ),
     GOAL(
         "goal",
         "weekly goal",
-        "Weekly Goal",
-        "Your own target for workouts this week, with live progress.",
+        R.string.home_widget_goal_title,
+        R.string.home_widget_goal_desc,
         defaultEnabled = false,
         customizable = true
     );
@@ -318,7 +324,9 @@ fun HomeHeatmap(
     modifier: Modifier = Modifier
 ) {
     var selected by remember(cells) { mutableStateOf<Int?>(null) }
-    val dateFormat = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("EEE d MMM", Locale.getDefault())
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -327,7 +335,7 @@ fun HomeHeatmap(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "LAST 7 DAYS",
+                text = stringResource(R.string.home_heatmap_last_7_days),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan
             )
@@ -352,7 +360,7 @@ fun HomeHeatmap(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = option.label,
+                            text = stringResource(option.labelRes),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = if (isSelected) OnAccent else TextMuted
                         )
@@ -413,14 +421,23 @@ fun HomeHeatmap(
         // The exact value of the selected day, so the colours are never the only information.
         val selectedCell = selected?.let { cells.getOrNull(it) }
         val detail = when {
-            selectedCell == null -> "Tap a day to see what you trained."
-            !selectedCell.hasSession -> "No workout recorded on ${dateFormat.format(Date(selectedCell.dayStart))}."
-            metric == HomeHeatmapMetric.VOLUME ->
-                "${dateFormat.format(Date(selectedCell.dayStart))}: " +
-                    "${WeightConversion.format(selectedCell.volume, weightUnit, decimals = 0, withUnit = false)} ${weightUnit.suffix}-reps"
-            else ->
-                "${dateFormat.format(Date(selectedCell.dayStart))}: " +
-                    "${selectedCell.minutes} min • ${selectedCell.setCount} sets"
+            selectedCell == null -> stringResource(R.string.home_heatmap_tap_hint)
+            !selectedCell.hasSession -> stringResource(
+                R.string.home_heatmap_no_workout,
+                dateFormat.format(Date(selectedCell.dayStart))
+            )
+            metric == HomeHeatmapMetric.VOLUME -> stringResource(
+                R.string.home_heatmap_volume_detail,
+                dateFormat.format(Date(selectedCell.dayStart)),
+                WeightConversion.format(selectedCell.volume, weightUnit, decimals = 0, withUnit = false),
+                weightUnit.suffix
+            )
+            else -> stringResource(
+                R.string.home_heatmap_duration_detail,
+                dateFormat.format(Date(selectedCell.dayStart)),
+                pluralStringResource(R.plurals.home_minutes, selectedCell.minutes, selectedCell.minutes),
+                pluralStringResource(R.plurals.home_sets, selectedCell.setCount, selectedCell.setCount)
+            )
         }
         Text(
             text = detail,
@@ -466,14 +483,17 @@ fun HomeStatTile(
     label: String,
     modifier: Modifier = Modifier,
     accent: androidx.compose.ui.graphics.Color = ElectricCyan,
+    allowFullLabel: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     Column(
         modifier = modifier
+            .fillMaxHeight()
+            .heightIn(min = 84.dp)
             .background(DarkSurfaceVariant, RoundedCornerShape(12.dp))
             .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-            .padding(vertical = 12.dp, horizontal = 10.dp)
+            .padding(vertical = 12.dp, horizontal = 8.dp)
             .testTag("home_stat_${label.lowercase().replace(" ", "_")}"),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -482,6 +502,7 @@ fun HomeStatTile(
             text = value,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = accent,
+            textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -489,8 +510,12 @@ fun HomeStatTile(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            textAlign = TextAlign.Center,
+            // A half-width tile must keep its two-line ellipsized cap. With the full card width
+            // the label can wrap as far as it needs, so nothing is cut off mid-word.
+            maxLines = if (allowFullLabel) Int.MAX_VALUE else 2,
+            minLines = 2,
+            overflow = if (allowFullLabel) TextOverflow.Clip else TextOverflow.Ellipsis
         )
     }
 }
@@ -504,41 +529,41 @@ fun HomeStatTile(
 object TrainingQuotes {
 
     /**
-     * The quote for a given moment.
+     * The resource id of the quote for a given moment.
      *
      * The day of the year picks the line, so the same quote is shown for the whole day and a new
-     * one arrives tomorrow.
+     * one arrives tomorrow. The caller resolves the id with stringResource() inside Composition.
      */
-    fun forDay(timestamp: Long): String {
+    fun forDay(timestamp: Long): Int {
         val day = Math.floorDiv(timestamp, DAY_MS)
         val index = Math.floorMod(day, quotes.size.toLong()).toInt()
         return quotes[index]
     }
 
     private val quotes = listOf(
-        "Consistency beats intensity when the plan is long.",
-        "The set you almost skipped is the one that counts.",
-        "Strong form first, then more weight.",
-        "A finished session is a session that happened.",
-        "Rest is part of the program, not a break from it.",
-        "Small progress, repeated, outruns big days.",
-        "Show up on the days you do not feel like it.",
-        "Every rep is practice for the next one.",
-        "The plan is simple. Doing it is the work.",
-        "Train the movement you are weakest at.",
-        "Momentum comes from starting, not from motivation.",
-        "Leave one good rep in the tank and come back stronger.",
-        "Progress hides in the boring weeks.",
-        "Control the weight before you chase it.",
-        "A routine you follow beats a routine you design.",
-        "Difficulty is earned, not chosen.",
-        "Today you lay the groundwork for next month.",
-        "Sleep and food are part of the training.",
-        "Measure the trend, not the single session.",
-        "Discipline is doing it on the day you would rather not.",
-        "The bar does not care how you feel, and neither should the plan.",
-        "Own the easy sets and the hard ones alike.",
-        "One more week of this beats a new plan every Monday.",
-        "Finish what you started, then raise the bar."
+        R.string.home_quote_01,
+        R.string.home_quote_02,
+        R.string.home_quote_03,
+        R.string.home_quote_04,
+        R.string.home_quote_05,
+        R.string.home_quote_06,
+        R.string.home_quote_07,
+        R.string.home_quote_08,
+        R.string.home_quote_09,
+        R.string.home_quote_10,
+        R.string.home_quote_11,
+        R.string.home_quote_12,
+        R.string.home_quote_13,
+        R.string.home_quote_14,
+        R.string.home_quote_15,
+        R.string.home_quote_16,
+        R.string.home_quote_17,
+        R.string.home_quote_18,
+        R.string.home_quote_19,
+        R.string.home_quote_20,
+        R.string.home_quote_21,
+        R.string.home_quote_22,
+        R.string.home_quote_23,
+        R.string.home_quote_24
     )
 }

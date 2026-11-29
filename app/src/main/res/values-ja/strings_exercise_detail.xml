@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet.
+         Japanese translation of the authoritative English file. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">部位を選択</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">エクササイズ一覧は選択した筋肉で絞り込まれます。</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">筋肉を検索（例：大臀筋）</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">\"%1$s\"に一致する筋肉はありません。</string>
+    <string name="exercise_detail_clear" translatable="true">クリア</string>
+    <string name="exercise_detail_done" translatable="true">完了</string>
+
+    <string name="exercise_detail_add_set" translatable="true">セットを追加</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">このエクササイズを編集</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">追加ウエイト</string>
+    <string name="exercise_detail_bodyweight" translatable="true">自重</string>
+    <string name="exercise_detail_cardio" translatable="true">カーディオ</string>
+    <string name="exercise_detail_standard_weight" translatable="true">標準ウエイト</string>
+    <string name="exercise_detail_ai_generated" translatable="true">AI生成</string>
+    <string name="exercise_detail_created_by_you" translatable="true">自分で作成</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">記録項目</string>
+    <string name="exercise_detail_instructions_title" translatable="true">手順</string>
+    <string name="exercise_detail_targets_title" translatable="true">ターゲット</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">鍛える部位</string>
+    <string name="exercise_detail_default_rest" translatable="true">デフォルト休憩時間</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">自分の写真／動画を追加</string>
+    <string name="exercise_detail_replace_media" translatable="true">交換</string>
+    <string name="exercise_detail_remove_media" translatable="true">削除</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">各セット後に%1$d秒の休憩</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">自動休憩なし</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">このエクササイズでクイックワークアウトや新しいルーチンを開始するときに使用されます。保存済みルーチン自身の休憩設定が優先されます。</string>
+    <string name="exercise_detail_off" translatable="true">オフ</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$d秒</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">15秒刻み</string>
+</resources>

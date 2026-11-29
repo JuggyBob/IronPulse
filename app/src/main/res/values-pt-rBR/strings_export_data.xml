@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the CSV/PDF/XLSX export data layer (prefix export_data_).
+        Column headers and headings are shown in the preview and in the exported document; they are
+        display labels, not re-imported machine keys. File-name fragments, OOXML/XML tokens,
+        sheet paths, date patterns, superset ids (A1/A2) and set tokens (D1) are not localized.
+    -->
+
+    <!-- Error copy displayed in the export sheet. -->
+    <string name="export_data_error_prepare_failed">Não foi possível preparar a exportação.</string>
+    <string name="export_data_error_provider_open_failed">O provedor de documentos não abriu o arquivo.</string>
+    <string name="export_data_error_save_failed">Não foi possível salvar o arquivo.</string>
+    <string name="export_data_error_routine_missing">A rotina não existe mais.</string>
+    <string name="export_data_error_schedule_missing">O plano não existe mais.</string>
+    <string name="export_data_error_workout_missing">O treino não existe mais.</string>
+
+    <!-- Headings, section names and cell labels. -->
+    <string name="export_data_table_routine">Rotina</string>
+    <string name="export_data_table_schedule">Plano</string>
+    <string name="export_data_table_workout">Treino</string>
+    <string name="export_data_exercise_history">Histórico de exercícios</string>
+    <string name="export_data_heading_exercises">Exercícios</string>
+    <string name="export_data_rest_day">Dia de descanso</string>
+    <string name="export_data_no_target">Sem alvo</string>
+    <string name="export_data_type_warmup">Aquecimento</string>
+    <string name="export_data_type_drop">Drop</string>
+    <string name="export_data_type_main">Principal</string>
+    <string name="export_data_no_image">Sem imagem</string>
+    <string name="export_data_instructions_heading">INSTRUÇÕES</string>
+    <string name="export_data_sets_heading">SÉRIES</string>
+    <string name="export_data_column_value">Valor</string>
+    <string name="export_data_col_exercise">Exercício</string>
+    <string name="export_data_col_set">Série</string>
+    <string name="export_data_col_sets">Séries</string>
+    <string name="export_data_col_reps">Repetições</string>
+    <string name="export_data_col_load">Carga</string>
+    <string name="export_data_col_rest">Descanso</string>
+    <string name="export_data_col_target_effort">Esforço alvo</string>
+    <string name="export_data_col_superset">Supersérie</string>
+    <string name="export_data_col_day">Dia</string>
+    <string name="export_data_col_routine">Rotina</string>
+    <string name="export_data_col_date">Data</string>
+    <string name="export_data_col_type">Tipo</string>
+    <string name="export_data_col_actual_effort">Esforço real</string>
+    <string name="export_data_col_session">Sessão</string>
+    <string name="export_data_col_distance">Distância</string>
+    <string name="export_data_weekday_monday">Segunda-feira</string>
+    <string name="export_data_weekday_tuesday">Terça-feira</string>
+    <string name="export_data_weekday_wednesday">Quarta-feira</string>
+    <string name="export_data_weekday_thursday">Quinta-feira</string>
+    <string name="export_data_weekday_friday">Sexta-feira</string>
+    <string name="export_data_weekday_saturday">Sábado</string>
+    <string name="export_data_weekday_sunday">Domingo</string>
+
+    <!-- Brand token: identical in every language. -->
+    <string name="export_data_brand" translatable="false">IronPulse</string>
+
+    <!-- Formatted strings. %1$d / %2$s are positional arguments supplied by Kotlin. -->
+    <string name="export_data_goal">Meta: %1$s</string>
+    <string name="export_data_subtitle_saved_routine">Rotina salva • %1$s</string>
+    <string name="export_data_subtitle_weekly_schedule">Plano semanal • %1$s</string>
+    <string name="export_data_subtitle_completed_workout">Treino concluído • %1$s</string>
+    <string name="export_data_date_label">Data: %1$s</string>
+    <string name="export_data_notes_label">Observações: %1$s</string>
+    <string name="export_data_history_summary">%1$d série(s) registrada(s) em %2$d sessão(ões).</string>
+    <string name="export_data_superset_label">Supersérie %1$s</string>
+    <string name="export_data_superset_paired">" · pareada com %1$s"</string>
+    <string name="export_data_set_number">Série %1$d</string>
+    <string name="export_data_drop_number">" drop %1$d"</string>
+    <string name="export_data_warmup_suffix">" (aquecimento)"</string>
+    <string name="export_data_set_bullet">Série %1$d: </string>
+    <string name="export_data_drop_bullet">Drop %1$d: </string>
+    <string name="export_data_default_sheet_name">Planilha %1$d</string>
+    <string name="export_data_seconds_suffix">%1$ds</string>
+    <string name="export_data_reps_count">%1$d repetições</string>
+    <string name="export_data_distance_km">%1$.2f km</string>
+    <string name="export_data_load_with_unit">%1$.1f %2$s</string>
+</resources>

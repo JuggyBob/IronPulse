@@ -1,5 +1,7 @@
 package com.example
 
+import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.graphics.RectF
 import android.os.Build
@@ -101,8 +103,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -112,6 +118,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -125,6 +132,11 @@ import androidx.navigation.navArgument
 import com.example.data.model.UpdateState
 import com.example.ui.components.LiquidGlassLens
 import com.example.data.export.ExportState
+import com.example.data.locale.AppLanguage
+import com.example.data.locale.AppLocale
+import com.example.data.localization.ExerciseLocalizationStore
+import com.example.data.localization.LocalExerciseLocale
+import com.example.data.localization.LocalExerciseTranslations
 import com.example.ui.components.BottomDockState
 import com.example.ui.components.ExportSheet
 import com.example.ui.components.LocalBottomDockState
@@ -164,30 +176,33 @@ import com.example.util.LauncherIcons
 import com.example.util.PerfTrace
 import java.io.File
 import kotlin.math.abs
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-sealed class Screen(val route: String, val title: String, val icon: ImageVector, val tag: String) {
-    object LogWorkout : Screen("log_workout", "Exercises", Icons.Default.FitnessCenter, "nav_log_workout")
-    object Progress : Screen("progress", "Progress", Icons.Default.ShowChart, "nav_progress")
-    object Home : Screen("home", "Home", Icons.Default.Home, "nav_home")
-    object Plan : Screen("plan", "Plan", Icons.Default.CalendarMonth, "nav_plan")
-    object AiCoach : Screen("ai_coach", "AI Coach", Icons.Default.AutoAwesome, "nav_ai_coach")
-    object Settings : Screen("settings", "Settings", Icons.Default.Settings, "nav_settings")
+sealed class Screen(val route: String, val titleRes: Int, val icon: ImageVector, val tag: String) {
+    object LogWorkout : Screen("log_workout", R.string.main_nav_exercises, Icons.Default.FitnessCenter, "nav_log_workout")
+    object Progress : Screen("progress", R.string.main_nav_progress, Icons.Default.ShowChart, "nav_progress")
+    object Home : Screen("home", R.string.main_nav_home, Icons.Default.Home, "nav_home")
+    object Plan : Screen("plan", R.string.main_nav_plan, Icons.Default.CalendarMonth, "nav_plan")
+    object AiCoach : Screen("ai_coach", R.string.main_nav_ai_coach, Icons.Default.AutoAwesome, "nav_ai_coach")
+    object Settings : Screen("settings", R.string.main_nav_settings, Icons.Default.Settings, "nav_settings")
     object WidgetAppearance : Screen(
         "widget_appearance",
-        "Android Widgets",
+        R.string.main_nav_widget_appearance,
         Icons.Default.Settings,
         "nav_widget_appearance"
     )
     object WorkoutHistory : Screen(
         "workout_history",
-        "Workout History",
+        R.string.main_nav_workout_history,
         Icons.Default.History,
         "nav_workout_history"
     )
     object WorkoutDetail : Screen(
         "workout_detail/{sessionId}",
-        "Workout",
+        R.string.main_nav_workout_detail,
         Icons.Default.History,
         "nav_workout_detail"
     ) {
@@ -215,6 +230,26 @@ class MainActivity : ComponentActivity() {
 
     /** The last mode the athlete chose; reapplied when the window regains focus. */
     private var fullscreenEnabled = true
+
+    /** The language used to configure this activity's base context before onCreate runs. */
+    private var languageAtAttach: AppLanguage = AppLanguage.DEFAULT
+
+    /**
+     * Pre-33 per-app language support: config the base context from the persisted tag before the
+     * first inflate. API 33+ is handled by the platform before the activity is created, so the
+     * base context is left alone there. The JVM default is set on both paths so the many existing
+     * `Locale.getDefault()` display formatters follow the choice.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        languageAtAttach = AppLanguage.fromTag(AppLocale.persistedTagBlocking(newBase))
+        AppLocale.setProcessDefault(languageAtAttach)
+        val base = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            newBase
+        } else {
+            AppLocale.wrap(newBase, languageAtAttach)
+        }
+        super.attachBaseContext(base)
+    }
 
     private val widgetNavigation = kotlinx.coroutines.flow.MutableStateFlow<WidgetNavigationRequest?>(null)
     private var widgetNavigationSequence = 0L
@@ -284,6 +319,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setFullscreenMode(true)
         handleWidgetIntent(intent)
+        // Cold start: make the persisted tag the platform locale (API 33+) and adopt a locale
+        // chosen in system settings when nothing has ever been selected in the app.
+        lifecycleScope.launch(Dispatchers.IO) {
+            val resolved = AppLocale.reconcileOnStartup(applicationContext)
+            withContext(Dispatchers.Main) {
+                // Pre-33 resources came from attachBaseContext; recreate only if reconciliation
+                // changed the answer. API 33+ platform writes recreate the activity themselves.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && resolved != languageAtAttach) {
+                    recreate()
+                }
+            }
+        }
         setContent {
             IronPulseApp(
                 widgetNavigation = widgetNavigation,
@@ -298,6 +345,18 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleWidgetIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Pre-33 language changes need an explicit activity recreation; keep a weak reference so
+        // AppLocale can reach the live activity without leaking it.
+        AppLocale.registerActivity(this)
+    }
+
+    override fun onPause() {
+        AppLocale.unregisterActivity(this)
+        super.onPause()
     }
 
     /**
@@ -379,7 +438,27 @@ fun IronPulseApp(
     val fullscreenEnabled by viewModel.fullscreenEnabled.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val accentColorHex by viewModel.accentColorHex.collectAsStateWithLifecycle()
+    // Collected here, next to the theme and accent, so a font change re-applies typography to the
+    // whole tree without touching any other preference. The repository/ViewModel already collapse
+    // unknown keys to the platform default.
+    val appFont by viewModel.appFont.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    // Exercise translations are a separate, additive data set: a locale-keyed map seeded from the
+    // bundled assets and observed live from Room. The store is activity-scoped so a language change
+    // rebinds the map without any screen having to know where the text came from.
+    val exerciseLocalizationStore = remember(context.applicationContext) {
+        ExerciseLocalizationStore(context.applicationContext)
+    }
+    val exerciseLocaleTag by exerciseLocalizationStore.activeLocaleTag
+        .collectAsStateWithLifecycle(initialValue = AppLanguage.DEFAULT_TAG)
+    val exerciseTranslations by exerciseLocalizationStore.translations
+        .collectAsStateWithLifecycle(initialValue = emptyMap())
+    // Seed once on start and again whenever the athlete changes language. The seeder does its own
+    // file and database work on Dispatchers.IO, so nothing blocks the main thread here.
+    LaunchedEffect(exerciseLocaleTag) {
+        exerciseLocalizationStore.ensureSeededFor(exerciseLocaleTag)
+    }
 
     // The activity owns the window policy; Compose owns the preference. The two are connected here
     // so a toggle applies immediately without recreating the activity.
@@ -395,7 +474,13 @@ fun IronPulseApp(
     // The theme wraps the whole app, including the navigation bar and every dialog, and is read
     // from its own flow so an unrelated setting change never re-applies it. Liquid Glass stays a
     // separate provider: it is an effect, not a theme, and works in all four looks.
-    MyApplicationTheme(themeMode = themeMode, accentColorHex = accentColorHex) {
+    // One provider above the whole tree: every screen resolves an exercise through this map and
+    // locale, while the canonical English catalog and every history snapshot stay untouched.
+    CompositionLocalProvider(
+        LocalExerciseTranslations provides exerciseTranslations,
+        LocalExerciseLocale provides exerciseLocaleTag
+    ) {
+    MyApplicationTheme(themeMode = themeMode, accentColorHex = accentColorHex, font = appFont) {
         CompositionLocalProvider(LocalLiquidGlassEnabled provides liquidGlassEnabled) {
             val insetModifier = if (fullscreenEnabled) {
                 Modifier.windowInsetsPadding(fullscreenCutoutInsets())
@@ -425,6 +510,7 @@ fun IronPulseApp(
                 }
             }
         }
+    }
     }
 }
 
@@ -585,7 +671,7 @@ private fun IronPulseAppContent(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Unfinished workout",
+                    text = stringResource(R.string.main_unfinished_workout_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
@@ -593,15 +679,41 @@ private fun IronPulseAppContent(
             text = {
                 Column {
                     Text(
-                        text = "A workout was in progress when the app closed.",
+                        text = stringResource(R.string.main_unfinished_workout_body),
                         color = TextWhite
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (pendingDraft!!.isRoutine) {
-                            "${pendingDraft!!.title}: ${pendingDraft!!.sets.size} sets were saved, and ${pendingDraft!!.routineItems.size} exercises were on the plan. Continue?"
+                            stringResource(
+                                R.string.main_draft_routine_message,
+                                pendingDraft!!.title,
+                                pluralStringResource(
+                                    R.plurals.main_draft_routine_sets_saved,
+                                    pendingDraft!!.sets.size,
+                                    pendingDraft!!.sets.size
+                                ),
+                                pluralStringResource(
+                                    R.plurals.main_draft_routine_exercises_on_plan,
+                                    pendingDraft!!.routineItems.size,
+                                    pendingDraft!!.routineItems.size
+                                )
+                            )
                         } else {
-                            "${pendingDraft!!.title}: ${pendingDraft!!.sets.size} sets and ${pendingDraft!!.exerciseIds.size} exercises were saved. Continue?"
+                            stringResource(
+                                R.string.main_draft_quick_message,
+                                pendingDraft!!.title,
+                                pluralStringResource(
+                                    R.plurals.main_draft_quick_sets,
+                                    pendingDraft!!.sets.size,
+                                    pendingDraft!!.sets.size
+                                ),
+                                pluralStringResource(
+                                    R.plurals.main_draft_quick_exercises_saved,
+                                    pendingDraft!!.exerciseIds.size,
+                                    pendingDraft!!.exerciseIds.size
+                                )
+                            )
                         },
                         color = TextMuted
                     )
@@ -609,12 +721,12 @@ private fun IronPulseAppContent(
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.restorePendingWorkoutDraft() }) {
-                    Text("Continue", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.main_continue), color = ElectricCyan, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.discardPendingWorkoutDraft() }) {
-                    Text("Discard", color = TextMuted)
+                    Text(stringResource(R.string.main_discard), color = TextMuted)
                 }
             }
         )
@@ -646,15 +758,14 @@ private fun IronPulseAppContent(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Allow the installation",
+                    text = stringResource(R.string.main_install_permission_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
-                    text = "Android needs your permission before IronPulse can open the installer " +
-                        "for the downloaded update.",
+                    text = stringResource(R.string.main_install_permission_body),
                     color = TextMuted
                 )
             },
@@ -673,12 +784,12 @@ private fun IronPulseAppContent(
                     colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Open the settings", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.main_open_settings), color = OnAccent, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { installPermissionNeeded = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.main_cancel), color = TextMuted)
                 }
             }
         )
@@ -1050,7 +1161,7 @@ private fun IronPulseAppContent(
                 is MainViewModel.WorkoutSummaryState.Loading -> {
                     val session = allSessions.firstOrNull { it.id == summaryState.workoutId }
                     WorkoutSummaryDialog(
-                        workoutTitle = session?.title ?: "Workout",
+                        workoutTitle = session?.title ?: stringResource(R.string.main_workout_summary_default_title),
                         workoutDate = summaryDate(session?.startTime ?: 0L),
                         markdown = null,
                         loading = true,
@@ -1063,7 +1174,7 @@ private fun IronPulseAppContent(
                 is MainViewModel.WorkoutSummaryState.Success -> {
                     val session = allSessions.firstOrNull { it.id == summaryState.summary.workoutId }
                     WorkoutSummaryDialog(
-                        workoutTitle = session?.title ?: "Workout",
+                        workoutTitle = session?.title ?: stringResource(R.string.main_workout_summary_default_title),
                         workoutDate = summaryDate(session?.startTime ?: 0L),
                         markdown = summaryState.summary.summaryMarkdown,
                         loading = false,
@@ -1076,7 +1187,7 @@ private fun IronPulseAppContent(
                 is MainViewModel.WorkoutSummaryState.Error -> {
                     val session = allSessions.firstOrNull { it.id == summaryState.workoutId }
                     WorkoutSummaryDialog(
-                        workoutTitle = session?.title ?: "Workout",
+                        workoutTitle = session?.title ?: stringResource(R.string.main_workout_summary_default_title),
                         workoutDate = summaryDate(session?.startTime ?: 0L),
                         markdown = null,
                         loading = false,
@@ -1156,6 +1267,11 @@ private fun IronBottomBar(
     val glassEnabled = LocalLiquidGlassEnabled.current
     val reducedMotion = rememberReducedMotion()
     val density = LocalDensity.current
+    // Five equal slots cannot hold five labels once the accessibility font scale makes the
+    // glyphs wide enough to touch their neighbours. Above the threshold keep only the icons:
+    // content descriptions, tab semantics, test tags and the full-slot click target stay intact.
+    // Below it keep the labels, but ellipsize them inside the slot so they never spill over.
+    val showNavLabels = density.fontScale < 1.5f
     val influenceRadiusPx = with(density) { LiquidGlassLens.INFLUENCE_RADIUS_DP.dp.toPx() }
     val lensRadiusPx = with(density) { LiquidGlassLens.LENS_RADIUS_DP.dp.toPx() }
     val liftPx = with(density) { LiquidGlassLens.LIFT_DP.dp.toPx() }
@@ -1305,6 +1421,7 @@ private fun IronBottomBar(
                     verticalAlignment = Alignment.Top
                 ) {
                     screens.forEachIndexed { index, screen ->
+                        val label = stringResource(screen.titleRes)
                         val isSelected = currentRoute == screen.route
                         val isHome = screen == Screen.Home
                         val interactionSource = remember { MutableInteractionSource() }
@@ -1408,20 +1525,29 @@ private fun IronBottomBar(
                             ) {
                                 Icon(
                                     imageVector = screen.icon,
-                                    contentDescription = screen.title,
+                                    contentDescription = label,
                                     tint = iconTint,
                                     modifier = Modifier.size(if (isHome) 21.dp else 24.dp)
                                 )
                             }
-                            Text(
-                                text = screen.title,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    fontSize = 11.sp
-                                ),
-                                color = labelColor,
-                                maxLines = 1
-                            )
+                            if (showNavLabels) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                        fontSize = 10.sp,
+                                        letterSpacing = 0.sp
+                                    ),
+                                    color = labelColor,
+                                    // Fill the measured slot and ellipsize instead of letting a
+                                    // long localized label run into the neighbouring tab.
+                                    modifier = Modifier.fillMaxWidth(),
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                 }
@@ -1451,7 +1577,7 @@ private fun IronBottomBar(
 // Greeting function retained for reference test compatibility
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(text = "Hello $name!", color = TextWhite, modifier = modifier)
+    Text(text = stringResource(R.string.main_greeting, name), color = TextWhite, modifier = modifier)
 }
 
 /**

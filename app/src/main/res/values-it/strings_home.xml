@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home dashboard UI strings (Italian). Counterpart of values/strings_home.xml.
+  Keys are home_-prefixed so they cannot collide with feature files owned by other agents.
+  Do not edit here: translate from the English authoritative file only.
+-->
+<resources>
+
+    <!-- HomeWidget enum: card titles and manager descriptions. -->
+    <string name="home_widget_today_title">Allenamento di oggi</string>
+    <string name="home_widget_today_desc">La sessione in programma, o il passo successivo quando non è previsto nulla.</string>
+    <string name="home_widget_actions_title">Azioni rapide</string>
+    <string name="home_widget_actions_desc">Scorciatoie con un tocco alle tue routine salvate e ai tuoi progressi.</string>
+    <string name="home_widget_week_title">Questa settimana</string>
+    <string name="home_widget_week_desc">Il piano di sette giorni della routine che stai seguendo.</string>
+    <string name="home_widget_streak_title">Streak di allenamento</string>
+    <string name="home_widget_streak_desc">Giorni di allenamento consecutivi completati, con una mappa di calore dell\'aderenza al piano.</string>
+    <string name="home_widget_stats_title">Numeri dell\'allenamento</string>
+    <string name="home_widget_stats_desc">Giorni di allenamento, allenamenti, tempo e volume di questa settimana.</string>
+    <string name="home_widget_heatmap_title">Ultimi 7 giorni</string>
+    <string name="home_widget_heatmap_desc">Una mappa di calore compatta del volume o della durata degli ultimi sette giorni.</string>
+    <string name="home_widget_weight_title">Peso del corpo</string>
+    <string name="home_widget_weight_desc">La tua ultima pesatura, la variazione e un pulsante per registrarla.</string>
+    <string name="home_widget_recent_title">Ultimo allenamento</string>
+    <string name="home_widget_recent_desc">La sessione più recente con le sue serie e i totali.</string>
+    <string name="home_widget_quote_title">La frase di oggi</string>
+    <string name="home_widget_quote_desc">Una breve frase di allenamento che cambia ogni giorno.</string>
+    <string name="home_widget_photo_title">Foto motivazionale</string>
+    <string name="home_widget_photo_desc">Una foto dalla tua galleria, ritagliata per riempire la scheda.</string>
+    <string name="home_widget_goal_title">Obiettivo settimanale</string>
+    <string name="home_widget_goal_desc">Il tuo obiettivo di allenamenti per questa settimana, con avanzamento in tempo reale.</string>
+
+    <!-- HomeComponents.kt: metric switch, heat map and quotes -->
+    <string name="home_metric_volume">Volume</string>
+    <string name="home_metric_duration">Durata</string>
+    <string name="home_heatmap_last_7_days">ULTIMI 7 GIORNI</string>
+    <string name="home_heatmap_tap_hint">Tocca un giorno per vedere cosa hai allenato.</string>
+    <string name="home_heatmap_no_workout">Nessun allenamento registrato il %1$s.</string>
+    <string name="home_heatmap_volume_detail">%1$s: %2$s %3$s-ripetizioni</string>
+    <string name="home_heatmap_duration_detail">%1$s: %2$s • %3$s</string>
+
+    <string name="home_quote_01">La costanza batte l\'intensità quando il piano è lungo.</string>
+    <string name="home_quote_02">La serie che hai quasi saltato è quella che conta.</string>
+    <string name="home_quote_03">Prima l\'esecuzione corretta, poi più peso.</string>
+    <string name="home_quote_04">Una sessione conclusa è una sessione che hai fatto.</string>
+    <string name="home_quote_05">Il riposo fa parte del programma, non è una pausa da esso.</string>
+    <string name="home_quote_06">I piccoli progressi ripetuti battono le grandi giornate.</string>
+    <string name="home_quote_07">Presentati anche nei giorni in cui non ne hai voglia.</string>
+    <string name="home_quote_08">Ogni ripetizione è allenamento per la successiva.</string>
+    <string name="home_quote_09">Il piano è semplice. Il lavoro è farlo.</string>
+    <string name="home_quote_10">Allena il movimento in cui sei più debole.</string>
+    <string name="home_quote_11">Lo slancio nasce dall\'iniziare, non dalla motivazione.</string>
+    <string name="home_quote_12">Lascia una ripetizione in tasca e torna più forte.</string>
+    <string name="home_quote_13">Il progresso si nasconde nelle settimane noiose.</string>
+    <string name="home_quote_14">Controlla il peso prima di inseguirlo.</string>
+    <string name="home_quote_15">Una routine che segui batte una routine che progetti.</string>
+    <string name="home_quote_16">La difficoltà si guadagna, non si sceglie.</string>
+    <string name="home_quote_17">Oggi getti le basi per il prossimo mese.</string>
+    <string name="home_quote_18">Sonno e alimentazione fanno parte dell\'allenamento.</string>
+    <string name="home_quote_19">Misura la tendenza, non la singola sessione.</string>
+    <string name="home_quote_20">La disciplina è farlo anche quando preferiresti non farlo.</string>
+    <string name="home_quote_21">Il bilanciere non si cura di come ti senti, e non dovrebbe farlo nemmeno il piano.</string>
+    <string name="home_quote_22">Gestisci bene le serie facili e quelle difficili.</string>
+    <string name="home_quote_23">Un\'altra settimana così batte un nuovo piano ogni lunedì.</string>
+    <string name="home_quote_24">Finisci quello che hai iniziato, poi alza l\'asticella.</string>
+
+    <!-- ActivityHeatmapCard.kt -->
+    <string name="home_activity_title">Attività</string>
+    <string name="home_activity_last_12_months">Ultimi 12 mesi</string>
+    <string name="home_activity_time_toggle">Tempo</string>
+    <string name="home_activity_less">Meno</string>
+    <string name="home_activity_more_volume">Più volume</string>
+    <string name="home_activity_more_time">Più tempo</string>
+
+    <!-- HomeWidgetCards.kt -->
+    <string name="home_motivation_photo_a11y">Foto motivazionale</string>
+    <string name="home_loading_photo">Caricamento foto</string>
+    <string name="home_photo_loading_message">Lettura della foto.</string>
+    <string name="home_photo_unavailable">Foto non disponibile</string>
+    <string name="home_photo_error_message">Impossibile aprire la foto. Scegline un\'altra.</string>
+    <string name="home_photo_choose_another">Scegline un\'altra</string>
+    <string name="home_photo_motivation_header">MOTIVAZIONE</string>
+    <string name="home_your_photo">La tua foto</string>
+    <string name="home_photo_replace">Sostituisci</string>
+    <string name="home_photo_empty_message">Aggiungi una foto dalla galleria per personalizzare questa scheda.</string>
+    <string name="home_choose_photo">Scegli foto</string>
+    <string name="home_weekly_goal_header">OBIETTIVO SETTIMANALE</string>
+    <string name="home_customize_goal_a11y">Personalizza obiettivo settimanale</string>
+    <string name="home_goal_of">" / %1$d"</string>
+    <string name="home_goal_reached">Obiettivo raggiunto. Da qui in poi ogni allenamento è un bonus.</string>
+    <string name="home_goal_remaining">%1$d %2$s da completare questa settimana.</string>
+    <string name="home_widgets_empty_title">La tua Home è vuota</string>
+    <string name="home_widgets_empty_message">Aggiungi le schede che vuoi vedere. Puoi cambiarle in qualsiasi momento.</string>
+    <string name="home_add_widgets">Aggiungi widget</string>
+    <string name="home_workouts_per_week">Allenamenti a settimana</string>
+    <string name="home_decrease_goal_a11y">Riduci obiettivo settimanale</string>
+    <string name="home_increase_goal_a11y">Aumenta obiettivo settimanale</string>
+    <string name="home_goal_dialog_title">Obiettivo settimanale</string>
+    <string name="home_goal_dialog_message">Quanti allenamenti vuoi completare ogni settimana?</string>
+    <string name="home_goal_target_note">La scheda Home conta gli allenamenti completati questa settimana rispetto a questo target.</string>
+    <string name="home_save">Salva</string>
+    <string name="home_cancel">Annulla</string>
+
+    <!-- HomeWidgetManagerSheet.kt -->
+    <string name="home_customize_title">Personalizza Home</string>
+    <string name="home_customize_message">Aggiungi, rimuovi, riordina e personalizza le schede della tua Home.</string>
+    <string name="home_close_customize_a11y">Chiudi la personalizzazione dei widget</string>
+    <string name="home_on_your_home_header">NELLA TUA HOME</string>
+    <string name="home_manager_no_widgets">Nessun widget nella tua Home. Aggiungine uno dall\'elenco qui sotto.</string>
+    <string name="home_available_header">DISPONIBILI</string>
+    <string name="home_manager_all_available">Tutti i widget sono già nella tua Home.</string>
+    <string name="home_manager_tip">Suggerimento: puoi anche tenere premuta una scheda nella Home per trascinarla al suo posto. Rimuovere una scheda non cancella i dati che mostra.</string>
+    <string name="home_week_requires_schedule">Compare quando attivi un piano.</string>
+    <string name="home_photo_selected">Foto selezionata</string>
+    <string name="home_no_photo_selected">Nessuna foto selezionata</string>
+    <string name="home_goal_target">Target: %1$d allenamenti a settimana</string>
+    <string name="home_remove_widget_a11y">Rimuovi %1$s</string>
+    <string name="home_move_up">Su</string>
+    <string name="home_move_down">Giù</string>
+    <string name="home_weekly_target_header">TARGET SETTIMANALE</string>
+    <string name="home_photo_header">FOTO</string>
+    <string name="home_selected_photo_a11y">Foto motivazionale selezionata</string>
+    <string name="home_replace_photo">Sostituisci foto</string>
+    <string name="home_remove">Rimuovi</string>
+    <string name="home_photo_gallery_note">Scegli una foto dalla tua galleria. IronPulse ne conserva una copia, quindi eliminare l\'originale non la rimuoverà dalla Home.</string>
+    <string name="home_add">Aggiungi</string>
+
+    <!-- WorkoutStreakCard.kt -->
+    <string name="home_streak_status_alive">ATTIVO</string>
+    <string name="home_streak_status_broken">INTERROTTO</string>
+    <string name="home_streak_status_pending">IN ATTESA</string>
+    <string name="home_streak_status_no_plan">NESSUN PIANO</string>
+    <string name="home_streak_status_ready">PRONTO</string>
+    <string name="home_streak_context_no_schedule">Crea un piano con una routine per iniziare a tracciare lo streak.</string>
+    <string name="home_streak_context_complete">L\'allenamento in programma di oggi è completato.</string>
+    <string name="home_streak_context_pending_alive">L\'allenamento in programma di oggi è in attesa. Completalo per mantenere lo streak attivo.</string>
+    <string name="home_streak_context_pending">Oggi è previsto un allenamento. Completalo per iniziare un nuovo streak.</string>
+    <string name="home_streak_context_broken">Hai saltato un allenamento in programma. Il prossimo giorno completato avvierà un nuovo streak.</string>
+    <string name="home_streak_context_rest">Oggi è un giorno di riposo. Lo streak resta attivo.</string>
+    <string name="home_streak_next_scheduled">Prossimo in programma: %1$s</string>
+    <string name="home_streak_context_none">Nessun allenamento in programma oggi.</string>
+    <string name="home_streak_no_schedule_a11y">Nessun piano di allenamenti ancora.</string>
+    <string name="home_streak_alive_a11y">Streak di allenamento attivo: %1$d %2$s in programma. Streak migliore: %3$d.</string>
+    <string name="home_streak_pending_a11y">Streak di allenamento in attesa: l\'allenamento di oggi non è ancora stato completato. Streak migliore: %1$d.</string>
+    <string name="home_streak_broken_a11y">Streak di allenamento interrotto. Streak migliore: %1$d.</string>
+    <string name="home_current_streak">STREAK ATTUALE</string>
+    <string name="home_best_streak">Streak migliore: %1$d %2$s</string>
+    <string name="home_schedule_adherence">ADERENZA AL PIANO</string>
+    <string name="home_at_a_glance">IN BREVE</string>
+    <string name="home_done">Fatto</string>
+    <string name="home_missed">Saltato</string>
+    <string name="home_best">Migliore</string>
+    <string name="home_next">PROSSIMO</string>
+    <string name="home_rest">Riposo</string>
+    <string name="home_pending">In attesa</string>
+    <string name="home_no_plan">Nessun piano</string>
+    <string name="home_today">Oggi</string>
+    <string name="home_rest_of_today">Resto della giornata</string>
+    <string name="home_no_upcoming_day">Nessun giorno in programma</string>
+    <string name="home_weekday_mon">Lun</string>
+    <string name="home_weekday_wed">Mer</string>
+    <string name="home_weekday_fri">Ven</string>
+
+    <!-- HomeScreen.kt -->
+    <string name="home_athlete_placeholder">Atleta</string>
+    <string name="home_greeting">Benvenuto in IronPulse, %1$s</string>
+    <string name="home_settings_a11y">Impostazioni</string>
+    <string name="home_photo_not_saved">Foto non salvata</string>
+    <string name="home_ok">OK</string>
+    <string name="home_training_days">Giorni di allenamento</string>
+    <string name="home_training_day_intro">Un allenamento conta come giorno di allenamento quando entrambe queste condizioni sono vere:</string>
+    <string name="home_training_day_rule_duration">• È durato più di cinque minuti.</string>
+    <string name="home_training_day_rule_sets">• Contiene almeno due serie completate.</string>
+    <string name="home_training_day_note">Viene contato un solo giorno per data, qualunque sia il numero di allenamenti fatti quel giorno. Il totale è un conteggio a vita: non si azzera mai, quindi una settimana o un mese di pausa non costano nulla.</string>
+    <string name="home_got_it">Ho capito</string>
+    <string name="home_morning_weigh_in">Pesatura del mattino</string>
+    <string name="home_saved_routines">Routine salvate</string>
+    <string name="home_progress">Progressi</string>
+    <string name="home_workouts_this_week">Allenamenti questa settimana</string>
+    <string name="home_time_this_week">Tempo questa settimana</string>
+    <string name="home_volume_this_week">%1$s-ripetizioni questa settimana</string>
+    <string name="home_today_line_header">LA FRASE DI OGGI</string>
+    <string name="home_today_header">OGGI • %1$s</string>
+    <string name="home_workout_in_progress">Allenamento in corso</string>
+    <string name="home_pick_up_where_you_left_off">Riprendi da dove avevi lasciato.</string>
+    <string name="home_resume_workout">Riprendi allenamento</string>
+    <string name="home_no_schedule_yet">Nessun piano ancora</string>
+    <string name="home_create_schedule_with_routines">Crea un piano e assegna le tue routine autonome ai giorni della settimana.</string>
+    <string name="home_create_routines_then_schedule">Crea una routine per ogni allenamento, poi raggruppale in un piano settimanale.</string>
+    <string name="home_create_schedule">Crea un piano</string>
+    <string name="home_no_active_schedule">Nessun piano attivo</string>
+    <string name="home_choose_schedule_detail">Scegli quale piano deve guidare l\'allenamento di oggi e il resto della settimana.</string>
+    <string name="home_choose_schedule">Scegli un piano</string>
+    <string name="home_rest_day">Giorno di riposo</string>
+    <string name="home_rest_day_detail">%1$s è un giorno di riposo previsto in %2$s. Puoi comunque allenarti come vuoi.</string>
+    <string name="home_choose_another_workout">Scegli un altro allenamento</string>
+    <string name="home_today_exercise_count">%1$s • %2$s</string>
+    <string name="home_start_workout">Avvia allenamento</string>
+    <string name="home_your_week">LA TUA SETTIMANA</string>
+    <string name="home_nothing_planned">Niente in programma</string>
+    <string name="home_week_exercises_done">%1$s • fatto</string>
+    <string name="home_trained_a11y">Allenato</string>
+    <string name="home_body_weight_header">PESO DEL CORPO</string>
+    <string name="home_no_weigh_in_yet">Nessuna pesatura ancora</string>
+    <string name="home_record_first_weigh_in">Registra la prima pesatura per iniziare la cronologia.</string>
+    <string name="home_weight_change_since_last">%1$s rispetto alla precedente</string>
+    <string name="home_weight_date_and_change">%1$s • %2$s rispetto alla precedente</string>
+    <string name="home_log_weight">Registra peso</string>
+    <string name="home_superset_a11y">Superserie %1$s</string>
+    <string name="home_last_workout_header">ULTIMO ALLENAMENTO</string>
+    <string name="home_nothing_logged_yet">Ancora nulla registrato</string>
+    <string name="home_nothing_logged_detail">Finisci un allenamento e comparirà qui con tempo e serie.</string>
+    <string name="home_recent_meta_with_date">%1$s • %2$s • %3$s</string>
+    <string name="home_recent_meta">%1$s • %2$s</string>
+    <string name="home_hide_sets_a11y">Nascondi le serie dell\'ultimo allenamento</string>
+    <string name="home_show_sets_a11y">Mostra le serie dell\'ultimo allenamento</string>
+    <string name="home_no_saved_sets">Questo allenamento non ha serie salvate.</string>
+    <string name="home_recent_set_line">%1$s — %2$s</string>
+    <string name="home_see_full_history">Vedi la cronologia completa</string>
+    <string name="home_log_body_weight_title">Registra peso del corpo</string>
+    <string name="home_enter_weigh_in">Inserisci la tua pesatura in %1$s.</string>
+    <string name="home_weight_hint">es. 77.5</string>
+    <string name="home_invalid_weight">Non è un peso valido per IronPulse.</string>
+    <string name="home_minutes_zero">0 min</string>
+    <string name="home_hours_minutes">%1$dh %2$02dm</string>
+
+    <!-- Quantity-sensitive text -->
+    <plurals name="home_workouts_word">
+        <item quantity="one">allenamento</item>
+        <item quantity="other">allenamenti</item>
+    </plurals>
+    <plurals name="home_workout_days_word">
+        <item quantity="one">giorno di allenamento</item>
+        <item quantity="other">giorni di allenamento</item>
+    </plurals>
+    <plurals name="home_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="home_sets">
+        <item quantity="one">%1$d serie</item>
+        <item quantity="other">%1$d serie</item>
+    </plurals>
+    <plurals name="home_exercises">
+        <item quantity="one">%1$d esercizio</item>
+        <item quantity="other">%1$d esercizi</item>
+    </plurals>
+
+</resources>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the athlete profile surfaces: ProfileScreen,
+        AthleteProfileCard (hosted in Settings), the avatar cropper and the accent colour picker.
+        English is the authoritative default. Keys are shared by the four files so identical copy is
+        translated once. Technical tokens that must not change across languages are marked
+        translatable="false".
+    -->
+
+    <!-- Profile header -->
+    <string name="profile_header_title" translatable="true">選手プロフィール &amp; 指標</string>
+    <string name="profile_header_subtitle" translatable="true">プロフィールと身体データ</string>
+    <string name="profile_picture" translatable="true">プロフィール写真</string>
+    <string name="profile_name_fallback" translatable="true">選手</string>
+    <!-- %1$s = fitness level (stored value), %2$d = age, %3$d = height in cm. -->
+    <string name="profile_metrics_line" translatable="true">%1$s • %2$d歳 • %3$d cm</string>
+    <string name="profile_edit_content_desc" translatable="true">プロフィールを編集</string>
+
+    <!-- Summary card metrics and goal strategy -->
+    <string name="profile_metric_current_weight" translatable="true">現在の体重</string>
+    <string name="profile_metric_target_weight" translatable="true">目標体重</string>
+    <string name="profile_metric_bmi" translatable="true">BMI</string>
+    <!-- %1$s = formatted weight difference (already signed where needed), %2$s = weight unit suffix. -->
+    <string name="profile_goal_surplus" translatable="true">ターゲットまで+%1$s %2$s（増量 / 筋力向上）</string>
+    <string name="profile_goal_deficit" translatable="true">ターゲットまで%1$s %2$s（カッティング / 減量）</string>
+    <string name="profile_goal_maintenance" translatable="true">目標達成！維持期です。</string>
+    <string name="profile_goal_strategy" translatable="true">目標戦略：%1$s</string>
+
+    <!-- Avatar actions dialog -->
+    <string name="profile_avatar_dialog_body" translatable="true">別の写真を選ぶか、この写真を削除できます。アプリ内のコピーは削除されますが、ギャラリーの元の写真はそのままです。</string>
+    <string name="profile_change_picture" translatable="true">写真を変更</string>
+    <string name="profile_remove" translatable="true">取り除く</string>
+    <string name="profile_cancel" translatable="true">キャンセル</string>
+    <string name="profile_avatar_import_failed_title" translatable="true">その写真を使用できませんでした</string>
+    <string name="profile_avatar_import_failed_body" translatable="true">ファイルをアプリにコピーできませんでした。別の写真を選んでください。</string>
+    <string name="profile_ok" translatable="true">OK</string>
+
+    <!-- Log weigh-in dialog -->
+    <string name="profile_log_weight_title" translatable="true">体重を記録</string>
+    <string name="profile_enter_weigh_in" translatable="true">朝の体重を入力してください：</string>
+    <string name="profile_weight_example" translatable="true">例：77.5</string>
+    <string name="profile_weight_note_example" translatable="true">メモ（例：空腹時、運動後）</string>
+    <string name="profile_save_weigh_in" translatable="true">体重記録を保存</string>
+
+    <!-- Edit profile dialog -->
+    <string name="profile_edit_title" translatable="true">選手プロフィールを編集</string>
+    <!-- %1$d = MainViewModel.MAX_NAME_LENGTH. -->
+    <string name="profile_name_label" translatable="true">名前（最大%1$d文字）</string>
+    <string name="profile_height_label" translatable="true">身長（cm）</string>
+    <string name="profile_age_label" translatable="true">年齢</string>
+    <string name="profile_current_wt_label" translatable="true">現在の体重</string>
+    <string name="profile_target_wt_label" translatable="true">目標体重</string>
+    <string name="profile_fitness_level_label" translatable="true">フィットネスレベル：</string>
+    <!-- Display labels. The stored fitness level values stay in English so saved profiles and
+         existing data are unchanged; only what the athlete reads is localized. -->
+    <string name="profile_fitness_beginner" translatable="true">初級者</string>
+    <string name="profile_fitness_intermediate" translatable="true">中級者</string>
+    <string name="profile_fitness_advanced" translatable="true">上級者</string>
+    <string name="profile_save_changes" translatable="true">変更を保存</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words. -->
+    <string name="profile_weight_date_pattern" translatable="false">MMM d, yyyy • h:mm a</string>
+
+    <!-- Weigh-in history -->
+    <plurals name="profile_weigh_in_count" translatable="true">
+        <item quantity="one">%1$d回の体重記録</item>
+        <item quantity="other">%1$d回の体重記録</item>
+    </plurals>
+    <string name="profile_weigh_in_hint" translatable="true">「すべて表示」をタップすると体重記録をすべて確認できます。</string>
+    <string name="profile_view_all" translatable="true">すべて表示</string>
+    <string name="profile_entry_type_update" translatable="true">プロフィール更新</string>
+    <string name="profile_entry_type_weigh_in" translatable="true">体重測定</string>
+    <string name="profile_delete_weigh_in_content_desc" translatable="true">体重記録を削除</string>
+
+    <!-- Avatar cropper -->
+    <string name="profile_cropper_title" translatable="true">写真の位置を調整</string>
+    <string name="profile_cropper_instructions" translatable="true">ドラッグで移動、ピンチで拡大。正方形に切り抜かれます。</string>
+    <string name="profile_cropper_use" translatable="true">この写真を使用</string>
+
+    <!-- Accent colour picker -->
+    <string name="profile_accent_title" translatable="true">アクセントカラーをカスタマイズ</string>
+    <string name="profile_accent_subtitle" translatable="true">色相を選び、彩度と明度を調整してください。</string>
+    <string name="profile_accent_close_content_desc" translatable="true">閉じる</string>
+    <string name="profile_accent_live_preview" translatable="true">ライブプレビュー</string>
+    <string name="profile_accent_hex_label" translatable="false">HEX</string>
+    <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
+    <string name="profile_accent_hex_error" translatable="true">6桁のHEXカラーを入力してください（例：#3985E8）。</string>
+    <string name="profile_accent_channel_r" translatable="false">R</string>
+    <string name="profile_accent_channel_g" translatable="false">G</string>
+    <string name="profile_accent_channel_b" translatable="false">B</string>
+    <string name="profile_accent_rgb_error" translatable="true">R、G、Bはそれぞれ0〜255の範囲で入力してください。</string>
+    <string name="profile_accent_apply" translatable="true">適用</string>
+    <string name="profile_accent_wheel_content_desc" translatable="true">色相・彩度・明度のピッカー</string>
+</resources>

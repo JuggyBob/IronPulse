@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings shared by small UI components that do not own a feature resource file.
+         English is authoritative. -->
+
+    <!-- Support the Project card -->
+    <string name="common_support_project" translatable="true">支持本项目</string>
+    <string name="common_support_description" translatable="true">订阅我的两个频道能帮助项目持续开发，非常感谢你的支持。</string>
+    <string name="common_subscribe_main_channel" translatable="true">订阅主频道（@juggybob）</string>
+    <string name="common_subscribe_coding_channel" translatable="true">订阅编程频道（@juggycode）</string>
+
+    <!-- GitHub 点星卡片 -->
+    <string name="common_github_title" translatable="true">在 GitHub 上为 IronPulse 点星</string>
+    <string name="common_github_description" translatable="true">为仓库点星可以帮助更多人发现 IronPulse，并支持本项目。</string>
+    <string name="common_github_button" translatable="true">在 GitHub 上点星</string>
+    <string name="common_github_content_desc" translatable="true">GitHub 标志</string>
+
+    <!-- Markdown renderer: only the numbering punctuation is owned here; all prose is dynamic. -->
+    <string name="common_markdown_number" translatable="false">%1$s.</string>
+
+    <!-- Shared operation notice -->
+    <string name="common_dismiss" translatable="true">关闭</string>
+
+    <!-- Auto-save cloud accessibility labels -->
+    <string name="common_autosave_not_saved" translatable="true">训练尚未保存</string>
+    <string name="common_autosave_saved" translatable="true">训练已保存</string>
+    <string name="common_autosave_saved_automatically" translatable="true">训练已自动保存</string>
+
+    <!-- Exercise media placeholders and accessibility labels -->
+    <string name="common_play_your_video" translatable="true">播放你的视频</string>
+    <string name="common_exercise_animation_desc" translatable="true">该动作的动画演示</string>
+    <string name="common_play" translatable="true">播放</string>
+    <string name="common_no_animation" translatable="true">无动画</string>
+    <string name="common_loading_animation" translatable="true">正在加载动画</string>
+    <string name="common_could_not_load_animation" translatable="true">无法加载动画</string>
+</resources>

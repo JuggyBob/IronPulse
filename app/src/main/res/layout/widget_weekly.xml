@@ -137,7 +137,7 @@
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
             android:maxLines="2"
-            android:text="@string/widget_weekly_today_rest"
+            android:text="@string/widget_today_rest"
             android:textColor="#F0F6FC"
             android:textSize="9sp"
             android:textStyle="bold" />
@@ -156,7 +156,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="10dp"
             android:paddingBottom="4dp"
-            android:text="@string/widget_weekly_start"
+            android:text="@string/widget_action_start"
             android:textColor="#0D1117"
             android:textSize="9sp"
             android:textStyle="bold" />

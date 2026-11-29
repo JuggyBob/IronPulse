@@ -114,8 +114,10 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
@@ -130,6 +132,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.CustomRestTimer
 import com.example.data.model.DistanceFormat
 import com.example.data.model.DropSetRules
@@ -300,6 +304,8 @@ fun ActiveWorkoutInterface(
     var showExercisePicker by rememberSaveable(workoutKey) { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    // Resolved in composition: the removal handler and its coroutine are not composable.
+    val undoLabel = stringResource(R.string.workout_undo)
     var undoSnapshot by remember { mutableStateOf<RemovedActiveExercise?>(null) }
     var undoJob by remember { mutableStateOf<Job?>(null) }
 
@@ -311,14 +317,14 @@ fun ActiveWorkoutInterface(
         onSelectedExerciseChange(id)
     }
 
-    fun requestExerciseRemoval(exercise: Exercise) {
+    fun requestExerciseRemoval(exercise: Exercise, message: String) {
         val snapshot = onRemoveExercise(exercise.id) ?: return
         undoSnapshot = snapshot
         undoJob?.cancel()
         undoJob = scope.launch {
             val result = snackbarHostState.showSnackbar(
-                message = "${exercise.name} removed from this workout",
-                actionLabel = "Undo",
+                message = message,
+                actionLabel = undoLabel,
                 withDismissAction = false,
                 duration = SnackbarDuration.Long
             )
@@ -404,7 +410,7 @@ fun ActiveWorkoutInterface(
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    "No exercises in this workout yet.",
+                    stringResource(R.string.workout_no_exercises_yet),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -460,6 +466,11 @@ fun ActiveWorkoutInterface(
     }
 
     val exerciseBody: @Composable (Exercise, Boolean) -> Unit = { exercise, scrollableSets ->
+        val display = exercise.localized()
+        val removalMessage = stringResource(
+            R.string.workout_removed_from_workout,
+            display.name
+        )
         val exerciseIndex = exercises.indexOfFirst { it.id == exercise.id }
         val exerciseRoutineItem = routineItems.getOrNull(exerciseIndex)
         val exerciseSets = sets
@@ -497,7 +508,7 @@ fun ActiveWorkoutInterface(
                         onAddSet = onAddSet,
                         onAddDropSet = onAddDropSet,
                         onToggleComplete = onToggleSetComplete,
-                        onDeleteExercise = { requestExerciseRemoval(exercise) },
+                        onDeleteExercise = { requestExerciseRemoval(exercise, removalMessage) },
                         bottomPadding = bottomPadding,
                         reducedMotion = reducedMotion
                     )
@@ -529,7 +540,7 @@ fun ActiveWorkoutInterface(
                     onAddSet = onAddSet,
                     onAddDropSet = onAddDropSet,
                     onToggleComplete = onToggleSetComplete,
-                    onDeleteExercise = { requestExerciseRemoval(exercise) },
+                    onDeleteExercise = { requestExerciseRemoval(exercise, removalMessage) },
                     bottomPadding = bottomPadding,
                     reducedMotion = reducedMotion,
                     effortDisplay = effortDisplay
@@ -665,12 +676,12 @@ private fun SupersetDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Superset",
+                            text = stringResource(R.string.workout_superset_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
-                            text = "Link this exercise with an adjacent exercise. Each keeps its own sets.",
+                            text = stringResource(R.string.workout_superset_description),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -681,7 +692,7 @@ private fun SupersetDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close superset dialog",
+                            contentDescription = stringResource(R.string.workout_close_superset_a11y),
                             tint = TextMuted,
                             modifier = Modifier.size(18.dp)
                         )
@@ -694,24 +705,24 @@ private fun SupersetDialog(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         SupersetAction(
-                            "Link previous",
+                            stringResource(R.string.workout_link_previous),
                             modifier = Modifier.weight(1f)
                         ) { onLink(exerciseId, -1) }
                         SupersetAction(
-                            "Link following",
+                            stringResource(R.string.workout_link_following),
                             modifier = Modifier.weight(1f)
                         ) { onLink(exerciseId, 1) }
                     }
                 } else {
                     if (canLinkPrevious) {
                         SupersetAction(
-                            "Link previous",
+                            stringResource(R.string.workout_link_previous),
                             modifier = Modifier.fillMaxWidth()
                         ) { onLink(exerciseId, -1) }
                     }
                     if (canLinkNext) {
                         SupersetAction(
-                            "Link following",
+                            stringResource(R.string.workout_link_following),
                             modifier = Modifier.fillMaxWidth()
                         ) { onLink(exerciseId, 1) }
                     }
@@ -719,7 +730,7 @@ private fun SupersetDialog(
                 if (linked) {
                     Spacer(modifier = Modifier.height(10.dp))
                     SupersetAction(
-                        "Unlink superset",
+                        stringResource(R.string.workout_unlink_superset),
                         modifier = Modifier.fillMaxWidth(),
                         accent = CoralOrange
                     ) {
@@ -918,6 +929,10 @@ private fun SupersetIconButton(
     onClick: () -> Unit,
     testTag: String
 ) {
+    val supersetDescription = stringResource(
+        if (linked) R.string.workout_manage_superset_a11y
+        else R.string.workout_link_superset_a11y
+    )
     Box(
         modifier = Modifier
             .size(30.dp)
@@ -929,9 +944,7 @@ private fun SupersetIconButton(
                 CircleShape
             )
             .clickable(onClick = onClick)
-            .semantics {
-                contentDescription = if (linked) "Manage superset" else "Link superset"
-            }
+            .semantics { contentDescription = supersetDescription }
             .testTag(testTag),
         contentAlignment = Alignment.Center
     ) {
@@ -949,6 +962,7 @@ private fun AddExerciseCircleButton(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
+    val addExerciseDescription = stringResource(R.string.workout_add_exercise_a11y)
     Box(
         modifier = Modifier
             .size(36.dp)
@@ -956,7 +970,7 @@ private fun AddExerciseCircleButton(
             .background(DarkSurface)
             .border(1.dp, if (enabled) ElectricCyan.copy(alpha = 0.7f) else DarkBorder, CircleShape)
             .clickable(enabled = enabled, onClick = onClick)
-            .semantics { contentDescription = "Add exercise to this workout" }
+            .semantics { contentDescription = addExerciseDescription }
             .testTag("active_workout_add_exercise"),
         contentAlignment = Alignment.Center
     ) {
@@ -1020,6 +1034,16 @@ private fun ExerciseNumberChip(
             }
         }
     }
+    val numberDescription = if (linked) {
+        stringResource(R.string.workout_superset_exercise_number_a11y, number)
+    } else {
+        stringResource(R.string.workout_exercise_number_a11y, number)
+    }
+    val numberStateDescription = when {
+        completed -> stringResource(R.string.workout_completed_state)
+        selected -> stringResource(R.string.workout_selected_state)
+        else -> stringResource(R.string.workout_not_selected_state)
+    }
 
     Box(
         modifier = Modifier
@@ -1033,12 +1057,8 @@ private fun ExerciseNumberChip(
             .border(if (linked) 2.5.dp else 1.dp, borderColor, CircleShape)
             .clickable(onClick = onClick)
             .semantics {
-                contentDescription = if (linked) "Superset exercise $number" else "Exercise $number"
-                stateDescription = when {
-                    completed -> "Completed"
-                    selected -> "Selected"
-                    else -> "Not selected"
-                }
+                contentDescription = numberDescription
+                stateDescription = numberStateDescription
             }
             .testTag("active_exercise_selector_$number"),
         contentAlignment = Alignment.Center
@@ -1059,6 +1079,7 @@ private fun WorkoutBodyPreview(
 ) {
     val progressMap = remember(progress) { progress.associate { it.part to it.fraction } }
     val size = if (compact) 54.dp else 62.dp
+    val bodyPartsDescription = stringResource(R.string.workout_body_parts_a11y)
     Box(
         modifier = Modifier
             .size(size)
@@ -1066,7 +1087,7 @@ private fun WorkoutBodyPreview(
             .background(DarkSurface)
             .border(1.dp, DarkBorder, RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "Body parts trained" }
+            .semantics { contentDescription = bodyPartsDescription }
             .testTag("workout_body_preview"),
         contentAlignment = Alignment.Center
     ) {
@@ -1093,6 +1114,7 @@ private fun ExerciseOverview(
     showSupersetAction: Boolean = true,
     onSupersetClick: () -> Unit = {}
 ) {
+    val display = exercise.localized()
     val hasMedia = ExerciseMedia.resolve(
         exercise.customMediaUri,
         exercise.customMediaIsVideo,
@@ -1135,7 +1157,7 @@ private fun ExerciseOverview(
                     verticalAlignment = Alignment.Top
                 ) {
                     Text(
-                        text = exercise.name,
+                        text = display.name,
                         style = if (compact) {
                             MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                         } else {
@@ -1180,7 +1202,7 @@ private fun ExerciseOverview(
                 if (prescription.isNotBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Target: $prescription",
+                        text = stringResource(R.string.workout_target_prescription, prescription),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = GoldenAmber,
                         maxLines = 1,
@@ -1223,7 +1245,7 @@ private fun AddSetButton(
             )
             Spacer(modifier = Modifier.width(5.dp))
             Text(
-                "Add Set",
+                stringResource(R.string.workout_add_set),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan
             )
@@ -1261,7 +1283,7 @@ private fun RemoveExerciseButton(
             )
             Spacer(modifier = Modifier.width(5.dp))
             Text(
-                "Remove exercise",
+                stringResource(R.string.workout_remove_exercise),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = FireRed.copy(alpha = 0.9f)
             )
@@ -1300,7 +1322,7 @@ private fun AddDropSetButton(
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                "Add drop set",
+                stringResource(R.string.workout_add_drop_set),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan.copy(alpha = 0.9f)
             )
@@ -1427,6 +1449,18 @@ private fun ActiveWorkoutSetRow(
             }
         }
     }
+    val setNumberDescription = if (isDrop) {
+        stringResource(
+            R.string.workout_drop_set_options_a11y,
+            working.dropIndex,
+            working.setNumber
+        )
+    } else {
+        stringResource(R.string.workout_set_options_a11y, working.setNumber)
+    }
+    val expandedStateDescription = stringResource(
+        if (expanded) R.string.workout_expanded_state else R.string.workout_collapsed_state
+    )
 
     Surface(
         modifier = Modifier
@@ -1457,18 +1491,18 @@ private fun ActiveWorkoutSetRow(
                         .border(1.dp, numberBorder, CircleShape)
                         .clickable(onClick = onToggleExpanded)
                         .semantics {
-                            contentDescription = if (isDrop) {
-                                "Drop set ${working.dropIndex} of set ${working.setNumber} options"
-                            } else {
-                                "Set ${working.setNumber} options"
-                            }
-                            stateDescription = if (expanded) "Expanded" else "Collapsed"
+                            contentDescription = setNumberDescription
+                            stateDescription = expandedStateDescription
                         }
                         .testTag("active_set_number_$key"),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (isDrop) "D${working.dropIndex}" else working.setNumber.toString(),
+                        text = if (isDrop) {
+                            stringResource(R.string.workout_drop_set_number, working.dropIndex)
+                        } else {
+                            working.setNumber.toString()
+                        },
                         style = if (isDrop) {
                             MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
@@ -1517,7 +1551,10 @@ private fun ActiveWorkoutSetRow(
 
                 AnimatedCheckActionButton(
                     checked = working.isCompleted,
-                    description = if (working.isCompleted) "Uncomplete set" else "Complete set",
+                    description = stringResource(
+                        if (working.isCompleted) R.string.workout_uncomplete_set_a11y
+                        else R.string.workout_complete_set_a11y
+                    ),
                     onClick = {
                         val next = !working.isCompleted
                         working = working.copy(isCompleted = next)
@@ -1528,7 +1565,7 @@ private fun ActiveWorkoutSetRow(
 
                 SquareActionButton(
                     icon = Icons.Default.Delete,
-                    description = "Delete set",
+                    description = stringResource(R.string.workout_delete_set_a11y),
                     onClick = onDelete,
                     tint = FireRed,
                     background = FireRed.copy(alpha = 0.10f),
@@ -1629,6 +1666,7 @@ private fun SetDetailFieldsPanel(
     onTextChange: (ExerciseField, String) -> Unit,
     onStep: (ExerciseField, Int) -> Unit
 ) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1636,7 +1674,7 @@ private fun SetDetailFieldsPanel(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            "MORE FIELDS FOR THIS EXERCISE",
+            stringResource(R.string.workout_more_fields_header),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = ElectricCyan
         )
@@ -1647,7 +1685,7 @@ private fun SetDetailFieldsPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    ExerciseFieldCatalog.label(field, unit),
+                    ExerciseFieldCatalog.label(context, field, unit),
                     style = MaterialTheme.typography.labelMedium,
                     color = TextMuted,
                     maxLines = 1,
@@ -1799,7 +1837,7 @@ private fun EffortForSetControl(
 ) {
     Column(modifier = modifier.testTag("active_set_effort_control")) {
         Text(
-            text = "Effort for this set",
+            text = stringResource(R.string.workout_effort_for_set),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = TextWhite,
             maxLines = 1,
@@ -1849,7 +1887,7 @@ private fun EffortForSetControl(
         }
         if (rpe != null) {
             Text(
-                text = "Clear effort",
+                text = stringResource(R.string.workout_clear_effort),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
                 textAlign = TextAlign.Center,
@@ -1876,7 +1914,7 @@ private fun RestForSetControl(
     Column(modifier = modifier) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "Rest for this set",
+                text = stringResource(R.string.workout_rest_for_set),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite,
                 maxLines = 1,
@@ -1904,7 +1942,7 @@ private fun RestForSetControl(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Use inherited rest",
+                            contentDescription = stringResource(R.string.workout_use_inherited_rest_a11y),
                             tint = TextMuted,
                             modifier = Modifier.size(14.dp)
                         )
@@ -1917,7 +1955,7 @@ private fun RestForSetControl(
             valueText = restText,
             onValueChange = onRestTextChange,
             keyboardType = KeyboardType.Number,
-            suffix = "s",
+            suffix = stringResource(R.string.workout_rest_seconds_suffix),
             testTag = "active_set_rest_input",
             onStep = onRestStep,
             modifier = Modifier.fillMaxWidth()
@@ -1925,9 +1963,9 @@ private fun RestForSetControl(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = when {
-                set.restSecondsOverride != null -> "Set for this set only"
-                inheritedRest > 0 -> "Inherited: ${inheritedRest}s"
-                else -> "Manual — no timer unless set"
+                set.restSecondsOverride != null -> stringResource(R.string.workout_set_only_rest)
+                inheritedRest > 0 -> stringResource(R.string.workout_inherited_rest, inheritedRest)
+                else -> stringResource(R.string.workout_manual_rest)
             },
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
@@ -1960,9 +1998,13 @@ private fun WarmupToggle(
         animationSpec = spring(dampingRatio = 0.45f, stiffness = 600f),
         label = "warmup_check_scale"
     )
+    val warmupContentDescription = stringResource(R.string.workout_warmup_set_a11y)
+    val warmupStateDescription = stringResource(
+        if (checked) R.string.workout_warmup_state else R.string.workout_normal_set_a11y
+    )
     Column(modifier = modifier) {
         Text(
-            text = "Set type",
+            text = stringResource(R.string.workout_set_type),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = if (checked) accent else TextWhite,
             maxLines = 1,
@@ -1981,8 +2023,8 @@ private fun WarmupToggle(
                     onValueChange = { onToggle() }
                 )
                 .semantics {
-                    contentDescription = "Warm-up set"
-                    stateDescription = if (checked) "Warm-up" else "Normal set"
+                    contentDescription = warmupContentDescription
+                    stateDescription = warmupStateDescription
                 }
                 .testTag("active_set_warmup_toggle"),
             color = boxColor,
@@ -2024,7 +2066,10 @@ private fun WarmupToggle(
                     }
                 }
                 Text(
-                    text = if (checked) "Warm-up set" else "Normal set",
+                    text = stringResource(
+                        if (checked) R.string.workout_warmup_set_label
+                        else R.string.workout_normal_set_label
+                    ),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = if (checked) accent else TextWhite,
                     maxLines = 1,
@@ -2035,7 +2080,7 @@ private fun WarmupToggle(
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Volume, not a PR",
+            text = stringResource(R.string.workout_volume_not_a_pr),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
             maxLines = 1,
@@ -2085,7 +2130,7 @@ private fun StepperBox(
     ) {
         StepButton(
             icon = Icons.Default.Remove,
-            description = "Decrease value",
+            description = stringResource(R.string.workout_decrease_value_a11y),
             onClick = { onStep(-1) },
             testTag = "${testTag}_minus"
         )
@@ -2119,7 +2164,7 @@ private fun StepperBox(
         }
         StepButton(
             icon = Icons.Default.Add,
-            description = "Increase value",
+            description = stringResource(R.string.workout_increase_value_a11y),
             onClick = { onStep(1) },
             testTag = "${testTag}_plus"
         )
@@ -2268,6 +2313,7 @@ private fun ExerciseSetRows(
     bottomPadding: Dp,
     reducedMotion: Boolean
 ) {
+    val context = LocalContext.current
     val rows = remember(sets) { orderedSetRows(sets) }
     val scope = rememberCoroutineScope()
     var removingKeys by remember(exercise.id) { mutableStateOf<Set<String>>(emptySet()) }
@@ -2298,7 +2344,7 @@ private fun ExerciseSetRows(
     Column {
         if (rows.isNotEmpty()) {
             SetColumnHeader(
-                exercise.primaryFields.map { ExerciseFieldCatalog.shortLabel(it, unit) }
+                exercise.primaryFields.map { ExerciseFieldCatalog.shortLabel(context, it, unit) }
             )
             Spacer(modifier = Modifier.height(4.dp))
         }
@@ -2317,13 +2363,13 @@ private fun ExerciseSetRows(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "No sets yet",
+                        stringResource(R.string.workout_no_sets_yet),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        "Add a set to start logging this exercise.",
+                        stringResource(R.string.workout_add_set_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         textAlign = TextAlign.Center
@@ -2526,7 +2572,7 @@ private fun SetColumnHeader(labels: List<String>) {
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = "SET",
+            text = stringResource(R.string.workout_set_column_header),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
             textAlign = TextAlign.Center,
@@ -2593,12 +2639,12 @@ private fun BodyPartsTrainedDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            "Body Parts Trained",
+                            stringResource(R.string.workout_body_parts_title),
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
-                            "Completed sets across this workout",
+                            stringResource(R.string.workout_body_parts_subtitle),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -2606,7 +2652,7 @@ private fun BodyPartsTrainedDialog(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.workout_close_a11y),
                             tint = TextMuted
                         )
                     }
@@ -2616,7 +2662,7 @@ private fun BodyPartsTrainedDialog(
 
                 if (progress.isEmpty()) {
                     Text(
-                        "No muscle data for this workout yet. Add exercises with a mapped body part to see completion.",
+                        stringResource(R.string.workout_no_muscle_data),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted,
                         modifier = Modifier.padding(vertical = 16.dp)
@@ -2666,7 +2712,11 @@ private fun BodyPartProgressRow(
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "${item.completed} / ${item.total} sets completed",
+                text = stringResource(
+                    R.string.workout_body_part_sets_completed,
+                    item.completed,
+                    item.total
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (item.completed == item.total) MintGreen else TextMuted
             )

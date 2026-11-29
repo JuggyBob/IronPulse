@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home dashboard UI strings (English, authoritative).
+  Owned by the GX-01 Home extraction workstream. All keys are home_-prefixed so they cannot
+  collide with the feature files owned by other agents. Do not translate in this directory;
+  translations belong in values-<locale>/strings_home.xml.
+-->
+<resources>
+
+    <!-- HomeWidget enum: card titles and manager descriptions.
+         The enum's lowercase `label` property is deliberately NOT here: it is a stable,
+         non-rendered identifier asserted by HomeWidgetTest and is not displayed anywhere. -->
+    <string name="home_widget_today_title">今日のワークアウト</string>
+    <string name="home_widget_today_desc">予定されているワークアウト。予定がなければ次のステップを表示します。</string>
+    <string name="home_widget_actions_title">クイックアクション</string>
+    <string name="home_widget_actions_desc">保存したルーチンと進捗へのワンタップショートカット。</string>
+    <string name="home_widget_week_title">今週</string>
+    <string name="home_widget_week_desc">現在フォローしているルーチンの7日間のプラン。</string>
+    <string name="home_widget_streak_title">ワークアウトストリーク</string>
+    <string name="home_widget_streak_desc">予定通りに完了した連続ワークアウト日数。予定遵守率のヒートマップ付き。</string>
+    <string name="home_widget_stats_title">トレーニング記録</string>
+    <string name="home_widget_stats_desc">今週のトレーニング日数、ワークアウト回数、時間、ボリューム。</string>
+    <string name="home_widget_heatmap_title">過去7日間</string>
+    <string name="home_widget_heatmap_desc">過去7日間のボリュームまたは時間のコンパクトなヒートマップ。</string>
+    <string name="home_widget_weight_title">体重</string>
+    <string name="home_widget_weight_desc">最新の体重測定、変化、クイック記録ボタン。</string>
+    <string name="home_widget_recent_title">前回のワークアウト</string>
+    <string name="home_widget_recent_desc">直近のワークアウトとそのセット・合計。</string>
+    <string name="home_widget_quote_title">今日の一言</string>
+    <string name="home_widget_quote_desc">日ごとに変わる短いトレーニングの言葉。</string>
+    <string name="home_widget_photo_title">モチベーション写真</string>
+    <string name="home_widget_photo_desc">ギャラリーから選んだ写真をカードに合わせて切り抜きます。</string>
+    <string name="home_widget_goal_title">週間目標</string>
+    <string name="home_widget_goal_desc">今週のワークアウト回数の目標とリアルタイムの進捗。</string>
+
+    <!-- HomeComponents.kt: metric switch, heat map and quotes -->
+    <string name="home_metric_volume">ボリューム</string>
+    <string name="home_metric_duration">時間</string>
+    <string name="home_heatmap_last_7_days">過去7日間</string>
+    <string name="home_heatmap_tap_hint">日付をタップするとトレーニング内容を表示します。</string>
+    <string name="home_heatmap_no_workout">%1$sにワークアウトの記録はありません。</string>
+    <string name="home_heatmap_volume_detail">%1$s: %2$s %3$sレップ</string>
+    <string name="home_heatmap_duration_detail">%1$s: %2$s • %3$s</string>
+
+    <string name="home_quote_01">長く続けるなら、強度より継続。</string>
+    <string name="home_quote_02">やめようとしたセットこそ、効くセット。</string>
+    <string name="home_quote_03">まずフォーム、次にウエイト。</string>
+    <string name="home_quote_04">終えたワークアウトは、確かに起きたワークアウト。</string>
+    <string name="home_quote_05">休憩はプログラムの一部。逸脱ではない。</string>
+    <string name="home_quote_06">小さな前進の積み重ねが、大きな一日に勝る。</string>
+    <string name="home_quote_07">やる気のない日こそ、顔を出す。</string>
+    <string name="home_quote_08">すべてのレップは次のレップの練習。</string>
+    <string name="home_quote_09">プランは単純。実行が仕事だ。</string>
+    <string name="home_quote_10">一番苦手な動きを鍛えよう。</string>
+    <string name="home_quote_11">勢いはやる気ではなく、始めることから生まれる。</string>
+    <string name="home_quote_12">良いレップを一つ残し、さらに強く戻ろう。</string>
+    <string name="home_quote_13">進歩は退屈な週に隠れている。</string>
+    <string name="home_quote_14">ウエイトを追う前に、コントロールしよう。</string>
+    <string name="home_quote_15">守れるルーチンが、設計したルーチンに勝る。</string>
+    <string name="home_quote_16">難しさは選ぶものではなく、得るもの。</string>
+    <string name="home_quote_17">今日の積み重ねが来月の土台になる。</string>
+    <string name="home_quote_18">睡眠と食事もトレーニングの一部。</string>
+    <string name="home_quote_19">測るのは傾向であって、一回の結果ではない。</string>
+    <string name="home_quote_20">規律とは、やりたくない日にやること。</string>
+    <string name="home_quote_21">バーは気分を気にしない。プランも同じだ。</string>
+    <string name="home_quote_22">簡単なセットも難しいセットも、自分のものに。</string>
+    <string name="home_quote_23">あと1週間続ける方が、毎週月曜の新プランに勝る。</string>
+    <string name="home_quote_24">始めたことを終えてから、ハードルを上げよう。</string>
+
+    <!-- ActivityHeatmapCard.kt -->
+    <string name="home_activity_title">アクティビティ</string>
+    <string name="home_activity_last_12_months">過去12か月</string>
+    <string name="home_activity_time_toggle">時間</string>
+    <string name="home_activity_less">少ない</string>
+    <string name="home_activity_more_volume">ボリュームが多い</string>
+    <string name="home_activity_more_time">時間が長い</string>
+
+    <!-- HomeWidgetCards.kt -->
+    <string name="home_motivation_photo_a11y">モチベーション写真</string>
+    <string name="home_loading_photo">写真を読み込み中</string>
+    <string name="home_photo_loading_message">写真を読み取っています。</string>
+    <string name="home_photo_unavailable">写真を表示できません</string>
+    <string name="home_photo_error_message">写真を開けませんでした。別の写真を選んでください。</string>
+    <string name="home_photo_choose_another">別の写真を選ぶ</string>
+    <string name="home_photo_motivation_header">モチベーション</string>
+    <string name="home_your_photo">あなたの写真</string>
+    <string name="home_photo_replace">交換</string>
+    <string name="home_photo_empty_message">ギャラリーから写真を追加して、このカードを自分だけのものにしましょう。</string>
+    <string name="home_choose_photo">写真を選ぶ</string>
+    <string name="home_weekly_goal_header">週間目標</string>
+    <string name="home_customize_goal_a11y">週間目標をカスタマイズ</string>
+    <string name="home_goal_of">" / %1$d"</string>
+    <string name="home_goal_reached">目標達成。ここから先はボーナスです。</string>
+    <string name="home_goal_remaining">今週はあと%1$d %2$sです。</string>
+    <string name="home_widgets_empty_title">ホームが空です</string>
+    <string name="home_widgets_empty_message">表示したいカードを追加しましょう。いつでも変更できます。</string>
+    <string name="home_add_widgets">ウィジェットを追加</string>
+    <string name="home_workouts_per_week">1週間のワークアウト回数</string>
+    <string name="home_decrease_goal_a11y">週間目標を減らす</string>
+    <string name="home_increase_goal_a11y">週間目標を増やす</string>
+    <string name="home_goal_dialog_title">週間目標</string>
+    <string name="home_goal_dialog_message">1週間に何回ワークアウトしたいですか？</string>
+    <string name="home_goal_target_note">ホームカードは今週完了したワークアウトをこの目標と照合します。</string>
+    <string name="home_save">保存</string>
+    <string name="home_cancel">キャンセル</string>
+
+    <!-- HomeWidgetManagerSheet.kt -->
+    <string name="home_customize_title">ホームをカスタマイズ</string>
+    <string name="home_customize_message">ホームタブのカードを追加・削除・並べ替え・カスタマイズできます。</string>
+    <string name="home_close_customize_a11y">ウィジェットのカスタマイズを閉じる</string>
+    <string name="home_on_your_home_header">ホームに追加済み</string>
+    <string name="home_manager_no_widgets">ホームにウィジェットがありません。下のリストから追加してください。</string>
+    <string name="home_available_header">利用可能</string>
+    <string name="home_manager_all_available">すべてのウィジェットがホームに追加されています。</string>
+    <string name="home_manager_tip">ヒント：ホームのカードを長押ししてドラッグでも並べ替えできます。カードを削除しても表示されるデータは消えません。</string>
+    <string name="home_week_requires_schedule">スケジュールを有効にすると表示されます。</string>
+    <string name="home_photo_selected">写真を選択しました</string>
+    <string name="home_no_photo_selected">写真が選択されていません</string>
+    <string name="home_goal_target">ターゲット：週%1$d回のワークアウト</string>
+    <string name="home_remove_widget_a11y">%1$sを取り除く</string>
+    <string name="home_move_up">上へ</string>
+    <string name="home_move_down">下へ</string>
+    <string name="home_weekly_target_header">週間ターゲット</string>
+    <string name="home_photo_header">写真</string>
+    <string name="home_selected_photo_a11y">選択したモチベーション写真</string>
+    <string name="home_replace_photo">写真を交換</string>
+    <string name="home_remove">取り除く</string>
+    <string name="home_photo_gallery_note">ギャラリーから写真を選んでください。IronPulseは独自のコピーを保存するので、後で元の写真を削除してもホームからは消えません。</string>
+    <string name="home_add">追加</string>
+
+    <!-- WorkoutStreakCard.kt -->
+    <string name="home_streak_status_alive">継続中</string>
+    <string name="home_streak_status_broken">途切れ</string>
+    <string name="home_streak_status_pending">保留</string>
+    <string name="home_streak_status_no_plan">予定なし</string>
+    <string name="home_streak_status_ready">準備完了</string>
+    <string name="home_streak_context_no_schedule">ルーチンをスケジュールするとストリークの追跡を開始します。</string>
+    <string name="home_streak_context_complete">今日の予定のワークアウトは完了しました。</string>
+    <string name="home_streak_context_pending_alive">今日の予定のワークアウトは未完了です。完了するとストリークが継続します。</string>
+    <string name="home_streak_context_pending">今日は予定日です。完了すると新しいストリークが始まります。</string>
+    <string name="home_streak_context_broken">予定のワークアウトを逃しました。次に予定日を完了すると新しいストリークが始まります。</string>
+    <string name="home_streak_context_rest">今日は休養日です。ストリークは継続したままです。</string>
+    <string name="home_streak_next_scheduled">次回予定：%1$s</string>
+    <string name="home_streak_context_none">今日はワークアウトの予定がありません。</string>
+    <string name="home_streak_no_schedule_a11y">ワークアウトのスケジュールはまだありません。</string>
+    <string name="home_streak_alive_a11y">ワークアウトストリーク継続中：予定%1$d %2$s。最高ストリーク：%3$d。</string>
+    <string name="home_streak_pending_a11y">ワークアウトストリーク保留中：今日の予定のワークアウトはまだ完了していません。最高ストリーク：%1$d。</string>
+    <string name="home_streak_broken_a11y">ワークアウトストリークが途切れました。最高ストリーク：%1$d。</string>
+    <string name="home_current_streak">現在のストリーク</string>
+    <string name="home_best_streak">最高ストリーク：%1$d %2$s</string>
+    <string name="home_schedule_adherence">予定遵守率</string>
+    <string name="home_at_a_glance">概要</string>
+    <string name="home_done">完了</string>
+    <string name="home_missed">未達</string>
+    <string name="home_best">最高</string>
+    <string name="home_next">次</string>
+    <string name="home_rest">休養</string>
+    <string name="home_pending">保留</string>
+    <string name="home_no_plan">予定なし</string>
+    <string name="home_today">今日</string>
+    <string name="home_rest_of_today">今日の残り</string>
+    <string name="home_no_upcoming_day">次の予定なし</string>
+    <string name="home_weekday_mon">月</string>
+    <string name="home_weekday_wed">水</string>
+    <string name="home_weekday_fri">金</string>
+
+    <!-- HomeScreen.kt -->
+    <string name="home_athlete_placeholder">選手</string>
+    <string name="home_greeting">IronPulseへようこそ、%1$s</string>
+    <string name="home_settings_a11y">設定</string>
+    <string name="home_photo_not_saved">写真を保存できませんでした</string>
+    <string name="home_ok">OK</string>
+    <string name="home_training_days">トレーニング日数</string>
+    <string name="home_training_day_intro">ワークアウトがトレーニング日として数えられるのは、次の両方を満たす場合です：</string>
+    <string name="home_training_day_rule_duration">• 5分以上続いた。</string>
+    <string name="home_training_day_rule_sets">• 完了したセットが2つ以上ある。</string>
+    <string name="home_training_day_note">1つのカレンダー日には、何回ワークアウトしても1日として数えます。合計は累計でリセットされないため、1週間や1か月休んでも減りません。</string>
+    <string name="home_got_it">わかりました</string>
+    <string name="home_morning_weigh_in">朝の体重測定</string>
+    <string name="home_saved_routines">保存したルーチン</string>
+    <string name="home_progress">進捗</string>
+    <string name="home_workouts_this_week">今週のワークアウト</string>
+    <string name="home_time_this_week">今週の時間</string>
+    <string name="home_volume_this_week">今週の%1$sレップ</string>
+    <string name="home_today_line_header">今日の一言</string>
+    <string name="home_today_header">今日 • %1$s</string>
+    <string name="home_workout_in_progress">ワークアウト進行中</string>
+    <string name="home_pick_up_where_you_left_off">続きから再開しましょう。</string>
+    <string name="home_resume_workout">ワークアウトを再開</string>
+    <string name="home_no_schedule_yet">スケジュールがまだありません</string>
+    <string name="home_create_schedule_with_routines">スケジュールを作成し、単独のルーチンを曜日に割り当てましょう。</string>
+    <string name="home_create_routines_then_schedule">ワークアウトごとにルーチンを作成し、週間スケジュールにまとめましょう。</string>
+    <string name="home_create_schedule">スケジュールを作成</string>
+    <string name="home_no_active_schedule">有効なスケジュールがありません</string>
+    <string name="home_choose_schedule_detail">今日と今週の残りのワークアウトに使うスケジュールを選んでください。</string>
+    <string name="home_choose_schedule">スケジュールを選ぶ</string>
+    <string name="home_rest_day">休養日</string>
+    <string name="home_rest_day_detail">%1$sは%2$sの予定された休養日です。好きなトレーニングをしても構いません。</string>
+    <string name="home_choose_another_workout">別のワークアウトを選ぶ</string>
+    <string name="home_today_exercise_count">%1$s • %2$s</string>
+    <string name="home_start_workout">ワークアウトを開始</string>
+    <string name="home_your_week">今週</string>
+    <string name="home_nothing_planned">予定なし</string>
+    <string name="home_week_exercises_done">%1$s • 完了</string>
+    <string name="home_trained_a11y">トレーニング済み</string>
+    <string name="home_body_weight_header">体重</string>
+    <string name="home_no_weigh_in_yet">体重記録がまだありません</string>
+    <string name="home_record_first_weigh_in">最初の記録をつけてタイムラインを始めましょう。</string>
+    <string name="home_weight_change_since_last">前回比%1$s</string>
+    <string name="home_weight_date_and_change">%1$s • 前回比%2$s</string>
+    <string name="home_log_weight">体重を記録</string>
+    <string name="home_superset_a11y">スーパーセット%1$s</string>
+    <string name="home_last_workout_header">前回のワークアウト</string>
+    <string name="home_nothing_logged_yet">まだ記録がありません</string>
+    <string name="home_nothing_logged_detail">ワークアウトを終えると、時間とセットとともにここに表示されます。</string>
+    <string name="home_recent_meta_with_date">%1$s • %2$s • %3$s</string>
+    <string name="home_recent_meta">%1$s • %2$s</string>
+    <string name="home_hide_sets_a11y">前回のワークアウトのセットを非表示</string>
+    <string name="home_show_sets_a11y">前回のワークアウトのセットを表示</string>
+    <string name="home_no_saved_sets">このワークアウトには保存されたセットがありません。</string>
+    <string name="home_recent_set_line">%1$s — %2$s</string>
+    <string name="home_see_full_history">履歴をすべて見る</string>
+    <string name="home_log_body_weight_title">体重を記録</string>
+    <string name="home_enter_weigh_in">%1$sで体重を入力してください。</string>
+    <string name="home_weight_hint">例：77.5</string>
+    <string name="home_invalid_weight">IronPulseで使用できる体重ではありません。</string>
+    <string name="home_minutes_zero">0分</string>
+    <string name="home_hours_minutes">%1$d時間%2$02d分</string>
+
+    <!-- Quantity-sensitive text -->
+    <plurals name="home_workouts_word">
+        <item quantity="one">ワークアウト</item>
+        <item quantity="other">ワークアウト</item>
+    </plurals>
+    <plurals name="home_workout_days_word">
+        <item quantity="one">ワークアウト日</item>
+        <item quantity="other">ワークアウト日</item>
+    </plurals>
+    <plurals name="home_minutes">
+        <item quantity="one">%1$d分</item>
+        <item quantity="other">%1$d分</item>
+    </plurals>
+    <plurals name="home_sets">
+        <item quantity="one">%1$dセット</item>
+        <item quantity="other">%1$dセット</item>
+    </plurals>
+    <plurals name="home_exercises">
+        <item quantity="one">%1$dエクササイズ</item>
+        <item quantity="other">%1$dエクササイズ</item>
+    </plurals>
+
+</resources>

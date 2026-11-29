@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the CSV/PDF/XLSX export data layer (prefix export_data_).
+        Column headers and headings are shown in the preview and in the exported document; they are
+        display labels, not re-imported machine keys. File-name fragments, OOXML/XML tokens,
+        sheet paths, date patterns, superset ids (A1/A2) and set tokens (D1) are not localized.
+    -->
+
+    <!-- Error copy displayed in the export sheet. -->
+    <string name="export_data_error_prepare_failed">The export could not be prepared.</string>
+    <string name="export_data_error_provider_open_failed">The document provider did not open the file.</string>
+    <string name="export_data_error_save_failed">The file could not be saved.</string>
+    <string name="export_data_error_routine_missing">The routine no longer exists.</string>
+    <string name="export_data_error_schedule_missing">The schedule no longer exists.</string>
+    <string name="export_data_error_workout_missing">The workout no longer exists.</string>
+
+    <!-- Headings, section names and cell labels. -->
+    <string name="export_data_table_routine">Routine</string>
+    <string name="export_data_table_schedule">Schedule</string>
+    <string name="export_data_table_workout">Workout</string>
+    <string name="export_data_exercise_history">Exercise history</string>
+    <string name="export_data_heading_exercises">Exercises</string>
+    <string name="export_data_rest_day">Rest day</string>
+    <string name="export_data_no_target">No target</string>
+    <string name="export_data_type_warmup">Warm-up</string>
+    <string name="export_data_type_drop">Drop</string>
+    <string name="export_data_type_main">Main</string>
+    <string name="export_data_no_image">No image</string>
+    <string name="export_data_instructions_heading">INSTRUCTIONS</string>
+    <string name="export_data_sets_heading">SETS</string>
+    <string name="export_data_column_value">Value</string>
+    <string name="export_data_col_exercise">Exercise</string>
+    <string name="export_data_col_set">Set</string>
+    <string name="export_data_col_sets">Sets</string>
+    <string name="export_data_col_reps">Reps</string>
+    <string name="export_data_col_load">Load</string>
+    <string name="export_data_col_rest">Rest</string>
+    <string name="export_data_col_target_effort">Target effort</string>
+    <string name="export_data_col_superset">Superset</string>
+    <string name="export_data_col_day">Day</string>
+    <string name="export_data_col_routine">Routine</string>
+    <string name="export_data_col_date">Date</string>
+    <string name="export_data_col_type">Type</string>
+    <string name="export_data_col_actual_effort">Actual effort</string>
+    <string name="export_data_col_session">Session</string>
+    <string name="export_data_col_distance">Distance</string>
+    <string name="export_data_weekday_monday">Monday</string>
+    <string name="export_data_weekday_tuesday">Tuesday</string>
+    <string name="export_data_weekday_wednesday">Wednesday</string>
+    <string name="export_data_weekday_thursday">Thursday</string>
+    <string name="export_data_weekday_friday">Friday</string>
+    <string name="export_data_weekday_saturday">Saturday</string>
+    <string name="export_data_weekday_sunday">Sunday</string>
+
+    <!-- Brand token: identical in every language. -->
+    <string name="export_data_brand" translatable="false">IronPulse</string>
+
+    <!-- Formatted strings. %1$d / %2$s are positional arguments supplied by Kotlin. -->
+    <string name="export_data_goal">Goal: %1$s</string>
+    <string name="export_data_subtitle_saved_routine">Saved routine • %1$s</string>
+    <string name="export_data_subtitle_weekly_schedule">Weekly schedule • %1$s</string>
+    <string name="export_data_subtitle_completed_workout">Completed workout • %1$s</string>
+    <string name="export_data_date_label">Date: %1$s</string>
+    <string name="export_data_notes_label">Notes: %1$s</string>
+    <string name="export_data_history_summary">%1$d recorded set(s) across %2$d session(s).</string>
+    <string name="export_data_superset_label">Superset %1$s</string>
+    <string name="export_data_superset_paired">" · paired with %1$s"</string>
+    <string name="export_data_set_number">Set %1$d</string>
+    <string name="export_data_drop_number">" drop %1$d"</string>
+    <string name="export_data_warmup_suffix">" (warm-up)"</string>
+    <string name="export_data_set_bullet">Set %1$d: </string>
+    <string name="export_data_drop_bullet">Drop %1$d: </string>
+    <string name="export_data_default_sheet_name">Sheet %1$d</string>
+    <string name="export_data_seconds_suffix">%1$ds</string>
+    <string name="export_data_reps_count">%1$d reps</string>
+    <string name="export_data_distance_km">%1$.2f km</string>
+    <string name="export_data_load_with_unit">%1$.1f %2$s</string>
+</resources>

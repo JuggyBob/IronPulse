@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">Exportar %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">rutina</string>
+    <string name="export_ui_target_schedule" translatable="true">horario</string>
+    <string name="export_ui_target_workout" translatable="true">entrenamiento</string>
+
+    <string name="export_ui_choose_format" translatable="true">Elige un formato. La vista previa usa los mismos datos que el archivo guardado.</string>
+    <string name="export_ui_preparing" translatable="true">Preparando %1$s…</string>
+    <string name="export_ui_format_preview" translatable="true">Vista previa de %1$s</string>
+    <string name="export_ui_pdf_page" translatable="true">Página PDF %1$d</string>
+    <string name="export_ui_export" translatable="true">Exportar</string>
+    <string name="export_ui_cancel" translatable="true">Cancelar</string>
+    <string name="export_ui_failed" translatable="true">Error al exportar</string>
+    <string name="export_ui_close" translatable="true">Cerrar</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">Documento de páginas fijas</string>
+    <string name="export_ui_format_csv_desc" translatable="true">Valores separados por comas</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Libro de Excel</string>
+    <string name="export_ui_no_rows" translatable="true">No hay filas para previsualizar.</string>
+</resources>

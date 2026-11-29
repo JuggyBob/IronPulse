@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">Escolher uma parte do corpo</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">A lista de exercícios é filtrada pelos músculos que você escolher.</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">Pesquisar um músculo (ex.: glúteo)</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">Nenhum músculo corresponde a \"%1$s\".</string>
+    <string name="exercise_detail_clear" translatable="true">Limpar</string>
+    <string name="exercise_detail_done" translatable="true">Concluir</string>
+
+    <string name="exercise_detail_add_set" translatable="true">Adicionar série</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">Editar este exercício</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">Peso adicional</string>
+    <string name="exercise_detail_bodyweight" translatable="true">Peso corporal</string>
+    <string name="exercise_detail_cardio" translatable="true">Cardio</string>
+    <string name="exercise_detail_standard_weight" translatable="true">Peso padrão</string>
+    <string name="exercise_detail_ai_generated" translatable="true">Gerado por IA</string>
+    <string name="exercise_detail_created_by_you" translatable="true">Criado por você</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">CAMPOS REGISTRADOS</string>
+    <string name="exercise_detail_instructions_title" translatable="true">INSTRUÇÕES</string>
+    <string name="exercise_detail_targets_title" translatable="true">ALVOS</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">PARTES DO CORPO TREINADAS</string>
+    <string name="exercise_detail_default_rest" translatable="true">DESCANSO PADRÃO</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">Adicionar sua própria foto / vídeo</string>
+    <string name="exercise_detail_replace_media" translatable="true">Substituir</string>
+    <string name="exercise_detail_remove_media" translatable="true">Remover</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">Descanso de %1$ds após cada série</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">Sem descanso automático</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">Usado quando este exercício inicia um treino rápido ou uma nova rotina. A configuração de descanso da própria rotina salva ainda prevalece.</string>
+    <string name="exercise_detail_off" translatable="true">Desativado</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$ds</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">Incrementos de 15 segundos</string>
+</resources>

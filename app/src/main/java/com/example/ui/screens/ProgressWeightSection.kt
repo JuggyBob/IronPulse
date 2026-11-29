@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,10 +43,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.WeightConversion
 import com.example.ui.components.ProgressionLineChart
 import com.example.ui.theme.DarkBg
@@ -82,7 +86,10 @@ fun BodyWeightProgressSection(
     var newWeightInput by remember { mutableStateOf("") }
     var weightNoteInput by remember { mutableStateOf("") }
     val sortedLogs = remember(weightLogs) { weightLogs.sortedByDescending { it.timestamp } }
-    val dateFormat = remember { SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault()) }
+    // Keyed on the current default locale so an app language change rebuilds the formatter.
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault())
+    }
 
     Column(
         modifier = modifier.fillMaxWidth()
@@ -99,16 +106,24 @@ fun BodyWeightProgressSection(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp)
+                    ) {
                         Text(
-                            text = "BODY WEIGHT TIMELINE",
+                            text = stringResource(R.string.history_body_weight_timeline),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
+                            color = TextWhite,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "Target reference line in green",
+                            text = stringResource(R.string.history_target_reference_hint),
                             style = MaterialTheme.typography.labelSmall,
-                            color = TextMuted
+                            color = TextMuted,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                     Button(
@@ -126,11 +141,18 @@ fun BodyWeightProgressSection(
                             contentColor = OnAccent
                         ),
                         shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         modifier = Modifier.testTag("log_weight_button")
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Log Today", fontWeight = FontWeight.Bold)
+                        Text(
+                            text = stringResource(R.string.history_log_today),
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false
+                        )
                     }
                 }
                 Spacer(modifier = Modifier.height(10.dp))
@@ -143,7 +165,10 @@ fun BodyWeightProgressSection(
                     yAxisUnit = weightUnit.suffix,
                     lineColor = MintGreen,
                     referenceLineValue = WeightConversion.fromKg(userProfile.targetWeightKg, weightUnit),
-                    referenceLineLabel = "Target ${WeightConversion.format(userProfile.targetWeightKg, weightUnit)}"
+                    referenceLineLabel = stringResource(
+                        R.string.history_target_reference_label,
+                        WeightConversion.format(userProfile.targetWeightKg, weightUnit)
+                    )
                 )
             }
         }
@@ -153,7 +178,7 @@ fun BodyWeightProgressSection(
         Spacer(modifier = Modifier.height(10.dp))
         if (weightLogs.isEmpty()) {
             Text(
-                text = "No weigh-in logs recorded yet. Tap 'Log Today' above to start tracking.",
+                text = stringResource(R.string.history_no_weigh_ins_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
                 modifier = Modifier.testTag("weigh_in_logs_empty")
@@ -168,7 +193,7 @@ fun BodyWeightProgressSection(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "WEIGH-IN LOGS (${weightLogs.size})",
+                        text = stringResource(R.string.history_weigh_in_logs_header, weightLogs.size),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         modifier = Modifier.weight(1f)
@@ -178,7 +203,7 @@ fun BodyWeightProgressSection(
                     // down; the collapsed card already provides its own View all button.
                     if (weighInsExpanded) {
                         Text(
-                            text = "Hide all",
+                            text = stringResource(R.string.history_hide_all),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan,
                             modifier = Modifier
@@ -209,11 +234,17 @@ fun BodyWeightProgressSection(
         AlertDialog(
             onDismissRequest = { showLogDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Log Body Weight", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.history_log_body_weight),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Column {
                     Text(
-                        "Enter morning weigh-in:",
+                        stringResource(R.string.history_enter_morning_weigh_in),
                         color = TextMuted,
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -221,7 +252,7 @@ fun BodyWeightProgressSection(
                     OutlinedTextField(
                         value = newWeightInput,
                         onValueChange = { newWeightInput = it },
-                        placeholder = { Text("e.g. 77.5", color = TextMuted) },
+                        placeholder = { Text(stringResource(R.string.history_weight_example), color = TextMuted) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
                         colors = weightFieldColors(),
@@ -231,7 +262,7 @@ fun BodyWeightProgressSection(
                     OutlinedTextField(
                         value = weightNoteInput,
                         onValueChange = { weightNoteInput = it },
-                        placeholder = { Text("Note (e.g. Fasted, post-workout)", color = TextMuted) },
+                        placeholder = { Text(stringResource(R.string.history_note_hint), color = TextMuted) },
                         modifier = Modifier.fillMaxWidth(),
                         colors = weightFieldColors(),
                         singleLine = true
@@ -250,11 +281,11 @@ fun BodyWeightProgressSection(
                         contentColor = OnAccent
                     ),
                     shape = RoundedCornerShape(10.dp)
-                ) { Text("Save Weigh-in", color = OnAccent, fontWeight = FontWeight.Bold) }
+                ) { Text(stringResource(R.string.history_save_weigh_in), color = OnAccent, fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
                 TextButton(onClick = { showLogDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.history_cancel), color = TextMuted)
                 }
             }
         )

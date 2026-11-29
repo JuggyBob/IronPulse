@@ -41,8 +41,10 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.ElectricCyan
@@ -98,13 +100,13 @@ fun ProgressionLineChart(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "No progression data for selected filter",
+                    text = stringResource(R.string.progress_chart_no_data),
                     style = MaterialTheme.typography.titleMedium,
                     color = TextWhite
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Log workout sets or adjust your added-weight tag to see chart curves.",
+                    text = stringResource(R.string.progress_chart_no_data_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -128,7 +130,9 @@ fun ProgressionLineChart(
     }
     val valueRange = if (maxVal == minVal) 1.0 else maxVal - minVal
 
-    val dateFormat = remember { SimpleDateFormat("MMM d", Locale.getDefault()) }
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("MMM d", Locale.getDefault())
+    }
     val density = LocalDensity.current
     val palette = LocalAppPalette.current
     val textPaint = remember(density, palette) {
@@ -162,12 +166,20 @@ fun ProgressionLineChart(
                 if (selectedPoint != null) {
                     Column {
                         Text(
-                            text = "${"%.1f".format(selectedPoint.value)} $yAxisUnit",
+                            text = stringResource(
+                                R.string.progress_chart_value_unit,
+                                "%.1f".format(selectedPoint.value),
+                                yAxisUnit
+                            ),
                             style = MaterialTheme.typography.titleLarge,
                             color = lineColor
                         )
                         Text(
-                            text = "${dateFormat.format(Date(selectedPoint.timestamp))} • ${selectedPoint.detailText}",
+                            text = stringResource(
+                                R.string.progress_chart_date_detail,
+                                dateFormat.format(Date(selectedPoint.timestamp)),
+                                selectedPoint.detailText
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -179,20 +191,32 @@ fun ProgressionLineChart(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "${"%.1f".format(latest.value)} $yAxisUnit",
+                                text = stringResource(
+                                    R.string.progress_chart_value_unit,
+                                    "%.1f".format(latest.value),
+                                    yAxisUnit
+                                ),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = TextWhite
                             )
                             Spacer(modifier = Modifier.size(8.dp))
                             val isPositive = delta >= 0
                             Text(
-                                text = "${if (isPositive) "+" else ""}${"%.1f".format(delta)} $yAxisUnit",
+                                text = stringResource(
+                                    R.string.progress_chart_delta,
+                                    if (isPositive) "+" else "",
+                                    "%.1f".format(delta),
+                                    yAxisUnit
+                                ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (isPositive) MintGreen else palette.chart.negative
                             )
                         }
                         Text(
-                            text = "Latest: ${dateFormat.format(Date(latest.timestamp))} • Tap graph nodes to inspect",
+                            text = stringResource(
+                                R.string.progress_chart_latest_hint,
+                                dateFormat.format(Date(latest.timestamp))
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )

@@ -33,8 +33,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.UpdateState
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -79,7 +81,7 @@ fun UpdateDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Check for updates",
+                    text = stringResource(R.string.update_check_for_updates),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -93,13 +95,12 @@ fun UpdateDialog(
                 when (state) {
                     is UpdateState.Idle -> {
                         Text(
-                            text = "IronPulse $installedVersion is the build that is running. " +
-                                "Check the official releases for a newer one.",
+                            text = stringResource(R.string.update_idle_description, installedVersion),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
                         UpdateButton(
-                            text = "Check now",
+                            text = stringResource(R.string.update_check_now),
                             onClick = onCheck,
                             testTag = "update_check_button"
                         )
@@ -114,7 +115,7 @@ fun UpdateDialog(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "Looking at the official releases...",
+                                text = stringResource(R.string.update_checking),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextWhite
                             )
@@ -132,13 +133,13 @@ fun UpdateDialog(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "IronPulse $installedVersion is the latest version.",
+                                    text = stringResource(R.string.update_up_to_date, installedVersion),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 state.release?.let { release ->
                                     Text(
-                                        text = "${release.name} is the newest release.",
+                                        text = stringResource(R.string.update_newest_release, release.name),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextMuted
                                     )
@@ -149,31 +150,29 @@ fun UpdateDialog(
 
                     is UpdateState.Available -> {
                         Text(
-                            text = "Version ${state.release.versionText} is available.",
+                            text = stringResource(R.string.update_version_available, state.release.versionText),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = GoldenAmber
                         )
                         Text(
-                            text = "You are running $installedVersion. The update is downloaded from " +
-                                "the official release and Android asks you to confirm the install.",
+                            text = stringResource(R.string.update_available_detail, installedVersion),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
                         if (state.asset == null) {
                             Text(
-                                text = "This release does not carry an installable Android package, " +
-                                    "so it cannot be installed from here. The release page has everything.",
+                                text = stringResource(R.string.update_no_asset),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = GoldenAmber
                             )
                             UpdateButton(
-                                text = "Open the release page",
+                                text = stringResource(R.string.update_open_release_page),
                                 onClick = { onOpenReleasePage(state.release.htmlUrl) },
                                 testTag = "update_release_page_button"
                             )
                         } else {
                             UpdateButton(
-                                text = "Download the update",
+                                text = stringResource(R.string.update_download_update),
                                 onClick = onDownload,
                                 testTag = "update_download_button"
                             )
@@ -182,7 +181,7 @@ fun UpdateDialog(
 
                     is UpdateState.Downloading -> {
                         Text(
-                            text = "Downloading ${state.asset.name}...",
+                            text = stringResource(R.string.update_downloading, state.asset.name),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextWhite
                         )
@@ -200,7 +199,11 @@ fun UpdateDialog(
                             trackColor = DarkSurfaceVariant
                         )
                         Text(
-                            text = "$percent% of ${state.totalBytes / 1024 / 1024} MB",
+                            text = stringResource(
+                                R.string.update_download_progress,
+                                percent,
+                                state.totalBytes / 1024 / 1024
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -217,19 +220,19 @@ fun UpdateDialog(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "The update is ready to install.",
+                                    text = stringResource(R.string.update_ready_to_install),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 Text(
-                                    text = "Android will ask you to confirm the installation.",
+                                    text = stringResource(R.string.update_confirm_install),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
                             }
                         }
                         UpdateButton(
-                            text = "Install the update",
+                            text = stringResource(R.string.update_install_update),
                             onClick = onInstall,
                             testTag = "update_install_button"
                         )
@@ -252,13 +255,13 @@ fun UpdateDialog(
                         }
                         if (state.canRetry) {
                             UpdateButton(
-                                text = "Try again",
+                                text = stringResource(R.string.update_try_again),
                                 onClick = onCheck,
                                 testTag = "update_retry_button"
                             )
                         }
                         UpdateButton(
-                            text = "Open the release page",
+                            text = stringResource(R.string.update_open_release_page),
                             onClick = { onOpenReleasePage(releasesPageUrl) },
                             testTag = "update_release_page_button",
                             outlined = true
@@ -267,12 +270,12 @@ fun UpdateDialog(
 
                     is UpdateState.Cancelled -> {
                         Text(
-                            text = "The check was cancelled.",
+                            text = stringResource(R.string.update_cancelled),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
                         UpdateButton(
-                            text = "Check again",
+                            text = stringResource(R.string.update_check_again),
                             onClick = onCheck,
                             testTag = "update_check_button"
                         )
@@ -282,7 +285,7 @@ fun UpdateDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.testTag("update_close_button")) {
-                Text("Close", color = ElectricCyan)
+                Text(stringResource(R.string.update_close), color = ElectricCyan)
             }
         }
     )

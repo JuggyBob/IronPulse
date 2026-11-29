@@ -32,10 +32,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.MusclePart
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -502,10 +504,14 @@ fun MuscleBodyMap(
             Text(
                 text = when {
                     progress.isNotEmpty() ->
-                        "${progress.count { it.value > 0f }} body parts in progress"
-                    onSelect == null && highlighted != null -> "Muscles trained: ${highlighted.label}"
-                    onSelect == null -> "Muscles trained"
-                    else -> "Tap a muscle to filter the exercises"
+                        stringResource(
+                            R.string.progress_body_parts_in_progress,
+                            progress.count { it.value > 0f }
+                        )
+                    onSelect == null && highlighted != null ->
+                        stringResource(R.string.progress_muscles_trained_label, highlighted.label)
+                    onSelect == null -> stringResource(R.string.progress_muscles_trained)
+                    else -> stringResource(R.string.progress_tap_muscle_filter)
                 },
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = TextMuted,
@@ -537,7 +543,11 @@ private fun BodyFigure(
     ) {
         if (!compact) {
             Text(
-                text = if (isFront) "FRONT" else "BACK",
+                text = if (isFront) {
+                    stringResource(R.string.progress_front_label)
+                } else {
+                    stringResource(R.string.progress_back_label)
+                },
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )

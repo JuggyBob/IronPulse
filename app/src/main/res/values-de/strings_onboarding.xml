@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned German strings for the first-run onboarding pages. The fitness-level labels
+        shown on the final form are display strings; the values written into the profile remain the
+        existing English tokens so saved data and the existing unit/level logic are unaffected.
+    -->
+
+    <!-- Navigation -->
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_previous">Zurück</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_start_training">Training starten</string>
+    <string name="onboarding_dismiss">Schließen</string>
+
+    <!-- Welcome page -->
+    <string name="onboarding_welcome_title">Willkommen bei IronPulse</string>
+    <string name="onboarding_welcome_subtitle">Ein Trainingstagebuch, das deine Zahlen im Griff behält</string>
+    <string name="onboarding_welcome_bullet_exercises">Über 1.300 integrierte Übungen, jede mit einer Animation der Bewegung.</string>
+    <string name="onboarding_welcome_bullet_library">Eine Bibliothek, sortiert nach Muskelgruppen, Geräten und Bewegungstyp, sodass die Suche nach einem Körperteil das findet, was du wirklich trainiert hast.</string>
+    <string name="onboarding_welcome_bullet_routine">Erstelle für jedes Training eine Routine und ordne sie in einem Wochenplan an – mit Ruhetagen, wo du willst.</string>
+    <string name="onboarding_welcome_bullet_local">Alles wird auf deinem Telefon gespeichert. Kein Konto nötig, und nichts wird hochgeladen, außer du bittest um KI-Hilfe.</string>
+
+    <!-- Log page -->
+    <string name="onboarding_log_title">Training protokollieren</string>
+    <string name="onboarding_log_subtitle">Drei Wege – je nach Trainingsform</string>
+    <string name="onboarding_log_bullet_quick">Schnelltraining: Starte es, tippe die Übungen an, die du gemacht hast, und hake die Sätze nach und nach ab.</string>
+    <string name="onboarding_log_bullet_routine">Gespeicherte Routine: Führe eine einmal erstellte Routine aus und wähle den Wochentag dafür.</string>
+    <string name="onboarding_log_bullet_ready">Drei fertige Routinen, damit du einen Startpunkt hast, bevor du eigene erstellst.</string>
+    <string name="onboarding_log_bullet_timer">Pausentimer und Nummerierung der Sätze übernimmt die App während des Trainings für dich.</string>
+    <string name="onboarding_log_bullet_preview">Tippe während eines Satzes auf einen Übungsnamen, um dir die Bewegung anzusehen, ohne das Training zu verlassen.</string>
+
+    <!-- Progress page -->
+    <string name="onboarding_progress_title">Fortschritt ansehen</string>
+    <string name="onboarding_progress_subtitle">Was sich diesen Monat wirklich verändert hat</string>
+    <string name="onboarding_progress_bullet_volume">Volumen, geschätztes 1RM und deine Trainingsserie – alles aus deinen eigenen Sätzen.</string>
+    <string name="onboarding_progress_bullet_sets">Jeder Satz wird mit Gewicht und Wiederholungen gespeichert, bei Cardio mit der gelaufenen Distanz.</string>
+    <string name="onboarding_progress_bullet_weigh_ins">Messungen im Profil-Tab, als Verlauf über die Zeit dargestellt.</string>
+    <string name="onboarding_progress_bullet_summary">Eine monatliche Zusammenfassung aus deinen erfassten Werten, nicht aus Schätzungen.</string>
+    <string name="onboarding_progress_bullet_search">Dein Verlauf ist durchsuchbar und nach Übung filterbar, sodass du die Entwicklung einer einzelnen Übung verfolgen kannst.</string>
+
+    <!-- AI page -->
+    <string name="onboarding_ai_title">KI, wenn du willst</string>
+    <string name="onboarding_ai_subtitle">Völlig optional und für deine Daten standardmäßig deaktiviert</string>
+    <string name="onboarding_ai_bullet_import">Füge ein Trainingsprogramm in beliebigem Format ein, und es wird zu einer strukturierten Routine.</string>
+    <string name="onboarding_ai_bullet_goal">Beschreibe ein Ziel und erhalte einen Plan aus den Übungen, die die App tatsächlich enthält.</string>
+    <string name="onboarding_ai_bullet_chat">Der KI-Coach beantwortet Fragen zu dem Training, das du gerade erfasst hast.</string>
+    <string name="onboarding_ai_bullet_privacy">Es werden nie persönliche Daten gesendet, es sei denn, du aktivierst die Freigabe in den Einstellungen – sie ist deaktiviert.</string>
+    <string name="onboarding_ai_bullet_key">Du bringst deinen eigenen API-Schlüssel mit, damit die KI-Funktionen nur dann funktionieren, wenn du es willst.</string>
+
+    <!-- Media page -->
+    <string name="onboarding_media_title">Bewegung ansehen</string>
+    <string name="onboarding_media_subtitle">Eine Animation für fast jede Übung</string>
+    <string name="onboarding_media_bullet_tap">Tippe auf eine Übung, um sie dir vor dem Erfassen vorführen zu lassen.</string>
+    <string name="onboarding_media_bullet_own">Bei eigenen Übungen kannst du ein Foto oder Video deiner genauen Variante anhängen.</string>
+    <string name="onboarding_media_bullet_stream">Animationen werden bei Bedarf geladen, damit die App klein bleibt.</string>
+    <string name="onboarding_media_bullet_list">Die Übungsliste bleibt statisch: Die Animation erscheint erst, wenn du eine Übung öffnest.</string>
+    <string name="onboarding_media_bullet_autoplay">Lieber selbst antippen? Deaktiviere die Auto-Wiedergabe in den Einstellungen.</string>
+
+    <!-- Data page -->
+    <string name="onboarding_data_title">Deine Daten mitbringen</string>
+    <string name="onboarding_data_subtitle">Optional – du kannst später alles ändern</string>
+    <string name="onboarding_data_intro">Wenn du bereits ein IronPulse-Backup hast, kannst du es jetzt wiederherstellen, statt die Einrichtung abzuschließen und dich durch die Einstellungen zu suchen. Du kannst auch einen Cloud-Ordner für automatische Backups verbinden.</string>
+    <string name="onboarding_data_import_title">Backup importieren</string>
+    <string name="onboarding_data_import_description">Wähle eine .ironpulse-Datei und prüfe den Inhalt, bevor etwas ersetzt wird.</string>
+    <string name="onboarding_data_choose_backup">Backup wählen</string>
+    <string name="onboarding_data_later_note">Jetzt nicht interessiert? Fahre mit der nächsten Seite fort. Die gleichen Optionen findest du in den Einstellungen unter „Datenverwaltung“.</string>
+    <string name="onboarding_transfer_restoring">Backup wird wiederhergestellt</string>
+    <string name="onboarding_transfer_saving">Backup wird gespeichert</string>
+
+    <!-- "About you" profile form. %1$s = the selected weight-unit suffix. -->
+    <string name="onboarding_profile_title">Über dich</string>
+    <string name="onboarding_profile_subtitle">Die App benötigt diese Angaben für deinen Fortschritt und deine Progression.</string>
+    <string name="onboarding_field_name">Name</string>
+    <string name="onboarding_field_age">Alter</string>
+    <string name="onboarding_field_height">Größe (cm)</string>
+    <string name="onboarding_field_current_weight">Aktuelles Gewicht (%1$s)</string>
+    <string name="onboarding_field_target_weight">Zielgewicht (%1$s)</string>
+    <string name="onboarding_fitness_level_label">Fitnesslevel</string>
+    <string name="onboarding_level_beginner">Anfänger</string>
+    <string name="onboarding_level_intermediate">Fortgeschritten</string>
+    <string name="onboarding_level_advanced">Experte</string>
+    <string name="onboarding_profile_note">Dein aktuelles Gewicht wird auch zu deiner ersten Messung, damit der Fortschritt-Tab einen Startpunkt hat. Du kannst später alles im Profil-Tab ändern.</string>
+</resources>

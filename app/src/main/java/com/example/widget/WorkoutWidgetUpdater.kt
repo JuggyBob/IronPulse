@@ -51,6 +51,15 @@ object WorkoutWidgetUpdater {
         CoroutineScope(Dispatchers.IO).launch { updateAll(context) }
     }
 
+    /**
+     * Refresh path for a language change. RemoteViews hold resolved text, so changing the app
+     * locale is not enough: every widget must be re-rendered (or sent through this helper, which
+     * can also be invoked from a broadcast) for the new strings to appear.
+     */
+    fun refreshAfterLocaleChange(context: Context) {
+        requestUpdate(context.applicationContext)
+    }
+
     private fun renderStreak(context: Context, manager: AppWidgetManager, data: WidgetSnapshot) {
         val ids = manager.getAppWidgetIds(streakComponent(context))
         if (ids.isEmpty()) return
@@ -87,9 +96,23 @@ object WorkoutWidgetUpdater {
 
         views.setTextViewText(
             R.id.widget_streak_label,
-            if (data.streak.alive) "workout days" else "streak broken"
+            if (data.streak.alive) {
+                context.resources.getQuantityString(
+                    R.plurals.widget_streak_days,
+                    data.streak.current
+                )
+            } else {
+                context.getString(R.string.widget_streak_broken)
+            }
         )
-        views.setTextViewText(R.id.widget_streak_best, "Best: ${data.streak.best} workout days")
+        views.setTextViewText(
+            R.id.widget_streak_best,
+            context.resources.getQuantityString(
+                R.plurals.widget_streak_best,
+                data.streak.best,
+                data.streak.best
+            )
+        )
         views.setImageViewResource(
             R.id.widget_streak_flame,
             if (data.streak.alive) R.drawable.widget_flame_alive else R.drawable.widget_flame_out
@@ -115,7 +138,9 @@ object WorkoutWidgetUpdater {
             R.id.widget_day_4, R.id.widget_day_5, R.id.widget_day_6
         )
         data.weekly.days.take(7).forEachIndexed { index, day ->
-            views.setTextViewText(dayIds[index], day.label.take(1))
+            val initial = WidgetLocaleFormatting.initial(day.label)
+                .ifBlank { context.getString(R.string.widget_weekly_day_initial_fallback) }
+            views.setTextViewText(dayIds[index], initial)
             views.setInt(
                 dayIds[index],
                 "setBackgroundResource",
@@ -129,17 +154,17 @@ object WorkoutWidgetUpdater {
         views.setTextViewText(
             R.id.widget_weekly_today,
             if (data.weekly.workoutDay) {
-                context.getString(R.string.widget_weekly_today_workout, data.weekly.workoutName)
+                context.getString(R.string.widget_today_workout, data.weekly.workoutName)
             } else {
-                context.getString(R.string.widget_weekly_today_rest)
+                context.getString(R.string.widget_today_rest)
             }
         )
         views.setTextViewText(
             R.id.widget_weekly_action,
             if (data.weekly.workoutDay) {
-                context.getString(R.string.widget_weekly_start)
+                context.getString(R.string.widget_action_start)
             } else {
-                context.getString(R.string.widget_weekly_choose)
+                context.getString(R.string.widget_action_open)
             }
         )
         val weeklyAction = if (data.weekly.workoutDay) {
@@ -184,7 +209,7 @@ object WorkoutWidgetUpdater {
             views.setInt(it, "setBackgroundResource", palette.cardRes)
         }
         views.setTextViewText(R.id.widget_profile_name, data.profile.name)
-        views.setTextViewText(R.id.widget_profile_initial, data.profile.name.take(1).uppercase())
+        views.setTextViewText(R.id.widget_profile_initial, WidgetLocaleFormatting.upperInitial(data.profile.name))
         views.setTextViewText(R.id.widget_profile_weight_value, data.profile.weight)
         views.setTextViewText(R.id.widget_profile_height_value, data.profile.height)
         views.setTextViewText(R.id.widget_profile_bmi_value, data.profile.bmi)

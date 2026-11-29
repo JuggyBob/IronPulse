@@ -217,7 +217,7 @@ class AndroidWidgetTest {
         preferences.setAndroidWidgetTheme(AndroidWidgetKind.WEEKLY, ThemeMode.LIGHT)
         preferences.setAndroidWidgetTheme(AndroidWidgetKind.PROFILE, ThemeMode.DARK)
 
-        val snapshot = WorkoutWidgetDataSource.load(db, preferences, now)
+        val snapshot = WorkoutWidgetDataSource.load(context, db, preferences, now)
 
         assertTrue(snapshot.streak.current >= 1)
         assertEquals(7, snapshot.weekly.days.size)
@@ -251,7 +251,7 @@ class AndroidWidgetTest {
                 )
             )
         )
-        val snapshot = WorkoutWidgetDataSource.load(db, preferences, now)
+        val snapshot = WorkoutWidgetDataSource.load(context, db, preferences, now)
         assertFalse(snapshot.weekly.workoutDay)
         assertEquals("", snapshot.weekly.workoutName)
     }
@@ -273,7 +273,7 @@ class AndroidWidgetTest {
                 )
             )
         )
-        val snapshot = WorkoutWidgetDataSource.load(db, preferences, now)
+        val snapshot = WorkoutWidgetDataSource.load(context, db, preferences, now)
         assertFalse(snapshot.weekly.days.last().completed)
         assertTrue(snapshot.weekly.workoutDay)
     }

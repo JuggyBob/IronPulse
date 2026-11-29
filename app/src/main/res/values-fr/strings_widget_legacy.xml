@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Legacy widget_* strings from values/strings.xml (receiver labels, descriptions and
+        picker text). Kept in a dedicated file so the feature-owned widget strings in
+        strings_widgets.xml remain untouched.
+    -->
+
+    <string name="app_name">IronPulse</string>
+
+    <!-- Streak widget -->
+    <string name="widget_streak_name">Série d\'entraînements</string>
+    <string name="widget_streak_description">Série actuelle et record, avec flamme vive ou éteinte</string>
+    <string name="widget_streak_flame">Flamme de la série d\'entraînements</string>
+
+    <!-- Weekly widget -->
+    <string name="widget_weekly_name">Aperçu hebdomadaire des entraînements</string>
+    <string name="widget_weekly_description">Sept jours d\'entraînement et l\'entraînement du jour</string>
+    <string name="widget_weekly_title">VOTRE SEMAINE</string>
+    <string name="widget_weekly_today_workout">Aujourd\'hui : %1$s</string>
+    <string name="widget_weekly_today_rest">Aujourd\'hui est un jour de repos</string>
+    <string name="widget_weekly_start">Démarrer</string>
+    <string name="widget_weekly_choose">Ouvrir</string>
+
+    <!-- Profile widget -->
+    <string name="widget_profile_name">Profil d\'entraînement</string>
+    <string name="widget_profile_description">Nom, poids, taille et BMI</string>
+    <string name="widget_profile_subtitle">Profil</string>
+    <string name="widget_profile_weight">POIDS</string>
+    <string name="widget_profile_height">TAILLE</string>
+    <string name="widget_profile_bmi">BMI</string>
+</resources>

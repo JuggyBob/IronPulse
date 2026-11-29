@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 設定とオンボーディングのクラウドバックアップパネル用機能専用文字列。英語が正規。 -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">クラウドバックアップ</string>
+    <string name="backup_ui_description" translatable="true">手動でエクスポートできるのと同じ.ironpulseバックアップを、Google DriveやOneDriveなど自分で選んだフォルダーに保存します。自動バックアップはワークアウト後、復元後、さらに安全のために1日1回実行されます。</string>
+    <string name="backup_ui_choose_folder" translatable="true">フォルダーを選択</string>
+    <string name="backup_ui_provider_hint" translatable="true">Google Drive、OneDrive、その他のドキュメントプロバイダーは、インストールされていればシステムの選択画面に表示されます。書き込み可能なフォルダーを選んでください。</string>
+    <string name="backup_ui_selected_folder" translatable="true">選択したフォルダー</string>
+    <string name="backup_ui_change_folder" translatable="true">フォルダーを変更</string>
+    <string name="backup_ui_disconnect" translatable="true">接続を解除</string>
+    <string name="backup_ui_permission_error" translatable="true">IronPulseにこのフォルダーへの書き込み権限がありません。再度選択するか、別のフォルダーを選んでください。</string>
+
+    <!-- 自動バックアップのスイッチ。無効・一時停止・有効それぞれのタイトルと詳細の組。 -->
+    <string name="backup_ui_auto_disabled" translatable="true">自動バックアップを無効にしています</string>
+    <string name="backup_ui_auto_paused" translatable="true">自動バックアップを一時停止中</string>
+    <string name="backup_ui_auto_enabled" translatable="true">自動バックアップを有効にしています</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">オンにするとワークアウト後と1日1回保存します。手動バックアップは引き続き利用できます。</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">書き込み可能なフォルダーを選ぶと自動バックアップを再開します。</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">ワークアウト後、復元後、1日1回保存します。</string>
+
+    <string name="backup_ui_last_backup" translatable="true">最終クラウドバックアップ</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">クラウドバックアップはまだ完了していません。まもなく最初のバックアップが始まります。</string>
+    <string name="backup_ui_no_backup" translatable="true">クラウドバックアップはまだありません。自動バックアップをオンにするか、「今すぐバックアップ」を使用してください。</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">自動バックアップを実行中</string>
+    <string name="backup_ui_backing_up" translatable="true">バックアップ中</string>
+    <string name="backup_ui_back_up_now" translatable="true">今すぐバックアップ</string>
+    <string name="backup_ui_auto_failed" translatable="true">前回の自動バックアップに失敗しました。「今すぐバックアップ」を試すか、フォルダーを確認してください。</string>
+    <string name="backup_ui_privacy_note" translatable="true">クラウドバックアップには個人情報が含まれ、暗号化されていません。プライベートなフォルダーを選んでください。APIキー、プロフィール写真、エクササイズの画像やGIFは一切含まれません。IronPulseは最新5件のクラウドバックアップを保持し、失敗した試行で古いバックアップを上書きすることはありません。</string>
+
+    <!-- 共通OperationStatusCardのタイトル。実行時メッセージから解決される。 -->
+    <string name="backup_ui_status_saved" translatable="true">クラウドバックアップを保存しました</string>
+    <string name="backup_ui_auto_off" translatable="true">自動バックアップをオフにしています</string>
+    <string name="backup_ui_status_disconnected" translatable="true">クラウドバックアップの接続を解除しました</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">クラウドバックアップの確認が必要です</string>
+</resources>

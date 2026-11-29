@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the Plan screens (Japanese translation of the authoritative English file).
+         All keys are plan_-prefixed and owned by strings_plan.xml only. -->
+
+    <!-- Shared actions / small labels reused across the plan surfaces -->
+    <string name="plan_action_cancel" translatable="true">キャンセル</string>
+    <string name="plan_action_close" translatable="true">閉じる</string>
+    <string name="plan_action_delete" translatable="true">削除</string>
+    <string name="plan_action_save" translatable="true">保存</string>
+    <string name="plan_action_saved" translatable="true">保存しました</string>
+    <string name="plan_action_select" translatable="true">選択</string>
+    <string name="plan_action_start" translatable="true">開始</string>
+    <string name="plan_action_update" translatable="true">更新</string>
+    <string name="plan_action_collapse" translatable="true">折りたたむ</string>
+    <string name="plan_action_expand" translatable="true">展開</string>
+    <string name="plan_create_routine" translatable="true">ルーチンを作成</string>
+    <string name="plan_create_schedule" translatable="true">スケジュールを作成</string>
+    <string name="plan_edit_schedule" translatable="true">スケジュールを編集</string>
+    <string name="plan_description_optional" translatable="true">説明（任意）</string>
+    <string name="plan_routine_name_optional" translatable="true">ルーチン名（任意）</string>
+    <string name="plan_error_a11y" translatable="true">エラー</string>
+    <string name="plan_tap_to_try_examples" translatable="true">タップして例を試す</string>
+    <string name="plan_start_workout_now" translatable="true">今すぐワークアウトを開始</string>
+    <string name="plan_go_to_saved_routines" translatable="true">保存したルーチンタブへ移動</string>
+    <string name="plan_list_bullet" translatable="true">• %1$s</string>
+    <string name="plan_new_exercise_bullet" translatable="true">• %1$s（%2$s • %3$s）</string>
+    <string name="plan_rest_day" translatable="true">休養日</string>
+    <string name="plan_day_rest" translatable="true">休養</string>
+
+    <plurals name="plan_selected_count" translatable="true">
+        <item quantity="one">%1$d件選択中</item>
+        <item quantity="other">%1$d件選択中</item>
+    </plurals>
+    <plurals name="plan_added_new_exercises" translatable="true">
+        <item quantity="one">ローカルデータベースに新しいエクササイズを%1$d件追加しました：</item>
+        <item quantity="other">ローカルデータベースに新しいエクササイズを%1$d件追加しました：</item>
+    </plurals>
+    <plurals name="plan_ex_count" translatable="true">
+        <item quantity="one">%1$d種目</item>
+        <item quantity="other">%1$d種目</item>
+    </plurals>
+    <plurals name="plan_exercise_count" translatable="true">
+        <item quantity="one">%1$dエクササイズ</item>
+        <item quantity="other">%1$dエクササイズ</item>
+    </plurals>
+
+    <!-- Plan page selector -->
+    <string name="plan_tab_schedules" translatable="true">スケジュール</string>
+    <string name="plan_tab_routines" translatable="true">ルーチン</string>
+
+    <!-- Routines page -->
+    <string name="plan_routines_select" translatable="true">ルーチンを選択</string>
+    <string name="plan_routines_my_count" translatable="true">マイルーチン（%1$d）</string>
+    <string name="plan_routines_tap_to_select" translatable="true">ルーチンをタップして選択</string>
+    <string name="plan_routines_one_workout" translatable="true">各ルーチンは1つの個別のワークアウトです</string>
+    <string name="plan_routines_empty_title" translatable="true">ルーチンがまだありません</string>
+    <string name="plan_routines_empty_body" translatable="true">ルーチンは再利用できる1つのワークアウトです。エクササイズのリストとターゲットを1組まとめたものです。ここで作成し、スケジュールの好きな曜日に割り当てましょう。</string>
+    <string name="plan_routines_delete_title" translatable="true">ルーチンを削除しますか？</string>
+    <string name="plan_routines_delete_message" translatable="true">“%1$s”は、これを参照するすべてのスケジュールから削除されます。該当する曜日は休養日になります。完了済みのワークアウト履歴は変更されません。</string>
+    <string name="plan_routines_batch_delete_message" translatable="true">\n\nこのルーチンを参照するすべてのスケジュールで、該当する曜日が休養日になります。完了済みのワークアウト履歴は保持されます。</string>
+    <string name="plan_routine_no_exercises" translatable="true">このルーチンにはエクササイズがありません。</string>
+    <string name="plan_routine_export_a11y" translatable="true">ルーチンをエクスポート</string>
+    <string name="plan_routine_copy_a11y" translatable="true">ルーチンをコピー</string>
+    <string name="plan_routine_edit_a11y" translatable="true">ルーチンを編集</string>
+    <string name="plan_routine_delete_a11y" translatable="true">ルーチンを削除</string>
+    <string name="plan_routine_exercise_line_hold" translatable="true">%1$dセット × %2$d秒</string>
+    <string name="plan_routine_exercise_line_hold_rest" translatable="true">%1$dセット × %2$d秒 • 休憩%3$d秒</string>
+    <string name="plan_routine_exercise_line_reps" translatable="true">%1$dセット × %2$dレップ</string>
+    <string name="plan_routine_exercise_line_reps_rest" translatable="true">%1$dセット × %2$dレップ • 休憩%3$d秒</string>
+    <string name="plan_exercise_added_weight" translatable="true">+%1$s kg</string>
+    <string name="plan_exercise_weight" translatable="true">%1$s kg</string>
+
+    <plurals name="plan_routines_delete_multiple_title" translatable="true">
+        <item quantity="one">%1$d件のルーチンを削除しますか？</item>
+        <item quantity="other">%1$d件のルーチンを削除しますか？</item>
+    </plurals>
+    <plurals name="plan_routine_exercise_count" translatable="true">
+        <item quantity="one">1つのワークアウト • %1$dエクササイズ</item>
+        <item quantity="other">1つのワークアウト • %1$dエクササイズ</item>
+    </plurals>
+
+    <!-- Schedules page -->
+    <string name="plan_schedules_select" translatable="true">スケジュールを選択</string>
+    <string name="plan_schedules_my_count" translatable="true">マイスケジュール（%1$d）</string>
+    <string name="plan_schedules_tap_to_select" translatable="true">スケジュールをタップして選択</string>
+    <string name="plan_schedules_one_routine" translatable="true">スケジュールは各曜日に1つのルーチンを割り当てます</string>
+    <string name="plan_schedules_empty_title" translatable="true">スケジュールがまだありません</string>
+    <string name="plan_schedules_empty_body" translatable="true">スケジュールは7つの曜日枠からなる週間プランです。下のテンプレートをコピーするか、自分のルーチンから作成しましょう。</string>
+    <string name="plan_starter_schedules_title" translatable="true">スタータースケジュール</string>
+    <string name="plan_starter_ready_made_count" translatable="true">既成の週間プラン%1$d件</string>
+    <string name="plan_starters_collapse_a11y" translatable="true">スターターを折りたたむ</string>
+    <string name="plan_starters_expand_a11y" translatable="true">スターターを展開</string>
+    <string name="plan_starters_copy_note" translatable="true">コピーすると、編集可能な独立したスケジュールとルーチンが作成されます。</string>
+    <string name="plan_schedule_delete_title" translatable="true">スケジュールを削除しますか？</string>
+    <string name="plan_schedule_delete_message" translatable="true">“%1$s”は削除されます。ルーチンと完了済みのワークアウト履歴は保持されます。</string>
+    <string name="plan_schedules_batch_delete_message" translatable="true">\n\nスケジュールの記録は削除されます。ルーチンはそのまま利用でき、完了済みのワークアウト履歴も保持されます。</string>
+    <string name="plan_schedules_batch_delete_active_note" translatable="true">\n\n有効なスケジュールは解除されます。</string>
+    <string name="plan_schedule_rest_label" translatable="true">休養</string>
+    <string name="plan_schedule_active_badge" translatable="true">有効</string>
+    <string name="plan_schedule_no_workouts" translatable="true">ワークアウトがまだ割り当てられていません。曜日をタップしてルーチンを追加してください。</string>
+    <string name="plan_start_workout" translatable="true">ワークアウトを開始</string>
+    <string name="plan_schedule_set_active" translatable="true">有効にする</string>
+    <string name="plan_schedule_export_a11y" translatable="true">スケジュールをエクスポート</string>
+    <string name="plan_schedule_copy_a11y" translatable="true">スケジュールをコピー</string>
+    <string name="plan_schedule_edit_a11y" translatable="true">スケジュールを編集</string>
+    <string name="plan_schedule_delete_a11y" translatable="true">スケジュールを削除</string>
+    <string name="plan_schedule_info_subtitle" translatable="true">7つの曜日枠と1つの目標戦略</string>
+    <string name="plan_schedule_name_label" translatable="true">スケジュール名 *</string>
+    <string name="plan_schedule_description_hint" translatable="true">この週間プランの目的は何ですか？</string>
+    <string name="plan_goal_strategy_label" translatable="true">目標戦略 *</string>
+
+    <string name="plan_goal_strength_muscle_growth_label" translatable="true">筋力 &amp; 筋肉成長</string>
+    <string name="plan_goal_strength_power_label" translatable="true">筋力 &amp; パワー</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_label" translatable="true">筋肥大 &amp; 筋肉成長</string>
+    <string name="plan_goal_calisthenics_mastery_label" translatable="true">カリステニクス習得</string>
+    <string name="plan_goal_conditioning_fat_loss_label" translatable="true">コンディショニング &amp; 減量</string>
+
+    <string name="plan_goal_strength_hypertrophy_label" translatable="true">筋力 &amp; 筋肥大</string>
+    <string name="plan_goal_hypertrophy_strength_label" translatable="true">筋肥大 &amp; 筋力</string>
+    <string name="plan_goal_strength_label" translatable="true">筋力</string>
+    <string name="plan_goal_hypertrophy_label" translatable="true">筋肥大</string>
+    <string name="plan_goal_bodyweight_strength_label" translatable="true">自重筋力</string>
+
+    <string name="plan_goal_strength_muscle_growth_description" translatable="true">低レップの複合種目と、筋肉を増やすのに十分なボリュームで構成します。</string>
+    <string name="plan_goal_strength_power_description" translatable="true">重い複合種目のセット、長めの休憩、爆発的な意図を重視します。</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_description" translatable="true">中程度のレップ数、コントロールしたテンポ、高い週間ボリューム。</string>
+    <string name="plan_goal_calisthenics_mastery_description" translatable="true">自重のプログレッション、保持、スキル練習。</string>
+    <string name="plan_goal_conditioning_fat_loss_description" translatable="true">休憩を短くして密度を高め、時間制の種目を増やしたセッション。</string>
+    <string name="plan_start_a_workout" translatable="true">ワークアウトを開始する</string>
+    <string name="plan_start_schedule_no_days" translatable="true">このスケジュールにはワークアウトが割り当てられていません。まず少なくとも1つの曜日にルーチンを割り当ててください。</string>
+    <string name="plan_start_schedule_choose_day" translatable="true">曜日のワークアウトを選んでください。有効なスケジュールは変更されません。</string>
+    <string name="plan_start_routine_a11y" translatable="true">%1$sを開始</string>
+    <string name="plan_assign_day_title" translatable="true">%2$sの%1$s</string>
+    <string name="plan_assign_no_routines" translatable="true">先にルーチンを作成し、戻ってこの曜日に割り当ててください。</string>
+    <string name="plan_open_routines" translatable="true">ルーチンを開く</string>
+    <string name="plan_assign_clear_day" translatable="true">この曜日をクリア（休養日）</string>
+    <string name="plan_template_copied_a11y" translatable="true">テンプレートをコピーしました</string>
+    <string name="plan_template_copy_a11y" translatable="true">テンプレートをコピー</string>
+
+    <plurals name="plan_schedules_delete_multiple_title" translatable="true">
+        <item quantity="one">%1$d件のスケジュールを削除しますか？</item>
+        <item quantity="other">%1$d件のスケジュールを削除しますか？</item>
+    </plurals>
+    <plurals name="plan_schedule_training_days_goal" translatable="true">
+        <item quantity="one">トレーニング日%1$d日 • %2$s</item>
+        <item quantity="other">トレーニング日%1$d日 • %2$s</item>
+    </plurals>
+    <plurals name="plan_template_days_goal" translatable="true">
+        <item quantity="one">%1$d日 • %2$s</item>
+        <item quantity="other">%1$d日 • %2$s</item>
+    </plurals>
+    <plurals name="plan_start_schedule_exercise_goal" translatable="true">
+        <item quantity="one">%1$dエクササイズ • %2$s</item>
+        <item quantity="other">%1$dエクササイズ • %2$s</item>
+    </plurals>
+
+    <!-- Routine editor -->
+    <string name="plan_standalone_workout" translatable="true">単独ワークアウト</string>
+    <string name="plan_routine_back_a11y" translatable="true">戻る</string>
+    <string name="plan_create_new_routine" translatable="true">新しいルーチンを作成</string>
+    <string name="plan_edit_routine" translatable="true">ルーチンを編集</string>
+    <string name="plan_routine_details_header" translatable="true">ルーチンの詳細</string>
+    <string name="plan_routine_name_label" translatable="true">ルーチン名 *</string>
+    <string name="plan_routine_name_hint" translatable="true">例：プッシュの日</string>
+    <string name="plan_routine_description_hint" translatable="true">このワークアウトではどこを鍛えますか？</string>
+    <string name="plan_routine_exercises_header" translatable="true">ワークアウトのエクササイズ（%1$d）</string>
+    <string name="plan_routine_set_defaults_note" translatable="true">セットのデフォルト設定でターゲット、休憩、ドロップセットを編集できます</string>
+    <string name="plan_add_exercise" translatable="true">エクササイズを追加</string>
+    <string name="plan_routine_no_exercises_added" translatable="true">エクササイズがまだ追加されていません</string>
+    <string name="plan_routine_search_catalog_note" translatable="true">カタログから検索し、エクササイズを1つずつ追加してワークアウトを作成しましょう。</string>
+    <string name="plan_search_exercises" translatable="true">エクササイズを検索</string>
+
+    <plurals name="plan_routine_exercises_added" translatable="true">
+        <item quantity="one">エクササイズを%1$d件追加しました</item>
+        <item quantity="other">エクササイズを%1$d件追加しました</item>
+    </plurals>
+
+    <!-- Superset editor -->
+    <string name="plan_superset_title" translatable="true">スーパーセット</string>
+    <string name="plan_superset_explanation" translatable="true">このエクササイズを隣のエクササイズとリンクします。それぞれ独自のセットを保持します。</string>
+    <string name="plan_superset_close_a11y" translatable="true">スーパーセットのダイアログを閉じる</string>
+    <string name="plan_superset_link_previous" translatable="true">前のエクササイズとリンク</string>
+    <string name="plan_superset_link_following" translatable="true">次のエクササイズとリンク</string>
+    <string name="plan_superset_unlink" translatable="true">スーパーセットのリンクを解除</string>
+
+    <!-- Exercise search dialog -->
+    <string name="plan_search_title" translatable="true">エクササイズを追加</string>
+    <string name="plan_search_subtitle" translatable="true">IronPulseの全カタログを検索</string>
+    <string name="plan_search_close_a11y" translatable="true">エクササイズ検索を閉じる</string>
+    <string name="plan_search_placeholder" translatable="true">エクササイズを検索</string>
+    <string name="plan_search_clear_a11y" translatable="true">検索をクリア</string>
+    <string name="plan_search_all_count" translatable="true">すべてのエクササイズ（%1$d）</string>
+    <string name="plan_search_category_count" translatable="true">%1$s（%2$d）</string>
+    <string name="plan_search_tap_add_note" translatable="true">追加をタップすると検索を続けられます</string>
+    <string name="plan_search_empty_title" translatable="true">一致するエクササイズがありません</string>
+    <string name="plan_search_empty_body" translatable="true">別の名前、筋肉群、器具でお試しください。</string>
+    <string name="plan_search_done" translatable="true">完了</string>
+    <string name="plan_search_added_to_routine" translatable="true">ルーチンに追加しました</string>
+    <string name="plan_search_add_to_routine" translatable="true">ルーチンに追加</string>
+    <string name="plan_search_added" translatable="true">追加済み</string>
+    <string name="plan_search_add" translatable="true">追加</string>
+    <string name="plan_search_all_category" translatable="true">すべて</string>
+
+    <plurals name="plan_search_result_count" translatable="true">
+        <item quantity="one">%1$d件</item>
+        <item quantity="other">%1$d件</item>
+    </plurals>
+
+    <!-- Day dropdown -->
+    <string name="plan_day_choose_a11y" translatable="true">トレーニング日を選択</string>
+
+    <!-- Predefined starter routines sheet -->
+    <string name="plan_predefined_back_a11y" translatable="true">リストに戻る</string>
+    <string name="plan_predefined_details_title" translatable="true">ルーチンの詳細</string>
+    <string name="plan_predefined_starter_title" translatable="true">スタータールーチン</string>
+    <string name="plan_predefined_intro" translatable="true">1つ選んでルーチンにコピーし、好きなように編集できます。</string>
+    <string name="plan_predefined_suited_to" translatable="true">適している対象：%1$s</string>
+    <string name="plan_predefined_day_focus" translatable="true">%1$s • %2$s</string>
+    <string name="plan_predefined_copy_routine" translatable="true">このルーチンをコピー</string>
+
+    <plurals name="plan_predefined_days_count" translatable="true">
+        <item quantity="one">%1$d日</item>
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <plurals name="plan_predefined_days_per_week" translatable="true">
+        <item quantity="one">週%1$d日</item>
+        <item quantity="other">週%1$d日</item>
+    </plurals>
+    <plurals name="plan_predefined_missing_movements" translatable="true">
+        <item quantity="one">カタログにない動きが%1$d件あります。採用するとカスタムエクササイズとして追加されます。</item>
+        <item quantity="other">カタログにない動きが%1$d件あります。採用するとカスタムエクササイズとして追加されます。</item>
+    </plurals>
+
+    <!-- Prompt-for-routine dialog -->
+    <string name="plan_example_upper_lower_title" translatable="true">4日間 上半身／下半身スプリット</string>
+    <string name="plan_example_upper_lower_prompt" translatable="true">4日間の上半身／下半身スプリット、ウエイト付きディップス&amp;懸垂</string>
+    <string name="plan_example_full_body_title" translatable="true">3日間 全身筋肥大</string>
+    <string name="plan_example_full_body_prompt" translatable="true">3日間の全身筋肥大トレーニング、ダンベル&amp;ケーブル</string>
+    <string name="plan_example_calisthenics_title" translatable="true">カリステニクス筋力マスター</string>
+    <string name="plan_example_calisthenics_prompt" translatable="true">マッスルアップ&amp;フロントレバーを目指すカリステニクス筋力ルーチン</string>
+    <string name="plan_prompt_routine_title" translatable="true">ワークアウトルーチンのプロンプト</string>
+    <string name="plan_prompt_routine_subtitle" translatable="true">AIプロバイダーでカスタムルーチンを生成</string>
+    <string name="plan_prompt_coach_hint" translatable="true">💡 AIコーチに必要なことを伝えましょう：</string>
+    <string name="plan_prompt_coach_description" translatable="true">トレーニングの目標、希望するスケジュール（例：3日または4日のスプリット）、ターゲットの筋肉群、利用できる器具を記述してください。AIコーチがローカルのエクササイズカタログを使って構成されたルーチンを作成します（不足しているエクササイズは動的に追加されます）。</string>
+    <string name="plan_prompt_name_hint" translatable="true">例：4日間 パワー筋肥大</string>
+    <string name="plan_prompt_request_label" translatable="true">ワークアウトのリクエスト</string>
+    <string name="plan_prompt_request_hint" translatable="true">例：ウエイト付きディップス、懸垂、スクワットの強さを重視し、体操リングを補助に使う4日間の上半身／下半身スプリットが欲しい...</string>
+    <string name="plan_prompt_error_title" translatable="true">ルーチンを生成できません</string>
+    <string name="plan_prompt_error_default" translatable="true">具体的なワークアウトのリクエストを入力してください。</string>
+    <string name="plan_prompt_error_tip" translatable="true">ヒント：目標、ターゲットの筋肉群、週の日数、希望するエクササイズを明記してください。</string>
+    <string name="plan_prompt_success_title" translatable="true">ルーチンを生成しました！</string>
+    <string name="plan_prompt_saved_note" translatable="true">ルーチンを\'保存したルーチン\'タブに保存しました。いつでもワンクリックで開始できます。</string>
+    <string name="plan_generating_routine" translatable="true">ルーチンを生成中...</string>
+    <string name="plan_generate_routine" translatable="true">ルーチンを生成</string>
+
+    <plurals name="plan_prompt_success_summary" translatable="true">
+        <item quantity="one">\'%1$s\' • エクササイズ%2$d件 • トレーニング日%3$d日</item>
+        <item quantity="other">\'%1$s\' • エクササイズ%2$d件 • トレーニング日%3$d日</item>
+    </plurals>
+
+    <!-- Unstructured workout parser dialog -->
+    <string name="plan_example_snippet_bench" translatable="true">ベンチプレス = 8レップ x 4セット、ノルディックカール = 6レップ x 3セット</string>
+    <string name="plan_example_snippet_incline" translatable="true">インクラインダンベルプレス 3x10、ペリカンカール 3x8、ドラゴンフラッグ 4x6</string>
+    <string name="plan_example_snippet_weighted" translatable="true">ウエイト付きディップス 4x6 @ 20kg、ゼルチャースクワット 3x8、Lシート保持 3x20s</string>
+    <string name="plan_unstructured_title" translatable="true">AIプログラムパーサー</string>
+    <string name="plan_unstructured_subtitle" translatable="true">認識できないワークアウトのテキストを構造化されたルーチンに変換</string>
+    <string name="plan_unstructured_hint_title" translatable="true">💡 ワークアウトの内容を入力してください：</string>
+    <string name="plan_unstructured_description" translatable="true">構造化されていないワークアウトを入力または貼り付けてください（例：「エクササイズA = 8レップ x 4セット」、略記、箇条書きのメモなど）。データベースにないエクササイズがあっても、AIコーチが自動的に生成してローカルデータベースに登録します！</string>
+    <string name="plan_custom_protocol_name" translatable="true">カスタムプロトコル #%1$d</string>
+    <string name="plan_unstructured_name_hint" translatable="true">例：上半身の筋肥大</string>
+    <string name="plan_unstructured_text_label" translatable="true">ワークアウトのテキスト</string>
+    <string name="plan_unstructured_text_hint" translatable="true">例：\nエクササイズA = 8レップ x 4セット\nノルディックカール = 6レップ x 3セット\nインクラインダンベルプレス = 10レップ x 3セット</string>
+    <string name="plan_parse_error_title" translatable="true">解析エラー</string>
+    <string name="plan_parse_error_default" translatable="true">認識できない、または読み取れないテキストです。ワークアウトの記述形式を確認してください。</string>
+    <string name="plan_parse_error_tip" translatable="true">ヒント：エクササイズ名とセット／レップを含めてください（例：\'腕立て伏せ = 15レップ x 3セット\'）。</string>
+    <string name="plan_parse_success_title" translatable="true">ワークアウトを正常に解析しました！</string>
+    <string name="plan_parse_new_exercises_note" translatable="true">これらのエクササイズはデータベースに永続的に保存され、ワークアウト記録の検索に表示されます！</string>
+    <string name="plan_parsing_program" translatable="true">プログラムを解析中...</string>
+    <string name="plan_parse_save_routine" translatable="true">解析&amp;ルーチンを保存</string>
+
+    <plurals name="plan_parse_saved_message" translatable="true">
+        <item quantity="one">\'%1$s\'をエクササイズ%2$d件で「保存したルーチン」に保存しました。</item>
+        <item quantity="other">\'%1$s\'をエクササイズ%2$d件で「保存したルーチン」に保存しました。</item>
+    </plurals>
+</resources>

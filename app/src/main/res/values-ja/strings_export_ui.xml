@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- エクスポート用ボトムシートの機能専用文字列。英語が正規。 -->
+
+    <string name="export_ui_title" translatable="true">%1$sをエクスポート</string>
+    <!-- 対象の語は上のタイトルに埋め込まれるため、すべて小文字で表記する。 -->
+    <string name="export_ui_target_routine" translatable="true">ルーチン</string>
+    <string name="export_ui_target_schedule" translatable="true">スケジュール</string>
+    <string name="export_ui_target_workout" translatable="true">ワークアウト</string>
+
+    <string name="export_ui_choose_format" translatable="true">形式を選択してください。プレビューには保存ファイルと同じデータが使用されます。</string>
+    <string name="export_ui_preparing" translatable="true">%1$sを準備中…</string>
+    <string name="export_ui_format_preview" translatable="true">%1$sのプレビュー</string>
+    <string name="export_ui_pdf_page" translatable="true">PDF %1$dページ</string>
+    <string name="export_ui_export" translatable="true">エクスポート</string>
+    <string name="export_ui_cancel" translatable="true">キャンセル</string>
+    <string name="export_ui_failed" translatable="true">エクスポートに失敗しました</string>
+    <string name="export_ui_close" translatable="true">閉じる</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">固定ページのドキュメント</string>
+    <string name="export_ui_format_csv_desc" translatable="true">カンマ区切り値</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Excelブック</string>
+    <string name="export_ui_no_rows" translatable="true">プレビューする行がありません。</string>
+</resources>

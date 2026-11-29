@@ -45,8 +45,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.Exercise
 import com.example.data.model.PredefinedRoutines
 import com.example.data.model.RoutineParser
@@ -118,14 +121,18 @@ fun PredefinedRoutinesSheet(
             ) {
                 Icon(
                     imageVector = if (selected != null) Icons.Default.ArrowBack else Icons.Default.Close,
-                    contentDescription = if (selected != null) "Back to the list" else "Close",
+                    contentDescription = stringResource(
+                        if (selected != null) R.string.plan_predefined_back_a11y else R.string.plan_action_close
+                    ),
                     tint = ElectricCyan,
                     modifier = Modifier.size(19.dp)
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = if (selected != null) "Routine details" else "Starter Routines",
+                text = stringResource(
+                    if (selected != null) R.string.plan_predefined_details_title else R.string.plan_predefined_starter_title
+                ),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite,
                 modifier = Modifier.testTag("predefined_routines_title")
@@ -140,7 +147,7 @@ fun PredefinedRoutinesSheet(
                 if (chosen == null) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         Text(
-                            text = "Pick one to copy into your routines, then edit it however you like.",
+                            text = stringResource(R.string.plan_predefined_intro),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -220,7 +227,11 @@ private fun TemplateCard(
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "${template.daysPerWeek} days",
+                text = pluralStringResource(
+                    R.plurals.plan_predefined_days_count,
+                    template.daysPerWeek,
+                    template.daysPerWeek
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = ElectricCyan
             )
@@ -254,8 +265,11 @@ private fun TemplateCard(
         if (missing.isNotEmpty()) {
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "${missing.size} movement(s) are not in your catalog and will be added as " +
-                    "custom exercises when you adopt this.",
+                text = pluralStringResource(
+                    R.plurals.plan_predefined_missing_movements,
+                    missing.size,
+                    missing.size
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -293,12 +307,18 @@ private fun TemplatePreview(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            InfoChip("${template.daysPerWeek} days a week")
+            InfoChip(
+                pluralStringResource(
+                    R.plurals.plan_predefined_days_per_week,
+                    template.daysPerWeek,
+                    template.daysPerWeek
+                )
+            )
             InfoChip(template.goal)
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Suited to: ${template.suitedTo}",
+            text = stringResource(R.string.plan_predefined_suited_to, template.suitedTo),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted
         )
@@ -306,7 +326,11 @@ private fun TemplatePreview(
         Spacer(modifier = Modifier.height(12.dp))
         template.days.forEach { day ->
             Text(
-                text = "${Weekday.name(day.weekday)} • ${day.focus}",
+                text = stringResource(
+                    R.string.plan_predefined_day_focus,
+                    Weekday.name(day.weekday),
+                    day.focus
+                ),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan
             )
@@ -353,7 +377,7 @@ private fun TemplatePreview(
                 .testTag("adopt_predefined_routine_button")
         ) {
             Text(
-                text = "Copy this routine",
+                text = stringResource(R.string.plan_predefined_copy_routine),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
             )
         }

@@ -8,10 +8,12 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Relation
 import androidx.room.Update
+import androidx.room.Upsert
 import com.example.data.model.BodyWeightLog
 import com.example.data.model.ChatMessageEntity
 import com.example.data.model.ChatSession
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseTranslation
 import com.example.data.model.GeminiSummary
 import com.example.data.model.LoggedSet
 import com.example.data.model.SavedRoutine
@@ -351,6 +353,41 @@ data class DatasetExerciseUpdate(
     val sourceId: String,
     val supportedFields: String
 )
+
+/**
+ * Additive display translations for the built-in exercise catalog.
+ *
+ * Every query is keyed by the dataset [Exercise.sourceId], never by the auto-generated
+ * [Exercise.id], so translations survive reseeds, restores and backup imports. The
+ * canonical English row and every history snapshot stay untouched; a locale with no
+ * row here simply falls back field by field in the display resolver.
+ */
+@Dao
+interface ExerciseTranslationDao {
+    /** Every translated row for one locale, observed live, in stable dataset order. */
+    @Query("SELECT * FROM exercise_translations WHERE locale = :locale ORDER BY sourceId ASC")
+    fun observeTranslations(locale: String): Flow<List<ExerciseTranslation>>
+
+    /** One translated row, or null when that exercise has no text for the locale. */
+    @Query("SELECT * FROM exercise_translations WHERE sourceId = :sourceId AND locale = :locale LIMIT 1")
+    suspend fun getTranslation(sourceId: String, locale: String): ExerciseTranslation?
+
+    /**
+     * Inserts new rows and replaces existing ones sharing the (sourceId, locale) key.
+     * Re-importing a locale is therefore idempotent, and a changed translation
+     * overwrites the stale row without duplicating it or touching any other locale.
+     */
+    @Upsert
+    suspend fun upsertTranslations(translations: List<ExerciseTranslation>)
+
+    /** Removes every translated row for a locale, e.g. when it is re-imported from scratch. */
+    @Query("DELETE FROM exercise_translations WHERE locale = :locale")
+    suspend fun deleteTranslationsForLocale(locale: String)
+
+    /** How many exercises have text for a locale; 0 means fall back entirely to English. */
+    @Query("SELECT COUNT(*) FROM exercise_translations WHERE locale = :locale")
+    suspend fun countTranslationsForLocale(locale: String): Int
+}
 
 @Dao
 interface WorkoutDao {

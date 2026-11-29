@@ -99,6 +99,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -109,6 +111,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.BuildConfig
+import com.example.R
 import com.example.data.model.BodyWeightLog
 import com.example.data.model.ProfileMetrics
 import com.example.data.model.WeightUnit
@@ -202,7 +205,10 @@ fun ProfileScreen(
     // The weigh-in history starts collapsed: a year of logs is a wall of cards.
     var weighInsExpanded by remember { mutableStateOf(false) }
 
-    val weightDateFormat = remember { SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault()) }
+    val weightDatePattern = stringResource(R.string.profile_weight_date_pattern)
+    val weightDateFormat = remember(weightDatePattern, Locale.getDefault()) {
+        SimpleDateFormat(weightDatePattern, Locale.getDefault())
+    }
 
     // Weigh-in dialog inputs
     var newWeightInput by remember { mutableStateOf("") }
@@ -224,14 +230,14 @@ fun ProfileScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Athlete Profile & Metrics",
+                        text = stringResource(R.string.profile_header_title),
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Your profile and physical stats",
+                        text = stringResource(R.string.profile_header_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -281,7 +287,7 @@ fun ProfileScreen(
                             if (avatarPath.isNotBlank()) {
                                 SubcomposeAsyncImage(
                                     model = File(avatarPath),
-                                    contentDescription = "Profile picture",
+                                    contentDescription = stringResource(R.string.profile_picture),
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .fillMaxSize()
@@ -301,14 +307,21 @@ fun ProfileScreen(
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = userProfile.name.ifBlank { "Athlete" },
+                                text = userProfile.name.ifBlank {
+                                    stringResource(R.string.profile_name_fallback)
+                                },
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "${userProfile.fitnessLevel} • ${userProfile.age} yrs • ${userProfile.heightCm.toInt()} cm",
+                                text = stringResource(
+                                    R.string.profile_metrics_line,
+                                    ProfileMetrics.fitnessLevelDisplay(context, userProfile.fitnessLevel),
+                                    userProfile.age,
+                                    userProfile.heightCm.toInt()
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = TextMuted
                             )
@@ -324,7 +337,7 @@ fun ProfileScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
-                                contentDescription = "Edit Profile",
+                                contentDescription = stringResource(R.string.profile_edit_content_desc),
                                 tint = ElectricCyan,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -341,7 +354,7 @@ fun ProfileScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ProfileMetricBox(
-                            label = "CURRENT WEIGHT",
+                            label = stringResource(R.string.profile_metric_current_weight),
                             value = WeightConversion.format(userProfile.currentWeightKg, weightUnit),
                             color = ElectricCyan,
                             modifier = Modifier
@@ -349,7 +362,7 @@ fun ProfileScreen(
                                 .fillMaxHeight()
                         )
                         ProfileMetricBox(
-                            label = "TARGET WEIGHT",
+                            label = stringResource(R.string.profile_metric_target_weight),
                             value = WeightConversion.format(userProfile.targetWeightKg, weightUnit),
                             color = MintGreen,
                             modifier = Modifier
@@ -357,7 +370,7 @@ fun ProfileScreen(
                                 .fillMaxHeight()
                         )
                         ProfileMetricBox(
-                            label = "BMI",
+                            label = stringResource(R.string.profile_metric_bmi),
                             value = ProfileMetrics.bmiText(
                                 userProfile.currentWeightKg,
                                 userProfile.heightCm
@@ -375,14 +388,22 @@ fun ProfileScreen(
                     val diff = userProfile.targetWeightKg - userProfile.currentWeightKg
                     val diffText = WeightConversion.format(diff, weightUnit, withUnit = false)
                     val deltaText = if (diff > 0) {
-                        "+$diffText ${weightUnit.suffix} to target (Bulking / Strength Surplus)"
+                        stringResource(
+                            R.string.profile_goal_surplus,
+                            diffText,
+                            weightUnit.suffix
+                        )
                     } else if (diff < 0) {
-                        "$diffText ${weightUnit.suffix} to target (Cutting / Lean Deficit)"
+                        stringResource(
+                            R.string.profile_goal_deficit,
+                            diffText,
+                            weightUnit.suffix
+                        )
                     } else {
-                        "Target reached! Maintenance phase."
+                        stringResource(R.string.profile_goal_maintenance)
                     }
                     Text(
-                        text = "Goal Strategy: $deltaText",
+                        text = stringResource(R.string.profile_goal_strategy, deltaText),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                         color = if (diff >= 0) MintGreen else GoldenAmber
                     )
@@ -405,11 +426,16 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showAvatarActionsDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Profile picture", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_picture),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Text(
-                    "You can pick a different picture, or take this one away. The copy in this app " +
-                        "is deleted when you remove it; the original in your gallery is not touched.",
+                    stringResource(R.string.profile_avatar_dialog_body),
                     color = TextMuted,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -426,7 +452,11 @@ fun ProfileScreen(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.testTag("change_avatar_button")
                 ) {
-                    Text("Change picture", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.profile_change_picture),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
@@ -438,10 +468,10 @@ fun ProfileScreen(
                         },
                         modifier = Modifier.testTag("remove_avatar_button")
                     ) {
-                        Text("Remove", color = FireRed)
+                        Text(stringResource(R.string.profile_remove), color = FireRed)
                     }
                     TextButton(onClick = { showAvatarActionsDialog = false }) {
-                        Text("Cancel", color = TextMuted)
+                        Text(stringResource(R.string.profile_cancel), color = TextMuted)
                     }
                 }
             }
@@ -464,7 +494,7 @@ fun ProfileScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    "Could not use that picture",
+                    stringResource(R.string.profile_avatar_import_failed_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.testTag("avatar_import_failed_title")
@@ -472,14 +502,14 @@ fun ProfileScreen(
             },
             text = {
                 Text(
-                    "The file could not be copied into the app. Pick another one.",
+                    stringResource(R.string.profile_avatar_import_failed_body),
                     color = TextMuted,
                     style = MaterialTheme.typography.bodyMedium
                 )
             },
             confirmButton = {
                 TextButton(onClick = { avatarImportFailed = false }) {
-                    Text("OK", color = ElectricCyan)
+                    Text(stringResource(R.string.profile_ok), color = ElectricCyan)
                 }
             }
         )
@@ -490,15 +520,27 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showLogWeightDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Log Body Weight", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_log_weight_title),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Column {
-                    Text("Enter morning weigh-in:", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        stringResource(R.string.profile_enter_weigh_in),
+                        color = TextMuted,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = newWeightInput,
                         onValueChange = { newWeightInput = it },
-                        placeholder = { Text("e.g. 77.5", color = TextMuted) },
+                        placeholder = {
+                            Text(stringResource(R.string.profile_weight_example), color = TextMuted)
+                        },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
                         colors = profileFieldColors(),
@@ -508,7 +550,9 @@ fun ProfileScreen(
                     OutlinedTextField(
                         value = weightNoteInput,
                         onValueChange = { weightNoteInput = it },
-                        placeholder = { Text("Note (e.g. Fasted, post-workout)", color = TextMuted) },
+                        placeholder = {
+                            Text(stringResource(R.string.profile_weight_note_example), color = TextMuted)
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         colors = profileFieldColors(),
                         singleLine = true
@@ -528,12 +572,16 @@ fun ProfileScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Save Weigh-in", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.profile_save_weigh_in),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showLogWeightDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.profile_cancel), color = TextMuted)
                 }
             }
         )
@@ -556,7 +604,13 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showEditProfileDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Edit Athlete Profile", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_edit_title),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
@@ -565,7 +619,14 @@ fun ProfileScreen(
                             // Hard limit: the athlete name can never exceed 15 characters
                             if (input.length <= MainViewModel.MAX_NAME_LENGTH) nameInput = input
                         },
-                        label = { Text("Name (max ${MainViewModel.MAX_NAME_LENGTH} characters)") },
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.profile_name_label,
+                                    MainViewModel.MAX_NAME_LENGTH
+                                )
+                            )
+                        },
                         supportingText = {
                             Text(
                                 text = "${nameInput.length}/${MainViewModel.MAX_NAME_LENGTH}",
@@ -581,7 +642,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = heightInput,
                             onValueChange = { heightInput = it },
-                            label = { Text("Height (cm)") },
+                            label = { Text(stringResource(R.string.profile_height_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             colors = profileFieldColors(),
                             singleLine = true,
@@ -590,7 +651,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = ageInput,
                             onValueChange = { ageInput = it },
-                            label = { Text("Age") },
+                            label = { Text(stringResource(R.string.profile_age_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             colors = profileFieldColors(),
                             singleLine = true,
@@ -601,7 +662,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = currentWeightInput,
                             onValueChange = { currentWeightInput = it },
-                            label = { Text("Current Wt") },
+                            label = { Text(stringResource(R.string.profile_current_wt_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             colors = profileFieldColors(),
                             singleLine = true,
@@ -610,7 +671,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = targetWeightInput,
                             onValueChange = { targetWeightInput = it },
-                            label = { Text("Target Wt") },
+                            label = { Text(stringResource(R.string.profile_target_wt_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             colors = profileFieldColors(),
                             singleLine = true,
@@ -618,13 +679,25 @@ fun ProfileScreen(
                         )
                     }
                     // Fitness level selector chips
-                    Text("Fitness Level:", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                    Text(
+                        stringResource(R.string.profile_fitness_level_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted
+                    )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("Beginner", "Intermediate", "Advanced").forEach { lvl ->
+                        // Stored values stay in English so saved profiles keep matching; only the
+                        // labels the athlete reads are localized.
+                        val storedLevels = listOf("Beginner", "Intermediate", "Advanced")
+                        val displayedLevels = listOf(
+                            stringResource(R.string.profile_fitness_beginner),
+                            stringResource(R.string.profile_fitness_intermediate),
+                            stringResource(R.string.profile_fitness_advanced)
+                        )
+                        storedLevels.forEachIndexed { index, lvl ->
                             FilterChip(
                                 selected = levelInput == lvl,
                                 onClick = { levelInput = lvl },
-                                label = { Text(lvl, fontSize = 11.sp) },
+                                label = { Text(displayedLevels[index], fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = ElectricCyan,
                                     selectedLabelColor = OnAccent,
@@ -662,12 +735,16 @@ fun ProfileScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Save Changes", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.profile_save_changes),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEditProfileDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.profile_cancel), color = TextMuted)
                 }
             }
         )
@@ -749,7 +826,11 @@ private fun WeighInSummaryCard(count: Int, onShowAll: () -> Unit) {
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "$count weigh-in${if (count == 1) "" else "s"} recorded",
+                    text = pluralStringResource(
+                        R.plurals.profile_weigh_in_count,
+                        count,
+                        count
+                    ),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -758,7 +839,7 @@ private fun WeighInSummaryCard(count: Int, onShowAll: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Tap view all to view all weigh in logs.",
+                text = stringResource(R.string.profile_weigh_in_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 lineHeight = 20.sp
@@ -786,7 +867,7 @@ private fun WeighInSummaryCard(count: Int, onShowAll: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "View all",
+                    text = stringResource(R.string.profile_view_all),
                     color = OnAccent,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                 )
@@ -852,8 +933,8 @@ private fun WeighInLogRow(
     val isProfileUpdate = log.note == MainViewModel.WEIGH_IN_NOTE_PROFILE_UPDATE
     val entryColor = if (isProfileUpdate) ElectricCyan else MintGreen
     val entryTypeLabel = when {
-        isProfileUpdate -> "Profile update"
-        log.note.isBlank() -> "Weigh-in"
+        isProfileUpdate -> stringResource(R.string.profile_entry_type_update)
+        log.note.isBlank() -> stringResource(R.string.profile_entry_type_weigh_in)
         else -> log.note
     }
     Row(
@@ -917,7 +998,7 @@ private fun WeighInLogRow(
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
-                contentDescription = "Delete weigh-in",
+                contentDescription = stringResource(R.string.profile_delete_weigh_in_content_desc),
                 tint = FireRed.copy(alpha = 0.85f),
                 modifier = Modifier.size(20.dp)
             )

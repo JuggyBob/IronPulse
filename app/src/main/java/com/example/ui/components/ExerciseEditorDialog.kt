@@ -55,10 +55,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseSchema
 import com.example.data.model.ExerciseField
@@ -134,6 +137,9 @@ fun ExerciseEditorDialog(
 
     // The library row that was edited, so the warning can name what is about to change.
     val isLibrary = !exercise.isCustom && !exercise.isAiGenerated
+    // Only the warning's name is translated. The editable fields below stay canonical so saving
+    // never writes a localized label back into the exercises table.
+    val displayName = exercise.localized().name
     // Menu state for the four dropdowns, kept beside the values they drive so the pairing is
     // obvious when reading the editor.
     var categoryMenuExpanded by remember { mutableStateOf(false) }
@@ -171,15 +177,15 @@ fun ExerciseEditorDialog(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "Edit exercise",
+                        text = stringResource(R.string.routine_editor_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
                         text = if (isLibrary) {
-                            "IronPulse library exercise"
+                            stringResource(R.string.routine_editor_library_subtitle)
                         } else {
-                            "Saved in your local database"
+                            stringResource(R.string.routine_editor_saved_subtitle)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isLibrary) FireRed else TextMuted
@@ -199,7 +205,7 @@ fun ExerciseEditorDialog(
                 EditorField(
                     value = name,
                     onValueChange = { name = it },
-                    label = "Name",
+                    label = stringResource(R.string.routine_editor_name_label),
                     testTag = "exercise_editor_name"
                 )
 
@@ -207,7 +213,7 @@ fun ExerciseEditorDialog(
                 // A dropdown, like the one on the create and edit screens. The athlete already
                 // knows this control; a chip grid here meant two different ways to pick one value.
                 AnimatedDropdownField(
-                    label = "Muscle Group Tag *",
+                    label = stringResource(R.string.routine_editor_muscle_group_label),
                     value = category,
                     icon = Icons.Default.FitnessCenter,
                     accent = VioletPurple,
@@ -222,8 +228,8 @@ fun ExerciseEditorDialog(
                 // ---------------- Exercise type ----------------
                 // The whole reason this screen exists: the type decides which fields the logging
                 // screen offers, and a wrong one is what made a run ask for barbell weight.
-                EditorSectionLabel("EXERCISE TYPE")
-                EditorSectionHint("Classification and badge. Supported input fields are configured separately below.")
+                EditorSectionLabel(stringResource(R.string.routine_editor_exercise_type_section))
+                EditorSectionHint(stringResource(R.string.routine_editor_exercise_type_hint))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     ExerciseType.ALL.forEach { option ->
                         val isSelected = type == option
@@ -302,7 +308,7 @@ fun ExerciseEditorDialog(
                 // A dropdown, matching the create screen. Free text made it far too easy to type a
                 // near duplicate of an existing equipment tag, which then split the equipment filter.
                 AnimatedDropdownField(
-                    label = "Equipment *",
+                    label = stringResource(R.string.routine_editor_equipment_label),
                     value = equipment,
                     icon = Icons.Default.Build,
                     accent = GoldenAmber,
@@ -318,7 +324,7 @@ fun ExerciseEditorDialog(
                 // The dataset's own body part vocabulary, offered as a dropdown for the same reason
                 // as the muscle group: it is a closed set, and a closed set belongs in a picker.
                 AnimatedDropdownField(
-                    label = "Body Part *",
+                    label = stringResource(R.string.routine_editor_body_part_label),
                     value = bodyPart,
                     icon = Icons.Default.AccessibilityNew,
                     accent = GoldenAmber,
@@ -334,7 +340,7 @@ fun ExerciseEditorDialog(
                 // The dataset's muscle vocabulary. It is a closed list in the asset, so a picker is
                 // both more accurate and faster than typing the same muscle three different ways.
                 AnimatedDropdownField(
-                    label = "Primary muscle worked *",
+                    label = stringResource(R.string.routine_editor_target_label),
                     value = target,
                     icon = Icons.Default.Search,
                     accent = CoralOrange,
@@ -347,7 +353,7 @@ fun ExerciseEditorDialog(
                 )
 
                 // ---------------- Secondary muscles ----------------
-                EditorSectionLabel("SECONDARY MUSCLES")
+                EditorSectionLabel(stringResource(R.string.routine_editor_secondary_section))
                 EditorField(
                     value = secondaryInput,
                     onValueChange = { input ->
@@ -357,26 +363,26 @@ fun ExerciseEditorDialog(
                             .filter { it.isNotEmpty() }
                             .distinct()
                     },
-                    label = "Comma separated",
-                    placeholder = "e.g. Triceps, Shoulders",
+                    label = stringResource(R.string.routine_editor_secondary_label),
+                    placeholder = stringResource(R.string.routine_editor_secondary_placeholder),
                     testTag = "exercise_editor_secondary"
                 )
 
                 // ---------------- Instructions ----------------
-                EditorSectionLabel("INSTRUCTIONS")
+                EditorSectionLabel(stringResource(R.string.routine_editor_instructions_section))
                 EditorField(
                     value = guidance,
                     onValueChange = { guidance = it },
-                    label = "How it is performed",
+                    label = stringResource(R.string.routine_editor_instructions_label),
                     minLines = 3,
                     singleLine = false,
-                    placeholder = "Step by step, as the AI coach would read it back to you",
+                    placeholder = stringResource(R.string.routine_editor_instructions_placeholder),
                     testTag = "exercise_editor_instructions"
                 )
 
                 // ---------------- Media ----------------
                 if (onAttachMedia != null) {
-                    EditorSectionLabel("YOUR MEDIA")
+                    EditorSectionLabel(stringResource(R.string.routine_editor_media_section))
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -394,9 +400,9 @@ fun ExerciseEditorDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = if (exercise.customMediaUri.isBlank()) {
-                                "No photo or video attached"
+                                stringResource(R.string.routine_editor_media_empty)
                             } else {
-                                "Your photo or video is shown instead of the built-in animation"
+                                stringResource(R.string.routine_editor_media_attached)
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted,
@@ -407,7 +413,10 @@ fun ExerciseEditorDialog(
                             modifier = Modifier.testTag("exercise_editor_attach_media")
                         ) {
                             Text(
-                                text = if (exercise.customMediaUri.isBlank()) "Add" else "Replace",
+                                text = stringResource(
+                                    if (exercise.customMediaUri.isBlank()) R.string.routine_media_add_button
+                                    else R.string.routine_media_replace_button
+                                ),
                                 color = ElectricCyan
                             )
                         }
@@ -416,7 +425,7 @@ fun ExerciseEditorDialog(
                                 onClick = onRemoveMedia,
                                 modifier = Modifier.testTag("exercise_editor_remove_media")
                             ) {
-                                Text("Remove", color = FireRed)
+                                Text(stringResource(R.string.routine_media_remove_button), color = FireRed)
                             }
                         }
                     }
@@ -426,10 +435,16 @@ fun ExerciseEditorDialog(
                 // Shown so the low level editing is complete without being dangerous: these two tie the
                 // row to the dataset record, and editing them would break the next catalog reseed.
                 if (exercise.sourceId.isNotBlank() || exercise.mediaPath.isNotBlank()) {
-                    EditorSectionLabel("DATASET KEYS (NOT EDITABLE)")
+                    EditorSectionLabel(stringResource(R.string.routine_editor_dataset_keys_section))
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ReadOnlyKeyRow("Dataset record", exercise.sourceId.ifBlank { "none" })
-                        ReadOnlyKeyRow("Animation file", exercise.mediaPath.ifBlank { "none" })
+                        ReadOnlyKeyRow(
+                            stringResource(R.string.routine_editor_dataset_record_label),
+                            exercise.sourceId.ifBlank { stringResource(R.string.routine_editor_none_value) }
+                        )
+                        ReadOnlyKeyRow(
+                            stringResource(R.string.routine_editor_animation_file_label),
+                            exercise.mediaPath.ifBlank { stringResource(R.string.routine_editor_none_value) }
+                        )
                     }
                 }
             }
@@ -462,7 +477,7 @@ fun ExerciseEditorDialog(
                     modifier = Modifier.testTag("exercise_editor_save_button")
                 ) {
                     Text(
-                        text = "Save",
+                        text = stringResource(R.string.routine_save_button),
                         color = if (name.trim().length >= 2) {
                             if (isLibrary) OnDanger else OnAccent
                         } else {
@@ -475,14 +490,19 @@ fun ExerciseEditorDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(if (saved) "Close" else "Cancel", color = TextMuted)
+                Text(
+                    stringResource(
+                        if (saved) R.string.routine_close_button else R.string.routine_cancel_button
+                    ),
+                    color = TextMuted
+                )
             }
         }
     )
 
     if (confirmLibraryEdit) {
         LibraryEditWarningDialog(
-            exerciseName = exercise.name,
+            exerciseName = displayName,
             onConfirm = {
                 confirmLibraryEdit = false
                 onSave(
@@ -549,7 +569,7 @@ private fun SaveConfirmation(modifier: Modifier = Modifier) {
         }
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = "Saved",
+            text = stringResource(R.string.routine_editor_saved_label),
             color = MintGreen,
             fontWeight = FontWeight.Bold
         )
@@ -583,7 +603,7 @@ private fun LibraryEditWarningDialog(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Edit the shipped library?",
+                    text = stringResource(R.string.routine_library_edit_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -592,24 +612,18 @@ private fun LibraryEditWarningDialog(
         text = {
             Column {
                 Text(
-                    text = "\"$exerciseName\" is part of the IronPulse exercise library, not an " +
-                        "exercise you created.",
+                    text = stringResource(R.string.routine_library_edit_message, exerciseName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextWhite
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                BulletRow("Your change overwrites what the app shipped with.")
-                BulletRow("Logging will use the new fields from now on.")
-                BulletRow(
-                    "Sets already logged keep the fields they were recorded under, so your history " +
-                        "does not change."
-                )
-                BulletRow(
-                    "Settings has \"Revert to original database\" if you want the shipped row back."
-                )
+                BulletRow(stringResource(R.string.routine_library_edit_bullet_overwrite))
+                BulletRow(stringResource(R.string.routine_library_edit_bullet_logging))
+                BulletRow(stringResource(R.string.routine_library_edit_bullet_history))
+                BulletRow(stringResource(R.string.routine_library_edit_bullet_revert))
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Edit it only when the library really is wrong.",
+                    text = stringResource(R.string.routine_library_edit_warning),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = FireRed
                 )
@@ -622,7 +636,10 @@ private fun LibraryEditWarningDialog(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.testTag("confirm_library_edit_button")
             ) {
-                Text("Edit it anyway", color = OnDanger, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.routine_library_edit_confirm),
+                    color = OnDanger, fontWeight = FontWeight.Bold
+                )
             }
         },
         dismissButton = {
@@ -630,7 +647,7 @@ private fun LibraryEditWarningDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("cancel_library_edit_button")
             ) {
-                Text("Keep the original", color = TextMuted)
+                Text(stringResource(R.string.routine_library_edit_dismiss), color = TextMuted)
             }
         }
     )
@@ -667,19 +684,21 @@ private fun buildEditedExercise(
 )
 
 /** The human label for an exercise type, shared with the detail page. */
+@Composable
 internal fun exerciseTypeLabel(type: String): String = when (type) {
-    ExerciseType.ADDED_WEIGHT -> "Added weight"
-    ExerciseType.PURE_BODYWEIGHT -> "Bodyweight"
-    ExerciseType.CARDIO -> "Cardio"
-    else -> "Standard weight"
+    ExerciseType.ADDED_WEIGHT -> stringResource(R.string.routine_editor_type_added_weight)
+    ExerciseType.PURE_BODYWEIGHT -> stringResource(R.string.routine_editor_type_bodyweight)
+    ExerciseType.CARDIO -> stringResource(R.string.routine_editor_type_cardio)
+    else -> stringResource(R.string.routine_editor_type_standard_weight)
 }
 
 /** What this type logs, so the consequence of the choice is visible before saving. */
+@Composable
 private fun exerciseTypeFieldSummary(type: String): String = when (type) {
-    ExerciseType.ADDED_WEIGHT -> "Defaults: Added weight + Reps"
-    ExerciseType.PURE_BODYWEIGHT -> "Defaults: Reps + Hold"
-    ExerciseType.CARDIO -> "Defaults: Time + Distance"
-    else -> "Defaults: Weight + Reps"
+    ExerciseType.ADDED_WEIGHT -> stringResource(R.string.routine_editor_type_defaults_added_weight)
+    ExerciseType.PURE_BODYWEIGHT -> stringResource(R.string.routine_editor_type_defaults_reps_hold)
+    ExerciseType.CARDIO -> stringResource(R.string.routine_editor_type_defaults_time_distance)
+    else -> stringResource(R.string.routine_editor_type_defaults_weight_reps)
 }
 
 @Composable

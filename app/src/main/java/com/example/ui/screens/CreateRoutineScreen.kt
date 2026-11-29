@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -74,6 +75,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import com.example.R
 import com.example.data.model.ExerciseMedia
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -98,13 +101,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.localization.LocalExerciseLocale
+import com.example.data.localization.LocalExerciseTranslations
+import com.example.data.localization.localized
 import com.example.data.model.DistanceFormat
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseDisplay
 import com.example.data.model.EffortDisplay
 import com.example.data.model.EffortScale
 import com.example.data.model.ExerciseField
@@ -152,12 +161,13 @@ import kotlinx.coroutines.launch
  * Training goals offered by the routine builder. The first entry is also the default so the
  * drop down always opens on a selected goal.
  */
-private val GOAL_OPTIONS = listOf(
-    "Strength & Muscle Growth",
-    "Strength & Power",
-    "Hypertrophy & Muscle Growth",
-    "Calisthenics Mastery",
-    "Conditioning & Fat Loss"
+@Composable
+private fun routineGoalOptions(): List<String> = listOf(
+    stringResource(R.string.routine_goal_strength_muscle_growth),
+    stringResource(R.string.routine_goal_strength_power),
+    stringResource(R.string.routine_goal_hypertrophy_muscle_growth),
+    stringResource(R.string.routine_goal_calisthenics_mastery),
+    stringResource(R.string.routine_goal_conditioning_fat_loss)
 )
 
 @Composable
@@ -184,10 +194,14 @@ fun CreateRoutineScreen(
     val weekStartsOnMonday by viewModel.weekStartFlow.collectAsStateWithLifecycle()
 
     val isEditing = editingRoutine != null
+    val goalOptions = routineGoalOptions()
+    // At large font scales the fixed-size buttons beside a label squeeze the label into an
+    // ellipsis (or wrap it mid-word). Stack those rows instead of sharing one line.
+    val largeText = LocalDensity.current.fontScale >= 1.5f
 
     var routineName by remember { mutableStateOf(editingRoutine?.name.orEmpty()) }
     var routineDescription by remember { mutableStateOf(editingRoutine?.description.orEmpty()) }
-    var selectedGoal by remember { mutableStateOf(editingRoutine?.goal ?: "Strength & Muscle Growth") }
+    var selectedGoal by remember { mutableStateOf(editingRoutine?.goal ?: goalOptions.first()) }
 
     // Search query with auto-completion
     var searchQuery by remember { mutableStateOf("") }
@@ -238,7 +252,7 @@ fun CreateRoutineScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Could not add that media",
+                    text = stringResource(R.string.routine_media_import_failed_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite,
                     modifier = Modifier.testTag("routine_media_import_failed_title")
@@ -246,8 +260,7 @@ fun CreateRoutineScreen(
             },
             text = {
                 Text(
-                    text = "The file could not be read from your gallery, so no media was attached. " +
-                        "Try picking it again.",
+                    text = stringResource(R.string.routine_media_import_failed_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -257,7 +270,7 @@ fun CreateRoutineScreen(
                     onClick = { mediaImportFailed = false },
                     modifier = Modifier.testTag("routine_media_import_failed_dismiss")
                 ) {
-                    Text("OK", color = ElectricCyan)
+                    Text(stringResource(R.string.routine_ok_button), color = ElectricCyan)
                 }
             }
         )
@@ -398,12 +411,15 @@ fun CreateRoutineScreen(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Exercise ready",
+                        text = stringResource(R.string.routine_ai_created_banner_title),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = MintGreen
                     )
                     Text(
-                        text = aiCreatedBannerName.orEmpty(),
+                        text = localizedExerciseDisplayName(
+                            canonicalName = aiCreatedBannerName,
+                            allExercises = allExercises
+                        ),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         maxLines = 1,
@@ -420,56 +436,75 @@ fun CreateRoutineScreen(
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.testTag("close_create_routine_button")
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = "Cancel",
-                            tint = TextMuted
-                        )
+                        IconButton(
+                            onClick = onDismiss,
+                            modifier = Modifier.testTag("close_create_routine_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.routine_cancel_button),
+                                tint = TextMuted
+                            )
+                        }
+
+                        // The title column is always weighted, so neither the close icon nor the
+                        // save button can decide how much of the title is visible.
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (isEditing) R.string.routine_edit_routine_title
+                                    else R.string.routine_create_routine_title
+                                ),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = TextWhite,
+                                // No ellipsis: at large scales the title wraps to a second line.
+                                maxLines = if (largeText) 2 else Int.MAX_VALUE
+                            )
+                            Text(
+                                text = pluralStringResource(
+                                    R.plurals.routine_exercises_added,
+                                    selectedRoutineExercises.size, selectedRoutineExercises.size
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (selectedRoutineExercises.isNotEmpty()) MintGreen else TextMuted
+                            )
+                        }
+
+                        if (!largeText) {
+                            RoutineTopBarSaveButton(
+                                isEditing = isEditing,
+                                canSave = canSave,
+                                onClick = {
+                                    persistRoutine()
+                                    onRoutineSaved()
+                                }
+                            )
+                        }
                     }
 
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = if (isEditing) "Edit Routine" else "Create New Routine",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        Text(
-                            text = "${selectedRoutineExercises.size} exercises added",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (selectedRoutineExercises.isNotEmpty()) MintGreen else TextMuted
-                        )
-                    }
-
-                    Button(
-                        onClick = {
-                            persistRoutine()
-                            onRoutineSaved()
-                        },
-                        enabled = canSave,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MintGreen,
-                            contentColor = OnAccent,
-                            disabledContainerColor = DarkSurfaceVariant
-                        ),
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                        modifier = Modifier.testTag("save_routine_confirm_button")
-                    ) {
-                        Text(
-                            text = if (isEditing) "Update" else "Save",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = if (canSave) OnAccent else TextMuted
+                    // At 1.5x+ the button gets its own full-width line: "Edit Routine" and the
+                    // exercise count stay legible instead of becoming "Edit Rou...".
+                    if (largeText) {
+                        RoutineTopBarSaveButton(
+                            isEditing = isEditing,
+                            canSave = canSave,
+                            onClick = {
+                                persistRoutine()
+                                onRoutineSaved()
+                            },
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
@@ -493,7 +528,7 @@ fun CreateRoutineScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(
-                                text = "ROUTINE DETAILS",
+                                text = stringResource(R.string.routine_details_section),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = TextMuted
                             )
@@ -501,8 +536,23 @@ fun CreateRoutineScreen(
                             OutlinedTextField(
                                 value = routineName,
                                 onValueChange = { routineName = it },
-                                label = { Text("Routine Name *") },
-                                placeholder = { Text("e.g. Upper Body Strength & Pull") },
+                                // A 2x floating label that wraps sits on top of the input text,
+                                // so keep the label on one line. The field's heightIn below
+                                // gives the text room without an unsupported contentPadding.
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.routine_name_label),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
+                                placeholder = {
+                                    Text(
+                                        text = stringResource(R.string.routine_name_placeholder),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 singleLine = true,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedTextColor = TextWhite,
@@ -514,16 +564,17 @@ fun CreateRoutineScreen(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(min = if (largeText) 84.dp else 56.dp)
                                     .testTag("routine_name_input")
                             )
 
                             // Goal selection: same animated drop down as the "create new exercise" equipment / muscle pickers
                             AnimatedDropdownField(
-                                label = "Goal Strategy *",
+                                label = stringResource(R.string.routine_goal_label),
                                 value = selectedGoal,
                                 icon = Icons.Default.Flag,
                                 accent = ElectricCyan,
-                                options = GOAL_OPTIONS,
+                                options = goalOptions,
                                 expanded = goalMenuExpanded,
                                 onExpandedChange = { goalMenuExpanded = it },
                                 onOptionSelected = { selectedGoal = it },
@@ -551,7 +602,7 @@ fun CreateRoutineScreen(
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
-                                        text = "WEEK SCHEDULE",
+                                        text = stringResource(R.string.routine_week_schedule_section),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = ElectricCyan
                                     )
@@ -582,13 +633,13 @@ fun CreateRoutineScreen(
                                             verticalArrangement = Arrangement.spacedBy(1.dp)
                                         ) {
                                             Text(
-                                                text = Weekday.shortName(day),
+                                                text = Weekday.shortName(context, day),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = if (isSelected) OnAccent else TextWhite,
                                                 maxLines = 1
                                             )
                                             Text(
-                                                text = if (count > 0) "$count" else "Rest",
+                                                text = if (count > 0) count.toString() else stringResource(R.string.routine_rest_day_label),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = if (isSelected) OnAccent else TextMuted,
                                                 maxLines = 1
@@ -597,8 +648,7 @@ fun CreateRoutineScreen(
                                     }
                                 }
                                 Text(
-                                    text = "A day with no exercise is a rest day. Tap a day to open it, " +
-                                        "and new exercises land on the day you tap.",
+                                    text = stringResource(R.string.routine_week_schedule_hint),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -608,8 +658,20 @@ fun CreateRoutineScreen(
                             OutlinedTextField(
                                 value = routineDescription,
                                 onValueChange = { routineDescription = it },
-                                label = { Text("Description / Coaching Notes (Optional)") },
-                                placeholder = { Text("e.g. Focus on explosive pull-ups and strict form dips...") },
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.routine_description_label),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
+                                placeholder = {
+                                    Text(
+                                        text = stringResource(R.string.routine_description_placeholder),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
                                 maxLines = 3,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedTextColor = TextWhite,
@@ -648,7 +710,7 @@ fun CreateRoutineScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "ADD EXERCISES FROM LOCAL DATABASE",
+                                    text = stringResource(R.string.routine_add_exercises_section),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = ElectricCyan
                                 )
@@ -669,7 +731,7 @@ fun CreateRoutineScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "Assign added exercises to:",
+                                        text = stringResource(R.string.routine_assign_to_label),
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                                         color = TextWhite
                                     )
@@ -689,11 +751,11 @@ fun CreateRoutineScreen(
                             OutlinedTextField(
                                 value = searchQuery,
                                 onValueChange = { searchQuery = it },
-                                placeholder = { Text("Search 800+ exercises", color = TextMuted) },
+                                placeholder = { Text(stringResource(R.string.routine_search_placeholder), color = TextMuted) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = stringResource(R.string.routine_search_content_desc),
                                         tint = ElectricCyan
                                     )
                                 },
@@ -702,7 +764,7 @@ fun CreateRoutineScreen(
                                         IconButton(onClick = { searchQuery = "" }) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
-                                                contentDescription = "Clear",
+                                                contentDescription = stringResource(R.string.routine_clear_content_desc),
                                                 tint = TextMuted
                                             )
                                         }
@@ -733,7 +795,7 @@ fun CreateRoutineScreen(
                                         .testTag("create_routine_search_dropdown")
                                 ) {
                                     Text(
-                                        text = "Search Suggestions (${searchResults.size}):",
+                                        text = stringResource(R.string.routine_search_suggestions_label, searchResults.size),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextMuted
                                     )
@@ -761,14 +823,14 @@ fun CreateRoutineScreen(
                                             ) {
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = exercise.name,
+                                                        text = exercise.localized().name,
                                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                                         color = TextWhite,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
                                                     )
                                                     Text(
-                                                        text = "${exercise.equipment} • ${exercise.category}",
+                                                        text = stringResource(R.string.routine_exercise_meta, exercise.equipment, exercise.category),
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = TextMuted
                                                     )
@@ -801,7 +863,10 @@ fun CreateRoutineScreen(
                                                     )
                                                     Spacer(modifier = Modifier.width(4.dp))
                                                     Text(
-                                                        text = if (isAlreadyAdded) "Add More" else "Add",
+                                                        text = stringResource(
+                                                            if (isAlreadyAdded) R.string.routine_add_more_button
+                                                            else R.string.routine_add_button
+                                                        ),
                                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                         color = if (isAlreadyAdded) MintGreen else OnAccent
                                                     )
@@ -836,22 +901,52 @@ fun CreateRoutineScreen(
 
                 // Section 3: Selected Exercises in Order
                 item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "ROUTINE EXERCISES (${selectedRoutineExercises.size})",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        if (selectedRoutineExercises.isNotEmpty()) {
+                    if (largeText) {
+                        // The hint used to share this row and broke "EXERCISES" mid-word.
+                        // Each text now owns its full-width line.
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
                             Text(
-                                text = "Use arrows to reorder",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted
+                                text = stringResource(
+                                    R.string.routine_exercises_section,
+                                    selectedRoutineExercises.size
+                                ),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = TextWhite,
+                                modifier = Modifier.fillMaxWidth()
                             )
+                            if (selectedRoutineExercises.isNotEmpty()) {
+                                Text(
+                                    text = stringResource(R.string.routine_reorder_hint),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.routine_exercises_section,
+                                    selectedRoutineExercises.size
+                                ),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = TextWhite
+                            )
+                            if (selectedRoutineExercises.isNotEmpty()) {
+                                Text(
+                                    text = stringResource(R.string.routine_reorder_hint),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted
+                                )
+                            }
                         }
                     }
                 }
@@ -879,13 +974,13 @@ fun CreateRoutineScreen(
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
-                                    text = "No exercises added yet",
+                                    text = stringResource(R.string.routine_no_exercises_title),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Type in the search bar above to find and add exercises from the 800+ database, the AI registered ones and your own custom exercises, in your desired sequence.",
+                                    text = stringResource(R.string.routine_no_exercises_message),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -944,7 +1039,8 @@ fun CreateRoutineScreen(
                             },
                             onDelete = {
                                 selectedRoutineExercises.removeAt(index)
-                            }
+                            },
+                            allExercises = allExercises
                         )
                     }
 
@@ -952,8 +1048,10 @@ fun CreateRoutineScreen(
                     if (visibleRoutineEntries.isEmpty()) {
                         item {
                             Text(
-                                text = "${Weekday.name(activeDayForAdding)} is a rest day in this routine. " +
-                                    "Add an exercise above and it lands here.",
+                                text = stringResource(
+                                    R.string.routine_rest_day_hint,
+                                    Weekday.name(context, activeDayForAdding)
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
                                 modifier = Modifier
@@ -993,7 +1091,10 @@ fun CreateRoutineScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isEditing) "Update Workout Routine" else "Save Workout Routine",
+                            text = stringResource(
+                                if (isEditing) R.string.routine_update_workout_routine_button
+                                else R.string.routine_save_workout_routine_button
+                            ),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = if (canSave) OnAccent else TextMuted
                         )
@@ -1158,6 +1259,36 @@ fun CreateRoutineScreen(
 /** How long the green "exercise ready" banner stays on screen. */
 private const val AI_BANNER_DURATION_MS = 2600L
 
+/** The top bar's Update/Save action, shared by the compact and the stacked large-text bar. */
+@Composable
+private fun RoutineTopBarSaveButton(
+    isEditing: Boolean,
+    canSave: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        enabled = canSave,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MintGreen,
+            contentColor = OnAccent,
+            disabledContainerColor = DarkSurfaceVariant
+        ),
+        shape = RoundedCornerShape(8.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+        modifier = modifier.testTag("save_routine_confirm_button")
+    ) {
+        Text(
+            text = stringResource(
+                if (isEditing) R.string.routine_update_button else R.string.routine_save_button
+            ),
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = if (canSave) OnAccent else TextMuted
+        )
+    }
+}
+
 /**
  * Shown when the search finds nothing in the whole catalog.
  *
@@ -1190,13 +1321,13 @@ private fun NoExerciseFoundCard(
             modifier = Modifier.size(26.dp)
         )
         Text(
-            text = "Exercise does not exist yet.",
+            text = stringResource(R.string.routine_no_exercise_found_title),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = TextWhite,
             textAlign = TextAlign.Center
         )
         Text(
-            text = "\"$searchedName\" is not in the database yet.",
+            text = stringResource(R.string.routine_searched_name_missing, searchedName),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
             textAlign = TextAlign.Center,
@@ -1238,7 +1369,7 @@ private fun NoExerciseFoundCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Ask AI",
+                text = stringResource(R.string.routine_ask_ai_action),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = if (isAiWorking) TextMuted else ElectricCyan,
                 modifier = Modifier
@@ -1251,7 +1382,7 @@ private fun NoExerciseFoundCard(
                 color = TextMuted
             )
             Text(
-                text = "Create it",
+                text = stringResource(R.string.routine_create_it_action),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan,
                 modifier = Modifier
@@ -1261,11 +1392,10 @@ private fun NoExerciseFoundCard(
         }
 
         Text(
-            text = if (isAiWorking) {
-                "Your AI provider is filling in the exercise fields..."
-            } else {
-                "Ask AI to generate it, or create it yourself."
-            },
+            text = stringResource(
+                if (isAiWorking) R.string.routine_ai_creating_message
+                else R.string.routine_ask_ai_hint
+            ),
             style = MaterialTheme.typography.labelSmall,
             color = if (isAiWorking) ElectricCyan else TextMuted,
             textAlign = TextAlign.Center
@@ -1306,6 +1436,232 @@ internal fun defaultRoutineItemFor(
     return item.copy(prescription = RoutineParser.buildPrescription(item))
 }
 
+/**
+ * Display name for a canonical exercise name held in a routine snapshot or a transient banner.
+ * Only the visible text is localized: the snapshot keeps its English name for matching, saving and
+ * every callback. Entries whose exercise is no longer in the catalogue keep their stored name.
+ */
+@Composable
+private fun localizedExerciseDisplayName(
+    canonicalName: String?,
+    allExercises: List<Exercise>,
+    exerciseId: Long? = null
+): String {
+    val fallback = canonicalName.orEmpty()
+    val translations = LocalExerciseTranslations.current
+    val locale = LocalExerciseLocale.current
+    val match = remember(exerciseId, canonicalName, allExercises) {
+        if (fallback.isBlank()) {
+            null
+        } else {
+            allExercises.firstOrNull {
+                (exerciseId != null && it.id == exerciseId) ||
+                    it.name.equals(canonicalName, ignoreCase = true)
+            }
+        }
+    }
+    return if (match != null) {
+        ExerciseDisplay.from(match, translations[match.sourceId], locale).name
+    } else {
+        fallback
+    }
+}
+
+@Composable
+private fun RoutineExerciseNumberBadge(index: Int) {
+    Box(
+        modifier = Modifier
+            .size(26.dp)
+            .background(ElectricCyan.copy(alpha = 0.15f), CircleShape)
+            .border(1.dp, ElectricCyan, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "#${index + 1}",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = ElectricCyan
+        )
+    }
+}
+
+/** The prescribed load, the defaults toggle and the rest badge, shared by both header layouts. */
+@Composable
+private fun RoutineExerciseBadges(
+    showTune: Boolean,
+    expanded: Boolean,
+    onToggleExpanded: () -> Unit,
+    loadBadge: Triple<String, Color, String>?,
+    restSeconds: Int,
+    index: Int,
+    modifier: Modifier = Modifier
+) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        if (showTune) {
+            IconButton(
+                onClick = onToggleExpanded,
+                modifier = Modifier
+                    .size(28.dp)
+                    .testTag("routine_exercise_defaults_$index")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Tune,
+                    contentDescription = stringResource(
+                        if (expanded) R.string.routine_hide_defaults_content_desc
+                        else R.string.routine_exercise_defaults_content_desc
+                    ),
+                    tint = if (expanded) ElectricCyan else TextMuted,
+                    modifier = Modifier.size(15.dp)
+                )
+            }
+        }
+        // The load the athlete prescribed, visible without opening anything.
+        loadBadge?.let { (text, color, tag) ->
+            Spacer(modifier = Modifier.width(6.dp))
+            Surface(
+                color = color.copy(alpha = 0.15f),
+                shape = RoundedCornerShape(4.dp),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp, color.copy(alpha = 0.4f)
+                )
+            ) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = color,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier
+                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                        .testTag(tag)
+                )
+            }
+        }
+        // The routine's rest default, when there is one. Small badge rather than a
+        // field, so the setting is visible without opening anything.
+        if (restSeconds > 0) {
+            Spacer(modifier = Modifier.width(6.dp))
+            Surface(
+                color = MintGreen.copy(alpha = 0.15f),
+                shape = RoundedCornerShape(4.dp),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp, MintGreen.copy(alpha = 0.4f)
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.routine_rest_badge, restSeconds),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MintGreen,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier
+                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                        .testTag("routine_rest_badge_$index")
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Reorder, superset and delete actions. The exercise-level chevron used to sit here, but it opened
+ * a panel at the bottom of the card rather than the main-set fields the athlete expects. The
+ * main-set rows below are the single edit path now.
+ */
+@Composable
+private fun RoutineExerciseControls(
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+    showSupersetAction: Boolean,
+    isSuperset: Boolean,
+    onSuperset: () -> Unit,
+    index: Int,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.Start
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = horizontalArrangement,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(
+            onClick = onMoveUp,
+            enabled = canMoveUp,
+            modifier = Modifier.size(32.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.ArrowUpward,
+                contentDescription = stringResource(R.string.routine_move_up_content_desc),
+                tint = if (canMoveUp) ElectricCyan else TextMuted.copy(alpha = 0.3f),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+
+        IconButton(
+            onClick = onMoveDown,
+            enabled = canMoveDown,
+            modifier = Modifier.size(32.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.ArrowDownward,
+                contentDescription = stringResource(R.string.routine_move_down_content_desc),
+                tint = if (canMoveDown) ElectricCyan else TextMuted.copy(alpha = 0.3f),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+
+        if (showSupersetAction) {
+            val supersetContentDescription = stringResource(
+                if (isSuperset) R.string.routine_manage_superset_content_desc
+                else R.string.routine_link_superset_content_desc
+            )
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(CircleShape)
+                    .background(
+                        if (isSuperset) ElectricCyan.copy(alpha = 0.16f)
+                        else DarkSurfaceVariant
+                    )
+                    .border(
+                        1.dp,
+                        if (isSuperset) ElectricCyan.copy(alpha = 0.65f) else DarkBorder,
+                        CircleShape
+                    )
+                    .clickable(onClick = onSuperset)
+                    .semantics {
+                        contentDescription = supersetContentDescription
+                    }
+                    .testTag("routine_superset_$index"),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AttachFile,
+                    contentDescription = null,
+                    tint = if (isSuperset) ElectricCyan else TextMuted,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+        }
+
+        IconButton(
+            onClick = onDelete,
+            modifier = Modifier.size(32.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = stringResource(R.string.routine_remove_exercise_content_desc),
+                tint = FireRed.copy(alpha = 0.8f),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}
+
 @Composable
 fun SelectedRoutineExerciseRow(
     index: Int,
@@ -1325,23 +1681,37 @@ fun SelectedRoutineExerciseRow(
     isSuperset: Boolean = false,
     showSupersetAction: Boolean = true,
     onSuperset: () -> Unit = {},
-    effortDisplay: EffortDisplay = EffortDisplay.RIR
+    effortDisplay: EffortDisplay = EffortDisplay.RIR,
+    /** Catalog used only to resolve the localized display name; the item keeps its canonical name. */
+    allExercises: List<Exercise> = emptyList()
 ) {
     val fields = supportedFields.ifEmpty {
         ExerciseFieldCatalog.defaultsForType(item.exerciseType)
     }
+    val fieldLabelContext = LocalContext.current
+    val largeText = LocalDensity.current.fontScale >= 1.5f
+    // Display-only: resolve the catalog exercise once by id or case-insensitive name so the
+    // equipment/category line reads in the athlete's language. The stored item and every
+    // callback keep their canonical values.
+    val matchedExercise = remember(item.exerciseId, item.exerciseName, allExercises) {
+        allExercises.firstOrNull {
+            it.id == item.exerciseId ||
+                it.name.equals(item.exerciseName, ignoreCase = true)
+        }
+    }
+    val display = if (matchedExercise != null) matchedExercise.localized() else null
     // The one load value that is always visible. Added weight keeps its + prefix and colour;
     // standard-weight work now shows its working load too, instead of leaving the card silent.
     val loadBadge: Triple<String, Color, String>? = when {
         ExerciseField.ADDED_WEIGHT in fields && item.targetAddedWeightKg > 0.0 ->
             Triple(
-                "+${formatRoutineWeight(item.targetAddedWeightKg, unit)} ${unit.suffix}",
+                stringResource(R.string.routine_added_weight_badge, formatRoutineWeight(item.targetAddedWeightKg, unit), unit.suffix),
                 CoralOrange,
                 "routine_added_weight_badge_$index"
             )
         ExerciseField.WEIGHT in fields && item.targetWeight > 0.0 ->
             Triple(
-                "${formatRoutineWeight(item.targetWeight, unit)} ${unit.suffix}",
+                stringResource(R.string.routine_weight_badge, formatRoutineWeight(item.targetWeight, unit), unit.suffix),
                 ElectricCyan,
                 "routine_weight_badge_$index"
             )
@@ -1355,218 +1725,71 @@ fun SelectedRoutineExerciseRow(
         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            // The compact header used to share the name line with four buttons and two badges;
+            // even at 1x with JetBrains Mono that collapsed names to "Band Squat...". Give the
+            // name the whole row at every scale, then stack badges and controls beneath it.
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = localizedExerciseDisplayName(
+                        canonicalName = item.exerciseName,
+                        allExercises = allExercises,
+                        exerciseId = item.exerciseId
+                    ),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = TextWhite,
+                    // Two lines at 1x, three at 1.5x+: never ellipsize a readable name.
+                    maxLines = if (largeText) 3 else 2,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { onShowDetails() }
+                        .testTag("routine_exercise_name_$index")
+                )
+                Spacer(modifier = Modifier.height(6.dp))
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(26.dp)
-                            .background(ElectricCyan.copy(alpha = 0.15f), CircleShape)
-                            .border(1.dp, ElectricCyan, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "#${index + 1}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = ElectricCyan
-                        )
-                    }
-
+                    RoutineExerciseNumberBadge(index = index)
                     Spacer(modifier = Modifier.width(10.dp))
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            // Tapping the name opens the same read-only exercise sheet the workout
-                            // shows: instructions, media, fields and targets. The defaults panel
-                            // has its own small control, so the name is no longer the only route
-                            // to it and a standard-weight exercise no longer has a dead tap.
-                            //
-                            // The name takes the leftover space rather than what it wants, so the
-                            // controls beside it always have room and never wrap.
-                            Text(
-                                text = item.exerciseName,
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    fontWeight = FontWeight.Bold
-                                ),
-                                color = TextWhite,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .clickable { onShowDetails() }
-                                    .testTag("routine_exercise_name_$index")
-                            )
-                            if (ExerciseField.ADDED_WEIGHT in fields) {
-                                IconButton(
-                                    onClick = onToggleExpanded,
-                                    modifier = Modifier
-                                        .size(28.dp)
-                                        .testTag("routine_exercise_defaults_$index")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Tune,
-                                        contentDescription = if (expanded) {
-                                            "Hide exercise defaults"
-                                        } else {
-                                            "Exercise defaults"
-                                        },
-                                        tint = if (expanded) ElectricCyan else TextMuted,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                }
-                            }
-                            // The load the athlete prescribed, visible without opening anything.
-                            loadBadge?.let { (text, color, tag) ->
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Surface(
-                                    color = color.copy(alpha = 0.15f),
-                                    shape = RoundedCornerShape(4.dp),
-                                    border = androidx.compose.foundation.BorderStroke(
-                                        1.dp, color.copy(alpha = 0.4f)
-                                    )
-                                ) {
-                                    Text(
-                                        text = text,
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = color,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        modifier = Modifier
-                                            .padding(horizontal = 5.dp, vertical = 2.dp)
-                                            .testTag(tag)
-                                    )
-                                }
-                            }
-                            // The routine's rest default, when there is one. Small badge rather than a
-                            // field, so the setting is visible without opening anything.
-                            if (item.restSeconds > 0) {
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Surface(
-                                    color = MintGreen.copy(alpha = 0.15f),
-                                    shape = RoundedCornerShape(4.dp),
-                                    border = androidx.compose.foundation.BorderStroke(
-                                        1.dp, MintGreen.copy(alpha = 0.4f)
-                                    )
-                                ) {
-                                    Text(
-                                        text = "${item.restSeconds}s rest",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = MintGreen,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        modifier = Modifier
-                                            .padding(horizontal = 5.dp, vertical = 2.dp)
-                                            .testTag("routine_rest_badge_$index")
-                                    )
-                                }
-                            }
-                        }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            // No per row "Day X" chip: the day is picked once for the whole
-                            // view with the dropdown above, which is the only place it can go
-                            // wrong. A single day routine has nothing to show here either.
-                            Text(
-                                text = listOf(
-                                    item.equipment,
-                                    item.category
-                                ).filter { it.isNotBlank() }.joinToString(" • "),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
+                    RoutineExerciseBadges(
+                        showTune = ExerciseField.ADDED_WEIGHT in fields,
+                        expanded = expanded,
+                        onToggleExpanded = onToggleExpanded,
+                        loadBadge = loadBadge,
+                        restSeconds = item.restSeconds,
+                        index = index,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
-
-                // Reorder and Delete Actions. The exercise-level chevron used to sit here, but it
-                // opened a panel at the bottom of the card rather than the main-set fields the
-                // athlete expects. The main-set rows below are the single edit path now.
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = onMoveUp,
-                        enabled = canMoveUp,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.ArrowUpward,
-                            contentDescription = "Move Up",
-                            tint = if (canMoveUp) ElectricCyan else TextMuted.copy(alpha = 0.3f),
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onMoveDown,
-                        enabled = canMoveDown,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.ArrowDownward,
-                            contentDescription = "Move Down",
-                            tint = if (canMoveDown) ElectricCyan else TextMuted.copy(alpha = 0.3f),
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-
-                    if (showSupersetAction) {
-                        Box(
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (isSuperset) ElectricCyan.copy(alpha = 0.16f)
-                                    else DarkSurfaceVariant
-                                )
-                                .border(
-                                    1.dp,
-                                    if (isSuperset) ElectricCyan.copy(alpha = 0.65f) else DarkBorder,
-                                    CircleShape
-                                )
-                                .clickable(onClick = onSuperset)
-                                .semantics {
-                                    contentDescription = if (isSuperset) {
-                                        "Manage superset"
-                                    } else {
-                                        "Link superset"
-                                    }
-                                }
-                                .testTag("routine_superset_$index"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.AttachFile,
-                                contentDescription = null,
-                                tint = if (isSuperset) ElectricCyan else TextMuted,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
-                    IconButton(
-                        onClick = onDelete,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Remove Exercise",
-                            tint = FireRed.copy(alpha = 0.8f),
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
+                Spacer(modifier = Modifier.height(6.dp))
+                RoutineExerciseControls(
+                    canMoveUp = canMoveUp,
+                    canMoveDown = canMoveDown,
+                    onMoveUp = onMoveUp,
+                    onMoveDown = onMoveDown,
+                    showSupersetAction = showSupersetAction,
+                    isSuperset = isSuperset,
+                    onSuperset = onSuperset,
+                    index = index,
+                    onDelete = onDelete,
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = listOf(
+                        display?.equipment ?: item.equipment,
+                        display?.category ?: item.category
+                    ).filter { it.isNotBlank() }.joinToString(" • "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -1583,20 +1806,14 @@ fun SelectedRoutineExerciseRow(
                 val updated = ExerciseFieldValues.write(item, field, newValue)
                 onUpdate(updated.copy(prescription = RoutineParser.buildPrescription(updated)))
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(DarkBg, RoundedCornerShape(8.dp))
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            @Composable
+            fun SetsControl(modifier: Modifier = Modifier) {
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = modifier,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Sets",
+                        text = stringResource(R.string.routine_sets_label),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
                         maxLines = 1
@@ -1633,35 +1850,66 @@ fun SelectedRoutineExerciseRow(
                         }
                     )
                 }
-                quickField?.let { field ->
-                    val value = ExerciseFieldValues.read(item, field)
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = ExerciseFieldCatalog.shortLabel(field, unit),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = TextMuted,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        RoutineCompactStepper(
-                            value = routineFieldValueText(value, field, unit),
-                            onMinus = {
-                                updateQuickField(
-                                    field,
-                                    stepRoutineValue(value, field, -1, unit)
-                                )
-                            },
-                            onPlus = {
-                                updateQuickField(
-                                    field,
-                                    stepRoutineValue(value, field, 1, unit)
-                                )
-                            }
-                        )
+            }
+
+            @Composable
+            fun QuickFieldControl(field: ExerciseField, modifier: Modifier = Modifier) {
+                val value = ExerciseFieldValues.read(item, field)
+                Row(
+                    modifier = modifier,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = ExerciseFieldCatalog.shortLabel(fieldLabelContext, field, unit),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                        // At 1.5x+ the row is full width, so the long label must not be ellipsized.
+                        maxLines = if (largeText) 2 else 1,
+                        overflow = if (largeText) TextOverflow.Clip else TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    RoutineCompactStepper(
+                        value = routineFieldValueText(value, field, unit),
+                        onMinus = {
+                            updateQuickField(
+                                field,
+                                stepRoutineValue(value, field, -1, unit)
+                            )
+                        },
+                        onPlus = {
+                            updateQuickField(
+                                field,
+                                stepRoutineValue(value, field, 1, unit)
+                            )
+                        }
+                    )
+                }
+            }
+
+            val quickRowModifier = Modifier
+                .fillMaxWidth()
+                .background(DarkBg, RoundedCornerShape(8.dp))
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+            if (largeText) {
+                // Two weight(1f) halves ellipsize "Wiederholungen" at 2x; give each row the full card.
+                Column(
+                    modifier = quickRowModifier,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    SetsControl(modifier = Modifier.fillMaxWidth())
+                    quickField?.let { field ->
+                        QuickFieldControl(field = field, modifier = Modifier.fillMaxWidth())
+                    }
+                }
+            } else {
+                Row(
+                    modifier = quickRowModifier,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    SetsControl(modifier = Modifier.weight(1f))
+                    quickField?.let { field ->
+                        QuickFieldControl(field = field, modifier = Modifier.weight(1f))
                     }
                 }
             }
@@ -1671,25 +1919,11 @@ fun SelectedRoutineExerciseRow(
             // is always measured so the outlined field never shifts when the icon appears.
             val initialEffort = remember(item.exerciseId) { item.targetEffortRpe }
             val effortChanged = item.targetEffortRpe != initialEffort
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp)
-                    .heightIn(min = 42.dp)
-                    .background(DarkBg, RoundedCornerShape(8.dp))
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Target effort",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                    maxLines = 1,
-                    modifier = Modifier.weight(1f)
-                )
+            @Composable
+            fun EffortStepper() {
                 Row(
                     modifier = Modifier
-                        .height(32.dp)
+                        .heightIn(min = 32.dp)
                         .background(DarkSurface, RoundedCornerShape(6.dp))
                         .border(1.dp, DarkBorder, RoundedCornerShape(6.dp)),
                     verticalAlignment = Alignment.CenterVertically
@@ -1698,7 +1932,7 @@ fun SelectedRoutineExerciseRow(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(MaterialTheme.colorScheme.inverseSurface)
+                            .background(DarkSurface)
                             .clickable {
                                 onUpdate(
                                     item.copy(
@@ -1716,22 +1950,30 @@ fun SelectedRoutineExerciseRow(
                         Text(
                             text = "−",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.inverseOnSurface
+                            color = ElectricCyan
                         )
                     }
                     Text(
-                        text = EffortScale.labelForTarget(item.targetEffortRpe, effortDisplay, repBased),
+                        text = EffortScale.labelForTarget(
+                            fieldLabelContext,
+                            item.targetEffortRpe,
+                            effortDisplay,
+                            repBased
+                        ),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                         color = if (item.targetEffortRpe == null) TextMuted else ElectricCyan,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
-                        modifier = Modifier.widthIn(min = 48.dp)
+                        // The state token ("None", "8.5 RPE", ...) must not be clipped at 2x.
+                        modifier = Modifier
+                            .widthIn(min = if (largeText) 72.dp else 48.dp)
+                            .padding(horizontal = if (largeText) 4.dp else 0.dp)
                     )
                     Box(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(MaterialTheme.colorScheme.inverseSurface)
+                            .background(DarkSurface)
                             .clickable {
                                 onUpdate(
                                     item.copy(
@@ -1749,11 +1991,18 @@ fun SelectedRoutineExerciseRow(
                         Text(
                             text = "+",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.inverseOnSurface
+                            color = ElectricCyan
                         )
                     }
                 }
-                Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) {
+            }
+
+            @Composable
+            fun EffortUndoSlot() {
+                Box(
+                    modifier = Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     if (effortChanged) {
                         IconButton(
                             onClick = { onUpdate(item.copy(targetEffortRpe = initialEffort)) },
@@ -1763,12 +2012,54 @@ fun SelectedRoutineExerciseRow(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Undo,
-                                contentDescription = "Undo target effort change",
+                                contentDescription = stringResource(R.string.routine_undo_effort_content_desc),
                                 tint = TextMuted,
                                 modifier = Modifier.size(17.dp)
                             )
                         }
                     }
+                }
+            }
+
+            val effortRowModifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+                .heightIn(min = 42.dp)
+                .background(DarkBg, RoundedCornerShape(8.dp))
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+            if (largeText) {
+                // "Zielanstrengung" wraps mid-word when it shares the line with the stepper at 2x.
+                Column(modifier = effortRowModifier) {
+                    Text(
+                        text = stringResource(R.string.routine_target_effort_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                        maxLines = 2,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        EffortStepper()
+                        EffortUndoSlot()
+                    }
+                }
+            } else {
+                Row(
+                    modifier = effortRowModifier,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.routine_target_effort_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f)
+                    )
+                    EffortStepper()
+                    EffortUndoSlot()
                 }
             }
 
@@ -1796,19 +2087,19 @@ fun SelectedRoutineExerciseRow(
                         .padding(10.dp)
                 ) {
                     Text(
-                        text = "Default added weight",
+                        text = stringResource(R.string.routine_default_added_weight_label),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Filled in when you start this split. Leave it empty for bodyweight.",
+                        text = stringResource(R.string.routine_default_added_weight_hint),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     WeightInputField(
-                        label = "Added weight (${unit.suffix})",
+                        label = stringResource(R.string.routine_added_weight_field_label, unit.suffix),
                         kgValue = item.targetAddedWeightKg,
                         unit = unit,
                         onKgChanged = { onUpdate(item.copy(targetAddedWeightKg = it)) },
@@ -1820,17 +2111,16 @@ fun SelectedRoutineExerciseRow(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Default rest after each set",
+                        text = stringResource(R.string.routine_default_rest_label),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = if (item.restSeconds > 0) {
-                            "Starts automatically when you tick a set in this routine. Manual timer changes never rewrite it."
-                        } else {
-                            "Off: the rest timer stays manual for this exercise."
-                        },
+                        text = stringResource(
+                            if (item.restSeconds > 0) R.string.routine_rest_auto_hint
+                            else R.string.routine_rest_manual_hint
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -1856,7 +2146,11 @@ fun SelectedRoutineExerciseRow(
                                 Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
                             }
                             Text(
-                                text = if (item.restSeconds > 0) "${item.restSeconds}s" else "Off",
+                                text = if (item.restSeconds > 0) {
+                                    stringResource(R.string.routine_rest_seconds_value, item.restSeconds)
+                                } else {
+                                    stringResource(R.string.routine_off_label)
+                                },
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = if (item.restSeconds > 0) MintGreen else TextMuted,
                                 modifier = Modifier
@@ -1875,7 +2169,7 @@ fun SelectedRoutineExerciseRow(
                         }
                         if (item.restSeconds > 0) {
                             Text(
-                                text = "Clear",
+                                text = stringResource(R.string.routine_clear_button),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = FireRed,
                                 modifier = Modifier
@@ -1926,6 +2220,13 @@ private fun RoutineDropSetsSection(
         animationSpec = tween(220),
         label = "routine_drop_section_arrow_${item.exerciseId}"
     )
+    val largeText = LocalDensity.current.fontScale >= 1.5f
+    val dropCountText = if (drops.isEmpty()) {
+        stringResource(R.string.routine_main_sets_label)
+    } else {
+        pluralStringResource(R.plurals.routine_drop_set_count, drops.size, drops.size)
+    }
+    val dropCountColor = if (drops.isEmpty()) TextMuted else ElectricCyan.copy(alpha = 0.85f)
 
     fun removeDropAnimated(target: RoutineDropSet) {
         val key = "${target.mainSetIndex}:${target.dropIndex}"
@@ -1959,21 +2260,46 @@ private fun RoutineDropSetsSection(
                 .testTag("routine_drop_section_toggle_${item.exerciseId}"),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                "SET DEFAULTS & DROP SETS",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = ElectricCyan
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Text(
-                if (drops.isEmpty()) "Main sets" else "${drops.size} drop set${if (drops.size == 1) "" else "s"}",
-                style = MaterialTheme.typography.labelSmall,
-                color = if (drops.isEmpty()) TextMuted else ElectricCyan.copy(alpha = 0.85f)
-            )
+            if (largeText) {
+                // Long localized titles (e.g. Italian) need their own line at large text;
+                // sharing the row with the count collapsed them into each other.
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.routine_set_defaults_section),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = ElectricCyan,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Text(
+                        dropCountText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = dropCountColor,
+                        maxLines = 2,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            } else {
+                Text(
+                    stringResource(R.string.routine_set_defaults_section),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = ElectricCyan,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    dropCountText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = dropCountColor,
+                    maxLines = 2,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
             Spacer(modifier = Modifier.width(4.dp))
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = if (expanded) "Collapse set defaults" else "Expand set defaults",
+                contentDescription = stringResource(
+                    if (expanded) R.string.routine_collapse_defaults_content_desc
+                    else R.string.routine_expand_defaults_content_desc
+                ),
                 tint = ElectricCyan,
                 modifier = Modifier
                     .size(18.dp)
@@ -2049,7 +2375,7 @@ private fun RoutineDropSetsSection(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        "Main set $mainSetIndex",
+                                        stringResource(R.string.routine_main_set_label, mainSetIndex),
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             fontWeight = FontWeight.SemiBold
                                         ),
@@ -2065,11 +2391,10 @@ private fun RoutineDropSetsSection(
                                 }
                                 Icon(
                                     imageVector = Icons.Default.ArrowDropDown,
-                                    contentDescription = if (mainExpanded) {
-                                        "Collapse main set"
-                                    } else {
-                                        "Edit main set"
-                                    },
+                                    contentDescription = stringResource(
+                                        if (mainExpanded) R.string.routine_collapse_main_set_content_desc
+                                        else R.string.routine_edit_main_set_content_desc
+                                    ),
                                     tint = if (mainExpanded) ElectricCyan else TextMuted,
                                     modifier = Modifier
                                         .size(18.dp)
@@ -2215,7 +2540,7 @@ private fun RoutineDropSetsSection(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                "Add drop set",
+                                stringResource(R.string.routine_add_drop_set_button),
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold
                                 ),
@@ -2362,7 +2687,7 @@ private fun RoutineDropSetCard(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            "Drop set ${drop.dropIndex}",
+                            stringResource(R.string.routine_drop_set_label, drop.dropIndex),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite,
                             maxLines = 1,
@@ -2384,7 +2709,7 @@ private fun RoutineDropSetCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Remove drop set",
+                            contentDescription = stringResource(R.string.routine_remove_drop_set_content_desc),
                             tint = FireRed.copy(alpha = 0.85f),
                             modifier = Modifier.size(16.dp)
                         )
@@ -2395,7 +2720,10 @@ private fun RoutineDropSetCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
-                            contentDescription = if (expanded) "Collapse drop set" else "Expand drop set",
+                            contentDescription = stringResource(
+                                if (expanded) R.string.routine_collapse_drop_set_content_desc
+                                else R.string.routine_expand_drop_set_content_desc
+                            ),
                             tint = ElectricCyan,
                             modifier = Modifier
                                 .size(18.dp)
@@ -2488,8 +2816,9 @@ private fun RoutineFieldStepper(
     onMinus: () -> Unit,
     onPlus: () -> Unit
 ) {
+    val fieldLabelContext = LocalContext.current
     RoutineDropStepper(
-        label = ExerciseFieldCatalog.shortLabel(field, unit),
+        label = ExerciseFieldCatalog.shortLabel(fieldLabelContext, field, unit),
         value = routineFieldValueText(value, field, unit),
         onMinus = onMinus,
         onPlus = onPlus,
@@ -2497,20 +2826,22 @@ private fun RoutineFieldStepper(
     )
 }
 
+@Composable
 private fun routineFieldValueText(value: Double, field: ExerciseField, unit: WeightUnit): String =
     when (field) {
         ExerciseField.REPS -> value.toInt().toString()
         ExerciseField.WEIGHT -> formatRoutineWeight(value, unit)
         ExerciseField.ADDED_WEIGHT -> formatRoutineWeight(value, unit)
-        ExerciseField.HOLD_SECONDS -> value.toInt().toString() + " s"
+        ExerciseField.HOLD_SECONDS -> stringResource(R.string.routine_value_seconds, value.toInt())
         ExerciseField.TIME_SECONDS -> {
             val minutes = value / 60.0
-            if (minutes % 1.0 == 0.0) minutes.toInt().toString() + " min"
-            else "%.1f min".format(minutes)
+            if (minutes % 1.0 == 0.0) stringResource(R.string.routine_value_minutes, minutes.toInt())
+            else stringResource(R.string.routine_value_minutes_decimal, minutes)
         }
         ExerciseField.DISTANCE_KM -> DistanceFormat.format(value, unit) + " " + DistanceFormat.suffixFor(unit)
     }
 
+@Composable
 private fun routineFieldSummary(
     mainSet: RoutineMainSetDefault,
     fields: List<ExerciseField>,
@@ -2518,8 +2849,9 @@ private fun routineFieldSummary(
 ): String = fields.mapNotNull { field ->
     val value = ExerciseFieldValues.read(mainSet, field)
     if (value <= 0.0) null else routineFieldValueText(value, field, unit)
-}.joinToString(" · ").ifBlank { "No defaults" }
+}.joinToString(" · ").ifBlank { stringResource(R.string.routine_no_defaults) }
 
+@Composable
 private fun routineFieldSummary(
     drop: RoutineDropSet,
     fields: List<ExerciseField>,
@@ -2527,7 +2859,7 @@ private fun routineFieldSummary(
 ): String = fields.mapNotNull { field ->
     val value = ExerciseFieldValues.read(drop, field)
     if (value <= 0.0) null else routineFieldValueText(value, field, unit)
-}.joinToString(" · ").ifBlank { "No defaults" }
+}.joinToString(" · ").ifBlank { stringResource(R.string.routine_no_defaults) }
 
 private fun stepRoutineValue(
     current: Double,
@@ -2587,7 +2919,7 @@ private fun RoutineRestStepper(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            "Rest",
+            stringResource(R.string.routine_rest_day_label),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
             maxLines = 1,
@@ -2616,14 +2948,14 @@ private fun RoutineRestStepper(
                         )
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
-                            "s",
+                            stringResource(R.string.routine_seconds_unit),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
                     }
                 } else {
                     Text(
-                        "Off",
+                        stringResource(R.string.routine_off_label),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )

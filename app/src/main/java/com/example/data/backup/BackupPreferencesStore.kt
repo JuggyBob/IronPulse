@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.edit
 import com.example.data.ai.AiConfigurationRepository
 import com.example.data.ai.AiProviderId
 import com.example.data.ai.AiToolMode
+import com.example.data.locale.AppLanguage
 import com.example.data.preferences.UserPreferencesRepository
 import com.example.ui.theme.AccentColors
 import com.example.ui.theme.ThemeMode
@@ -134,6 +135,9 @@ open class BackupPreferencesStore(private val context: Context) {
                 profile.fitnessLevel?.let { prefs[UserPreferencesRepository.PROFILE_FITNESS_LEVEL] = it }
             }
 
+            preferences.languageTag?.let { raw ->
+                prefs[UserPreferencesRepository.LANGUAGE_TAG] = AppLanguage.fromTag(raw).tag
+            }
             preferences.unit?.let { prefs[UserPreferencesRepository.WEIGHT_UNIT] = it }
             preferences.effortDisplay?.let { raw ->
                 com.example.data.model.EffortDisplay.fromStorage(raw).let {
@@ -325,6 +329,9 @@ open class BackupPreferencesStore(private val context: Context) {
         }
 
         return PreferencesSectionV1(
+            languageTag = prefs[UserPreferencesRepository.LANGUAGE_TAG]
+                ?.takeIf { it.isNotBlank() }
+                ?.let { AppLanguage.fromTag(it).tag },
             unit = prefs[UserPreferencesRepository.WEIGHT_UNIT],
             effortDisplay = prefs[UserPreferencesRepository.EFFORT_DISPLAY],
             restTimerVibrationEnabled = prefs[UserPreferencesRepository.REST_TIMER_VIBRATION_ENABLED],
@@ -449,6 +456,7 @@ open class BackupPreferencesStore(private val context: Context) {
             UserPreferencesRepository.REST_TIMER_VIBRATION_ENABLED,
             UserPreferencesRepository.REST_TIMER_SOUND_ENABLED,
             UserPreferencesRepository.SHARE_ATHLETE_DATA_WITH_AI,
+            UserPreferencesRepository.LANGUAGE_TAG,
             UserPreferencesRepository.WEIGHT_UNIT,
             UserPreferencesRepository.EFFORT_DISPLAY,
             UserPreferencesRepository.AUTOPLAY_EXERCISE_DEMOS,

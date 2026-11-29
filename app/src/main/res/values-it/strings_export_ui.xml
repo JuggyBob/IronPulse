@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title">Esporta %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine">routine</string>
+    <string name="export_ui_target_schedule">piano</string>
+    <string name="export_ui_target_workout">allenamento</string>
+
+    <string name="export_ui_choose_format">Scegli un formato. L\'anteprima usa gli stessi dati del file salvato.</string>
+    <string name="export_ui_preparing">Preparazione di %1$s…</string>
+    <string name="export_ui_format_preview">Anteprima %1$s</string>
+    <string name="export_ui_pdf_page">Pagina PDF %1$d</string>
+    <string name="export_ui_export">Esporta</string>
+    <string name="export_ui_cancel">Annulla</string>
+    <string name="export_ui_failed">Esportazione fallita</string>
+    <string name="export_ui_close">Chiudi</string>
+
+    <string name="export_ui_format_pdf_desc">Documento a pagine fisse</string>
+    <string name="export_ui_format_csv_desc">Valori separati da virgole</string>
+    <string name="export_ui_format_xlsx_desc">Foglio di calcolo Excel</string>
+    <string name="export_ui_no_rows">Nessuna riga da mostrare in anteprima.</string>
+</resources>

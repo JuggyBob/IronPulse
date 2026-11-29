@@ -46,6 +46,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -60,6 +62,7 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
+import com.example.R
 import com.example.util.WidgetPhotoStore
 import java.io.File
 
@@ -93,24 +96,24 @@ fun HomePhotoWidget(
             if (WidgetPhotoStore.isUsable(photoPath)) {
                 SubcomposeAsyncImage(
                     model = File(photoPath),
-                    contentDescription = "Motivation photo",
+                    contentDescription = stringResource(R.string.home_motivation_photo_a11y),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
                         .testTag("home_photo_image"),
                     loading = {
                         PhotoPlaceholder(
-                            title = "Loading photo",
-                            message = "Reading your picture.",
+                            title = stringResource(R.string.home_loading_photo),
+                            message = stringResource(R.string.home_photo_loading_message),
                             actionLabel = null,
                             onAction = onChoosePhoto
                         )
                     },
                     error = {
                         PhotoPlaceholder(
-                            title = "Photo unavailable",
-                            message = "The picture could not be opened. Choose another one.",
-                            actionLabel = "Choose another",
+                            title = stringResource(R.string.home_photo_unavailable),
+                            message = stringResource(R.string.home_photo_error_message),
+                            actionLabel = stringResource(R.string.home_photo_choose_another),
                             onAction = onChoosePhoto,
                             tag = "home_photo_unavailable"
                         )
@@ -135,14 +138,14 @@ fun HomePhotoWidget(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "MOTIVATION",
+                                        text = stringResource(R.string.home_photo_motivation_header),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold
                                         ),
                                         color = ElectricCyan
                                     )
                                     Text(
-                                        text = "Your photo",
+                                        text = stringResource(R.string.home_your_photo),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextMuted
                                     )
@@ -152,7 +155,7 @@ fun HomePhotoWidget(
                                     modifier = Modifier.testTag("home_photo_replace_button")
                                 ) {
                                     Text(
-                                        text = "Replace",
+                                        text = stringResource(R.string.home_photo_replace),
                                         style = MaterialTheme.typography.labelMedium.copy(
                                             fontWeight = FontWeight.Bold
                                         ),
@@ -165,9 +168,9 @@ fun HomePhotoWidget(
                 )
             } else {
                 PhotoPlaceholder(
-                    title = "Your photo",
-                    message = "Add a picture from your gallery to make this card your own.",
-                    actionLabel = "Choose photo",
+                    title = stringResource(R.string.home_your_photo),
+                    message = stringResource(R.string.home_photo_empty_message),
+                    actionLabel = stringResource(R.string.home_choose_photo),
                     onAction = onChoosePhoto,
                     tag = "home_photo_empty"
                 )
@@ -293,7 +296,7 @@ fun HomeWeeklyGoalWidget(
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "WEEKLY GOAL",
+                    text = stringResource(R.string.home_weekly_goal_header),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = MintGreen
                 )
@@ -306,7 +309,7 @@ fun HomeWeeklyGoalWidget(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Tune,
-                        contentDescription = "Customize weekly goal",
+                        contentDescription = stringResource(R.string.home_customize_goal_a11y),
                         tint = TextMuted,
                         modifier = Modifier.size(17.dp)
                     )
@@ -320,14 +323,14 @@ fun HomeWeeklyGoalWidget(
                     color = TextWhite
                 )
                 Text(
-                    text = " / $safeGoal",
+                    text = stringResource(R.string.home_goal_of, safeGoal),
                     style = MaterialTheme.typography.titleMedium,
                     color = TextMuted,
                     modifier = Modifier.padding(bottom = 3.dp)
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = if (workouts == 1) "workout" else "workouts",
+                    text = pluralStringResource(R.plurals.home_workouts_word, workouts),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                     modifier = Modifier.padding(bottom = 4.dp)
@@ -347,9 +350,13 @@ fun HomeWeeklyGoalWidget(
 
             Text(
                 text = if (reached) {
-                    "Goal reached. Every workout from here is a bonus."
+                    stringResource(R.string.home_goal_reached)
                 } else {
-                    "$remaining ${if (remaining == 1) "workout" else "workouts"} to go this week."
+                    stringResource(
+                        R.string.home_goal_remaining,
+                        remaining,
+                        pluralStringResource(R.plurals.home_workouts_word, remaining)
+                    )
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = if (reached) MintGreen else TextMuted,
@@ -394,12 +401,12 @@ fun HomeWidgetsEmptyState(
                 )
             }
             Text(
-                text = "Your Home is empty",
+                text = stringResource(R.string.home_widgets_empty_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
             Text(
-                text = "Add the cards you want to see. You can change them again at any time.",
+                text = stringResource(R.string.home_widgets_empty_message),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
                 textAlign = TextAlign.Center
@@ -422,7 +429,7 @@ fun HomeWidgetsEmptyState(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Add widgets",
+                    text = stringResource(R.string.home_add_widgets),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = OnAccent
                 )
@@ -449,7 +456,7 @@ internal fun WeeklyGoalStepper(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Workouts per week",
+            text = stringResource(R.string.home_workouts_per_week),
             style = MaterialTheme.typography.bodySmall,
             color = TextWhite,
             modifier = Modifier.weight(1f)
@@ -463,7 +470,7 @@ internal fun WeeklyGoalStepper(
         ) {
             Icon(
                 imageVector = Icons.Default.Remove,
-                contentDescription = "Decrease weekly goal",
+                contentDescription = stringResource(R.string.home_decrease_goal_a11y),
                 tint = if (safeGoal > 1) ElectricCyan else TextMuted.copy(alpha = 0.4f),
                 modifier = Modifier.size(19.dp)
             )
@@ -486,7 +493,7 @@ internal fun WeeklyGoalStepper(
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
-                contentDescription = "Increase weekly goal",
+                contentDescription = stringResource(R.string.home_increase_goal_a11y),
                 tint = if (safeGoal < 7) ElectricCyan else TextMuted.copy(alpha = 0.4f),
                 modifier = Modifier.size(19.dp)
             )
@@ -508,7 +515,7 @@ fun WeeklyGoalDialog(
         modifier = Modifier.testTag("weekly_goal_dialog"),
         title = {
             Text(
-                text = "Weekly Goal",
+                text = stringResource(R.string.home_goal_dialog_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
@@ -516,13 +523,13 @@ fun WeeklyGoalDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "How many workouts do you want to complete each week?",
+                    text = stringResource(R.string.home_goal_dialog_message),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
                 WeeklyGoalStepper(goal = draft, onGoalChange = { draft = it })
                 Text(
-                    text = "The Home card counts finished workouts this week against this target.",
+                    text = stringResource(R.string.home_goal_target_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -538,7 +545,7 @@ fun WeeklyGoalDialog(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.testTag("weekly_goal_save")
             ) {
-                Text("Save", color = OnAccent, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.home_save), color = OnAccent, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -546,7 +553,7 @@ fun WeeklyGoalDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("weekly_goal_cancel")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.home_cancel), color = TextMuted)
             }
         }
     )

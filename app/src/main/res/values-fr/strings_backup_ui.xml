@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">Sauvegarde cloud</string>
+    <string name="backup_ui_description" translatable="true">Enregistrez la même sauvegarde .ironpulse que vous pouvez exporter manuellement dans un dossier de votre choix, comme Google Drive ou OneDrive. Les sauvegardes automatiques s\'exécutent après un entraînement, après une restauration et une fois par jour, par précaution.</string>
+    <string name="backup_ui_choose_folder" translatable="true">Choisir un dossier</string>
+    <string name="backup_ui_provider_hint" translatable="true">Google Drive, OneDrive et autres fournisseurs de documents apparaissent dans le sélecteur système lorsqu\'ils sont installés. Choisissez un dossier accessible en écriture.</string>
+    <string name="backup_ui_selected_folder" translatable="true">Dossier sélectionné</string>
+    <string name="backup_ui_change_folder" translatable="true">Changer de dossier</string>
+    <string name="backup_ui_disconnect" translatable="true">Déconnecter</string>
+    <string name="backup_ui_permission_error" translatable="true">IronPulse n\'a plus l\'autorisation d\'écrire dans ce dossier. Sélectionnez-le à nouveau ou choisissez-en un autre.</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled" translatable="true">Sauvegardes automatiques désactivées</string>
+    <string name="backup_ui_auto_paused" translatable="true">Sauvegardes automatiques en pause</string>
+    <string name="backup_ui_auto_enabled" translatable="true">Sauvegardes automatiques activées</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">Activez pour enregistrer après chaque entraînement et une fois par jour. Les sauvegardes manuelles restent disponibles.</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">Choisissez un dossier valide pour reprendre les sauvegardes automatiques.</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">Enregistrement après les entraînements, après une restauration et une fois par jour.</string>
+
+    <string name="backup_ui_last_backup" translatable="true">Dernière sauvegarde cloud</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">Aucune sauvegarde cloud n\'est encore terminée. La première commencera bientôt.</string>
+    <string name="backup_ui_no_backup" translatable="true">Aucune sauvegarde cloud. Activez les sauvegardes automatiques ou utilisez « Sauvegarder maintenant ».</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">Sauvegarde automatique en cours</string>
+    <string name="backup_ui_backing_up" translatable="true">Sauvegarde en cours</string>
+    <string name="backup_ui_back_up_now" translatable="true">Sauvegarder maintenant</string>
+    <string name="backup_ui_auto_failed" translatable="true">La dernière sauvegarde automatique a échoué. Essayez « Sauvegarder maintenant » ou vérifiez le dossier.</string>
+    <string name="backup_ui_privacy_note" translatable="true">Les sauvegardes cloud contiennent des données personnelles et ne sont pas chiffrées. Choisissez un dossier privé. Les clés API, votre photo de profil et les images/GIF d\'exercices ne sont jamais inclus. IronPulse conserve les cinq sauvegardes cloud les plus récentes et ne remplace jamais une ancienne sauvegarde par une tentative échouée.</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved" translatable="true">Sauvegarde cloud effectuée</string>
+    <string name="backup_ui_auto_off" translatable="true">Sauvegardes automatiques désactivées</string>
+    <string name="backup_ui_status_disconnected" translatable="true">Sauvegarde cloud déconnectée</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">Sauvegarde cloud à vérifier</string>
+</resources>

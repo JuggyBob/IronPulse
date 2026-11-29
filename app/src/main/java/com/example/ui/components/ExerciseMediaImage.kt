@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,6 +46,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import coil.compose.SubcomposeAsyncImage
 import coil.request.CachePolicy
+import com.example.R
 import com.example.data.model.ExerciseMedia
 import com.example.util.IronPulseApp
 import com.example.ui.theme.ElectricCyan
@@ -140,7 +142,7 @@ fun ExerciseGif(
             }
 
             source == ExerciseMedia.Source.LOCAL_VIDEO -> PlayOverlay(
-                label = "Play your video",
+                label = stringResource(R.string.common_play_your_video),
                 modifier = Modifier.clickableSurface { started = true }
             )
 
@@ -153,7 +155,7 @@ fun ExerciseGif(
                         .memoryCachePolicy(CachePolicy.ENABLED)
                         .diskCachePolicy(CachePolicy.ENABLED)
                         .build(),
-                    contentDescription = "Animation of this exercise",
+                    contentDescription = stringResource(R.string.common_exercise_animation_desc),
                     contentScale = contentScale,
                     modifier = Modifier.fillMaxSize(),
                     filterQuality = FilterQuality.Low,
@@ -163,7 +165,7 @@ fun ExerciseGif(
             }
 
             else -> PlayOverlay(
-                label = "Play",
+                label = stringResource(R.string.common_play),
                 modifier = Modifier.clickableSurface { started = true }
             )
         }
@@ -300,7 +302,7 @@ private fun ExerciseGifPlaceholder(modifier: Modifier = Modifier) {
                 modifier = Modifier.size(26.dp)
             )
             Text(
-                text = "No animation",
+                text = stringResource(R.string.common_no_animation),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
                 modifier = Modifier.padding(top = 4.dp)
@@ -325,7 +327,7 @@ private fun ExerciseGifLoading(
     ) {
         Icon(
             imageVector = Icons.Default.FitnessCenter,
-            contentDescription = "Loading animation",
+            contentDescription = stringResource(R.string.common_loading_animation),
             tint = ElectricCyan.copy(alpha = pulseValue * 0.6f),
             modifier = Modifier.size(24.dp)
         )
@@ -347,7 +349,7 @@ private fun ExerciseGifUnavailable(modifier: Modifier = Modifier) {
                 modifier = Modifier.size(22.dp)
             )
             Text(
-                text = "Could not load animation",
+                text = stringResource(R.string.common_could_not_load_animation),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
                 modifier = Modifier.padding(top = 4.dp)

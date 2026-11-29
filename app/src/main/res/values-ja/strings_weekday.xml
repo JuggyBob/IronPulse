@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        曜日の表示名。曜日の識別（ISO 1..7の定数）とWeekday.fromName()が照合に使う英語名リストはKotlin側で
+        変更しない。これらのリソースは選手に名前を表示する画面用の独立した表示経路である。
+        頭文字は解決済みのローカライズ名から実行時に導出されるため、大文字小文字のない文字や複数文字の
+        頭文字にも正しく対応できる。
+    -->
+
+    <string name="weekday_monday" translatable="true">月曜日</string>
+    <string name="weekday_tuesday" translatable="true">火曜日</string>
+    <string name="weekday_wednesday" translatable="true">水曜日</string>
+    <string name="weekday_thursday" translatable="true">木曜日</string>
+    <string name="weekday_friday" translatable="true">金曜日</string>
+    <string name="weekday_saturday" translatable="true">土曜日</string>
+    <string name="weekday_sunday" translatable="true">日曜日</string>
+
+    <string name="weekday_monday_short" translatable="true">月</string>
+    <string name="weekday_tuesday_short" translatable="true">火</string>
+    <string name="weekday_wednesday_short" translatable="true">水</string>
+    <string name="weekday_thursday_short" translatable="true">木</string>
+    <string name="weekday_friday_short" translatable="true">金</string>
+    <string name="weekday_saturday_short" translatable="true">土</string>
+    <string name="weekday_sunday_short" translatable="true">日</string>
+
+    <!-- 範囲外の曜日に対するフォールバック。Weekday.name()の"Day N"に対応する。 -->
+    <string name="weekday_invalid" translatable="true">%1$d日</string>
+    <!-- 短縮名や頭文字が予期せず利用できない場合に使う、単語ではないフォールバック。 -->
+    <string name="weekday_unknown" translatable="false">?</string>
+</resources>

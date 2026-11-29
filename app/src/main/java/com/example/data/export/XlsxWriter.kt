@@ -1,5 +1,7 @@
 package com.example.data.export
 
+import com.example.R
+import com.example.data.DisplayText
 import java.io.OutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -12,14 +14,18 @@ import java.util.zip.ZipOutputStream
  */
 object XlsxWriter {
 
-    fun write(document: ExportDocument, output: OutputStream) {
+    fun write(
+        document: ExportDocument,
+        output: OutputStream,
+        display: DisplayText = DisplayText.ForExportTests
+    ) {
         val sheets = document.tables.ifEmpty {
-            listOf(ExportTable(document.title, listOf("Value"), emptyList()))
+            listOf(ExportTable(document.title, listOf(display(R.string.export_data_column_value)), emptyList()))
         }
         ZipOutputStream(output).use { zip ->
             entry(zip, "[Content_Types].xml", contentTypes(sheets.size))
             entry(zip, "_rels/.rels", rootRels())
-            entry(zip, "xl/workbook.xml", workbook(sheets))
+            entry(zip, "xl/workbook.xml", workbook(sheets, display))
             entry(zip, "xl/_rels/workbook.xml.rels", workbookRels(sheets.size))
             entry(zip, "xl/styles.xml", styles())
             sheets.forEachIndexed { index, table ->
@@ -53,12 +59,12 @@ object XlsxWriter {
             """<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>""" +
             "</Relationships>"
 
-    private fun workbook(sheets: List<ExportTable>): String = buildString {
+    private fun workbook(sheets: List<ExportTable>, display: DisplayText): String = buildString {
         append("""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""")
         append("""<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">""")
         append("<sheets>")
         sheets.forEachIndexed { index, table ->
-            append("""<sheet name="${xml(sheetName(table.name, index))}" sheetId="${index + 1}" r:id="rId${index + 1}"/>""")
+            append("""<sheet name="${xml(sheetName(table.name, index, display))}" sheetId="${index + 1}" r:id="rId${index + 1}"/>""")
         }
         append("</sheets></workbook>")
     }
@@ -130,8 +136,8 @@ object XlsxWriter {
         return out.toString()
     }
 
-    private fun sheetName(raw: String, index: Int): String {
-        val clean = raw.replace(Regex("""[\\/?*\[\]:]"""), " ").trim().ifBlank { "Sheet ${index + 1}" }
+    private fun sheetName(raw: String, index: Int, display: DisplayText): String {
+        val clean = raw.replace(Regex("""[\\/?*\[\]:]"""), " ").trim().ifBlank { display(R.string.export_data_default_sheet_name, index + 1) }
         return clean.take(31)
     }
 

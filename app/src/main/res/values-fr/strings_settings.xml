@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the Settings hub. English is authoritative. The language
+         selector block keeps its own strings in strings_language.xml. -->
+
+    <!-- Settings page titles and subtitles (the navigation header). -->
+    <string name="settings_page_hub_title" translatable="true">Paramètres</string>
+    <string name="settings_page_hub_subtitle" translatable="true">Votre compte, votre apparence, vos outils et vos données</string>
+    <string name="settings_page_appearance_title" translatable="true">Apparence</string>
+    <string name="settings_page_appearance_subtitle" translatable="true">Thème, couleur d\'accent, verre, widgets et animation</string>
+    <string name="settings_page_app_icon_title" translatable="true">Icône de l\'application</string>
+    <string name="settings_page_app_icon_subtitle" translatable="true">Choisissez l\'icône qu\'Android affiche sur votre écran d\'accueil</string>
+    <string name="settings_page_user_preferences_title" translatable="true">Préférences utilisateur</string>
+    <string name="settings_page_user_preferences_subtitle" translatable="true">Unités, début de semaine, enregistrement automatique, alertes de repos et démos</string>
+    <string name="settings_page_ai_tools_title" translatable="true">Outils AI</string>
+    <string name="settings_page_ai_tools_subtitle" translatable="true">Accès aux données et identifiants des fournisseurs</string>
+    <string name="settings_page_ai_data_access_title" translatable="true">Accès AI aux données</string>
+    <string name="settings_page_ai_data_access_subtitle" translatable="true">Choisissez ce que le coach AI peut lire</string>
+    <string name="settings_page_api_key_setup_title" translatable="true">Configuration de la clé API</string>
+    <string name="settings_page_api_key_setup_subtitle" translatable="true">Fournisseur, clé, point d\'accès et modèle</string>
+    <string name="settings_page_data_title" translatable="true">Données</string>
+    <string name="settings_page_data_subtitle" translatable="true">Base d\'exercices et données de l\'application</string>
+    <string name="settings_page_exercise_database_title" translatable="true">Options de la base d\'exercices</string>
+    <string name="settings_page_exercise_database_subtitle" translatable="true">Entretien de la bibliothèque</string>
+    <string name="settings_page_data_management_title" translatable="true">Gestion des données</string>
+    <string name="settings_page_data_management_subtitle" translatable="true">Sauvegarde, restauration et suppression</string>
+    <string name="settings_page_about_title" translatable="true">À propos</string>
+    <string name="settings_page_about_subtitle" translatable="true">Version, mises à jour et notes de version</string>
+    <string name="settings_page_support_title" translatable="true">Soutien</string>
+    <string name="settings_page_support_subtitle" translatable="true">Façons de soutenir IronPulse</string>
+
+    <!-- Common navigation / dialog actions. -->
+    <string name="settings_back" translatable="true">Retour</string>
+    <string name="settings_cancel" translatable="true">Annuler</string>
+    <string name="settings_got_it" translatable="true">Compris</string>
+    <string name="settings_not_now" translatable="true">Pas maintenant</string>
+    <string name="settings_cannot_be_undone" translatable="true">Cette action est irréversible.</string>
+    <string name="settings_help_question_mark" translatable="true">?</string>
+    <string name="settings_selected" translatable="true">Sélectionné</string>
+    <string name="settings_tap_to_use" translatable="true">Toucher pour utiliser</string>
+    <string name="settings_refresh" translatable="true">Actualiser</string>
+    <string name="settings_important_content_description" translatable="true">Important</string>
+    <string name="settings_error_content_description" translatable="true">Erreur</string>
+    <string name="settings_confirmed_content_description" translatable="true">Confirmé</string>
+
+    <!-- Hub category rows. -->
+    <string name="settings_category_ai_data_access_subtitle" translatable="true">Ce que le coach peut lire et quand il peut rédiger un résumé</string>
+    <string name="settings_category_api_key_setup_subtitle" translatable="true">Fournisseur, clé API, point d\'accès et modèle</string>
+    <string name="settings_category_exercise_database_subtitle" translatable="true">Restaurer le catalogue sans perdre vos propres exercices</string>
+    <string name="settings_category_data_management_subtitle" translatable="true">Exporter, restaurer et supprimer les données de l\'application</string>
+    <string name="settings_category_appearance_subtitle" translatable="true">Thème, couleur d\'accent, Liquid Glass, widgets et animation</string>
+    <string name="settings_category_user_preferences_subtitle" translatable="true">Unités, début de semaine, enregistrement automatique, alertes de repos et démos</string>
+    <string name="settings_category_ai_tools_subtitle" translatable="true">Accès aux données et identifiants des fournisseurs</string>
+    <string name="settings_category_data_subtitle" translatable="true">Base d\'exercices, sauvegarde et suppression</string>
+    <string name="settings_category_support_subtitle" translatable="true">Façons de soutenir le projet</string>
+
+    <!-- AI data access card. -->
+    <string name="settings_ai_data_access_info_content_description" translatable="true">Ce que l\'IA peut consulter</string>
+    <string name="settings_ai_data_access_intro" translatable="true">Deux autorisations indépendantes. L\'accès aux données d\'entraînement concerne le chat du coach AI ; le partage des données de l\'athlète s\'applique également à la génération d\'entraînements et à l\'analyse des routines. Les deux sont désactivées par défaut.</string>
+    <string name="settings_share_athlete_data_title" translatable="true">Partager les données de l\'athlète avec l\'IA</string>
+    <string name="settings_share_athlete_data_on" translatable="true">Votre nom, votre poids, votre niveau de forme et vos records de référence sont envoyés avec chaque requête à l\'IA.</string>
+    <string name="settings_share_athlete_data_off" translatable="true">Les requêtes à l\'IA sont envoyées sans aucune de vos données personnelles.</string>
+    <string name="settings_ai_workout_data_title" translatable="true">Autoriser le coach AI à accéder aux données d\'entraînement</string>
+    <string name="settings_ai_workout_data_on" translatable="true">Le coach peut consulter vos entraînements, votre planning, l\'historique de vos exercices et le catalogue, et peut proposer des modifications de routine pour approbation.</string>
+    <string name="settings_ai_workout_data_off" translatable="true">Le coach peut discuter normalement mais ne peut ni lire ni modifier les données d\'entraînement.</string>
+    <string name="settings_post_workout_summaries_title" translatable="true">Résumés AI après l\'entraînement</string>
+    <string name="settings_post_workout_summaries_on" translatable="true">Après la fin d\'un entraînement, IronPulse envoie cette séance et la séance précédente la plus proche à votre fournisseur AI, puis enregistre le résultat.</string>
+    <string name="settings_post_workout_summaries_off" translatable="true">Aucun résumé automatique n\'est généré. Les résumés déjà enregistrés restent disponibles.</string>
+    <string name="settings_setup_needed_label" translatable="true">Configuration requise</string>
+    <string name="settings_no_provider_title" translatable="true">Aucun fournisseur AI connecté</string>
+    <string name="settings_no_provider_detail" translatable="true">Les résumés AI après l\'entraînement peuvent ne pas fonctionner correctement tant que vous n\'avez pas connecté de fournisseur et enregistré sa clé API.</string>
+    <string name="settings_connect_provider" translatable="true">Connecter un fournisseur</string>
+
+    <!-- AI provider / API key card. -->
+    <string name="settings_ai_fitness_coach_title" translatable="true">Coach fitness AI</string>
+    <string name="settings_ai_provider_description" translatable="true">Le fournisseur et le modèle utilisés pour le coaching, la génération d\'entraînements et l\'analyse des routines.</string>
+    <string name="settings_model_label" translatable="true">Modèle</string>
+    <string name="settings_default_model_label" translatable="true">gemini-3.5-flash-lite (par défaut)</string>
+    <string name="settings_default_model_id" translatable="true">gemini-3.5-flash-lite</string>
+    <string name="settings_model_not_selected" translatable="true">Non sélectionné</string>
+    <string name="settings_choose_model" translatable="true">Choisir un modèle</string>
+    <string name="settings_status_endpoint_not_configured" translatable="true">État : point d\'accès non configuré</string>
+    <string name="settings_status_endpoint_needs_confirmation" translatable="true">État : le point d\'accès nécessite une confirmation de confidentialité</string>
+    <string name="settings_status_api_key_saved" translatable="true">État : clé API enregistrée</string>
+    <string name="settings_status_endpoint_ready_no_key" translatable="true">État : point d\'accès prêt ; aucune clé (facultative pour les serveurs locaux)</string>
+    <string name="settings_status_not_configured" translatable="true">État : non configuré</string>
+    <string name="settings_status_ready_keyword" translatable="true">prêt</string>
+    <string name="settings_api_key_placeholder_google" translatable="true">AIzaSy...</string>
+    <string name="settings_api_key_placeholder_custom" translatable="true">Clé API (facultative pour un point d\'accès local)</string>
+    <string name="settings_api_key_placeholder" translatable="true">Clé API</string>
+    <string name="settings_hide" translatable="true">Masquer</string>
+    <string name="settings_show" translatable="true">Afficher</string>
+    <string name="settings_endpoint_base_url_label" translatable="true">URL de base du point d\'accès</string>
+    <string name="settings_endpoint_placeholder" translatable="true">https://host/v1</string>
+    <string name="settings_invalid_endpoint_url" translatable="true">URL du point d\'accès invalide.</string>
+    <string name="settings_plain_http_warning" translatable="true">Le HTTP simple n\'est autorisé que pour un hôte local ou sur un réseau privé. Les invites et les identifiants ne sont pas chiffrés sur cette connexion.</string>
+    <string name="settings_privacy_confirmation_required" translatable="true">Confirmation de confidentialité &amp; sécurité requise</string>
+    <string name="settings_endpoint_privacy_detail" translatable="true">Rien n\'est envoyé à ce point d\'accès avant que vous ayez vérifié où vont vos invites, le contexte de l\'athlète et les résultats des outils.</string>
+    <string name="settings_review_warning" translatable="true">Examiner l\'avertissement</string>
+    <string name="settings_endpoint_saved_confirm_privacy" translatable="true">Point d\'accès enregistré. Confirmez l\'avertissement de confidentialité avant d\'envoyer des données.</string>
+    <string name="settings_save_endpoint" translatable="true">Enregistrer le point d\'accès</string>
+    <string name="settings_save_api_key" translatable="true">Enregistrer la clé API</string>
+    <string name="settings_connection_success" translatable="true">%1$s a répondu avec %2$s.</string>
+    <string name="settings_the_selected_model" translatable="true">le modèle sélectionné</string>
+    <string name="settings_connection_test_failed" translatable="true">Le test de connexion a échoué.</string>
+    <string name="settings_testing" translatable="true">Test en cours...</string>
+    <string name="settings_save_and_test" translatable="true">Enregistrer &amp; tester</string>
+    <string name="settings_api_key_saved_badge" translatable="true">Clé API enregistrée</string>
+
+    <!-- About card and update status. -->
+    <string name="settings_ironpulse" translatable="true">IronPulse</string>
+    <string name="settings_version" translatable="true">version %1$s</string>
+    <string name="settings_about_ironpulse" translatable="true">À propos d\'IronPulse</string>
+    <string name="settings_about_subtitle" translatable="true">La version et les nouveautés des versions officielles</string>
+    <string name="settings_check_for_updates" translatable="true">Vérifier les mises à jour</string>
+    <string name="settings_auto_check_updates_title" translatable="true">Vérifier les mises à jour au démarrage de l\'application</string>
+    <string name="settings_auto_check_updates_on" translatable="true">Une nouvelle version est recherchée à l\'ouverture d\'IronPulse, et ses modifications sont affichées une fois.</string>
+    <string name="settings_auto_check_updates_off" translatable="true">Les mises à jour ne sont recherchées que lorsque vous touchez \"Vérifier les mises à jour\".</string>
+    <string name="settings_update_checking" translatable="true">Recherche des versions officielles...</string>
+    <string name="settings_update_version_available" translatable="true">La version %1$s est disponible</string>
+    <string name="settings_update_latest_version" translatable="true">La version %1$s est la plus récente</string>
+    <string name="settings_update_installed_version" translatable="true">Version installée %1$s</string>
+
+    <!-- Home tab widgets and native launcher widgets. -->
+    <string name="settings_home_widgets_title" translatable="true">Widgets de l\'onglet Accueil</string>
+    <string name="settings_home_widgets_description" translatable="true">Choisissez, organisez et personnalisez les cartes de votre onglet Accueil. Restaurer les paramètres par défaut ramène le tableau de bord d\'origine d\'IronPulse.</string>
+    <string name="settings_restore_default_widgets" translatable="true">Restaurer les widgets d\'accueil par défaut</string>
+    <string name="settings_widgets_restored" translatable="true">Widgets d\'accueil par défaut restaurés.</string>
+    <string name="settings_widgets_restore_failed" translatable="true">Les widgets d\'accueil n\'ont pas pu être restaurés. Votre configuration actuelle a été conservée. Réessayez.</string>
+    <string name="settings_android_widgets_title" translatable="true">Widgets Android de l\'écran d\'accueil</string>
+    <string name="settings_android_widgets_description" translatable="true">Ajoutez les widgets Série d\'entraînement, Aperçu hebdomadaire des entraînements et Profil d\'entraînement depuis le sélecteur de widgets de votre lanceur. Leur apparence est indépendante du thème de l\'application.</string>
+    <string name="settings_widget_appearance" translatable="true">Apparence des widgets</string>
+    <string name="settings_home_tab_widgets_title" translatable="true">Widgets de l\'onglet Accueil</string>
+    <string name="settings_home_tab_widgets_description" translatable="true">Choisissez les cartes affichées sur l\'onglet Accueil, réorganisez-les, restaurez les cartes supprimées, définissez l\'objectif hebdomadaire et personnalisez la photo de motivation.</string>
+    <string name="settings_configure_home_widgets" translatable="true">Configurer les widgets d\'accueil</string>
+
+    <!-- Restore-default-widgets confirmation. -->
+    <string name="settings_restore_widgets_dialog_title" translatable="true">Restaurer les widgets d\'accueil par défaut ?</string>
+    <string name="settings_restore_widgets_dialog_intro" translatable="true">Cette action supprime définitivement votre configuration actuelle des widgets d\'accueil :</string>
+    <string name="settings_restore_widgets_dialog_items" translatable="true">• Votre sélection et l\'ordre des widgets\n• Votre objectif hebdomadaire\n• L\'image de votre widget photo et sa copie privée de l\'application</string>
+    <string name="settings_restore_widgets_dialog_untouched" translatable="true">Vos entraînements, vos mesures de poids, votre profil, vos routines, votre bibliothèque d\'exercices et tous les autres paramètres ne sont pas modifiés.</string>
+    <string name="settings_restore_defaults" translatable="true">Restaurer les paramètres par défaut</string>
+
+    <!-- Data management / portable backup. -->
+    <string name="settings_data_management_description" translatable="true">Créez une sauvegarde portable .ironpulse de vos données IronPulse, ou remplacez les données de cet appareil par une sauvegarde que vous avez faite précédemment.</string>
+    <string name="settings_export" translatable="true">Exporter</string>
+    <string name="settings_import" translatable="true">Importer</string>
+    <string name="settings_exporting_data" translatable="true">Export de vos données</string>
+    <string name="settings_restoring_backup" translatable="true">Restauration de votre sauvegarde</string>
+    <string name="settings_backup_ready" translatable="true">La sauvegarde a réussi la validation et est prête à être examinée.</string>
+    <string name="settings_review_backup" translatable="true">Examiner la sauvegarde</string>
+    <string name="settings_export_complete" translatable="true">Export terminé</string>
+    <string name="settings_import_complete" translatable="true">Import terminé</string>
+    <string name="settings_backup_not_completed" translatable="true">Sauvegarde non terminée</string>
+    <string name="settings_nothing_replaced" translatable="true">Rien n\'a été remplacé</string>
+    <string name="settings_existing_data_not_replaced" translatable="true">Vos données IronPulse existantes n\'ont pas été remplacées.</string>
+    <string name="settings_backup_cancelled" translatable="true">Sauvegarde annulée</string>
+    <string name="settings_no_changes_made" translatable="true">Aucune modification n\'a été effectuée</string>
+    <string name="settings_backup_privacy_note" translatable="true">Les sauvegardes contiennent des données personnelles et ne sont pas chiffrées. Conservez le fichier dans un endroit sûr. Les clés API, votre photo de profil et les images/GIF d\'exercices ne sont jamais inclus ; vos clés API et votre photo de profil actuelles restent sur cet appareil.</string>
+    <string name="settings_backup_size_bytes" translatable="true">%1$d o</string>
+    <string name="settings_backup_size_kb" translatable="true">%1$.1f Ko</string>
+    <string name="settings_backup_size_mb" translatable="true">%1$.1f Mo</string>
+    <string name="settings_backup_date_pattern" translatable="true">MMM d, yyyy, HH:mm</string>
+
+    <!-- Delete app data card and confirmation. -->
+    <string name="settings_delete_app_data" translatable="true">Supprimer les données de l\'application</string>
+    <string name="settings_delete_description" translatable="true">Efface définitivement les séances d\'entraînement, les séries enregistrées, les routines, les mesures de poids, l\'historique des discussions AI et les résumés, les paramètres des fournisseurs AI et les clés API, votre profil, les préréglages du minuteur de repos, la disposition des widgets d\'accueil et les photos enregistrées des widgets.</string>
+    <string name="settings_delete_kept_library" translatable="true">La bibliothèque d\'exercices est conservée, y compris les exercices créés par l\'analyseur AI et vos propres exercices personnalisés.</string>
+    <string name="settings_delete_all_dialog_title" translatable="true">Supprimer toutes les données de l\'application ?</string>
+    <string name="settings_delete_all_dialog_intro" translatable="true">Cette action supprime définitivement :</string>
+    <string name="settings_delete_all_dialog_items" translatable="true">• Toutes les séances d\'entraînement, les séries enregistrées et les notes du journal\n• Toutes les routines enregistrées &amp; générées par l\'AI\n• Tous les plannings et leurs affectations aux jours de la semaine, y compris le planning actif\n• Toutes les mesures de poids et les données du profil (nom, taille, poids, âge)\n• L\'intégralité de l\'historique des discussions du coach AI\n• Tous les résumés mensuels AI enregistrés\n• Vos paramètres de fournisseur AI, vos clés API et le modèle sélectionné\n• Vos préréglages personnalisés du minuteur de repos et tout minuteur de repos en cours\n• La disposition des widgets d\'accueil, leurs personnalisations et les photos enregistrées des widgets</string>
+    <string name="settings_delete_all_dialog_kept" translatable="true">Conservés : l\'intégralité de votre bibliothèque d\'exercices, y compris les exercices générés par l\'analyseur AI et les exercices personnalisés que vous avez créés.</string>
+
+    <!-- Launcher icon notice, entry card and picker. -->
+    <string name="settings_app_icon_notice_label" translatable="true">Icône de l\'application</string>
+    <string name="settings_app_icon_selected" translatable="true">%1$s sélectionnée</string>
+    <string name="settings_app_icon_updated" translatable="true">L\'icône du lanceur a été mise à jour.</string>
+    <string name="settings_app_icon_tap_to_choose" translatable="true">%1$s - Touchez pour en choisir une autre</string>
+    <string name="settings_choose_launcher_icon" translatable="true">Choisissez l\'icône de votre lanceur</string>
+    <string name="settings_launcher_icon_description" translatable="true">L\'icône sélectionnée devient la véritable icône Android du lanceur. Certains lanceurs mettent un peu de temps à actualiser leur cache. Ce paramètre est conservé après les redémarrages et les mises à jour.</string>
+    <string name="settings_launcher_icon_footnote" translatable="true">Les changements d\'icône utilisent les alias d\'activité Android. IronPulse garde une seule entrée de lanceur active à la fois ; revenir à IronPulse restaure l\'icône d\'origine.</string>
+
+    <!-- Install permission dialog. -->
+    <string name="settings_allow_installation_title" translatable="true">Autoriser l\'installation</string>
+    <string name="settings_allow_installation_body" translatable="true">Android n\'autorise une application à installer un paquet que si vous l\'avez autorisée. Activez \"Installer des applications inconnues\" pour IronPulse dans les paramètres système, puis revenez : la mise à jour s\'installera.</string>
+    <string name="settings_open_settings" translatable="true">Ouvrir les paramètres</string>
+
+    <!-- API key help dialog. -->
+    <string name="settings_api_key_help_title" translatable="true">Comment obtenir votre clé API</string>
+    <string name="settings_opens_in_browser" translatable="true">s\'ouvre dans votre navigateur</string>
+    <string name="settings_key_storage_default" translatable="true">La clé est stockée uniquement sur votre téléphone et est supprimée si vous touchez \"Supprimer les données de l\'application\".</string>
+    <string name="settings_key_help_google_intro" translatable="true">IronPulse peut utiliser une clé API de Google AI Studio. Cela prend environ une minute et débloque le coach AI, le générateur de routines et l\'analyseur AI.</string>
+    <string name="settings_key_help_google_first_step" translatable="true">Ouvrez Google AI Studio en touchant le lien ci-dessous :</string>
+    <string name="settings_key_help_google_console" translatable="true">Google AI Studio</string>
+    <string name="settings_key_help_google_step1" translatable="true">Connectez-vous avec votre compte Google (un compte Gmail gratuit suffit).</string>
+    <string name="settings_key_help_google_step2" translatable="true">Cliquez sur \"Create API key\", puis choisissez un projet Google Cloud existant ou créez-en un nouveau.</string>
+    <string name="settings_key_help_google_step3" translatable="true">Google vous montrera la clé générée. Copiez-la avec le bouton de copie situé à côté.</string>
+    <string name="settings_key_help_google_step4" translatable="true">Collez la clé dans le champ Clé API ci-dessus et touchez \"Enregistrer &amp; tester\". Laissez le modèle par défaut, sauf si vous en voulez un autre.</string>
+    <string name="settings_key_help_google_warning_title" translatable="true">Vous devez avoir un numéro de téléphone vérifié</string>
+    <string name="settings_key_help_google_warning_body" translatable="true">Google exige un numéro de téléphone vérifié sur votre compte Google avant de vous laisser créer une clé API. Si la création de clé est bloquée, ajoutez et vérifiez un numéro de téléphone dans les paramètres de votre compte Google, puis réessayez.</string>
+    <string name="settings_key_help_openai_intro" translatable="true">Les clés OpenAI sont créées dans le tableau de bord de la plateforme OpenAI. L\'utilisation est facturée par OpenAI selon votre formule d\'abonnement.</string>
+    <string name="settings_key_help_openai_first_step" translatable="true">Ouvrez la page des clés API OpenAI en touchant le lien ci-dessous :</string>
+    <string name="settings_key_help_openai_console" translatable="true">Clés API OpenAI</string>
+    <string name="settings_key_help_openai_step1" translatable="true">Connectez-vous ou créez un compte OpenAI.</string>
+    <string name="settings_key_help_openai_step2" translatable="true">Touchez \"Create new secret key\", donnez-lui un nom et copiez la clé immédiatement ; elle n\'est affichée qu\'une fois.</string>
+    <string name="settings_key_help_openai_step3" translatable="true">Collez la clé dans le champ Clé API ci-dessus et touchez \"Enregistrer &amp; tester\".</string>
+    <string name="settings_key_help_openai_step4" translatable="true">Utilisez \"Choisir un modèle\" ci-dessus pour choisir dans la liste des modèles disponibles, ou saisissez manuellement un identifiant de modèle.</string>
+    <string name="settings_key_help_openai_storage" translatable="true">La clé est stockée uniquement sur votre téléphone et n\'est envoyée qu\'à api.openai.com. Elle est supprimée si vous touchez \"Supprimer les données de l\'application\".</string>
+    <string name="settings_key_help_anthropic_intro" translatable="true">Les clés Anthropic sont créées dans la console développeur Claude. L\'utilisation est facturée par Anthropic selon votre formule d\'abonnement.</string>
+    <string name="settings_key_help_anthropic_first_step" translatable="true">Ouvrez la page des clés API Anthropic en touchant le lien ci-dessous :</string>
+    <string name="settings_key_help_anthropic_console" translatable="true">Clés API Anthropic</string>
+    <string name="settings_key_help_anthropic_step1" translatable="true">Connectez-vous ou créez un compte Anthropic.</string>
+    <string name="settings_key_help_anthropic_step2" translatable="true">Touchez \"Create Key\", donnez-lui un nom et copiez la clé immédiatement.</string>
+    <string name="settings_key_help_anthropic_step3" translatable="true">Collez la clé dans le champ Clé API ci-dessus et touchez \"Enregistrer &amp; tester\".</string>
+    <string name="settings_key_help_anthropic_step4" translatable="true">Utilisez \"Choisir un modèle\" ci-dessus pour choisir un modèle Claude, ou saisissez manuellement un identifiant de modèle.</string>
+    <string name="settings_key_help_anthropic_storage" translatable="true">La clé est stockée uniquement sur votre téléphone et n\'est envoyée qu\'à api.anthropic.com. Elle est supprimée si vous touchez \"Supprimer les données de l\'application\".</string>
+    <string name="settings_key_help_openrouter_intro" translatable="true">OpenRouter vous donne une seule clé pour les modèles de nombreux fournisseurs. L\'utilisation est facturée par OpenRouter selon le solde de votre compte.</string>
+    <string name="settings_key_help_openrouter_first_step" translatable="true">Ouvrez la page des clés OpenRouter en touchant le lien ci-dessous :</string>
+    <string name="settings_key_help_openrouter_console" translatable="true">Clés API OpenRouter</string>
+    <string name="settings_key_help_openrouter_step1" translatable="true">Connectez-vous ou créez un compte OpenRouter et ajoutez du crédit si nécessaire.</string>
+    <string name="settings_key_help_openrouter_step2" translatable="true">Touchez \"Create Key\", donnez-lui un nom et copiez la clé immédiatement.</string>
+    <string name="settings_key_help_openrouter_step3" translatable="true">Collez la clé dans le champ Clé API ci-dessus et touchez \"Enregistrer &amp; tester\".</string>
+    <string name="settings_key_help_openrouter_step4" translatable="true">Utilisez \"Choisir un modèle\" ci-dessus pour rechercher dans le catalogue en direct, ou saisissez manuellement un identifiant de modèle tel que vendor/model-name.</string>
+    <string name="settings_key_help_openrouter_storage" translatable="true">La clé est stockée uniquement sur votre téléphone et n\'est envoyée qu\'à openrouter.ai. Elle est supprimée si vous touchez \"Supprimer les données de l\'application\".</string>
+    <string name="settings_key_help_xai_intro" translatable="true">Les clés xAI sont créées dans la console xAI. L\'utilisation est facturée par xAI selon votre formule d\'abonnement.</string>
+    <string name="settings_key_help_xai_first_step" translatable="true">Ouvrez la console xAI en touchant le lien ci-dessous :</string>
+    <string name="settings_key_help_xai_console" translatable="true">Console xAI</string>
+    <string name="settings_key_help_xai_step1" translatable="true">Connectez-vous ou créez un compte xAI.</string>
+    <string name="settings_key_help_xai_step2" translatable="true">Créez une clé API dans la console et copiez-la immédiatement.</string>
+    <string name="settings_key_help_xai_step3" translatable="true">Collez la clé dans le champ Clé API ci-dessus et touchez \"Enregistrer &amp; tester\".</string>
+    <string name="settings_key_help_xai_step4" translatable="true">Utilisez \"Choisir un modèle\" ci-dessus pour choisir un modèle Grok, ou saisissez manuellement un identifiant de modèle.</string>
+    <string name="settings_key_help_xai_storage" translatable="true">La clé est stockée uniquement sur votre téléphone et n\'est envoyée qu\'à api.x.ai. Elle est supprimée si vous touchez \"Supprimer les données de l\'application\".</string>
+    <string name="settings_key_help_custom_intro" translatable="true">Un point d\'accès personnalisé est tout serveur qui parle l\'API chat-completions d\'OpenAI, comme un exécuteur LLM local ou votre propre passerelle. Vous contrôlez où vont vos données.</string>
+    <string name="settings_key_help_custom_first_step" translatable="true">Saisissez l\'URL de base du point d\'accès ci-dessus, par exemple http://192.168.1.10:11434/v1 ou https://ai.example.com/v1.</string>
+    <string name="settings_key_help_custom_step1" translatable="true">Démarrez votre serveur compatible OpenAI local ou hébergé et assurez-vous que ce téléphone peut y accéder.</string>
+    <string name="settings_key_help_custom_step2" translatable="true">Touchez \"Enregistrer le point d\'accès\". La première utilisation d\'un point d\'accès personnalisé nécessite la confirmation de confidentialité affichée ci-dessus.</string>
+    <string name="settings_key_help_custom_step3" translatable="true">La plupart des serveurs locaux n\'ont pas besoin de clé. Si le vôtre en demande une, collez-la dans le champ Clé API et touchez \"Enregistrer la clé API\" ; elle n\'est envoyée qu\'à ce point d\'accès.</string>
+    <string name="settings_key_help_custom_step4" translatable="true">Touchez \"Enregistrer &amp; tester\", puis choisissez un modèle détecté ou saisissez son identifiant manuellement.</string>
+    <string name="settings_key_help_custom_storage" translatable="true">Le point d\'accès et toute clé restent sur votre téléphone. Le HTTP n\'est autorisé que pour les hôtes en boucle locale et sur le réseau privé ; utilisez HTTPS pour les hôtes publics. Les vérifications de certificat TLS ne sont jamais désactivées.</string>
+
+    <!-- Model configuration dialog. -->
+    <string name="settings_model_settings_title" translatable="true">Paramètres du modèle AI</string>
+    <string name="settings_provider_model_note" translatable="true">Fournisseur : %1$s. L\'identifiant du modèle est envoyé exactement tel qu\'écrit, aussi un identifiant saisi manuellement n\'est-il jamais réécrit.</string>
+    <string name="settings_default_model_description" translatable="true">Par défaut : gemini-3.5-flash-lite</string>
+    <string name="settings_live_catalog" translatable="true">Catalogue en direct : %1$s</string>
+    <string name="settings_leave_blank_default_model" translatable="true">Laissez le champ vide pour utiliser le modèle par défaut de Google.</string>
+    <string name="settings_model_refresh_note" translatable="true">Actualisez pour charger la liste des modèles du fournisseur, ou saisissez manuellement un identifiant de modèle. Un catalogue vide n\'empêche pas la saisie manuelle d\'un identifiant.</string>
+    <string name="settings_model_warning_content_description" translatable="true">Avertissement de sélection du modèle</string>
+    <string name="settings_model_compatibility_title" translatable="true">Avertissement de compatibilité du modèle</string>
+    <string name="settings_model_compatibility_body" translatable="true">Un modèle plus petit ou plus ancien peut ne pas respecter les exigences de mise en forme de l\'application. Les outils reviennent automatiquement au protocole texte lorsque l\'appel d\'outils natif n\'est pas disponible.</string>
+    <string name="settings_model_id_label" translatable="true">Identifiant du modèle</string>
+    <string name="settings_model_id_placeholder" translatable="true">model-id</string>
+    <string name="settings_show_available_models_content_description" translatable="true">Afficher les modèles disponibles</string>
+    <string name="settings_available_models_header" translatable="true">MODÈLES DISPONIBLES (%1$d)</string>
+    <string name="settings_no_models_returned" translatable="true">Aucun modèle n\'a été renvoyé. Saisissez manuellement un identifiant de modèle.</string>
+    <string name="settings_tool_native" translatable="true">Outils natifs</string>
+    <string name="settings_tool_text" translatable="true">Outils texte</string>
+    <string name="settings_tool_unknown" translatable="true">Outils ?</string>
+    <string name="settings_model_live" translatable="true">En direct</string>
+    <string name="settings_model_known" translatable="true">Connu</string>
+    <string name="settings_tool_calling" translatable="true">Appel d\'outils</string>
+    <string name="settings_tool_mode_auto" translatable="true">Auto</string>
+    <string name="settings_tool_mode_native" translatable="true">Natif uniquement</string>
+    <string name="settings_tool_mode_compatibility" translatable="true">Repli texte</string>
+    <string name="settings_tool_mode_auto_desc" translatable="true">Essayez d\'abord les outils natifs ; revenez au protocole texte si le modèle les refuse.</string>
+    <string name="settings_tool_mode_native_desc" translatable="true">Uniquement le protocole d\'outils structuré du fournisseur. Un modèle qui ne le prend pas en charge signale une erreur.</string>
+    <string name="settings_tool_mode_compatibility_desc" translatable="true">Toujours utiliser le protocole texte JSON délimité, même si le modèle prend en charge les outils natifs.</string>
+    <string name="settings_testing_with_provider" translatable="true">Test avec %1$s...</string>
+    <string name="settings_model_verify_failed" translatable="true">Impossible de vérifier le modèle. Vérifiez l\'identifiant du modèle et la clé API.</string>
+    <string name="settings_test_and_save" translatable="true">Tester &amp; enregistrer</string>
+    <string name="settings_save_model" translatable="true">Enregistrer le modèle</string>
+
+    <!-- Custom endpoint consent dialog. -->
+    <string name="settings_endpoint_warning_title" translatable="true">Avertissement sur le point d\'accès personnalisé</string>
+    <string name="settings_endpoint_send_data_to" translatable="true">Vous êtes sur le point d\'envoyer des données à :</string>
+    <string name="settings_endpoint_consent_items" translatable="true">• Vos invites et le contexte de l\'athlète que vous avez activé dans les paramètres.\n• Les résultats des outils tels que les noms d\'exercices, les instructions et les routines enregistrées.\n• La clé API, s\'il y en a une. Elle n\'est envoyée qu\'à ce point d\'accès, jamais à un autre fournisseur.\n• IronPulse ne désactive pas les vérifications de certificat TLS et ne suit pas les redirections depuis ce point d\'accès.</string>
+    <string name="settings_endpoint_http_warning" translatable="true">Ce point d\'accès utilise le HTTP simple. Les invites et la clé ne sont pas chiffrées en transit. Ne continuez que sur un réseau local ou privé que vous contrôlez.</string>
+    <string name="settings_endpoint_trust_warning" translatable="true">Ne continuez que si vous contrôlez ou faites confiance à ce serveur.</string>
+    <string name="settings_endpoint_confirmed_message" translatable="true">Point d\'accès confirmé. Utilisez Enregistrer &amp; tester pour le vérifier avant d\'envoyer une vraie requête.</string>
+    <string name="settings_endpoint_understand" translatable="true">J\'ai compris, utiliser ce point d\'accès</string>
+
+    <!-- Appearance: look and feel. -->
+    <string name="settings_look_and_feel_title" translatable="true">Apparence &amp; ressenti</string>
+    <string name="settings_saved_custom_colors" translatable="true">COULEURS PERSONNALISÉES ENREGISTRÉES</string>
+    <string name="settings_selected_saved_accent_content_description" translatable="true">Accent enregistré sélectionné</string>
+    <string name="settings_tap_saved_color" translatable="true">Touchez une couleur enregistrée pour l\'utiliser à nouveau.</string>
+    <string name="settings_liquid_glass_title" translatable="true">Liquid Glass</string>
+    <string name="settings_liquid_glass_on" translatable="true">Les surfaces de verre translucide sont activées. Appuyez longuement sur la barre de navigation pour l\'agrandir.</string>
+    <string name="settings_liquid_glass_off" translatable="true">Les surfaces de verre et le zoom de la barre de navigation sont désactivés. L\'apparence d\'origine est restaurée.</string>
+    <string name="settings_fullscreen_title" translatable="true">Mode plein écran</string>
+    <string name="settings_fullscreen_subtitle" translatable="true">Masquez les barres d\'état et de navigation du système pour maximiser l\'espace écran disponible.</string>
+    <string name="settings_material_expressive_title" translatable="true">Material Expressive 3</string>
+    <string name="settings_material_expressive_on" translatable="true">Des animations continues de serpent et de ligne aux couleurs d\'accent montrent la progression des séries et du minuteur.</string>
+    <string name="settings_material_expressive_off" translatable="true">Indicateurs de série et affichage du minuteur standard.</string>
+    <string name="settings_countdown_lines" translatable="true">LIGNES DE COMPTE À REBOURS</string>
+    <string name="settings_set_progress_snake" translatable="true">SERPENT DE PROGRESSION DES SÉRIES</string>
+
+    <!-- Theme picker. -->
+    <string name="settings_theme_title" translatable="true">Thème</string>
+    <string name="settings_theme_subtitle" translatable="true">S\'applique immédiatement. Liquid Glass fonctionne avec tous les thèmes.</string>
+    <string name="settings_choose_theme_content_description" translatable="true">Choisir un thème</string>
+    <string name="settings_theme_ironpulse_description" translatable="true">L\'identité IronPulse d\'origine en bleu foncé.</string>
+    <string name="settings_theme_dark_description" translatable="true">Des surfaces gris anthracite neutres avec les accents IronPulse.</string>
+    <string name="settings_theme_light_description" translatable="true">Une interface claire et épurée avec un texte sombre et lisible.</string>
+    <string name="settings_theme_amoled_description" translatable="true">Des fonds noirs profonds conçus pour les écrans OLED.</string>
+
+    <!-- App font picker. Family names are brand names and stay untranslated. -->
+    <string name="settings_font_title" translatable="true">Police</string>
+    <string name="settings_font_subtitle" translatable="true">Choisissez la police utilisée dans toute l\'application IronPulse.</string>
+    <string name="settings_font_current" translatable="true">Actuelle : %1$s</string>
+    <string name="settings_font_default_name" translatable="true">Police du système</string>
+    <string name="settings_font_dialog_title" translatable="true">Police de l\'application</string>
+    <string name="settings_font_choose_content_description" translatable="true">Choisir la police de l\'application</string>
+    <string name="settings_font_dialog_selected" translatable="true">Sélectionnée</string>
+    <string name="settings_font_dialog_cancel" translatable="true">Annuler</string>
+    <string name="settings_font_preview_label" translatable="true">Aperçu</string>
+    <string name="settings_font_preview_sample" translatable="true">Aa Bb Cc 123</string>
+
+    <!-- Accent colour picker. -->
+    <string name="settings_custom_accent_label" translatable="true">%1$s personnalisé</string>
+    <string name="settings_ironpulse_blue" translatable="true">Bleu IronPulse</string>
+    <string name="settings_accent_color_title" translatable="true">Couleur d\'accent</string>
+    <string name="settings_accent_color_subtitle" translatable="true">Modifie les boutons, les onglets, les sélections et les contrôles dans tout IronPulse.</string>
+    <string name="settings_selected_accent" translatable="true">Sélectionné : %1$s</string>
+    <string name="settings_custom_color_title" translatable="true">Couleur personnalisée</string>
+    <string name="settings_using_color" translatable="true">Utilisation de %1$s</string>
+    <string name="settings_pick_color_hint" translatable="true">Choisissez une couleur avec la roue, le HEX ou le RVB</string>
+    <string name="settings_custom_accent_selected_content_description" translatable="true">Accent personnalisé sélectionné</string>
+    <string name="settings_accent_swatch_content_description" translatable="true">Accent %1$s</string>
+
+    <!-- User preferences. -->
+    <string name="settings_training_preferences_title" translatable="true">Préférences d\'entraînement</string>
+    <string name="settings_weight_unit_title" translatable="true">Unité de poids</string>
+    <string name="settings_weight_unit_subtitle" translatable="true">Utilisée par tous les poids, graphiques et calculs AI.</string>
+    <string name="settings_unit_kg" translatable="true">Kilogrammes (kg)</string>
+    <string name="settings_unit_lb" translatable="true">Livres (lb)</string>
+    <string name="settings_week_start_title" translatable="true">Début de semaine</string>
+    <string name="settings_week_start_subtitle" translatable="true">Utilisé par le planning hebdomadaire, les résumés hebdomadaires et le planning de l\'Accueil. Un entraînement déjà placé un jour reste ce jour-là.</string>
+    <string name="settings_monday" translatable="true">Lundi</string>
+    <string name="settings_sunday" translatable="true">Dimanche</string>
+    <string name="settings_effort_display_title" translatable="true">Affichage de l\'effort</string>
+    <string name="settings_effort_display_subtitle" translatable="true">Le RIR compte les répétitions restantes en réserve ; le RPE est un effort perçu de 6–10. Ce changement ne modifie que le libellé — les valeurs enregistrées restent les mêmes.</string>
+    <string name="settings_effort_rir_short" translatable="true">RIR</string>
+    <string name="settings_effort_rpe_short" translatable="true">RPE</string>
+    <string name="settings_effort_rir" translatable="true">Répétitions en réserve (RIR)</string>
+    <string name="settings_effort_rpe" translatable="true">Effort perçu (RPE)</string>
+    <string name="settings_autosave_title" translatable="true">Intervalle d\'enregistrement automatique</string>
+    <string name="settings_autosave_subtitle" translatable="true">Fréquence d\'enregistrement de l\'entraînement en cours. Le minuteur de l\'entraînement fait clignoter son nuage à chaque enregistrement.</string>
+    <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
+    <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_rest_vibration_title" translatable="true">Vibration du minuteur de repos</string>
+    <string name="settings_rest_vibration_subtitle" translatable="true">Vibrer à la fin d\'une période de repos.</string>
+    <string name="settings_rest_sound_title" translatable="true">Son du minuteur de repos</string>
+    <string name="settings_rest_sound_subtitle" translatable="true">Jouer un son à la fin d\'une période de repos.</string>
+    <string name="settings_autoplay_title" translatable="true">Lecture automatique des démos d\'exercices</string>
+    <string name="settings_autoplay_on" translatable="true">Les animations d\'exercices démarrent dès que vous en ouvrez une.</string>
+    <string name="settings_autoplay_off" translatable="true">Les animations d\'exercices ne sont lues qu\'après que vous les avez touchées.</string>
+
+    <!-- Revert to original database card and confirmation. -->
+    <string name="settings_revert_catalog_title" translatable="true">Restaurer la base d\'origine</string>
+    <string name="settings_revert_catalog_description" translatable="true">Restaure chaque exercice de la bibliothèque IronPulse aux valeurs d\'origine, en annulant les modifications apportées à la bibliothèque. Utilisez cette option si une modification a mal tourné.</string>
+    <string name="settings_keep_after_reverting" translatable="true">CONSERVER APRÈS LA RESTAURATION</string>
+    <string name="settings_keep_my_exercises_title" translatable="true">Mes exercices personnalisés</string>
+    <string name="settings_keep_my_exercises_subtitle" translatable="true">Exercices que vous avez créés à la main</string>
+    <string name="settings_keep_ai_exercises_title" translatable="true">Exercices générés par l\'IA</string>
+    <string name="settings_keep_ai_exercises_subtitle" translatable="true">Exercices ajoutés par l\'analyseur AI</string>
+    <string name="settings_revert_both_kept" translatable="true">Les deux sont conservés : seule la bibliothèque est restaurée.</string>
+    <string name="settings_revert_delete_warning" translatable="true">Désactiver un interrupteur supprime ces exercices définitivement. Vos entraînements enregistrés restent exactement tels quels.</string>
+    <string name="settings_revert_dialog_title" translatable="true">Restaurer la base d\'origine ?</string>
+    <string name="settings_revert_dialog_body" translatable="true">Chaque exercice de la bibliothèque IronPulse retrouve ses valeurs d\'origine.</string>
+    <string name="settings_revert_dialog_untouched" translatable="true">Vos entraînements, vos séries enregistrées, vos routines, vos mesures de poids et vos résumés ne sont pas modifiés.</string>
+    <string name="settings_custom_exercises_kept" translatable="true">Vos exercices personnalisés sont conservés.</string>
+    <string name="settings_custom_exercises_deleted" translatable="true">Vos exercices personnalisés sont supprimés.</string>
+    <string name="settings_ai_exercises_kept" translatable="true">Les exercices générés par l\'IA sont conservés.</string>
+    <string name="settings_ai_exercises_deleted" translatable="true">Les exercices générés par l\'IA sont supprimés.</string>
+    <string name="settings_revert" translatable="true">Restaurer</string>
+
+    <!-- What the AI Coach can access dialog. -->
+    <string name="settings_ai_coach_access_title" translatable="true">Ce que le coach AI peut consulter</string>
+    <string name="settings_athlete_data_section" translatable="true">PARTAGE DES DONNÉES DE L\'ATHLÈTE (AUTORISATION SÉPARÉE)</string>
+    <string name="settings_athlete_data_bullet1" translatable="true">Contrôlé par \"Partager les données de l\'athlète avec l\'IA\". C\'est indépendant de l\'interrupteur d\'accès aux données d\'entraînement du coach AI ; modifier l\'un ne change jamais l\'autre.</string>
+    <string name="settings_athlete_data_bullet2" translatable="true">Lorsqu\'il est activé, chaque requête AI peut inclure votre nom, votre âge, votre taille, votre poids actuel et cible, votre niveau de forme, votre objectif et vos records de référence.</string>
+    <string name="settings_athlete_data_bullet3" translatable="true">Les records de référence sont le meilleur nombre de répétitions enregistré pour les pompes, les tractions et une variante de squat sur une jambe, avec la charge utilisée pour chacun. Ils sont en lecture seule, jamais saisis à la main et ne disparaissent pas lors de la suppression d\'un entraînement.</string>
+    <string name="settings_athlete_data_bullet4" translatable="true">L\'AI utilise ces données de base sur l\'athlète pour adapter le coaching, la génération d\'entraînements et l\'analyse des routines. Désactivez-les pour envoyer des requêtes sans aucune donnée personnelle.</string>
+    <string name="settings_coach_can_retrieve_section" translatable="true">LE COACH AI PEUT CONSULTER</string>
+    <string name="settings_coach_retrieve_bullet1" translatable="true">Les entraînements terminés récents et leurs séries, répétitions, poids, maintiens et durées cardio.</string>
+    <string name="settings_coach_retrieve_bullet2" translatable="true">Votre routine hebdomadaire actuellement planifiée, y compris les jours de repos et l\'ordre des exercices.</string>
+    <string name="settings_coach_retrieve_bullet3" translatable="true">Le catalogue d\'exercices, y compris vos exercices personnalisés et générés par l\'IA.</string>
+    <string name="settings_coach_retrieve_bullet4" translatable="true">Les performances passées enregistrées pour un exercice donné.</string>
+    <string name="settings_coach_retrieve_bullet5" translatable="true">Les informations pertinentes récupérées sont envoyées au fournisseur AI que vous avez choisi pour qu\'il puisse répondre à la question.</string>
+    <string name="settings_coach_cannot_section" translatable="true">LE COACH AI NE PEUT PAS</string>
+    <string name="settings_coach_cannot_bullet1" translatable="true">Accéder directement à la base de données, exécuter du SQL, lire des fichiers arbitraires ou modifier les paramètres de l\'application.</string>
+    <string name="settings_coach_cannot_bullet2" translatable="true">Supprimer ou modifier l\'historique des entraînements terminés, votre profil, vos mensurations ou les entrées existantes du catalogue.</string>
+    <string name="settings_coach_cannot_bullet3" translatable="true">Créer ou modifier des exercices librement, ou appliquer une modification sans approbation explicite.</string>
+    <string name="settings_permitted_changes_section" translatable="true">LES SEULES MODIFICATIONS AUTORISÉES</string>
+    <string name="settings_permitted_changes_bullet1" translatable="true">Proposer une modification de votre routine hebdomadaire. Elle apparaît sous forme de carte dans la conversation et n\'est appliquée qu\'après que vous avez appuyé sur Accorder l\'autorisation.</string>
+    <string name="settings_permitted_changes_bullet2" translatable="true">Si aucun exercice existant ne convient, la même proposition approuvée peut créer un exercice généré par l\'IA et l\'ajouter à ce jour de la routine en une seule transaction.</string>
+    <string name="settings_permitted_changes_bullet3" translatable="true">Une proposition est unique, limitée à la modification exacte affichée, et expire si la routine change ou si l\'autorisation est révoquée.</string>
+
+    <!-- Import confirmation dialog, including count plurals. -->
+    <string name="settings_import_dialog_title" translatable="true">Remplacer toutes les données IronPulse ?</string>
+    <string name="settings_import_dialog_intro" translatable="true">Il s\'agit d\'un remplacement, et non d\'une fusion. Chaque entraînement, routine, mesure de poids, conversation AI, résumé enregistré, exercice personnalisé, préférence et personnalisation de l\'Accueil actuellement sur cet appareil sera remplacé par le contenu de la sauvegarde.</string>
+    <string name="settings_selected_file" translatable="true">fichier sélectionné</string>
+    <string name="settings_import_backup_details" translatable="true">Sauvegarde : %1$s\nCréée le : %2$s\nSource : IronPulse %3$s (%4$d)\nTaille : %5$s</string>
+    <string name="settings_import_contents" translatable="true">Contenu : %1$s, %2$s, %3$s, %4$s, %5$s.</string>
+    <plurals name="settings_import_workout_records" translatable="true">
+        <item quantity="one">%1$d enregistrement d\'entraînement</item>
+        <item quantity="other">%1$d enregistrements d\'entraînement</item>
+    </plurals>
+    <plurals name="settings_import_routine_records" translatable="true">
+        <item quantity="one">%1$d enregistrement de routine</item>
+        <item quantity="other">%1$d enregistrements de routine</item>
+    </plurals>
+    <plurals name="settings_import_exercise_records" translatable="true">
+        <item quantity="one">%1$d exercice personnalisé ou modifié</item>
+        <item quantity="other">%1$d exercices personnalisés ou modifiés</item>
+    </plurals>
+    <plurals name="settings_import_ai_records" translatable="true">
+        <item quantity="one">%1$d enregistrement AI</item>
+        <item quantity="other">%1$d enregistrements AI</item>
+    </plurals>
+    <plurals name="settings_import_progress_records" translatable="true">
+        <item quantity="one">%1$d mesure de poids</item>
+        <item quantity="other">%1$d mesures de poids</item>
+    </plurals>
+    <string name="settings_import_kept_note" translatable="true">Conservés sur cet appareil : vos clés API et votre photo de profil actuelle. Les images d\'exercices et les animations GIF ne sont pas restaurées. Vos données actuelles ne pourront pas être récupérées une fois l\'opération terminée.</string>
+    <string name="settings_replace_my_data" translatable="true">Remplacer mes données</string>
+</resources>

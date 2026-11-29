@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the settings update dialog, the startup update prompt and the
+         release-notes renderer. English is authoritative. -->
+
+    <!-- Settings "Check for updates" dialog -->
+    <string name="update_check_for_updates" translatable="true">Vérifier les mises à jour</string>
+    <string name="update_idle_description" translatable="true">IronPulse %1$s est la version installée. Consultez les versions officielles pour en trouver une plus récente.</string>
+    <string name="update_check_now" translatable="true">Vérifier maintenant</string>
+    <string name="update_checking" translatable="true">Consultation des versions officielles...</string>
+    <string name="update_up_to_date" translatable="true">IronPulse %1$s est la dernière version.</string>
+    <string name="update_newest_release" translatable="true">%1$s est la version la plus récente.</string>
+    <string name="update_version_available" translatable="true">La version %1$s est disponible.</string>
+    <string name="update_available_detail" translatable="true">Vous utilisez %1$s. La mise à jour est téléchargée depuis la version officielle et Android vous demande de confirmer l\'installation.</string>
+    <string name="update_no_asset" translatable="true">Cette version ne contient pas de paquet Android installable : elle ne peut donc pas être installée ici. La page de version contient toutes les informations.</string>
+    <string name="update_open_release_page" translatable="true">Ouvrir la page de version</string>
+    <string name="update_download_update" translatable="true">Télécharger la mise à jour</string>
+    <string name="update_downloading" translatable="true">Téléchargement de %1$s...</string>
+    <string name="update_download_progress" translatable="true">%1$d %% sur %2$d Mo</string>
+    <string name="update_ready_to_install" translatable="true">La mise à jour est prête à être installée.</string>
+    <string name="update_confirm_install" translatable="true">Android vous demandera de confirmer l\'installation.</string>
+    <string name="update_install_update" translatable="true">Installer la mise à jour</string>
+    <string name="update_try_again" translatable="true">Réessayer</string>
+    <string name="update_cancelled" translatable="true">La vérification a été annulée.</string>
+    <string name="update_check_again" translatable="true">Vérifier à nouveau</string>
+    <string name="update_close" translatable="true">Fermer</string>
+
+    <!-- Automatic startup update prompt -->
+    <string name="update_available_title" translatable="true">Mise à jour disponible</string>
+    <string name="update_startup_available" translatable="true">IronPulse %1$s est disponible. Vous utilisez %2$s.</string>
+    <string name="update_whats_new" translatable="true">NOUVEAUTÉS</string>
+    <string name="update_dont_show_again" translatable="true">Ne plus afficher</string>
+    <string name="update_dont_show_detail" translatable="true">Réapparaît après l\'installation d\'une nouvelle version.</string>
+    <string name="update_startup_downloading" translatable="true">Téléchargement de la mise à jour... %1$d %%</string>
+    <string name="update_download_ready" translatable="true">Le téléchargement est vérifié et prêt. Android vous demandera de confirmer l\'installation.</string>
+    <string name="update_download" translatable="true">Télécharger</string>
+    <string name="update_install" translatable="true">Installer</string>
+
+    <!-- Release notes renderer: the bullet is a typographic symbol, not a translatable word. -->
+    <string name="update_release_notes_bullet" translatable="false">•</string>
+</resources>

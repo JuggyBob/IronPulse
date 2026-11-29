@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI Coach chat, routine generator, generated/saved routine
+         surfaces, and the shared AI-unavailable dialog. English is the authoritative default. -->
+
+    <!-- Sub-tabs -->
+    <string name="ai_tab_chat" translatable="true">AI 教练聊天</string>
+    <string name="ai_tab_routine_generator" translatable="true">方案生成器</string>
+
+    <!-- Chat history drawer -->
+    <string name="ai_chat_history_title" translatable="true">聊天记录</string>
+    <string name="ai_close_menu_content_desc" translatable="true">关闭菜单</string>
+    <string name="ai_new_chat" translatable="true">新建聊天</string>
+    <string name="ai_previous_conversations" translatable="true">历史对话</string>
+    <string name="ai_no_saved_chats" translatable="true">暂无保存的聊天</string>
+    <string name="ai_delete_chat_content_desc" translatable="true">删除聊天</string>
+    <string name="ai_open_chat_menu_content_desc" translatable="true">打开聊天菜单</string>
+
+    <!-- Chat header, loading state and composer -->
+    <string name="ai_coach_session_title" translatable="true">IronPulse 教练</string>
+    <string name="ai_analyzing_loading" translatable="true">IronPulse AI 正在分析生物力学...</string>
+    <string name="ai_composer_placeholder" translatable="true">向 IronPulse AI 提问...</string>
+    <string name="ai_send_content_desc" translatable="true">发送</string>
+    <string name="ai_coach_badge_content_desc" translatable="true">IronPulse 教练</string>
+    <string name="ai_copy_message_content_desc" translatable="true">复制消息</string>
+
+    <!-- Routine-modification approval card -->
+    <string name="ai_modification_title" translatable="true">建议修改训练方案</string>
+    <string name="ai_modification_unreadable" translatable="true">无法读取此建议。未做任何更改。</string>
+    <string name="ai_proposal_day" translatable="true">日期：%1$s</string>
+    <!-- Quoted to keep the leading space before the parenthetical day title. -->
+    <string name="ai_proposal_day_title_suffix" translatable="true">" (%1$s)"</string>
+    <string name="ai_proposal_remove_replace" translatable="true">移除：%1$s\n替换为：%2$s</string>
+    <string name="ai_proposal_new_exercise_suffix" translatable="true">" (AI 生成的新动作)"</string>
+    <string name="ai_proposal_reason" translatable="true">原因：%1$s</string>
+    <string name="ai_grant_permission" translatable="true">授予权限</string>
+    <string name="ai_reject" translatable="true">拒绝</string>
+    <string name="ai_modification_access_disabled" translatable="true">AI 训练数据访问已关闭。请先在设置中启用，再处理此建议。未做任何更改。</string>
+    <string name="ai_modification_approved" translatable="true">已批准并应用。</string>
+    <string name="ai_modification_rejected" translatable="true">已拒绝。未做任何更改。</string>
+    <string name="ai_modification_expired" translatable="true">已过期或失效。未做任何更改。</string>
+    <string name="ai_proposal_not_actionable" translatable="true">此建议无法执行。</string>
+
+    <!-- New-routine approval card -->
+    <string name="ai_new_routine_title" translatable="true">建议的新训练方案</string>
+    <string name="ai_new_routine_unreadable" translatable="true">无法读取此方案建议。未保存任何内容。</string>
+    <string name="ai_routine_goal" translatable="true">目标：%1$s</string>
+    <plurals name="ai_routine_training_days" translatable="true">
+        <item quantity="one">%1$d 个训练日</item>
+        <item quantity="other">%1$d 个训练日</item>
+    </plurals>
+    <!-- Quoted to keep the leading space before the bullet. -->
+    <string name="ai_routine_exercise_count" translatable="true">" • %1$d 个动作"</string>
+    <!-- Quoted to keep the leading space before the em dash. -->
+    <string name="ai_routine_day_focus_suffix" translatable="true">" — %1$s"</string>
+    <string name="ai_routine_exercise_row" translatable="true">• %1$s — %2$s</string>
+    <string name="ai_save_routine" translatable="true">保存方案</string>
+    <string name="ai_new_routine_access_disabled" translatable="true">AI 训练数据访问已关闭。请先在设置中启用，再保存此计划。未创建任何内容。</string>
+    <string name="ai_new_routine_saved" translatable="true">已保存到你的训练方案。</string>
+    <string name="ai_new_routine_rejected" translatable="true">已拒绝。未保存任何内容。</string>
+    <string name="ai_new_routine_expired" translatable="true">已过期或失效。未保存任何内容。</string>
+
+    <!-- Routine generator form and preset chips -->
+    <string name="ai_goal_strength_power" translatable="true">力量 &amp; 爆发力</string>
+    <string name="ai_goal_hypertrophy" translatable="true">增肌 &amp; 肌肉量</string>
+    <string name="ai_goal_calisthenics" translatable="true">双力臂 &amp; 自重训练</string>
+    <string name="ai_goal_fat_loss" translatable="true">减脂 &amp; 体能</string>
+    <string name="ai_equipment_pullup_dips_dumbbells" translatable="true">引体向上杆、双杠 &amp; 哑铃</string>
+    <string name="ai_equipment_full_gym" translatable="true">全套健身房 &amp; 大重量自由器械</string>
+    <string name="ai_equipment_bodyweight" translatable="true">纯自重 / 无器械</string>
+    <string name="ai_equipment_rings_vest" translatable="true">体操吊环 &amp; 负重背心</string>
+    <string name="ai_routine_generator_title" translatable="true">AI 方案生成器</string>
+    <string name="ai_prompt_workout_content_desc" translatable="true">训练方案提示词</string>
+    <string name="ai_prompt_routine" translatable="true">方案提示词</string>
+    <string name="ai_fitness_goal" translatable="true">健身目标</string>
+    <string name="ai_training_days_per_week" translatable="true">每周训练天数</string>
+    <string name="ai_days_unit" translatable="true">天</string>
+    <string name="ai_available_equipment" translatable="true">可用器械</string>
+    <string name="ai_formulating_program" translatable="true">正在制定方案...</string>
+    <string name="ai_generate_routine" translatable="true">生成结构化方案</string>
+    <string name="ai_parser" translatable="true">AI 解析器</string>
+
+    <!-- Generated program -->
+    <string name="ai_generated_program_header" translatable="true">生成的方案</string>
+    <string name="ai_generated_name_template" translatable="true">AI %1$s</string>
+    <string name="ai_generated_description_template" translatable="true">AI 为 %1$s 使用 %2$s 生成</string>
+    <string name="ai_save" translatable="true">保存</string>
+    <string name="ai_preview_routine_name" translatable="true">AI %1$s (%2$d 天)</string>
+    <string name="ai_session_name_template" translatable="true">AI %1$s 训练</string>
+    <string name="ai_program_protocol" translatable="true">AI 方案协议</string>
+    <string name="ai_start_workout" translatable="true">开始训练</string>
+
+    <!-- Active-workout confirmation dialog -->
+    <string name="ai_workout_in_progress_title" translatable="true">训练进行中</string>
+    <string name="ai_exit_workout_dialog_body" translatable="true">当前有快速训练正在进行。是否退出当前训练并开始此方案？</string>
+    <string name="ai_exit_start_routine" translatable="true">退出 &amp; 开始方案</string>
+    <string name="ai_keep_current_workout" translatable="true">保留当前训练</string>
+
+    <!-- Saved routines list -->
+    <string name="ai_saved_routines_count" translatable="true">我保存的方案 (%1$d)</string>
+    <string name="ai_saved_routines_subtitle" translatable="true">按指定顺序直接开始训练</string>
+    <string name="ai_create_routine_content_desc" translatable="true">创建方案</string>
+    <string name="ai_no_saved_routines" translatable="true">暂无保存的方案</string>
+    <string name="ai_saved_routines_empty_help" translatable="true">点击下方按钮创建自定义方案，或用 AI 教练生成！</string>
+    <string name="ai_create_new_routine" translatable="true">创建新方案</string>
+    <string name="ai_browse_starter_routines_content_desc" translatable="true">浏览入门方案</string>
+
+    <!-- Delete-routine dialog and saved-routine card -->
+    <string name="ai_delete_routine_title" translatable="true">删除方案？</string>
+    <string name="ai_delete_routine_body" translatable="true">\"%1$s\" 将从你保存的方案中永久删除。</string>
+    <string name="ai_delete_routine_irreversible" translatable="true">此操作无法撤销。</string>
+    <string name="ai_delete" translatable="true">删除</string>
+    <string name="ai_cancel" translatable="true">取消</string>
+    <string name="ai_routine_days_per_week" translatable="true">%1$d 天/周 • %2$s</string>
+    <string name="ai_scheduled_this_week" translatable="true">已安排在本周</string>
+    <string name="ai_schedule_this_week" translatable="true">安排在本周</string>
+    <string name="ai_duplicate_routine_content_desc" translatable="true">复制方案</string>
+    <string name="ai_edit_routine_content_desc" translatable="true">编辑方案</string>
+
+    <!-- Shared AI-unavailable dialog -->
+    <string name="ai_error_dialog_confirm" translatable="true">知道了</string>
+</resources>

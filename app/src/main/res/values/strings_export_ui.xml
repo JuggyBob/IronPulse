@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">Export %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">routine</string>
+    <string name="export_ui_target_schedule" translatable="true">schedule</string>
+    <string name="export_ui_target_workout" translatable="true">workout</string>
+
+    <string name="export_ui_choose_format" translatable="true">Choose a format. The preview uses the same data as the saved file.</string>
+    <string name="export_ui_preparing" translatable="true">Preparing %1$s…</string>
+    <string name="export_ui_format_preview" translatable="true">%1$s preview</string>
+    <string name="export_ui_pdf_page" translatable="true">PDF page %1$d</string>
+    <string name="export_ui_export" translatable="true">Export</string>
+    <string name="export_ui_cancel" translatable="true">Cancel</string>
+    <string name="export_ui_failed" translatable="true">Export failed</string>
+    <string name="export_ui_close" translatable="true">Close</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">Fixed-page document</string>
+    <string name="export_ui_format_csv_desc" translatable="true">Comma-separated values</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Excel workbook</string>
+    <string name="export_ui_no_rows" translatable="true">No rows to preview.</string>
+</resources>

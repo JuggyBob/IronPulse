@@ -1,5 +1,7 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
 import java.util.Locale
 
 /**
@@ -14,6 +16,18 @@ object DistanceFormat {
 
     /** Unit for display, swapped for miles when the athlete works in pounds. */
     fun suffixFor(weightUnit: WeightUnit): String = if (weightUnit == WeightUnit.LB) "mi" else "km"
+
+    /**
+     * Resource id for the distance unit symbol. The symbol is language-independent (it follows
+     * the weight-unit preference, not the app language), but resolving it through a resource
+     * keeps every display path on one source of truth without changing [suffixFor].
+     */
+    fun suffixResId(weightUnit: WeightUnit): Int =
+        if (weightUnit == WeightUnit.LB) R.string.unit_distance_mi else R.string.unit_distance_km
+
+    /** Resource-backed display of the unit symbol. */
+    fun suffix(context: Context, weightUnit: WeightUnit): String =
+        context.getString(suffixResId(weightUnit))
 
     /**
      * Converts a stored kilometre value into the athlete's unit.

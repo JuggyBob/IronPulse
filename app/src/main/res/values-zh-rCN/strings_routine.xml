@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the routine builder, routine workout, routine cards,
+         exercise editor, custom-exercise dialogs and supported-field selector.
+         English is the authoritative default. All keys use the routine_ prefix so this file
+         never collides with a sibling feature file. -->
+
+    <!-- Shared routine actions -->
+    <string name="routine_cancel_button" translatable="true">取消</string>
+    <string name="routine_ok_button" translatable="true">确定</string>
+    <string name="routine_save_button" translatable="true">保存</string>
+    <string name="routine_update_button" translatable="true">更新</string>
+    <string name="routine_add_button" translatable="true">添加</string>
+    <string name="routine_add_more_button" translatable="true">添加更多</string>
+    <string name="routine_clear_button" translatable="true">清除</string>
+    <string name="routine_close_button" translatable="true">关闭</string>
+    <string name="routine_media_add_button" translatable="true">添加</string>
+    <string name="routine_media_remove_button" translatable="true">移除</string>
+    <string name="routine_media_replace_button" translatable="true">替换</string>
+
+    <!-- CreateRoutineScreen - goals -->
+    <string name="routine_goal_strength_muscle_growth" translatable="true">力量 &amp; 肌肉增长</string>
+    <string name="routine_goal_strength_power" translatable="true">力量 &amp; 爆发力</string>
+    <string name="routine_goal_hypertrophy_muscle_growth" translatable="true">增肌 &amp; 肌肉增长</string>
+    <string name="routine_goal_calisthenics_mastery" translatable="true">自重训练精通</string>
+    <string name="routine_goal_conditioning_fat_loss" translatable="true">体能训练 &amp; 减脂</string>
+
+    <!-- CreateRoutineScreen - header, details and week planner -->
+    <string name="routine_media_import_failed_title" translatable="true">无法添加该媒体</string>
+    <string name="routine_media_import_failed_message" translatable="true">无法从相册读取该文件，因此未附加媒体。请重新选择。</string>
+    <string name="routine_ai_created_banner_title" translatable="true">动作已就绪</string>
+    <string name="routine_edit_routine_title" translatable="true">编辑训练方案</string>
+    <string name="routine_create_routine_title" translatable="true">创建新训练方案</string>
+    <plurals name="routine_exercises_added" translatable="true">
+        <item quantity="one">已添加 %1$d 个动作</item>
+        <item quantity="other">已添加 %1$d 个动作</item>
+    </plurals>
+    <string name="routine_details_section" translatable="true">训练方案详情</string>
+    <string name="routine_name_label" translatable="true">训练方案名称 *</string>
+    <string name="routine_name_placeholder" translatable="true">例如：上肢力量 &amp; 拉</string>
+    <string name="routine_goal_label" translatable="true">目标策略 *</string>
+    <string name="routine_week_schedule_section" translatable="true">每周安排</string>
+    <string name="routine_rest_day_label" translatable="true">休息</string>
+    <string name="routine_week_schedule_hint" translatable="true">没有安排动作的一天就是休息日。点按某天可将其打开，新动作会添加到你点按的那天。</string>
+    <string name="routine_description_label" translatable="true">描述 / 教练笔记（可选）</string>
+    <string name="routine_description_placeholder" translatable="true">例如：注重爆发式引体向上和严格姿势的臂屈伸...</string>
+
+    <!-- CreateRoutineScreen - exercise search and list -->
+    <string name="routine_add_exercises_section" translatable="true">从本地数据库添加动作</string>
+    <string name="routine_assign_to_label" translatable="true">将添加的动作分配到：</string>
+    <string name="routine_search_placeholder" translatable="true">搜索 800+ 个动作</string>
+    <string name="routine_search_content_desc" translatable="true">搜索</string>
+    <string name="routine_clear_content_desc" translatable="true">清除</string>
+    <string name="routine_search_suggestions_label" translatable="true">搜索建议 (%1$d):</string>
+    <string name="routine_exercise_meta" translatable="true">%1$s • %2$s</string>
+    <string name="routine_exercises_section" translatable="true">训练方案动作 (%1$d)</string>
+    <string name="routine_reorder_hint" translatable="true">使用箭头调整顺序</string>
+    <string name="routine_no_exercises_title" translatable="true">尚未添加动作</string>
+    <string name="routine_no_exercises_message" translatable="true">在上方搜索栏输入内容，即可从 800+ 数据库、AI 注册的动作以及你自己的自定义动作中查找，并按你想要的顺序添加。</string>
+    <string name="routine_rest_day_hint" translatable="true">%1$s 是此训练方案中的休息日。在上方添加动作，它就会出现在这里。</string>
+    <string name="routine_update_workout_routine_button" translatable="true">更新训练方案</string>
+    <string name="routine_save_workout_routine_button" translatable="true">保存训练方案</string>
+    <string name="routine_no_exercise_found_title" translatable="true">该动作尚不存在。</string>
+    <string name="routine_searched_name_missing" translatable="true">\"%1$s\" 尚不在数据库中。</string>
+    <string name="routine_ask_ai_action" translatable="true">询问 AI</string>
+    <string name="routine_create_it_action" translatable="true">创建</string>
+    <string name="routine_ai_creating_message" translatable="true">你的 AI 服务商正在填写动作参数...</string>
+    <string name="routine_ask_ai_hint" translatable="true">让 AI 生成，或自行创建。</string>
+
+    <!-- CreateRoutineScreen - selected exercise row and defaults -->
+    <string name="routine_added_weight_badge" translatable="true">+%1$s %2$s</string>
+    <string name="routine_weight_badge" translatable="true">%1$s %2$s</string>
+    <string name="routine_hide_defaults_content_desc" translatable="true">隐藏动作默认设置</string>
+    <string name="routine_exercise_defaults_content_desc" translatable="true">动作默认设置</string>
+    <string name="routine_rest_badge" translatable="true">休息 %1$d 秒</string>
+    <string name="routine_move_up_content_desc" translatable="true">上移</string>
+    <string name="routine_move_down_content_desc" translatable="true">下移</string>
+    <string name="routine_manage_superset_content_desc" translatable="true">管理超级组</string>
+    <string name="routine_link_superset_content_desc" translatable="true">关联超级组</string>
+    <string name="routine_remove_exercise_content_desc" translatable="true">移除动作</string>
+    <string name="routine_sets_label" translatable="true">组</string>
+    <string name="routine_target_effort_label" translatable="true">目标强度</string>
+    <string name="routine_undo_effort_content_desc" translatable="true">撤销目标强度更改</string>
+    <string name="routine_default_added_weight_label" translatable="true">默认额外负重</string>
+    <string name="routine_default_added_weight_hint" translatable="true">开始此方案时自动填入。自重动作请留空。</string>
+    <string name="routine_added_weight_field_label" translatable="true">额外负重 (%1$s)</string>
+    <string name="routine_default_rest_label" translatable="true">每组后的默认休息</string>
+    <string name="routine_rest_auto_hint" translatable="true">在此训练方案中勾选某组时自动开始。手动修改计时器不会覆盖它。</string>
+    <string name="routine_rest_manual_hint" translatable="true">关闭：此动作的休息计时器保持手动。</string>
+    <string name="routine_off_label" translatable="true">关闭</string>
+    <string name="routine_rest_seconds_value" translatable="true">%1$ds</string>
+
+    <!-- CreateRoutineScreen - drop sets and field values -->
+    <string name="routine_set_defaults_section" translatable="true">组默认设置 &amp; 递减组</string>
+    <string name="routine_main_sets_label" translatable="true">主组</string>
+    <plurals name="routine_drop_set_count" translatable="true">
+        <item quantity="one">%1$d 个递减组</item>
+        <item quantity="other">%1$d 个递减组</item>
+    </plurals>
+    <string name="routine_collapse_defaults_content_desc" translatable="true">收起组默认设置</string>
+    <string name="routine_expand_defaults_content_desc" translatable="true">展开组默认设置</string>
+    <string name="routine_main_set_label" translatable="true">主组 %1$d</string>
+    <string name="routine_collapse_main_set_content_desc" translatable="true">收起主组</string>
+    <string name="routine_edit_main_set_content_desc" translatable="true">编辑主组</string>
+    <string name="routine_add_drop_set_button" translatable="true">添加递减组</string>
+    <string name="routine_drop_set_label" translatable="true">递减组 %1$d</string>
+    <string name="routine_remove_drop_set_content_desc" translatable="true">移除递减组</string>
+    <string name="routine_collapse_drop_set_content_desc" translatable="true">收起递减组</string>
+    <string name="routine_expand_drop_set_content_desc" translatable="true">展开递减组</string>
+    <string name="routine_value_seconds" translatable="true">%1$d s</string>
+    <string name="routine_value_minutes" translatable="true">%1$d min</string>
+    <string name="routine_value_minutes_decimal" translatable="true">%1$.1f min</string>
+    <string name="routine_no_defaults" translatable="true">无默认设置</string>
+    <string name="routine_seconds_unit" translatable="true">s</string>
+
+    <!-- RoutineWorkoutScreen -->
+    <string name="routine_workout_none_active" translatable="true">当前没有进行中的方案训练。</string>
+    <string name="routine_workout_exit_action" translatable="true">退出训练</string>
+    <plurals name="routine_workout_exercises_in_progress" translatable="true">
+        <item quantity="one">%1$d 个动作 • 进行中</item>
+        <item quantity="other">%1$d 个动作 • 进行中</item>
+    </plurals>
+    <string name="routine_workout_sets_completed" translatable="true">已完成 %1$d / %2$d 组</string>
+    <string name="routine_workout_elapsed" translatable="true">已用时：%1$s</string>
+    <string name="routine_workout_exit_button" translatable="true">退出</string>
+    <string name="routine_workout_finish_button" translatable="true">结束</string>
+    <string name="routine_workout_exit_dialog_title" translatable="true">退出训练？</string>
+    <string name="routine_workout_exit_dialog_message" translatable="true">确定要停止本次方案训练吗？本次训练中未完成的组将被丢弃。</string>
+    <string name="routine_workout_continue_button" translatable="true">继续训练</string>
+    <string name="routine_workout_complete_dialog_title" translatable="true">完成训练</string>
+    <string name="routine_workout_finish_message" translatable="true">你在 %3$s 中将 %1$d / %2$d 组标记为完成。只有勾选的组会保存到你的个人资料并显示在进度页面。</string>
+    <string name="routine_workout_no_sets_ticked" translatable="true">未勾选任何组，现在结束将不会保存训练。</string>
+    <string name="routine_workout_notes_label" translatable="true">训练笔记（可选）</string>
+    <string name="routine_workout_notes_placeholder" translatable="true">状态不错，达到目标次数...</string>
+    <string name="routine_workout_save_complete_button" translatable="true">保存 &amp; 完成</string>
+
+    <!-- RoutineComponents - day picker and saved-routine cards -->
+    <string name="routine_select_training_day_title" translatable="true">选择训练日</string>
+    <plurals name="routine_select_training_day_message" translatable="true">
+        <item quantity="one">此训练方案每周训练 %1$d 天。选择今天要进行的训练：</item>
+        <item quantity="other">此训练方案每周训练 %1$d 天。选择今天要进行的训练：</item>
+    </plurals>
+    <plurals name="routine_prescribed_exercises" translatable="true">
+        <item quantity="one">%1$d 个指定动作</item>
+        <item quantity="other">%1$d 个指定动作</item>
+    </plurals>
+    <string name="routine_start_button" translatable="true">开始</string>
+    <string name="routine_day_exercise_count_short" translatable="true">%1$s (%2$d 个动作)</string>
+    <string name="routine_day_preview" translatable="true">%1$s 预览：%2$s</string>
+    <plurals name="routine_prescribed_exercises_preview" translatable="true">
+        <item quantity="one">%1$d 个指定动作：%2$s</item>
+        <item quantity="other">%1$d 个指定动作：%2$s</item>
+    </plurals>
+    <string name="routine_day_exercise_count_compact" translatable="true">• %1$d 个动作</string>
+    <string name="routine_tap_to_collapse" translatable="true">点按收起 ▲</string>
+    <string name="routine_tap_to_expand" translatable="true">点按展开训练方案详情 ▼</string>
+    <string name="routine_rest_label" translatable="true">休息 %1$s</string>
+
+    <!-- ExerciseFieldSelector -->
+    <string name="routine_supported_set_fields_label" translatable="true">支持的组项目</string>
+    <string name="routine_use_defaults_button" translatable="true">使用默认设置</string>
+    <string name="routine_field_selector_help" translatable="true">前两项在组内直接显示；其余项显示在组的详情中。更改类型不会再移除你选择的项目。</string>
+    <string name="routine_fields_inline_label" translatable="true">行内：%1$s</string>
+    <string name="routine_fields_details_label" translatable="true">"  ·  详情：%1$s"</string>
+    <string name="routine_fields_incompatible_warning" translatable="true">重量与额外负重不能同时使用。保持和时长共用一个时长数值，请二选一。</string>
+    <string name="routine_field_reps_label" translatable="true">次数</string>
+    <string name="routine_field_weight_label" translatable="true">重量</string>
+    <string name="routine_field_added_weight_label" translatable="true">额外负重</string>
+    <string name="routine_field_hold_seconds_label" translatable="true">保持 (s)</string>
+    <string name="routine_field_time_minutes_label" translatable="true">时长 (min)</string>
+    <string name="routine_field_distance_label" translatable="true">距离</string>
+
+    <!-- ExerciseEditorDialog -->
+    <string name="routine_editor_title" translatable="true">编辑动作</string>
+    <string name="routine_editor_library_subtitle" translatable="true">IronPulse 动作库中的动作</string>
+    <string name="routine_editor_saved_subtitle" translatable="true">已保存到本地数据库</string>
+    <string name="routine_editor_name_label" translatable="true">名称</string>
+    <string name="routine_editor_muscle_group_label" translatable="true">肌群标签 *</string>
+    <string name="routine_editor_exercise_type_section" translatable="true">动作类型</string>
+    <string name="routine_editor_exercise_type_hint" translatable="true">分类与徽章。支持的输入项目在下方单独配置。</string>
+    <string name="routine_editor_type_added_weight" translatable="true">额外负重</string>
+    <string name="routine_editor_type_bodyweight" translatable="true">自重</string>
+    <string name="routine_editor_type_cardio" translatable="true">有氧</string>
+    <string name="routine_editor_type_standard_weight" translatable="true">标准负重</string>
+    <string name="routine_editor_type_defaults_added_weight" translatable="true">默认：额外负重 + 次数</string>
+    <string name="routine_editor_type_defaults_reps_hold" translatable="true">默认：次数 + 保持</string>
+    <string name="routine_editor_type_defaults_time_distance" translatable="true">默认：时长 + 距离</string>
+    <string name="routine_editor_type_defaults_weight_reps" translatable="true">默认：重量 + 次数</string>
+    <string name="routine_editor_equipment_label" translatable="true">器械 *</string>
+    <string name="routine_editor_body_part_label" translatable="true">身体部位 *</string>
+    <string name="routine_editor_target_label" translatable="true">主要目标肌群 *</string>
+    <string name="routine_editor_secondary_section" translatable="true">次要肌群</string>
+    <string name="routine_editor_secondary_label" translatable="true">用逗号分隔</string>
+    <string name="routine_editor_secondary_placeholder" translatable="true">例如：肱三头肌, 三角肌</string>
+    <string name="routine_editor_instructions_section" translatable="true">动作说明</string>
+    <string name="routine_editor_instructions_label" translatable="true">动作执行方式</string>
+    <string name="routine_editor_instructions_placeholder" translatable="true">分步描述，就像 AI 教练向你朗读一样</string>
+    <string name="routine_editor_media_section" translatable="true">你的媒体</string>
+    <string name="routine_editor_media_empty" translatable="true">未附加照片或视频</string>
+    <string name="routine_editor_media_attached" translatable="true">将显示你的照片或视频，而不是内置动画</string>
+    <string name="routine_editor_dataset_keys_section" translatable="true">数据集键（不可编辑）</string>
+    <string name="routine_editor_dataset_record_label" translatable="true">数据集记录</string>
+    <string name="routine_editor_animation_file_label" translatable="true">动画文件</string>
+    <string name="routine_editor_none_value" translatable="true">无</string>
+    <string name="routine_editor_saved_label" translatable="true">已保存</string>
+    <string name="routine_library_edit_title" translatable="true">编辑内置动作库？</string>
+    <string name="routine_library_edit_message" translatable="true">\"%1$s\" 属于 IronPulse 动作库，并非你创建的动作。</string>
+    <string name="routine_library_edit_bullet_overwrite" translatable="true">你的更改会覆盖应用内置的原始内容。</string>
+    <string name="routine_library_edit_bullet_logging" translatable="true">此后记录训练将使用新的项目。</string>
+    <string name="routine_library_edit_bullet_history" translatable="true">已记录的组仍保留当时的记录项目，因此历史记录不会改变。</string>
+    <string name="routine_library_edit_bullet_revert" translatable="true">若想恢复内置原始条目，可在设置中使用 \"恢复原始数据库\"。</string>
+    <string name="routine_library_edit_warning" translatable="true">仅在动作库确实有误时才编辑。</string>
+    <string name="routine_library_edit_confirm" translatable="true">仍然编辑</string>
+    <string name="routine_library_edit_dismiss" translatable="true">保留原始版本</string>
+
+    <!-- CustomExerciseComponents and AnimatedDropdownField -->
+    <string name="routine_custom_type_standard_weight" translatable="true">标准负重</string>
+    <string name="routine_custom_type_added_weight" translatable="true">额外负重</string>
+    <string name="routine_custom_type_bodyweight" translatable="true">自重</string>
+    <string name="routine_custom_type_cardio" translatable="true">有氧</string>
+    <string name="routine_custom_add_title" translatable="true">添加自定义动作</string>
+    <string name="routine_custom_edit_ai_title" translatable="true">编辑 AI 动作</string>
+    <string name="routine_custom_edit_own_title" translatable="true">编辑你的动作</string>
+    <string name="routine_custom_ai_subtitle" translatable="true">AI 生成 • 已保存到本地数据库</string>
+    <string name="routine_custom_name_label" translatable="true">动作名称 *</string>
+    <string name="routine_custom_name_placeholder" translatable="true">例如：Z-Bar 弯举</string>
+    <string name="routine_custom_reserved_name_content_desc" translatable="true">保留名称</string>
+    <string name="routine_custom_duplicate_content_desc" translatable="true">重复动作</string>
+    <string name="routine_custom_duplicate_message" translatable="true">数据库中已存在名为 \"%1$s\" 的动作</string>
+    <string name="routine_custom_no_description" translatable="true">无描述</string>
+    <string name="routine_custom_duplicate_hint" translatable="true">使用已有的动作，或换一个名称。</string>
+    <string name="routine_custom_type_section_label" translatable="true">动作类型 *</string>
+    <string name="routine_custom_description_label" translatable="true">简短描述 *</string>
+    <string name="routine_custom_description_placeholder" translatable="true">动作如何完成？例如：握杠宽度小于肩宽...</string>
+    <string name="routine_custom_description_tip" translatable="true">提示：描述越清晰，AI 教练给你的提示就越准确。</string>
+    <string name="routine_custom_media_section" translatable="true">你的媒体</string>
+    <string name="routine_custom_media_attached" translatable="true">已附加照片或视频</string>
+    <string name="routine_custom_media_empty" translatable="true">尚无照片或视频</string>
+    <string name="routine_custom_media_hint" translatable="true">将替代内置动画显示，让你看到自己版本的动作演示。</string>
+    <string name="routine_custom_add_button" translatable="true">添加动作</string>
+    <string name="routine_custom_save_button" translatable="true">保存更改</string>
+    <string name="routine_select_placeholder" translatable="true">选择...</string>
+    <string name="routine_dropdown_close_content_desc" translatable="true">关闭</string>
+    <string name="routine_dropdown_open_content_desc" translatable="true">打开</string>
+    <string name="routine_delete_ai_title" translatable="true">删除 AI 动作？</string>
+    <string name="routine_delete_own_title" translatable="true">删除你的动作？</string>
+    <string name="routine_delete_message" translatable="true">\"%1$s\" 将从你的本地数据库中移除。已记录该动作的训练历史不受影响。</string>
+    <string name="routine_delete_ai_note" translatable="true">此动作由 AI 生成，并非你创建。</string>
+    <string name="routine_delete_button" translatable="true">删除</string>
+</resources>

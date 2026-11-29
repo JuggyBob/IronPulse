@@ -24,8 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.ExerciseType
@@ -57,13 +59,13 @@ fun ExerciseFieldSelector(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "SUPPORTED SET FIELDS",
+                stringResource(R.string.routine_supported_set_fields_label),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextMuted,
                 modifier = Modifier.weight(1f)
             )
             Text(
-                "Use defaults",
+                stringResource(R.string.routine_use_defaults_button),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan,
                 modifier = Modifier
@@ -73,8 +75,7 @@ fun ExerciseFieldSelector(
             )
         }
         Text(
-            "The first two are shown inline during a set; the rest appear in the set's details. " +
-                "Changing the type no longer removes fields you chose.",
+            stringResource(R.string.routine_field_selector_help),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
             modifier = Modifier.padding(top = 2.dp, bottom = 7.dp)
@@ -95,15 +96,23 @@ fun ExerciseFieldSelector(
             }
         }
         if (ordered.isNotEmpty()) {
-            val inline = ordered.take(2).joinToString(" + ") { fieldDisplayName(it) }
-            val details = ordered.drop(2).joinToString(", ") { fieldDisplayName(it) }
+            val inlineNames = ArrayList<String>()
+            for (field in ordered.take(2)) {
+                inlineNames.add(fieldDisplayName(field))
+            }
+            val detailNames = ArrayList<String>()
+            for (field in ordered.drop(2)) {
+                detailNames.add(fieldDisplayName(field))
+            }
+            val inline = inlineNames.joinToString(" + ")
+            val details = detailNames.joinToString(", ")
+            val inlineText = stringResource(R.string.routine_fields_inline_label, inline)
+            val detailsText = stringResource(R.string.routine_fields_details_label, details)
             Text(
                 text = buildString {
-                    append("Inline: ")
-                    append(inline)
+                    append(inlineText)
                     if (details.isNotBlank()) {
-                        append("  ·  Details: ")
-                        append(details)
+                        append(detailsText)
                     }
                 },
                 style = MaterialTheme.typography.labelSmall,
@@ -113,8 +122,7 @@ fun ExerciseFieldSelector(
         }
         if (incompatible.isNotEmpty()) {
             Text(
-                "Weight and added weight cannot be combined. Hold and time share one duration " +
-                    "value, so choose one.",
+                stringResource(R.string.routine_fields_incompatible_warning),
                 style = MaterialTheme.typography.labelSmall,
                 color = com.example.ui.theme.GoldenAmber,
                 modifier = Modifier.padding(top = 5.dp)
@@ -177,13 +185,14 @@ private fun rememberIncompatibleFields(selected: List<ExerciseField>): Set<Exerc
     return result
 }
 
+@Composable
 fun fieldDisplayName(field: ExerciseField): String = when (field) {
-    ExerciseField.REPS -> "Reps"
-    ExerciseField.WEIGHT -> "Weight"
-    ExerciseField.ADDED_WEIGHT -> "Added weight"
-    ExerciseField.HOLD_SECONDS -> "Hold (s)"
-    ExerciseField.TIME_SECONDS -> "Time (min)"
-    ExerciseField.DISTANCE_KM -> "Distance"
+    ExerciseField.REPS -> stringResource(R.string.routine_field_reps_label)
+    ExerciseField.WEIGHT -> stringResource(R.string.routine_field_weight_label)
+    ExerciseField.ADDED_WEIGHT -> stringResource(R.string.routine_field_added_weight_label)
+    ExerciseField.HOLD_SECONDS -> stringResource(R.string.routine_field_hold_seconds_label)
+    ExerciseField.TIME_SECONDS -> stringResource(R.string.routine_field_time_minutes_label)
+    ExerciseField.DISTANCE_KM -> stringResource(R.string.routine_field_distance_label)
 }
 
 

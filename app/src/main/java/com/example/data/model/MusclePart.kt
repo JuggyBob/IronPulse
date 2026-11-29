@@ -1,5 +1,8 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /**
  * The body parts the muscle map can show.
  *
@@ -17,6 +20,24 @@ enum class MusclePart(val label: String, val searchTerms: List<String>) {
     TRAPS("Traps", listOf("trap", "shrug", "upper back")),
     FOREARMS("Forearms", listOf("forearm", "wrist", "grip", "dead hang", "hang")),
     FULL_BODY("Full Body", listOf("full body", "everything", "compound", "clean and jerk", "snatch", "thruster"));
+
+    // [label] and [searchTerms] are canonical matching tokens and deliberately stay English.
+    // Only the name shown to the athlete is resolved through a resource.
+    fun labelResId(): Int = when (this) {
+        CHEST -> R.string.exercise_muscle_chest
+        BACK -> R.string.exercise_muscle_back
+        SHOULDERS -> R.string.exercise_muscle_shoulders
+        ARMS -> R.string.exercise_muscle_arms
+        CORE -> R.string.exercise_muscle_core
+        LEGS -> R.string.exercise_muscle_legs
+        GLUTES -> R.string.exercise_muscle_glutes
+        TRAPS -> R.string.exercise_muscle_traps
+        FOREARMS -> R.string.exercise_muscle_forearms
+        FULL_BODY -> R.string.exercise_muscle_full_body
+    }
+
+    /** Localized region label for display, e.g. in the muscle map popup. */
+    fun label(context: Context): String = context.getString(labelResId())
 
     companion object {
         val selectable: List<MusclePart> = listOf(
@@ -76,4 +97,9 @@ object MusclePartResolver {
      */
     fun trackedFields(exercise: Exercise): List<String> =
         listOf("Sets") + exercise.exerciseFields.map(ExerciseFieldCatalog::plainLabel)
+
+    /** Localized counterpart of [trackedFields] for the information popup. */
+    fun trackedFields(context: Context, exercise: Exercise): List<String> =
+        listOf(context.getString(R.string.exercise_tracked_sets)) +
+            exercise.exerciseFields.map { ExerciseFieldCatalog.plainLabel(context, it) }
 }

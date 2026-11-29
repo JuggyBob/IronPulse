@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the Plan screens (Schedules, Routines, routine editor,
+         exercise search, starter routines and the routine prompt/parser dialogs).
+         English is the authoritative default. All keys are plan_-prefixed and owned by
+         strings_plan.xml only; no other resource file defines these keys. -->
+
+    <!-- Shared actions / small labels reused across the plan surfaces -->
+    <string name="plan_action_cancel" translatable="true">Annulla</string>
+    <string name="plan_action_close" translatable="true">Chiudi</string>
+    <string name="plan_action_delete" translatable="true">Elimina</string>
+    <string name="plan_action_save" translatable="true">Salva</string>
+    <string name="plan_action_saved" translatable="true">Salvato</string>
+    <string name="plan_action_select" translatable="true">Seleziona</string>
+    <string name="plan_action_start" translatable="true">Avvia</string>
+    <string name="plan_action_update" translatable="true">Aggiorna</string>
+    <string name="plan_action_collapse" translatable="true">Comprimi</string>
+    <string name="plan_action_expand" translatable="true">Espandi</string>
+    <string name="plan_create_routine" translatable="true">Crea routine</string>
+    <string name="plan_create_schedule" translatable="true">Crea piano</string>
+    <string name="plan_edit_schedule" translatable="true">Modifica piano</string>
+    <string name="plan_description_optional" translatable="true">Descrizione (facoltativa)</string>
+    <string name="plan_routine_name_optional" translatable="true">Nome routine (facoltativo)</string>
+    <string name="plan_error_a11y" translatable="true">Errore</string>
+    <string name="plan_tap_to_try_examples" translatable="true">TOCCA PER PROVARE GLI ESEMPI</string>
+    <string name="plan_start_workout_now" translatable="true">Avvia allenamento ora</string>
+    <string name="plan_go_to_saved_routines" translatable="true">Vai alla scheda Routine salvate</string>
+    <string name="plan_list_bullet" translatable="true">• %1$s</string>
+    <string name="plan_new_exercise_bullet" translatable="true">• %1$s (%2$s • %3$s)</string>
+    <string name="plan_rest_day" translatable="true">Giorno di riposo</string>
+    <string name="plan_day_rest" translatable="true">Riposo</string>
+
+    <plurals name="plan_selected_count" translatable="true">
+        <item quantity="one">%1$d selezionato</item>
+        <item quantity="other">%1$d selezionati</item>
+    </plurals>
+    <plurals name="plan_added_new_exercises" translatable="true">
+        <item quantity="one">Aggiunto %1$d nuovo esercizio al database locale:</item>
+        <item quantity="other">Aggiunti %1$d nuovi esercizi al database locale:</item>
+    </plurals>
+    <plurals name="plan_ex_count" translatable="true">
+        <item quantity="one">%1$d es</item>
+        <item quantity="other">%1$d es</item>
+    </plurals>
+    <plurals name="plan_exercise_count" translatable="true">
+        <item quantity="one">%1$d esercizio</item>
+        <item quantity="other">%1$d esercizi</item>
+    </plurals>
+
+    <!-- Plan page selector -->
+    <string name="plan_tab_schedules" translatable="true">Piani</string>
+    <string name="plan_tab_routines" translatable="true">Routine</string>
+
+    <!-- Routines page -->
+    <string name="plan_routines_select" translatable="true">Seleziona routine</string>
+    <string name="plan_routines_my_count" translatable="true">Le mie routine (%1$d)</string>
+    <string name="plan_routines_tap_to_select" translatable="true">Tocca le routine per selezionarle</string>
+    <string name="plan_routines_one_workout" translatable="true">Ogni routine è un allenamento individuale</string>
+    <string name="plan_routines_empty_title" translatable="true">Nessuna routine</string>
+    <string name="plan_routines_empty_body" translatable="true">Una routine è un allenamento riutilizzabile: un elenco di esercizi e un insieme di target. Creane una qui, poi assegnala ai giorni di un piano.</string>
+    <string name="plan_routines_delete_title" translatable="true">Eliminare la routine?</string>
+    <string name="plan_routines_delete_message" translatable="true">“%1$s” verrà rimossa da tutti i piani che la utilizzano. Quei giorni diventeranno giorni di riposo. Lo storico degli allenamenti completati non cambia.</string>
+    <string name="plan_routines_batch_delete_message" translatable="true">\n\nTutti i piani che utilizzano queste routine trasformeranno quei giorni in giorni di riposo. Lo storico degli allenamenti completati viene conservato.</string>
+    <string name="plan_routine_no_exercises" translatable="true">Nessun esercizio in questa routine.</string>
+    <string name="plan_routine_export_a11y" translatable="true">Esporta routine</string>
+    <string name="plan_routine_copy_a11y" translatable="true">Copia routine</string>
+    <string name="plan_routine_edit_a11y" translatable="true">Modifica routine</string>
+    <string name="plan_routine_delete_a11y" translatable="true">Elimina routine</string>
+    <string name="plan_routine_exercise_line_hold" translatable="true">%1$d serie x %2$ds</string>
+    <string name="plan_routine_exercise_line_hold_rest" translatable="true">%1$d serie x %2$ds • riposo %3$ds</string>
+    <string name="plan_routine_exercise_line_reps" translatable="true">%1$d serie x %2$d ripetizioni</string>
+    <string name="plan_routine_exercise_line_reps_rest" translatable="true">%1$d serie x %2$d ripetizioni • riposo %3$ds</string>
+    <string name="plan_exercise_added_weight" translatable="true">+%1$s kg</string>
+    <string name="plan_exercise_weight" translatable="true">%1$s kg</string>
+
+    <plurals name="plan_routines_delete_multiple_title" translatable="true">
+        <item quantity="one">Eliminare %1$d routine?</item>
+        <item quantity="other">Eliminare %1$d routine?</item>
+    </plurals>
+    <plurals name="plan_routine_exercise_count" translatable="true">
+        <item quantity="one">Un allenamento • %1$d esercizio</item>
+        <item quantity="other">Un allenamento • %1$d esercizi</item>
+    </plurals>
+
+    <!-- Schedules page -->
+    <string name="plan_schedules_select" translatable="true">Seleziona piani</string>
+    <string name="plan_schedules_my_count" translatable="true">I miei piani (%1$d)</string>
+    <string name="plan_schedules_tap_to_select" translatable="true">Tocca i piani per selezionarli</string>
+    <string name="plan_schedules_one_routine" translatable="true">Un piano assegna una routine a ogni giorno della settimana</string>
+    <string name="plan_schedules_empty_title" translatable="true">Nessun piano</string>
+    <string name="plan_schedules_empty_body" translatable="true">Un piano è una settimana ricorrente con sette fasce giornaliere. Copia un modello qui sotto o creane uno con le tue routine.</string>
+    <string name="plan_starter_schedules_title" translatable="true">Piani iniziali</string>
+    <string name="plan_starter_ready_made_count" translatable="true">%1$d piani settimanali pronti</string>
+    <string name="plan_starters_collapse_a11y" translatable="true">Comprimi i piani iniziali</string>
+    <string name="plan_starters_expand_a11y" translatable="true">Espandi i piani iniziali</string>
+    <string name="plan_starters_copy_note" translatable="true">Le copie creano piani e routine indipendenti che puoi modificare.</string>
+    <string name="plan_schedule_delete_title" translatable="true">Eliminare il piano?</string>
+    <string name="plan_schedule_delete_message" translatable="true">“%1$s” verrà eliminato. Le sue routine e lo storico degli allenamenti completati verranno conservati.</string>
+    <string name="plan_schedules_batch_delete_message" translatable="true">\n\nI record dei piani vengono rimossi. Le loro routine restano disponibili e lo storico degli allenamenti completati viene conservato.</string>
+    <string name="plan_schedules_batch_delete_active_note" translatable="true">\n\nIl piano attivo verrà disattivato.</string>
+    <string name="plan_schedule_rest_label" translatable="true">RIPOSO</string>
+    <string name="plan_schedule_active_badge" translatable="true">ATTIVO</string>
+    <string name="plan_schedule_no_workouts" translatable="true">Nessun allenamento assegnato. Tocca un giorno per aggiungere una routine.</string>
+    <string name="plan_start_workout" translatable="true">Avvia allenamento</string>
+    <string name="plan_schedule_set_active" translatable="true">Imposta attivo</string>
+    <string name="plan_schedule_export_a11y" translatable="true">Esporta piano</string>
+    <string name="plan_schedule_copy_a11y" translatable="true">Copia piano</string>
+    <string name="plan_schedule_edit_a11y" translatable="true">Modifica piano</string>
+    <string name="plan_schedule_delete_a11y" translatable="true">Elimina piano</string>
+    <string name="plan_schedule_info_subtitle" translatable="true">Sette fasce giornaliere e una strategia di obiettivi</string>
+    <string name="plan_schedule_name_label" translatable="true">Nome piano *</string>
+    <string name="plan_schedule_description_hint" translatable="true">A cosa serve questo piano settimanale?</string>
+    <string name="plan_goal_strategy_label" translatable="true">Strategia obiettivi *</string>
+
+    <string name="plan_goal_strength_muscle_growth_label" translatable="true">Forza &amp; Crescita muscolare</string>
+    <string name="plan_goal_strength_power_label" translatable="true">Forza &amp; Potenza</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_label" translatable="true">Ipertrofia &amp; Crescita muscolare</string>
+    <string name="plan_goal_calisthenics_mastery_label" translatable="true">Maestria nella calistenia</string>
+    <string name="plan_goal_conditioning_fat_loss_label" translatable="true">Condizionamento &amp; Perdita di grasso</string>
+
+    <string name="plan_goal_strength_hypertrophy_label" translatable="true">Forza &amp; Ipertrofia</string>
+    <string name="plan_goal_hypertrophy_strength_label" translatable="true">Ipertrofia &amp; Forza</string>
+    <string name="plan_goal_strength_label" translatable="true">Forza</string>
+    <string name="plan_goal_hypertrophy_label" translatable="true">Ipertrofia</string>
+    <string name="plan_goal_bodyweight_strength_label" translatable="true">Forza a peso corporeo</string>
+
+    <string name="plan_goal_strength_muscle_growth_description" translatable="true">Esercizi composti con poche ripetizioni e volume sufficiente per aumentare la massa muscolare.</string>
+    <string name="plan_goal_strength_power_description" translatable="true">Serie composte pesanti, riposi più lunghi e attenzione alla potenza esplosiva.</string>
+    <string name="plan_goal_hypertrophy_muscle_growth_description" translatable="true">Ripetizioni moderate, tempo controllato e volume settimanale più elevato.</string>
+    <string name="plan_goal_calisthenics_mastery_description" translatable="true">Progressioni a peso corporeo, posizioni isometriche e pratica delle abilità.</string>
+    <string name="plan_goal_conditioning_fat_loss_description" translatable="true">Sessioni più dense con riposi più brevi e più lavoro a tempo.</string>
+    <string name="plan_start_a_workout" translatable="true">Avvia un allenamento</string>
+    <string name="plan_start_schedule_no_days" translatable="true">Questo piano non ha ancora allenamenti assegnati. Assegna prima una routine ad almeno un giorno della settimana.</string>
+    <string name="plan_start_schedule_choose_day" translatable="true">Scegli un allenamento giornaliero. Il piano attivo non verrà modificato.</string>
+    <string name="plan_start_routine_a11y" translatable="true">Avvia %1$s</string>
+    <string name="plan_assign_day_title" translatable="true">%1$s in %2$s</string>
+    <string name="plan_assign_no_routines" translatable="true">Crea prima una routine, poi torna qui per assegnarla a questo giorno.</string>
+    <string name="plan_open_routines" translatable="true">Apri le routine</string>
+    <string name="plan_assign_clear_day" translatable="true">Svuota questo giorno (giorno di riposo)</string>
+    <string name="plan_template_copied_a11y" translatable="true">Modello copiato</string>
+    <string name="plan_template_copy_a11y" translatable="true">Copia modello</string>
+
+    <plurals name="plan_schedules_delete_multiple_title" translatable="true">
+        <item quantity="one">Eliminare %1$d piano?</item>
+        <item quantity="other">Eliminare %1$d piani?</item>
+    </plurals>
+    <plurals name="plan_schedule_training_days_goal" translatable="true">
+        <item quantity="one">%1$d giorno di allenamento • %2$s</item>
+        <item quantity="other">%1$d giorni di allenamento • %2$s</item>
+    </plurals>
+    <plurals name="plan_template_days_goal" translatable="true">
+        <item quantity="one">%1$d giorno • %2$s</item>
+        <item quantity="other">%1$d giorni • %2$s</item>
+    </plurals>
+    <plurals name="plan_start_schedule_exercise_goal" translatable="true">
+        <item quantity="one">%1$d esercizio • %2$s</item>
+        <item quantity="other">%1$d esercizi • %2$s</item>
+    </plurals>
+
+    <!-- Routine editor -->
+    <string name="plan_standalone_workout" translatable="true">Allenamento autonomo</string>
+    <string name="plan_routine_back_a11y" translatable="true">Indietro</string>
+    <string name="plan_create_new_routine" translatable="true">Crea nuova routine</string>
+    <string name="plan_edit_routine" translatable="true">Modifica routine</string>
+    <string name="plan_routine_details_header" translatable="true">DETTAGLI ROUTINE</string>
+    <string name="plan_routine_name_label" translatable="true">Nome routine *</string>
+    <string name="plan_routine_name_hint" translatable="true">es. Push Day</string>
+    <string name="plan_routine_description_hint" translatable="true">Cosa allena questo allenamento?</string>
+    <string name="plan_routine_exercises_header" translatable="true">ESERCIZI DELL\'ALLENAMENTO (%1$d)</string>
+    <string name="plan_routine_set_defaults_note" translatable="true">Usa i valori predefiniti delle serie per modificare target, riposo e drop set</string>
+    <string name="plan_add_exercise" translatable="true">Aggiungi esercizio</string>
+    <string name="plan_routine_no_exercises_added" translatable="true">Nessun esercizio aggiunto</string>
+    <string name="plan_routine_search_catalog_note" translatable="true">Cerca nel catalogo completo e crea l\'allenamento un esercizio alla volta.</string>
+    <string name="plan_search_exercises" translatable="true">Cerca esercizi</string>
+
+    <plurals name="plan_routine_exercises_added" translatable="true">
+        <item quantity="one">%1$d esercizio aggiunto</item>
+        <item quantity="other">%1$d esercizi aggiunti</item>
+    </plurals>
+
+    <!-- Superset editor -->
+    <string name="plan_superset_title" translatable="true">Superserie</string>
+    <string name="plan_superset_explanation" translatable="true">Collega questo esercizio a uno adiacente. Ognuno mantiene le proprie serie.</string>
+    <string name="plan_superset_close_a11y" translatable="true">Chiudi la finestra superserie</string>
+    <string name="plan_superset_link_previous" translatable="true">Collega al precedente</string>
+    <string name="plan_superset_link_following" translatable="true">Collega al successivo</string>
+    <string name="plan_superset_unlink" translatable="true">Scollega superserie</string>
+
+    <!-- Exercise search dialog -->
+    <string name="plan_search_title" translatable="true">Aggiungi esercizi</string>
+    <string name="plan_search_subtitle" translatable="true">Cerca in tutto il catalogo IronPulse</string>
+    <string name="plan_search_close_a11y" translatable="true">Chiudi la ricerca esercizi</string>
+    <string name="plan_search_placeholder" translatable="true">Cerca esercizi</string>
+    <string name="plan_search_clear_a11y" translatable="true">Cancella ricerca</string>
+    <string name="plan_search_all_count" translatable="true">Tutti gli esercizi (%1$d)</string>
+    <string name="plan_search_category_count" translatable="true">%1$s (%2$d)</string>
+    <string name="plan_search_tap_add_note" translatable="true">Tocca Aggiungi per continuare a cercare</string>
+    <string name="plan_search_empty_title" translatable="true">Nessun esercizio trovato</string>
+    <string name="plan_search_empty_body" translatable="true">Prova un altro nome, gruppo muscolare o attrezzatura.</string>
+    <string name="plan_search_done" translatable="true">Fatto</string>
+    <string name="plan_search_added_to_routine" translatable="true">Aggiunto alla routine</string>
+    <string name="plan_search_add_to_routine" translatable="true">Aggiungi alla routine</string>
+    <string name="plan_search_added" translatable="true">Aggiunto</string>
+    <string name="plan_search_add" translatable="true">Aggiungi</string>
+    <string name="plan_search_all_category" translatable="true">Tutti</string>
+
+    <plurals name="plan_search_result_count" translatable="true">
+        <item quantity="one">%1$d risultato</item>
+        <item quantity="other">%1$d risultati</item>
+    </plurals>
+
+    <!-- Day dropdown -->
+    <string name="plan_day_choose_a11y" translatable="true">Scegli il giorno di allenamento</string>
+
+    <!-- Predefined starter routines sheet -->
+    <string name="plan_predefined_back_a11y" translatable="true">Torna all\'elenco</string>
+    <string name="plan_predefined_details_title" translatable="true">Dettagli routine</string>
+    <string name="plan_predefined_starter_title" translatable="true">Routine iniziali</string>
+    <string name="plan_predefined_intro" translatable="true">Scegline una da copiare nelle tue routine, poi modificala come vuoi.</string>
+    <string name="plan_predefined_suited_to" translatable="true">Indicata per: %1$s</string>
+    <string name="plan_predefined_day_focus" translatable="true">%1$s • %2$s</string>
+    <string name="plan_predefined_copy_routine" translatable="true">Copia questa routine</string>
+
+    <plurals name="plan_predefined_days_count" translatable="true">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <plurals name="plan_predefined_days_per_week" translatable="true">
+        <item quantity="one">%1$d giorno a settimana</item>
+        <item quantity="other">%1$d giorni a settimana</item>
+    </plurals>
+    <plurals name="plan_predefined_missing_movements" translatable="true">
+        <item quantity="one">%1$d movimento non è nel tuo catalogo e verrà aggiunto come esercizio personalizzato quando adotterai questa routine.</item>
+        <item quantity="other">%1$d movimenti non sono nel tuo catalogo e verranno aggiunti come esercizi personalizzati quando adotterai questa routine.</item>
+    </plurals>
+
+    <!-- Prompt-for-routine dialog -->
+    <string name="plan_example_upper_lower_title" translatable="true">Split alto/basso a 4 giorni</string>
+    <string name="plan_example_upper_lower_prompt" translatable="true">Split alto/basso a 4 giorni con dip zavorrati &amp; trazioni</string>
+    <string name="plan_example_full_body_title" translatable="true">Ipertrofia corpo intero a 3 giorni</string>
+    <string name="plan_example_full_body_prompt" translatable="true">Ipertrofia corpo intero a 3 giorni con manubri &amp; cavi</string>
+    <string name="plan_example_calisthenics_title" translatable="true">Calistenia: forza avanzata</string>
+    <string name="plan_example_calisthenics_prompt" translatable="true">Routine di forza in calistenia per muscle-up &amp; front lever</string>
+    <string name="plan_prompt_routine_title" translatable="true">Richiedi una routine di allenamento</string>
+    <string name="plan_prompt_routine_subtitle" translatable="true">Genera una routine personalizzata con il tuo provider AI</string>
+    <string name="plan_prompt_coach_hint" translatable="true">💡 Di\' al coach AI cosa ti serve:</string>
+    <string name="plan_prompt_coach_description" translatable="true">Descrivi i tuoi obiettivi di allenamento, il programma preferito (es. split a 3 o 4 giorni), i gruppi muscolari target o l\'attrezzatura disponibile. Il coach AI creerà una routine strutturata usando il tuo catalogo locale di esercizi (e aggiungerà dinamicamente quelli mancanti)!</string>
+    <string name="plan_prompt_name_hint" translatable="true">es. Ipertrofia di potenza a 4 giorni</string>
+    <string name="plan_prompt_request_label" translatable="true">LA TUA RICHIESTA DI ALLENAMENTO</string>
+    <string name="plan_prompt_request_hint" translatable="true">es. Voglio uno split alto/basso a 4 giorni incentrato su dip zavorrati, trazioni e forza negli squat, con anelli da ginnastica come accessori...</string>
+    <string name="plan_prompt_error_title" translatable="true">Impossibile generare la routine</string>
+    <string name="plan_prompt_error_default" translatable="true">Inserisci una richiesta di allenamento specifica.</string>
+    <string name="plan_prompt_error_tip" translatable="true">Suggerimento: indica obiettivi, gruppi muscolari target, giorni a settimana o esercizi preferiti.</string>
+    <string name="plan_prompt_success_title" translatable="true">Routine generata!</string>
+    <string name="plan_prompt_saved_note" translatable="true">Routine salvata nella scheda \'Routine salvate\'! Puoi avviarla in un clic in qualsiasi momento.</string>
+    <string name="plan_generating_routine" translatable="true">Generazione routine...</string>
+    <string name="plan_generate_routine" translatable="true">Genera routine</string>
+
+    <plurals name="plan_prompt_success_summary" translatable="true">
+        <item quantity="one">\'%1$s\' • %2$d esercizi • %3$d giorno di allenamento</item>
+        <item quantity="other">\'%1$s\' • %2$d esercizi • %3$d giorni di allenamento</item>
+    </plurals>
+
+    <!-- Unstructured workout parser dialog -->
+    <string name="plan_example_snippet_bench" translatable="true">Panca piana = 8 ripetizioni x 4 serie, Nordic curl = 6 ripetizioni x 3 serie</string>
+    <string name="plan_example_snippet_incline" translatable="true">Panca inclinata con manubri 3x10, Pelican curl 3x8, Dragon flag 4x6</string>
+    <string name="plan_example_snippet_weighted" translatable="true">Dip zavorrati 4x6 @ 20kg, Zercher squat 3x8, L-sit 3x20s</string>
+    <string name="plan_unstructured_title" translatable="true">Parser di programmi AI</string>
+    <string name="plan_unstructured_subtitle" translatable="true">Converti un testo di allenamento non riconosciuto in una routine strutturata</string>
+    <string name="plan_unstructured_hint_title" translatable="true">💡 Inserisci qualsiasi protocollo di allenamento:</string>
+    <string name="plan_unstructured_description" translatable="true">Digita o incolla il tuo allenamento non strutturato (es. \"esercizio a = 8 ripetizioni x 4 serie\", abbreviazioni o note puntate). Se un esercizio non è ancora nel tuo database, il coach AI lo genererà e lo registrerà automaticamente nel database locale!</string>
+    <string name="plan_custom_protocol_name" translatable="true">Protocollo personalizzato #%1$d</string>
+    <string name="plan_unstructured_name_hint" translatable="true">es. Ipertrofia alto corpo</string>
+    <string name="plan_unstructured_text_label" translatable="true">IL TUO TESTO DI ALLENAMENTO</string>
+    <string name="plan_unstructured_text_hint" translatable="true">es.\nesercizio a = 8 ripetizioni x 4 serie\nNordic curl = 6 ripetizioni x 3 serie\nPanca inclinata con manubri = 10 ripetizioni x 3 serie</string>
+    <string name="plan_parse_error_title" translatable="true">Errore di analisi</string>
+    <string name="plan_parse_error_default" translatable="true">Testo non riconosciuto o illeggibile. Controlla la formattazione dell\'allenamento.</string>
+    <string name="plan_parse_error_tip" translatable="true">Suggerimento: assicurati di includere i nomi degli esercizi e serie/ripetizioni (es. \'Piegamenti = 15 ripetizioni x 3 serie\').</string>
+    <string name="plan_parse_success_title" translatable="true">Allenamento analizzato con successo!</string>
+    <string name="plan_parse_new_exercises_note" translatable="true">Questi esercizi sono ora memorizzati in modo permanente nel database e compaiono nella ricerca Registra allenamento!</string>
+    <string name="plan_parsing_program" translatable="true">Analisi del programma...</string>
+    <string name="plan_parse_save_routine" translatable="true">Analizza &amp; salva la routine</string>
+
+    <plurals name="plan_parse_saved_message" translatable="true">
+        <item quantity="one">Salvato \'%1$s\' con %2$d esercizio nelle Routine salvate.</item>
+        <item quantity="other">Salvato \'%1$s\' con %2$d esercizi nelle Routine salvate.</item>
+    </plurals>
+</resources>

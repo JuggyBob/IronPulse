@@ -15,9 +15,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.ExerciseType
 import com.example.ui.theme.CoralOrange
 import com.example.ui.theme.GoldenAmber
@@ -25,11 +27,12 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.ElectricCyan
 
 /** The existing exercise-type classification, written the way the athlete reads it. */
+@Composable
 fun exerciseTypeTagLabel(type: String): String = when (type) {
-    ExerciseType.ADDED_WEIGHT -> "Added Weight / Calisthenics"
-    ExerciseType.PURE_BODYWEIGHT -> "Bodyweight"
-    ExerciseType.CARDIO -> "Cardio"
-    else -> "Standard Weight"
+    ExerciseType.ADDED_WEIGHT -> stringResource(R.string.workout_type_added_weight)
+    ExerciseType.PURE_BODYWEIGHT -> stringResource(R.string.workout_type_bodyweight)
+    ExerciseType.CARDIO -> stringResource(R.string.workout_type_cardio)
+    else -> stringResource(R.string.workout_type_standard_weight)
 }
 
 /** Accent used by the exercise-type tag and by the matching workout fields. */
@@ -58,7 +61,10 @@ fun WarmupBadge(
         border = BorderStroke(1.dp, CoralOrange.copy(alpha = 0.45f))
     ) {
         Text(
-            text = if (compact) "WARM" else "WARM-UP",
+            text = stringResource(
+                if (compact) R.string.workout_warmup_badge_compact
+                else R.string.workout_warmup_badge_full
+            ),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.4.sp,

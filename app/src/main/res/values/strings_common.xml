@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings shared by small UI components that do not own a feature resource file.
+         English is authoritative. -->
+
+    <!-- Support the Project card -->
+    <string name="common_support_project" translatable="true">Support the Project</string>
+    <string name="common_support_description" translatable="true">Subscribing to my 2 channels would help keep the project going and subscribing is very much appreciated.</string>
+    <string name="common_subscribe_main_channel" translatable="true">Subscribe to Main Channel (@juggybob)</string>
+    <string name="common_subscribe_coding_channel" translatable="true">Subscribe to Coding Channel (@juggycode)</string>
+
+    <!-- GitHub star card -->
+    <string name="common_github_title" translatable="true">Star IronPulse on GitHub</string>
+    <string name="common_github_description" translatable="true">Starring the repository helps more people discover IronPulse and supports the project.</string>
+    <string name="common_github_button" translatable="true">Star on GitHub</string>
+    <string name="common_github_content_desc" translatable="true">GitHub logo</string>
+
+    <!-- Markdown renderer: only the numbering punctuation is owned here; all prose is dynamic. -->
+    <string name="common_markdown_number" translatable="false">%1$s.</string>
+
+    <!-- Shared operation notice -->
+    <string name="common_dismiss" translatable="true">Dismiss</string>
+
+    <!-- Auto-save cloud accessibility labels -->
+    <string name="common_autosave_not_saved" translatable="true">Workout not saved yet</string>
+    <string name="common_autosave_saved" translatable="true">Workout saved</string>
+    <string name="common_autosave_saved_automatically" translatable="true">Workout saved automatically</string>
+
+    <!-- Exercise media placeholders and accessibility labels -->
+    <string name="common_play_your_video" translatable="true">Play your video</string>
+    <string name="common_exercise_animation_desc" translatable="true">Animation of this exercise</string>
+    <string name="common_play" translatable="true">Play</string>
+    <string name="common_no_animation" translatable="true">No animation</string>
+    <string name="common_loading_animation" translatable="true">Loading animation</string>
+    <string name="common_could_not_load_animation" translatable="true">Could not load animation</string>
+</resources>

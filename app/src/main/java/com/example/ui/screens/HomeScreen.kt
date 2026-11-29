@@ -22,9 +22,11 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -81,10 +83,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -95,7 +100,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.foundation.text.KeyboardOptions
+import com.example.R
+import com.example.data.localization.LocalExerciseLocale
+import com.example.data.localization.LocalExerciseTranslations
 import com.example.data.model.BodyWeightTimeline
+import com.example.data.model.ExerciseDisplay
 import com.example.data.model.ExerciseType
 import com.example.data.model.HomeDashboard
 import com.example.data.model.LoggedSet
@@ -181,11 +190,34 @@ fun HomeScreen(
     val recentWorkout by viewModel.recentWorkout.collectAsStateWithLifecycle()
     val weightLogs by viewModel.weightLogs.collectAsStateWithLifecycle()
     val workoutHistory by viewModel.workoutHistory.collectAsStateWithLifecycle()
+    val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
+
+    // Display-only localized names for the canonical exercise names stored in snapshots and
+    // routine templates. Resolved with the pure ExerciseDisplay.from so no @Composable localized()
+    // is ever called from a non-composable lambda (e.g. inside remember/associate). The map is
+    // keyed by canonical English name; lookups fall back to that same canonical name, so custom
+    // exercises with no catalog match keep rendering exactly as before.
+    val translations = LocalExerciseTranslations.current
+    val locale = LocalExerciseLocale.current
+    val exerciseDisplayNames = remember(allExercises, translations, locale) {
+        allExercises.associate { exercise ->
+            exercise.name to ExerciseDisplay.from(
+                exercise,
+                translations[exercise.sourceId],
+                locale
+            ).name
+        }
+    }
 
     val now = rememberCurrentTimeMillis()
     val today = Weekday.of(now)
-    val dateFormat = remember { SimpleDateFormat("EEEE d MMMM yyyy", Locale.getDefault()) }
-    val shortDateFormat = remember { SimpleDateFormat("d MMM", Locale.getDefault()) }
+    // Keyed on the current default locale so an app language change rebuilds these formatters.
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("EEEE d MMMM yyyy", Locale.getDefault())
+    }
+    val shortDateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("d MMM", Locale.getDefault())
+    }
 
     var heatmapMetric by remember { mutableStateOf(HomeHeatmapMetric.VOLUME) }
     var showTrainingDayInfo by remember { mutableStateOf(false) }
@@ -283,6 +315,10 @@ fun HomeScreen(
     ) { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val density = LocalDensity.current
+    // Home's stat tiles and quick actions sit in two columns at normal scale. Above the same 1.5f
+    // threshold the bottom nav uses, long German labels cannot fit a half-width tile, so stack the
+    // tiles and buttons instead of letting them break mid-word or ellipsize.
+    val largeFont = density.fontScale >= 1.5f
     val autoScrollEdgePx = remember(density) { with(density) { 88.dp.toPx() } }
 
     // While a card is held, the list is laid out in the order it would have if the finger were
@@ -470,22 +506,44 @@ fun HomeScreen(
                     )
                 }
 
-                HomeWidget.ACTIONS -> Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    HomeActionButton(
-                        label = "Saved Routines",
-                        icon = Icons.Default.FitnessCenter,
-                        modifier = Modifier.weight(1f),
-                        onClick = onOpenSavedRoutines
-                    )
-                    HomeActionButton(
-                        label = "Progress",
-                        icon = Icons.Default.ShowChart,
-                        modifier = Modifier.weight(1f),
-                        onClick = onOpenProgress
-                    )
+                HomeWidget.ACTIONS -> if (largeFont) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        HomeActionButton(
+                            label = stringResource(R.string.home_saved_routines),
+                            icon = Icons.Default.FitnessCenter,
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true,
+                            onClick = onOpenSavedRoutines
+                        )
+                        HomeActionButton(
+                            label = stringResource(R.string.home_progress),
+                            icon = Icons.Default.ShowChart,
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true,
+                            onClick = onOpenProgress
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        HomeActionButton(
+                            label = stringResource(R.string.home_saved_routines),
+                            icon = Icons.Default.FitnessCenter,
+                            modifier = Modifier.weight(1f),
+                            onClick = onOpenSavedRoutines
+                        )
+                        HomeActionButton(
+                            label = stringResource(R.string.home_progress),
+                            icon = Icons.Default.ShowChart,
+                            modifier = Modifier.weight(1f),
+                            onClick = onOpenProgress
+                        )
+                    }
                 }
 
                 HomeWidget.WEEK -> activeRoutine?.let { routine ->
@@ -497,6 +555,7 @@ fun HomeScreen(
                         weekStartsOnMonday = weekStartsOnMonday,
                         completedScheduledDays = completedScheduledDays,
                         shortDateFormat = shortDateFormat,
+                        exerciseDisplayNames = exerciseDisplayNames,
                         onStartDay = { day ->
                             viewModel.startScheduledWorkout(
                                 routineId = day.routineId,
@@ -509,32 +568,29 @@ fun HomeScreen(
 
                 HomeWidget.STREAK -> WorkoutStreakCard(summary = streak)
 
-                HomeWidget.STATS -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
+                HomeWidget.STATS -> if (largeFont) {
+                    // One tile per row gives a long label the whole card width. No IntrinsicSize.Min
+                    // row here: each tile takes the height its (possibly wrapped) label needs.
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         HomeStatTile(
                             value = lifetimeDays.toString(),
-                            label = "Training days",
+                            label = stringResource(R.string.home_training_days),
                             accent = GoldenAmber,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true,
                             onClick = { showTrainingDayInfo = true }
                         )
                         HomeStatTile(
                             value = weekTotals.workouts.toString(),
-                            label = "Workouts this week",
-                            modifier = Modifier.weight(1f)
+                            label = stringResource(R.string.home_workouts_this_week),
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true
                         )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
                         HomeStatTile(
                             value = formatMinutes(weekTotals.minutes),
-                            label = "Time this week",
-                            modifier = Modifier.weight(1f)
+                            label = stringResource(R.string.home_time_this_week),
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true
                         )
                         HomeStatTile(
                             // The unit is in the label: the number is kilogram-reps, not a weight.
@@ -544,9 +600,55 @@ fun HomeScreen(
                                 decimals = 0,
                                 withUnit = false
                             ),
-                            label = "${unit.suffix}-reps this week",
-                            modifier = Modifier.weight(1f)
+                            label = stringResource(R.string.home_volume_this_week, unit.suffix),
+                            modifier = Modifier.fillMaxWidth(),
+                            allowFullLabel = true
                         )
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            HomeStatTile(
+                                value = lifetimeDays.toString(),
+                                label = stringResource(R.string.home_training_days),
+                                accent = GoldenAmber,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                onClick = { showTrainingDayInfo = true }
+                            )
+                            HomeStatTile(
+                                value = weekTotals.workouts.toString(),
+                                label = stringResource(R.string.home_workouts_this_week),
+                                modifier = Modifier.weight(1f).fillMaxHeight()
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            HomeStatTile(
+                                value = formatMinutes(weekTotals.minutes),
+                                label = stringResource(R.string.home_time_this_week),
+                                modifier = Modifier.weight(1f).fillMaxHeight()
+                            )
+                            HomeStatTile(
+                                // The unit is in the label: the number is kilogram-reps, not a weight.
+                                value = WeightConversion.format(
+                                    weekTotals.volume,
+                                    unit,
+                                    decimals = 0,
+                                    withUnit = false
+                                ),
+                                label = stringResource(R.string.home_volume_this_week, unit.suffix),
+                                modifier = Modifier.weight(1f).fillMaxHeight()
+                            )
+                        }
                     }
                 }
 
@@ -590,6 +692,7 @@ fun HomeScreen(
                     sets = recentWorkout?.sets.orEmpty(),
                     weightUnit = unit,
                     profileWeightKg = userProfile.currentWeightKg,
+                    exerciseDisplayNames = exerciseDisplayNames,
                     // Held here so the floating copy reads the same expansion as the card in the
                     // list; otherwise the card would change size as soon as it was picked up.
                     expanded = recentWorkoutExpanded,
@@ -605,13 +708,13 @@ fun HomeScreen(
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "TODAY'S LINE",
+                            text = stringResource(R.string.home_today_line_header),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextMuted
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = TrainingQuotes.forDay(now),
+                            text = stringResource(TrainingQuotes.forDay(now)),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = TextWhite,
                             modifier = Modifier.testTag("home_quote")
@@ -657,10 +760,17 @@ fun HomeScreen(
         ) {
         // === Greeting and widget management ===
         item(key = "home_greeting") {
+            // Resolved here rather than inside the interpolated expression so the placeholder is
+            // itself localized and the greeting stays one formatted resource.
+            val athleteName = if (userProfile.name.isBlank()) {
+                stringResource(R.string.home_athlete_placeholder)
+            } else {
+                userProfile.name
+            }
             Row(verticalAlignment = Alignment.Top) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Welcome to IronPulse, ${userProfile.name.ifBlank { "Athlete" }}",
+                        text = stringResource(R.string.home_greeting, athleteName),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         maxLines = 2,
@@ -683,7 +793,7 @@ fun HomeScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Settings,
-                        contentDescription = "Settings",
+                        contentDescription = stringResource(R.string.home_settings_a11y),
                         tint = ElectricCyan,
                         modifier = Modifier.size(22.dp)
                     )
@@ -832,7 +942,7 @@ fun HomeScreen(
             modifier = Modifier.testTag("widget_photo_error_dialog"),
             title = {
                 Text(
-                    text = "Photo not saved",
+                    text = stringResource(R.string.home_photo_not_saved),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -846,7 +956,7 @@ fun HomeScreen(
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.clearWidgetPhotoError() }) {
-                    Text("OK", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.home_ok), color = ElectricCyan, fontWeight = FontWeight.Bold)
                 }
             }
         )
@@ -859,7 +969,7 @@ fun HomeScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Training days",
+                    text = stringResource(R.string.home_training_days),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -867,24 +977,22 @@ fun HomeScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "A workout counts as a training day when both of these are true:",
+                        text = stringResource(R.string.home_training_day_intro),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextWhite
                     )
                     Text(
-                        text = "• It lasted more than five minutes.",
+                        text = stringResource(R.string.home_training_day_rule_duration),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
                     Text(
-                        text = "• It holds at least two completed sets.",
+                        text = stringResource(R.string.home_training_day_rule_sets),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
                     Text(
-                        text = "Only one day is counted per calendar date, however many workouts " +
-                            "you did on it. The total is a lifetime count: it never resets, so a " +
-                            "week off or a month off costs you nothing.",
+                        text = stringResource(R.string.home_training_day_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -892,7 +1000,7 @@ fun HomeScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showTrainingDayInfo = false }) {
-                    Text("Got it", color = ElectricCyan)
+                    Text(stringResource(R.string.home_got_it), color = ElectricCyan)
                 }
             }
         )
@@ -900,11 +1008,13 @@ fun HomeScreen(
 
     // === Log a weigh-in ===
     if (showWeightDialog) {
+        // The save callback is not composable, so the note is resolved here and captured.
+        val weighInNote = stringResource(R.string.home_morning_weigh_in)
         LogWeightDialog(
             weightUnit = unit,
             onDismiss = { showWeightDialog = false },
             onSave = { kg ->
-                viewModel.addWeightLog(kg, "Morning weigh-in")
+                viewModel.addWeightLog(kg, weighInNote)
                 showWeightDialog = false
             }
         )
@@ -928,6 +1038,7 @@ private fun TodayWorkoutCard(
     onChooseRoutine: () -> Unit,
     onResume: () -> Unit
 ) {
+    val context = LocalContext.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -948,7 +1059,10 @@ private fun TodayWorkoutCard(
                     modifier = Modifier.size(14.dp)
                 )
                 Text(
-                    text = "TODAY • ${Weekday.name(todayWeekday).uppercase()}",
+                    text = stringResource(
+                        R.string.home_today_header,
+                        Weekday.name(context, todayWeekday).uppercase(Locale.getDefault())
+                    ),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan
                 )
@@ -958,84 +1072,109 @@ private fun TodayWorkoutCard(
                 // A workout is running: the athlete resumes it rather than starting another one.
                 workoutInProgress || hasPendingDraft -> {
                     Text(
-                        text = "Workout in progress",
+                        text = stringResource(R.string.home_workout_in_progress),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "Pick up where you left off.",
+                        text = stringResource(R.string.home_pick_up_where_you_left_off),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    PrimaryHomeButton(text = "Resume Workout", onClick = onResume)
+                    PrimaryHomeButton(
+                        text = stringResource(R.string.home_resume_workout),
+                        onClick = onResume
+                    )
                 }
 
                 // No Schedule exists yet.
                 !hasSchedules -> {
                     Text(
-                        text = "No schedule yet",
+                        text = stringResource(R.string.home_no_schedule_yet),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = if (hasRoutines) {
-                            "Create a Schedule and assign your standalone Routines to its weekdays."
-                        } else {
-                            "Create a Routine for each workout, then combine them into a weekly Schedule."
-                        },
+                        text = stringResource(
+                            if (hasRoutines) {
+                                R.string.home_create_schedule_with_routines
+                            } else {
+                                R.string.home_create_routines_then_schedule
+                            }
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    PrimaryHomeButton(text = "Create a Schedule", onClick = onChooseRoutine)
+                    PrimaryHomeButton(
+                        text = stringResource(R.string.home_create_schedule),
+                        onClick = onChooseRoutine
+                    )
                 }
 
                 // Schedules exist, but none is active.
                 !hasActiveRoutine -> {
                     Text(
-                        text = "No active schedule",
+                        text = stringResource(R.string.home_no_active_schedule),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "Choose which Schedule should drive today's workout and the rest of the week.",
+                        text = stringResource(R.string.home_choose_schedule_detail),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    PrimaryHomeButton(text = "Choose a Schedule", onClick = onChooseRoutine)
+                    PrimaryHomeButton(
+                        text = stringResource(R.string.home_choose_schedule),
+                        onClick = onChooseRoutine
+                    )
                 }
 
                 // Today is a rest day.
                 todayDay == null || todayDay.isRestDay -> {
                     Text(
-                        text = "Rest day",
+                        text = stringResource(R.string.home_rest_day),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "${Weekday.name(todayWeekday)} is a planned rest day in " +
-                            "$activeRoutineName. You can still train anything you like.",
+                        text = stringResource(
+                            R.string.home_rest_day_detail,
+                            Weekday.name(context, todayWeekday),
+                            activeRoutineName.orEmpty()
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    PrimaryHomeButton(text = "Choose Another Workout", onClick = onChooseRoutine)
+                    PrimaryHomeButton(
+                        text = stringResource(R.string.home_choose_another_workout),
+                        onClick = onChooseRoutine
+                    )
                 }
 
                 // Today is a training day.
                 else -> {
                     Text(
-                        text = todayDay.dayTitle.ifBlank { Weekday.name(todayWeekday) },
+                        text = todayDay.dayTitle.ifBlank { Weekday.name(context, todayWeekday) },
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${todayDay.exercises.size} exercise${if (todayDay.exercises.size == 1) "" else "s"} • $activeRoutineName",
+                        text = stringResource(
+                            R.string.home_today_exercise_count,
+                            pluralStringResource(
+                                R.plurals.home_exercises,
+                                todayDay.exercises.size,
+                                todayDay.exercises.size
+                            ),
+                            activeRoutineName.orEmpty()
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
                     PrimaryHomeButton(
-                        text = "Start Workout",
+                        text = stringResource(R.string.home_start_workout),
                         onClick = { onStart(todayDay) },
                         testTag = "home_start_workout_button"
                     )
@@ -1056,8 +1195,10 @@ private fun WeekScheduleCard(
     weekStartsOnMonday: Boolean,
     completedScheduledDays: Set<Long>,
     shortDateFormat: SimpleDateFormat,
+    exerciseDisplayNames: Map<String, String>,
     onStartDay: (RoutineDay) -> Unit
 ) {
+    val context = LocalContext.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -1068,7 +1209,7 @@ private fun WeekScheduleCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "YOUR WEEK",
+                text = stringResource(R.string.home_your_week),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = ElectricCyan
             )
@@ -1083,6 +1224,16 @@ private fun WeekScheduleCard(
                     weekStartsOnMonday = weekStartsOnMonday
                 )
                 val wasTrained = completedScheduledDays.contains(dateOfDay)
+                val exercisesLabel = pluralStringResource(
+                    R.plurals.home_exercises,
+                    day.exercises.size,
+                    day.exercises.size
+                )
+                val planDetail = when {
+                    day.isRestDay -> stringResource(R.string.home_nothing_planned)
+                    wasTrained -> stringResource(R.string.home_week_exercises_done, exercisesLabel)
+                    else -> exercisesLabel
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1103,7 +1254,7 @@ private fun WeekScheduleCard(
                 ) {
                     Column(modifier = Modifier.width(46.dp)) {
                         Text(
-                            text = Weekday.shortName(day.weekday),
+                            text = Weekday.shortName(context, day.weekday),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (isToday) ElectricCyan else TextWhite
                         )
@@ -1116,14 +1267,15 @@ private fun WeekScheduleCard(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (day.isRestDay) {
-                                "Rest day"
+                                stringResource(R.string.home_rest_day)
                             } else {
                                 // The focus of the day when it has one, the first exercise of the
                                 // day when it does not. Either way it says what is trained, not
                                 // just which weekday it is.
                                 day.dayTitle.ifBlank {
-                                    day.exercises.firstOrNull()?.exerciseName
-                                        ?: Weekday.name(day.weekday)
+                                    day.exercises.firstOrNull()?.exerciseName?.let { name ->
+                                        exerciseDisplayNames[name] ?: name
+                                    } ?: Weekday.name(context, day.weekday)
                                 }
                             },
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
@@ -1132,11 +1284,7 @@ private fun WeekScheduleCard(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = when {
-                                day.isRestDay -> "Nothing planned"
-                                wasTrained -> "${day.exercises.size} exercise${if (day.exercises.size == 1) "" else "s"} • done"
-                                else -> "${day.exercises.size} exercise${if (day.exercises.size == 1) "" else "s"}"
-                            },
+                            text = planDetail,
                             style = MaterialTheme.typography.labelSmall,
                             color = if (wasTrained) MintGreen else TextMuted,
                             maxLines = 1,
@@ -1146,7 +1294,7 @@ private fun WeekScheduleCard(
                     if (wasTrained) {
                         Icon(
                             imageVector = Icons.Default.Check,
-                            contentDescription = "Trained",
+                            contentDescription = stringResource(R.string.home_trained_a11y),
                             tint = MintGreen,
                             modifier = Modifier.size(16.dp)
                         )
@@ -1185,19 +1333,19 @@ private fun BodyWeightCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "BODY WEIGHT",
+                    text = stringResource(R.string.home_body_weight_header),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 if (latestWeightKg == null) {
                     Text(
-                        text = "No weigh-in yet",
+                        text = stringResource(R.string.home_no_weigh_in_yet),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "Record your first one to start the timeline.",
+                        text = stringResource(R.string.home_record_first_weigh_in),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -1209,17 +1357,28 @@ private fun BodyWeightCard(
                         modifier = Modifier.testTag("home_latest_weight")
                     )
                     val change = if (previousWeightKg != null) latestWeightKg - previousWeightKg else null
+                    // The sign is a numeric mark, not translatable text; the sentences around the
+                    // date and the change are resources so locales can order them differently.
+                    val changeValue = if (change != null) {
+                        val sign = if (change > 0) "+" else ""
+                        "$sign${WeightConversion.format(change, weightUnit)}"
+                    } else null
+                    val dateText = latestWeightAt?.let { shortDateFormat.format(Date(it)) }
+                    val weightMeta = when {
+                        dateText != null && changeValue != null -> stringResource(
+                            R.string.home_weight_date_and_change,
+                            dateText,
+                            changeValue
+                        )
+                        dateText != null -> dateText
+                        changeValue != null -> stringResource(
+                            R.string.home_weight_change_since_last,
+                            changeValue
+                        )
+                        else -> ""
+                    }
                     Text(
-                        text = buildString {
-                            if (latestWeightAt != null) {
-                                append(shortDateFormat.format(Date(latestWeightAt)))
-                            }
-                            if (change != null) {
-                                if (isNotEmpty()) append(" • ")
-                                val sign = if (change > 0) "+" else ""
-                                append("$sign${WeightConversion.format(change, weightUnit)} since last")
-                            }
-                        },
+                        text = weightMeta,
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -1240,7 +1399,7 @@ private fun BodyWeightCard(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Log Weight",
+                    text = stringResource(R.string.home_log_weight),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = OnAccent
                 )
@@ -1321,7 +1480,7 @@ private fun HomeSupersetBadge(label: String) {
     ) {
         Icon(
             imageVector = Icons.Default.AttachFile,
-            contentDescription = "Superset $label",
+            contentDescription = stringResource(R.string.home_superset_a11y, label),
             tint = ElectricCyan,
             modifier = Modifier.size(12.dp)
         )
@@ -1350,6 +1509,7 @@ private fun RecentWorkoutCard(
     sets: List<LoggedSet>,
     weightUnit: WeightUnit,
     profileWeightKg: Double,
+    exerciseDisplayNames: Map<String, String>,
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     onOpen: () -> Unit
@@ -1388,18 +1548,18 @@ private fun RecentWorkoutCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "LAST WORKOUT",
+                        text = stringResource(R.string.home_last_workout_header),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = ElectricCyan
                     )
                     if (title == null) {
                         Text(
-                            text = "Nothing logged yet",
+                            text = stringResource(R.string.home_nothing_logged_yet),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = TextWhite
                         )
                         Text(
-                            text = "Finish a workout and it shows up here with its time and its sets.",
+                            text = stringResource(R.string.home_nothing_logged_detail),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -1411,19 +1571,28 @@ private fun RecentWorkoutCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
+                        // Resolved before building the sentence: formatMinutes is composable and
+                        // the plural and the separators belong to the formatted resources.
+                        val minutesText = formatMinutes(minutes)
+                        val setsText = pluralStringResource(
+                            R.plurals.home_sets,
+                            setCount,
+                            setCount
+                        )
+                        val metaText = if (startedAt != null) {
+                            val dateText = SimpleDateFormat("d MMM, HH:mm", Locale.getDefault())
+                                .format(Date(startedAt))
+                            stringResource(
+                                R.string.home_recent_meta_with_date,
+                                dateText,
+                                minutesText,
+                                setsText
+                            )
+                        } else {
+                            stringResource(R.string.home_recent_meta, minutesText, setsText)
+                        }
                         Text(
-                            text = buildString {
-                                if (startedAt != null) {
-                                    append(
-                                        SimpleDateFormat("d MMM, HH:mm", Locale.getDefault())
-                                            .format(Date(startedAt))
-                                    )
-                                }
-                                append(" • ")
-                                append(formatMinutes(minutes))
-                                append(" • ")
-                                append("$setCount sets")
-                            },
+                            text = metaText,
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -1432,11 +1601,13 @@ private fun RecentWorkoutCard(
                 if (title != null) {
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = if (expanded) {
-                            "Hide the sets of the last workout"
-                        } else {
-                            "Show the sets of the last workout"
-                        },
+                        contentDescription = stringResource(
+                            if (expanded) {
+                                R.string.home_hide_sets_a11y
+                            } else {
+                                R.string.home_show_sets_a11y
+                            }
+                        ),
                         tint = if (expanded) ElectricCyan else TextMuted,
                         modifier = Modifier
                             .size(22.dp)
@@ -1471,7 +1642,7 @@ private fun RecentWorkoutCard(
 
                     if (sets.isEmpty()) {
                         Text(
-                            text = "This workout has no saved sets.",
+                            text = stringResource(R.string.home_no_saved_sets),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -1487,7 +1658,7 @@ private fun RecentWorkoutCard(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = block.exerciseName,
+                                    text = exerciseDisplayNames[block.exerciseName] ?: block.exerciseName,
                                     style = MaterialTheme.typography.bodySmall
                                         .copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite,
@@ -1519,7 +1690,11 @@ private fun RecentWorkoutCard(
                                         }
                                     )
                                     Text(
-                                        text = "${line.label} — $load",
+                                        text = stringResource(
+                                            R.string.home_recent_set_line,
+                                            line.label,
+                                            load
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = if (line.isDrop) ElectricCyan else TextMuted
                                     )
@@ -1538,7 +1713,7 @@ private fun RecentWorkoutCard(
                             .testTag("home_recent_workout_see_history")
                     ) {
                         Text(
-                            text = "See full history",
+                            text = stringResource(R.string.home_see_full_history),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan
                         )
@@ -1557,6 +1732,7 @@ private fun HomeActionButton(
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     modifier: Modifier = Modifier,
+    allowFullLabel: Boolean = false,
     onClick: () -> Unit
 ) {
     Row(
@@ -1579,8 +1755,12 @@ private fun HomeActionButton(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
             color = TextWhite,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            // "Saved Routines" must stay readable at large accessibility font scales: give it
+            // a second wrapped line instead of truncating it mid-word. The icon stays centred
+            // against the whole (one- to three-line) label. When the button has the full card
+            // width, allow a third line and never ellipsize.
+            maxLines = if (allowFullLabel) 3 else 2,
+            overflow = if (allowFullLabel) TextOverflow.Clip else TextOverflow.Ellipsis
         )
     }
 }
@@ -1632,13 +1812,15 @@ private fun LogWeightDialog(
 ) {
     var input by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    // The validation callback is not composable, so its message is resolved here.
+    val invalidWeightMessage = stringResource(R.string.home_invalid_weight)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
         title = {
             Text(
-                text = "Log Body Weight",
+                text = stringResource(R.string.home_log_body_weight_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
@@ -1646,7 +1828,10 @@ private fun LogWeightDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Enter your weigh-in in ${weightUnit.suffix}.",
+                    text = stringResource(
+                        R.string.home_enter_weigh_in,
+                        weightUnit.suffix
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -1656,7 +1841,9 @@ private fun LogWeightDialog(
                         input = it
                         error = null
                     },
-                    placeholder = { Text("e.g. 77.5", color = TextMuted) },
+                    placeholder = {
+                        Text(stringResource(R.string.home_weight_hint), color = TextMuted)
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     isError = error != null,
                     singleLine = true,
@@ -1687,7 +1874,7 @@ private fun LogWeightDialog(
                 onClick = {
                     val parsed = WeightConversion.parseToKg(input, weightUnit)
                     if (parsed == null) {
-                        error = "That is not a weight IronPulse can use."
+                        error = invalidWeightMessage
                     } else {
                         onSave(parsed)
                     }
@@ -1696,12 +1883,12 @@ private fun LogWeightDialog(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.testTag("home_weight_save_button")
             ) {
-                Text("Save", color = OnAccent, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.home_save), color = OnAccent, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.home_cancel), color = TextMuted)
             }
         }
     )
@@ -1743,8 +1930,17 @@ fun rememberCurrentTimeMillis(): Long {
 }
 
 /** Minutes written the way an athlete reads them: "45 min" or "1h 05m". */
+@Composable
 private fun formatMinutes(minutes: Int): String = when {
-    minutes <= 0 -> "0 min"
-    minutes < 60 -> "$minutes min"
-    else -> "%dh %02dm".format(minutes / 60, minutes % 60)
+    minutes <= 0 -> stringResource(R.string.home_minutes_zero)
+    minutes < 60 -> pluralStringResource(
+        R.plurals.home_minutes,
+        minutes,
+        minutes
+    )
+    else -> stringResource(
+        R.string.home_hours_minutes,
+        minutes / 60,
+        minutes % 60
+    )
 }

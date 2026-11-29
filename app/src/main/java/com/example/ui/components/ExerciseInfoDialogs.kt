@@ -50,7 +50,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -58,6 +60,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseInstructions
 import com.example.data.model.ExerciseSchema
@@ -124,13 +128,13 @@ fun MuscleSelectorDialog(
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = "Choose a body part",
+                    text = stringResource(R.string.exercise_detail_choose_body_part),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "The exercise list is filtered to the muscles you pick.",
+                    text = stringResource(R.string.exercise_detail_muscle_filter_hint),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -149,7 +153,7 @@ fun MuscleSelectorDialog(
                     onValueChange = { query = it },
                     placeholder = {
                         Text(
-                            "Search a muscle (e.g. glutes)",
+                            stringResource(R.string.exercise_detail_search_muscle_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -176,7 +180,7 @@ fun MuscleSelectorDialog(
 
                 if (filtered.isEmpty()) {
                     Text(
-                        text = "No muscle matches \"$query\".",
+                        text = stringResource(R.string.exercise_detail_no_muscle_match, query),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         textAlign = TextAlign.Center,
@@ -244,7 +248,7 @@ fun MuscleSelectorDialog(
                             .testTag("muscle_picker_clear_button")
                     ) {
                         Text(
-                            text = "Clear",
+                            text = stringResource(R.string.exercise_detail_clear),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             color = MintGreen
                         )
@@ -259,7 +263,7 @@ fun MuscleSelectorDialog(
                             .testTag("muscle_picker_done_button")
                     ) {
                         Text(
-                            text = "Done",
+                            text = stringResource(R.string.exercise_detail_done),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             color = OnAccent
                         )
@@ -285,7 +289,8 @@ fun ExerciseDetailDialog(
      * where adding a live set is not what the button would mean.
      */
     onAddSet: (() -> Unit)?,
-    addLabel: String = "Add Set",
+    /** Null falls back to the localized "Add Set" label. */
+    addLabel: String? = null,
     onDismiss: () -> Unit,
     /** Drives the "Autoplay exercise demos" setting. See [ExerciseGif]. */
     autoplayDemos: Boolean = true,
@@ -309,11 +314,15 @@ fun ExerciseDetailDialog(
     /** Persists a new default rest for this exercise, in seconds; 0 turns it off. */
     onDefaultRestChange: ((Int) -> Unit)? = null
 ) {
+    val context = LocalContext.current
+    // Display-only translation. The canonical exercise still drives the body map, ownership and
+    // every callback; only the text shown below comes from the resolved display record.
+    val display = exercise.localized()
     val muscle = remember(exercise.id, exercise.category, exercise.equipment, exercise.name) {
         MusclePartResolver.resolve(exercise)
     }
-    val fields = remember(exercise.supportedFields, exercise.exerciseType) {
-        MusclePartResolver.trackedFields(exercise)
+    val fields = remember(exercise.supportedFields, exercise.exerciseType, context) {
+        MusclePartResolver.trackedFields(context, exercise)
     }
 
     Dialog(
@@ -342,13 +351,17 @@ fun ExerciseDetailDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = exercise.name,
+                            text = display.name,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
-                            text = "${exercise.equipment} • ${exercise.category}",
+                            text = stringResource(
+                                R.string.exercise_detail_equipment_category,
+                                display.equipment,
+                                display.category
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -392,7 +405,7 @@ fun ExerciseDetailDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
-                                contentDescription = "Edit this exercise",
+                                contentDescription = stringResource(R.string.exercise_detail_edit_exercise_a11y),
                                 tint = if (exercise.isCustom || exercise.isAiGenerated) {
                                     ElectricCyan
                                 } else {
@@ -409,10 +422,10 @@ fun ExerciseDetailDialog(
                 TagFlow {
                     DetailTag(
                         text = when (exercise.exerciseType) {
-                            ExerciseType.ADDED_WEIGHT -> "Added weight"
-                            ExerciseType.PURE_BODYWEIGHT -> "Bodyweight"
-                            ExerciseType.CARDIO -> "Cardio"
-                            else -> "Standard weight"
+                            ExerciseType.ADDED_WEIGHT -> stringResource(R.string.exercise_detail_added_weight)
+                            ExerciseType.PURE_BODYWEIGHT -> stringResource(R.string.exercise_detail_bodyweight)
+                            ExerciseType.CARDIO -> stringResource(R.string.exercise_detail_cardio)
+                            else -> stringResource(R.string.exercise_detail_standard_weight)
                         },
                         color = when (exercise.exerciseType) {
                             ExerciseType.ADDED_WEIGHT -> CoralOrange
@@ -421,14 +434,14 @@ fun ExerciseDetailDialog(
                             else -> ElectricCyan
                         }
                     )
-                    DetailTag(text = exercise.category, color = VioletPurple)
-                    DetailTag(text = exercise.equipment, color = GoldenAmber)
+                    DetailTag(text = display.category, color = VioletPurple)
+                    DetailTag(text = display.equipment, color = GoldenAmber)
                     // An AI registered exercise is custom as well, so the AI flag has to be tested
                     // first: it is the more specific fact about who made it.
                     if (exercise.isAiCreated) {
-                        DetailTag(text = "AI generated", color = AiBlue)
+                        DetailTag(text = stringResource(R.string.exercise_detail_ai_generated), color = AiBlue)
                     } else if (exercise.isUserCreated) {
-                        DetailTag(text = "Created by you", color = MintGreen)
+                        DetailTag(text = stringResource(R.string.exercise_detail_created_by_you), color = MintGreen)
                     }
                     // Only when it says something the category does not already say
                     if (muscle != null && !muscle.label.equals(exercise.category, ignoreCase = true)) {
@@ -438,7 +451,7 @@ fun ExerciseDetailDialog(
 
                 // ---------------- Fields to log ----------------
                 Spacer(modifier = Modifier.height(14.dp))
-                SectionTitle("FIELDS YOU LOG")
+                SectionTitle(stringResource(R.string.exercise_detail_fields_you_log))
                 Spacer(modifier = Modifier.height(6.dp))
                 TagFlow {
                     fields.forEach { field ->
@@ -501,9 +514,9 @@ fun ExerciseDetailDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = if (exercise.customMediaUri.isBlank()) {
-                                    "Add your own photo / video"
+                                    stringResource(R.string.exercise_detail_add_own_media)
                                 } else {
-                                    "Replace"
+                                    stringResource(R.string.exercise_detail_replace_media)
                                 },
                                 style = MaterialTheme.typography.labelMedium
                             )
@@ -515,7 +528,7 @@ fun ExerciseDetailDialog(
                                 modifier = Modifier.testTag("exercise_remove_media_button")
                             ) {
                                 Text(
-                                    text = "Remove",
+                                    text = stringResource(R.string.exercise_detail_remove_media),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = FireRed
                                 )
@@ -529,11 +542,11 @@ fun ExerciseDetailDialog(
                 // own exercises only ever had the free text `description` box. The dataset writes
                 // one paragraph per exercise, so it is split into steps here instead of being
                 // shown as a wall of text.
-                val guidance = exercise.instructions.ifBlank { exercise.description }
+                val guidance = display.instructions.ifBlank { exercise.description }
                 val steps = remember(guidance) { ExerciseInstructions.steps(guidance) }
                 if (steps.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(14.dp))
-                    SectionTitle("INSTRUCTIONS")
+                    SectionTitle(stringResource(R.string.exercise_detail_instructions_title))
                     Spacer(modifier = Modifier.height(6.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         steps.forEach { step ->
@@ -557,13 +570,13 @@ fun ExerciseDetailDialog(
 
                 // ---------------- Target muscles ----------------
                 // The dataset's primary target and its synergist list, shown as the existing tags.
-                val secondary = exercise.secondaryMuscleList
-                if (exercise.target.isNotBlank() || secondary.isNotEmpty()) {
+                val secondary = display.secondaryMuscles
+                if (display.target.isNotBlank() || secondary.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(14.dp))
-                    SectionTitle("TARGETS")
+                    SectionTitle(stringResource(R.string.exercise_detail_targets_title))
                     Spacer(modifier = Modifier.height(6.dp))
                     TagFlow {
-                        (listOf(exercise.target) + secondary)
+                        (listOf(display.target) + secondary)
                             .map { ExerciseSchema.canonicalTarget(it) }
                             .filter { it.isNotBlank() }
                             .distinctBy { it.lowercase() }
@@ -594,7 +607,7 @@ fun ExerciseDetailDialog(
 
                 // ---------------- Body ----------------
                 Spacer(modifier = Modifier.height(14.dp))
-                SectionTitle("BODY PARTS TRAINED")
+                SectionTitle(stringResource(R.string.exercise_detail_body_parts_trained))
                 Spacer(modifier = Modifier.height(6.dp))
                 MuscleBodyMap(highlighted = muscle, onSelect = null, maxFigureHeight = 230.dp)
 
@@ -624,7 +637,7 @@ fun ExerciseDetailDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = addLabel,
+                            text = addLabel ?: stringResource(R.string.exercise_detail_add_set),
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold
                             ),
@@ -646,7 +659,7 @@ private fun DefaultRestSection(
     seconds: Int,
     onChange: (Int) -> Unit
 ) {
-    SectionTitle("DEFAULT REST")
+    SectionTitle(stringResource(R.string.exercise_detail_default_rest))
     Spacer(modifier = Modifier.height(6.dp))
     Surface(
         modifier = Modifier
@@ -675,17 +688,16 @@ private fun DefaultRestSection(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (seconds > 0) {
-                            "Rest ${seconds}s after each set"
+                            stringResource(R.string.exercise_detail_rest_seconds_after_each_set, seconds)
                         } else {
-                            "No automatic rest"
+                            stringResource(R.string.exercise_detail_no_automatic_rest)
                         },
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                         color = TextWhite
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Used when this exercise starts a quick workout or a new routine. " +
-                            "A saved routine's own rest setting still wins.",
+                        text = stringResource(R.string.exercise_detail_rest_explanation),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
                         lineHeight = 15.sp
@@ -707,7 +719,13 @@ private fun DefaultRestSection(
                         selected = seconds == preset,
                         onClick = { onChange(preset) },
                         label = {
-                            Text(if (preset == 0) "Off" else "${preset}s")
+                            Text(
+                                if (preset == 0) {
+                                    stringResource(R.string.exercise_detail_off)
+                                } else {
+                                    stringResource(R.string.exercise_detail_seconds_short, preset)
+                                }
+                            )
                         },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = MintGreen.copy(alpha = 0.16f),
@@ -725,7 +743,7 @@ private fun DefaultRestSection(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "15-second steps",
+                    text = stringResource(R.string.exercise_detail_rest_step_hint),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -744,7 +762,11 @@ private fun DefaultRestSection(
                         Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
                     }
                     Text(
-                        text = if (seconds > 0) "${seconds}s" else "Off",
+                        text = if (seconds > 0) {
+                            stringResource(R.string.exercise_detail_seconds_short, seconds)
+                        } else {
+                            stringResource(R.string.exercise_detail_off)
+                        },
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = if (seconds > 0) MintGreen else TextMuted,
                         modifier = Modifier

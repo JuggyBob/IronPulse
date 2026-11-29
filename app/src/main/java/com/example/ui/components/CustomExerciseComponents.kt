@@ -51,9 +51,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseFieldCatalog
@@ -98,14 +101,23 @@ internal val COMMON_EQUIPMENT = listOf(
 )
 
 private val EXERCISE_TYPE_OPTIONS = listOf(
-    ExerciseType.STANDARD_WEIGHT to "Standard Weight",
-    ExerciseType.ADDED_WEIGHT to "Added Weight",
-    ExerciseType.PURE_BODYWEIGHT to "Bodyweight",
+    ExerciseType.STANDARD_WEIGHT,
+    ExerciseType.ADDED_WEIGHT,
+    ExerciseType.PURE_BODYWEIGHT,
     // Cardio is a real type since the dataset was reclassified. Without it here an athlete could not
     // create a cardio exercise at all, and the ones the parser created were typed as weight exercises
     // and asked for barbell weight on a run.
-    ExerciseType.CARDIO to "Cardio"
+    ExerciseType.CARDIO
 )
+
+@Composable
+private fun customExerciseTypeLabel(type: String): String = when (type) {
+    ExerciseType.STANDARD_WEIGHT -> stringResource(R.string.routine_custom_type_standard_weight)
+    ExerciseType.ADDED_WEIGHT -> stringResource(R.string.routine_custom_type_added_weight)
+    ExerciseType.PURE_BODYWEIGHT -> stringResource(R.string.routine_custom_type_bodyweight)
+    ExerciseType.CARDIO -> stringResource(R.string.routine_custom_type_cardio)
+    else -> stringResource(R.string.routine_custom_type_standard_weight)
+}
 
 /**
  * Create / edit dialog for a custom exercise stored in the local database.
@@ -171,6 +183,8 @@ fun CustomExerciseDialog(
     val duplicate = remember(nameInput) {
         if (nameInput.isBlank()) null else findSimilar(nameInput)
     }
+    // The duplicate match stays canonical; only the warning's label text is translated.
+    val duplicateDisplay = if (duplicate != null) duplicate.localized() else null
     // "user_generated" / "ai_generated" are search keywords, so they can never be an exercise name
     val isReservedName = nameInput.isNotBlank() && ReservedExerciseNames.isReserved(nameInput)
     val isNameValid = nameInput.trim().length >= 2 && !isReservedName
@@ -201,18 +215,18 @@ fun CustomExerciseDialog(
                 Column {
                     Text(
                         text = when {
-                            existingExercise == null -> "Add Custom Exercise"
-                            isEditingAiExercise -> "Edit AI Exercise"
-                            else -> "Edit Your Exercise"
+                            existingExercise == null -> stringResource(R.string.routine_custom_add_title)
+                            isEditingAiExercise -> stringResource(R.string.routine_custom_edit_ai_title)
+                            else -> stringResource(R.string.routine_custom_edit_own_title)
                         },
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
                         text = if (isEditingAiExercise) {
-                            "AI generated • saved to your local database"
+                            stringResource(R.string.routine_custom_ai_subtitle)
                         } else {
-                            "Saved to your local database"
+                            stringResource(R.string.routine_editor_saved_subtitle)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
@@ -232,8 +246,8 @@ fun CustomExerciseDialog(
                 OutlinedTextField(
                     value = nameInput,
                     onValueChange = { nameInput = it },
-                    label = { Text("Exercise Name *") },
-                    placeholder = { Text("e.g. Z-Bar Curl", color = TextMuted) },
+                    label = { Text(stringResource(R.string.routine_custom_name_label)) },
+                    placeholder = { Text(stringResource(R.string.routine_custom_name_placeholder), color = TextMuted) },
                     singleLine = true,
                     isError = nameInput.isNotBlank() && !isNameValid,
                     colors = customExerciseFieldColors(),
@@ -255,7 +269,7 @@ fun CustomExerciseDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Warning,
-                            contentDescription = "Reserved name",
+                            contentDescription = stringResource(R.string.routine_custom_reserved_name_content_desc),
                             tint = FireRed,
                             modifier = Modifier.size(18.dp)
                         )
@@ -281,20 +295,29 @@ fun CustomExerciseDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Warning,
-                            contentDescription = "Duplicate exercise",
+                            contentDescription = stringResource(R.string.routine_custom_duplicate_content_desc),
                             tint = FireRed,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "The database already contains an exercise named \"${duplicate.name}\"",
+                                text = stringResource(
+                                    R.string.routine_custom_duplicate_message,
+                                    duplicateDisplay?.name ?: duplicate.name
+                                ),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                 color = FireRed
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "${duplicate.category} • ${duplicate.equipment} • ${duplicate.description.ifBlank { "No description" }}",
+                                text = listOf(
+                                    duplicateDisplay?.category ?: duplicate.category,
+                                    duplicateDisplay?.equipment ?: duplicate.equipment,
+                                    duplicate.description.ifBlank {
+                                        stringResource(R.string.routine_custom_no_description)
+                                    }
+                                ).joinToString(" • "),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted,
                                 maxLines = 2,
@@ -302,7 +325,7 @@ fun CustomExerciseDialog(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Use the existing one or pick a different name.",
+                                text = stringResource(R.string.routine_custom_duplicate_hint),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextWhite
                             )
@@ -312,7 +335,7 @@ fun CustomExerciseDialog(
 
                 // ---------------- Muscle tag (animated drop down) ----------------
                 AnimatedDropdownField(
-                    label = "Muscle Group Tag *",
+                    label = stringResource(R.string.routine_editor_muscle_group_label),
                     value = categoryInput,
                     icon = Icons.Default.FitnessCenter,
                     accent = ElectricCyan,
@@ -331,12 +354,12 @@ fun CustomExerciseDialog(
                 // ---------------- Exercise type ----------------
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "Exercise Type *",
+                        text = stringResource(R.string.routine_custom_type_section_label),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        EXERCISE_TYPE_OPTIONS.forEach { (type, label) ->
+                        EXERCISE_TYPE_OPTIONS.forEach { type ->
                             val isSelected = typeInput == type
                             val accent = when (type) {
                                 ExerciseType.ADDED_WEIGHT -> CoralOrange
@@ -368,7 +391,7 @@ fun CustomExerciseDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = label,
+                                    text = customExerciseTypeLabel(type),
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                     ),
@@ -409,7 +432,7 @@ fun CustomExerciseDialog(
 
                 // ---------------- Equipment (animated drop down) ----------------
                 AnimatedDropdownField(
-                    label = "Equipment *",
+                    label = stringResource(R.string.routine_editor_equipment_label),
                     value = equipmentInput,
                     icon = Icons.Default.Build,
                     accent = GoldenAmber,
@@ -429,8 +452,10 @@ fun CustomExerciseDialog(
                 OutlinedTextField(
                     value = descriptionInput,
                     onValueChange = { descriptionInput = it },
-                    label = { Text("Short Description *") },
-                    placeholder = { Text("How is it performed? e.g. Grip the bar narrower than shoulder width...", color = TextMuted) },
+                    label = { Text(stringResource(R.string.routine_custom_description_label)) },
+                    placeholder = {
+                        Text(stringResource(R.string.routine_custom_description_placeholder), color = TextMuted)
+                    },
                     minLines = 2,
                     maxLines = 4,
                     colors = customExerciseFieldColors(),
@@ -441,7 +466,7 @@ fun CustomExerciseDialog(
 
                 if (descriptionInput.isNotBlank()) {
                     Text(
-                        text = "Tip: a clear description helps the AI coach give you better cues.",
+                        text = stringResource(R.string.routine_custom_description_tip),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -460,7 +485,7 @@ fun CustomExerciseDialog(
                 if (onAttachMedia != null) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            text = "Your media",
+                            text = stringResource(R.string.routine_custom_media_section),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextMuted
                         )
@@ -482,9 +507,9 @@ fun CustomExerciseDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = if (hasAttachedMedia) {
-                                        "Photo or video attached"
+                                        stringResource(R.string.routine_custom_media_attached)
                                     } else {
-                                        "No photo or video yet"
+                                        stringResource(R.string.routine_custom_media_empty)
                                     },
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         fontWeight = FontWeight.Medium
@@ -492,8 +517,7 @@ fun CustomExerciseDialog(
                                     color = TextWhite
                                 )
                                 Text(
-                                    text = "Shown instead of the built-in animation, so you see your " +
-                                        "own version of the movement.",
+                                    text = stringResource(R.string.routine_custom_media_hint),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -503,7 +527,7 @@ fun CustomExerciseDialog(
                                     onClick = onRemoveMedia,
                                     modifier = Modifier.testTag("custom_exercise_remove_media_button")
                                 ) {
-                                    Text("Remove", color = FireRed)
+                                    Text(stringResource(R.string.routine_media_remove_button), color = FireRed)
                                 }
                             } else {
                                 TextButton(
@@ -533,7 +557,7 @@ fun CustomExerciseDialog(
                                     },
                                     modifier = Modifier.testTag("custom_exercise_attach_media_button")
                                 ) {
-                                    Text("Add", color = ElectricCyan)
+                                    Text(stringResource(R.string.routine_media_add_button), color = ElectricCyan)
                                 }
                             }
                         }
@@ -569,7 +593,10 @@ fun CustomExerciseDialog(
                 modifier = Modifier.testTag("save_custom_exercise_button")
             ) {
                 Text(
-                    text = if (existingExercise == null) "Add Exercise" else "Save Changes",
+                    text = stringResource(
+                        if (existingExercise == null) R.string.routine_custom_add_button
+                        else R.string.routine_custom_save_button
+                    ),
                     color = if (canSave) OnAccent else TextMuted,
                     fontWeight = FontWeight.Bold
                 )
@@ -577,7 +604,7 @@ fun CustomExerciseDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
             }
         }
     )
@@ -636,7 +663,8 @@ fun AnimatedDropdownField(
         ) {
             Row(
                 modifier = Modifier.weight(1f, fill = false),
-                verticalAlignment = Alignment.CenterVertically
+                // Top alignment keeps the icon beside the first line when the value wraps.
+                verticalAlignment = Alignment.Top
             ) {
                 Icon(
                     imageVector = icon,
@@ -646,16 +674,21 @@ fun AnimatedDropdownField(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = value.ifBlank { "Select..." },
+                    text = value.ifBlank { stringResource(R.string.routine_select_placeholder) },
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = if (value.isNotBlank()) TextWhite else TextMuted,
-                    maxLines = 1,
+                    // Long labels must stay readable at large font scales: wrap up to three
+                    // lines, ellipsizing only when even that is not enough.
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
             }
             Icon(
                 imageVector = if (expanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
-                contentDescription = if (expanded) "Close" else "Open",
+                contentDescription = stringResource(
+                    if (expanded) R.string.routine_dropdown_close_content_desc
+                    else R.string.routine_dropdown_open_content_desc
+                ),
                 tint = if (expanded) ElectricCyan else TextMuted
             )
         }
@@ -699,7 +732,8 @@ fun AnimatedDropdownField(
                                 .clickable { onOptionSelected(option) }
                                 .padding(horizontal = 10.dp, vertical = 10.dp)
                                 .testTag("${optionTestTagPrefix}_$option"),
-                            verticalAlignment = Alignment.CenterVertically
+                            // Top alignment keeps the icon beside the first wrapped line.
+                            verticalAlignment = Alignment.Top
                         ) {
                             Icon(
                                 imageVector = if (isSelected) Icons.Default.Check else icon,
@@ -714,7 +748,9 @@ fun AnimatedDropdownField(
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                 ),
                                 color = if (isSelected) accent else TextWhite,
-                                maxLines = 1,
+                                // Options grow with the font scale instead of being cut to one
+                                // line; the bounded scroll list absorbs the extra height.
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -735,6 +771,7 @@ fun DeleteCustomExerciseDialog(
     onDismiss: () -> Unit
 ) {
     val isAiExercise = exercise.isAiGenerated
+    val displayName = exercise.localized().name
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
@@ -748,7 +785,10 @@ fun DeleteCustomExerciseDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isAiExercise) "Delete AI Exercise?" else "Delete Your Exercise?",
+                    text = stringResource(
+                        if (isAiExercise) R.string.routine_delete_ai_title
+                        else R.string.routine_delete_own_title
+                    ),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
@@ -757,8 +797,7 @@ fun DeleteCustomExerciseDialog(
         text = {
             Column {
                 Text(
-                    text = "\"${exercise.name}\" will be removed from your local database. " +
-                            "Workout history where you logged it stays untouched.",
+                    text = stringResource(R.string.routine_delete_message, displayName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -780,7 +819,7 @@ fun DeleteCustomExerciseDialog(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "This exercise was AI generated, not created by you.",
+                            text = stringResource(R.string.routine_delete_ai_note),
                             style = MaterialTheme.typography.labelSmall,
                             color = AiBlue
                         )
@@ -800,12 +839,15 @@ fun DeleteCustomExerciseDialog(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.testTag("confirm_delete_custom_exercise_button")
             ) {
-                Text("Delete", color = OnDanger, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.routine_delete_button),
+                    color = OnDanger, fontWeight = FontWeight.Bold
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
             }
         }
     )

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the athlete profile surfaces: ProfileScreen,
+        AthleteProfileCard (hosted in Settings), the avatar cropper and the accent colour picker.
+        English is the authoritative default. Keys are shared by the four files so identical copy is
+        translated once. Technical tokens that must not change across languages are marked
+        translatable="false".
+    -->
+
+    <!-- Profile header -->
+    <string name="profile_header_title" translatable="true">Athlete Profile &amp; Metrics</string>
+    <string name="profile_header_subtitle" translatable="true">Your profile and physical stats</string>
+    <string name="profile_picture" translatable="true">Profile picture</string>
+    <string name="profile_name_fallback" translatable="true">Athlete</string>
+    <!-- %1$s = fitness level (stored value), %2$d = age, %3$d = height in cm. -->
+    <string name="profile_metrics_line" translatable="true">%1$s • %2$d yrs • %3$d cm</string>
+    <string name="profile_edit_content_desc" translatable="true">Edit Profile</string>
+
+    <!-- Summary card metrics and goal strategy -->
+    <string name="profile_metric_current_weight" translatable="true">CURRENT WEIGHT</string>
+    <string name="profile_metric_target_weight" translatable="true">TARGET WEIGHT</string>
+    <string name="profile_metric_bmi" translatable="true">BMI</string>
+    <!-- %1$s = formatted weight difference (already signed where needed), %2$s = weight unit suffix. -->
+    <string name="profile_goal_surplus" translatable="true">+%1$s %2$s to target (Bulking / Strength Surplus)</string>
+    <string name="profile_goal_deficit" translatable="true">%1$s %2$s to target (Cutting / Lean Deficit)</string>
+    <string name="profile_goal_maintenance" translatable="true">Target reached! Maintenance phase.</string>
+    <string name="profile_goal_strategy" translatable="true">Goal Strategy: %1$s</string>
+
+    <!-- Avatar actions dialog -->
+    <string name="profile_avatar_dialog_body" translatable="true">You can pick a different picture, or take this one away. The copy in this app is deleted when you remove it; the original in your gallery is not touched.</string>
+    <string name="profile_change_picture" translatable="true">Change picture</string>
+    <string name="profile_remove" translatable="true">Remove</string>
+    <string name="profile_cancel" translatable="true">Cancel</string>
+    <string name="profile_avatar_import_failed_title" translatable="true">Could not use that picture</string>
+    <string name="profile_avatar_import_failed_body" translatable="true">The file could not be copied into the app. Pick another one.</string>
+    <string name="profile_ok" translatable="true">OK</string>
+
+    <!-- Log weigh-in dialog -->
+    <string name="profile_log_weight_title" translatable="true">Log Body Weight</string>
+    <string name="profile_enter_weigh_in" translatable="true">Enter morning weigh-in:</string>
+    <string name="profile_weight_example" translatable="true">e.g. 77.5</string>
+    <string name="profile_weight_note_example" translatable="true">Note (e.g. Fasted, post-workout)</string>
+    <string name="profile_save_weigh_in" translatable="true">Save Weigh-in</string>
+
+    <!-- Edit profile dialog -->
+    <string name="profile_edit_title" translatable="true">Edit Athlete Profile</string>
+    <!-- %1$d = MainViewModel.MAX_NAME_LENGTH. -->
+    <string name="profile_name_label" translatable="true">Name (max %1$d characters)</string>
+    <string name="profile_height_label" translatable="true">Height (cm)</string>
+    <string name="profile_age_label" translatable="true">Age</string>
+    <string name="profile_current_wt_label" translatable="true">Current Wt</string>
+    <string name="profile_target_wt_label" translatable="true">Target Wt</string>
+    <string name="profile_fitness_level_label" translatable="true">Fitness Level:</string>
+    <!-- Display labels. The stored fitness level values stay in English so saved profiles and
+         existing data are unchanged; only what the athlete reads is localized. -->
+    <string name="profile_fitness_beginner" translatable="true">Beginner</string>
+    <string name="profile_fitness_intermediate" translatable="true">Intermediate</string>
+    <string name="profile_fitness_advanced" translatable="true">Advanced</string>
+    <string name="profile_save_changes" translatable="true">Save Changes</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words. -->
+    <string name="profile_weight_date_pattern" translatable="false">MMM d, yyyy • h:mm a</string>
+
+    <!-- Weigh-in history -->
+    <plurals name="profile_weigh_in_count" translatable="true">
+        <item quantity="one">%1$d weigh-in recorded</item>
+        <item quantity="other">%1$d weigh-ins recorded</item>
+    </plurals>
+    <string name="profile_weigh_in_hint" translatable="true">Tap view all to view all weigh in logs.</string>
+    <string name="profile_view_all" translatable="true">View all</string>
+    <string name="profile_entry_type_update" translatable="true">Profile update</string>
+    <string name="profile_entry_type_weigh_in" translatable="true">Weigh-in</string>
+    <string name="profile_delete_weigh_in_content_desc" translatable="true">Delete weigh-in</string>
+
+    <!-- Avatar cropper -->
+    <string name="profile_cropper_title" translatable="true">Frame your picture</string>
+    <string name="profile_cropper_instructions" translatable="true">Drag to move, pinch to zoom. It is cropped square.</string>
+    <string name="profile_cropper_use" translatable="true">Use this picture</string>
+
+    <!-- Accent colour picker -->
+    <string name="profile_accent_title" translatable="true">Custom Accent Color</string>
+    <string name="profile_accent_subtitle" translatable="true">Pick a hue, then tune saturation and brightness.</string>
+    <string name="profile_accent_close_content_desc" translatable="true">Close</string>
+    <string name="profile_accent_live_preview" translatable="true">Live preview</string>
+    <string name="profile_accent_hex_label" translatable="false">HEX</string>
+    <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
+    <string name="profile_accent_hex_error" translatable="true">Enter a six-digit HEX color, for example #3985E8.</string>
+    <string name="profile_accent_channel_r" translatable="false">R</string>
+    <string name="profile_accent_channel_g" translatable="false">G</string>
+    <string name="profile_accent_channel_b" translatable="false">B</string>
+    <string name="profile_accent_rgb_error" translatable="true">R, G and B must each be between 0 and 255.</string>
+    <string name="profile_accent_apply" translatable="true">Apply</string>
+    <string name="profile_accent_wheel_content_desc" translatable="true">Hue, saturation and brightness picker</string>
+</resources>

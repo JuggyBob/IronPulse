@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the backup/restore data layer (prefix data_).
+        Validation messages are thrown as BackupException.message and shown on the transfer card.
+        Machine tokens (JSON keys, schema field names, file names, MIME types, credential query
+        keys, date patterns and units) are deliberately not present here.
+    -->
+
+    <!-- Validation errors surfaced to the athlete. -->
+    <string name="data_err_saved_profile_no_name">Il profilo salvato non ha un nome.</string>
+    <string name="data_err_profile_age_invalid">L\'età del profilo non è valida.</string>
+    <string name="data_err_profile_unit_invalid">L\'unità di peso del profilo non è valida.</string>
+    <string name="data_err_stored_profile_id_invalid">Il profilo memorizzato ha un identificativo non valido.</string>
+    <string name="data_err_stored_profile_no_name">Il profilo memorizzato non ha un nome.</string>
+    <string name="data_err_stored_profile_age_invalid">L\'età del profilo memorizzato non è valida.</string>
+    <string name="data_err_stored_profile_unit_invalid">L\'unità di peso del profilo memorizzato non è valida.</string>
+    <string name="data_err_weight_unit_invalid">L\'unità di peso non è valida.</string>
+    <string name="data_err_unknown_theme">Il backup contiene un tema sconosciuto.</string>
+    <string name="data_err_unknown_effort_display">Il backup contiene una preferenza di visualizzazione dello sforzo sconosciuta.</string>
+    <string name="data_err_autosave_range">L\'intervallo di salvataggio automatico è fuori dai limiti supportati.</string>
+    <string name="data_err_active_routine_id_invalid">L\'identificativo della routine attiva non è valido.</string>
+    <string name="data_err_active_schedule_id_invalid">L\'identificativo del piano attivo non è valido.</string>
+    <string name="data_err_workout_draft_empty">La bozza di allenamento salvata è vuota.</string>
+    <string name="data_err_workout_draft_not_object">La bozza di allenamento salvata non è un oggetto JSON.</string>
+    <string name="data_err_workout_draft_invalid_json">La bozza di allenamento salvata non è un JSON valido.</string>
+    <string name="data_err_rest_timer_no_id">Un timer di riposo salvato non ha un identificativo.</string>
+    <string name="data_err_rest_timer_no_name">Un timer di riposo salvato non ha un nome.</string>
+    <string name="data_err_rest_timer_duration_invalid">Un timer di riposo salvato ha una durata non valida.</string>
+    <string name="data_err_rest_timer_duplicate_id">Due timer di riposo salvati condividono lo stesso identificativo.</string>
+    <string name="data_err_unknown_ai_provider">Il backup contiene un provider AI sconosciuto.</string>
+    <string name="data_err_ai_model_unknown_provider">Il backup contiene un modello AI per un provider sconosciuto.</string>
+    <string name="data_err_ai_model_empty_name">Il backup contiene un modello AI con un nome vuoto.</string>
+    <string name="data_err_ai_tool_mode_unknown_provider">Il backup contiene una modalità degli strumenti AI per un provider sconosciuto.</string>
+    <string name="data_err_unknown_ai_tool_mode">Il backup contiene una modalità degli strumenti AI sconosciuta.</string>
+    <string name="data_err_custom_endpoint_empty">L\'endpoint AI personalizzato è vuoto.</string>
+    <string name="data_err_custom_endpoint_credentials">L\'endpoint AI personalizzato contiene credenziali incorporate e non può essere importato.</string>
+    <string name="data_err_endpoint_ack_without_endpoint">Il backup contiene una conferma relativa all\'endpoint senza che sia presente un endpoint.</string>
+    <string name="data_err_home_goal_range">L\'obiettivo settimanale della schermata Home è fuori dai limiti supportati.</string>
+    <string name="data_err_home_photo_missing">Il backup non contiene la foto della schermata Home.</string>
+    <string name="data_err_home_photo_empty">La foto della schermata Home nel backup è vuota.</string>
+    <string name="data_err_home_photo_type">La foto della schermata Home ha un tipo di immagine non supportato.</string>
+    <string name="data_err_home_photo_signature">La foto della schermata Home non corrisponde al tipo di immagine dichiarato.</string>
+    <string name="data_err_home_photo_undeclared">Il backup contiene una foto della schermata Home che il manifest non dichiara.</string>
+    <string name="data_err_exercise_id_invalid">Un esercizio ha un identificativo non valido.</string>
+    <string name="data_err_exercise_duplicate_id">Due esercizi condividono lo stesso identificativo.</string>
+    <string name="data_err_exercise_no_name">Un esercizio non ha un nome.</string>
+    <string name="data_err_exercise_duplicate_name">Due esercizi hanno lo stesso nome.</string>
+    <string name="data_err_edited_exercise_id_invalid">Un esercizio modificato della libreria ha un identificativo non valido.</string>
+    <string name="data_err_edited_exercise_not_included">Il backup elenca un esercizio della libreria modificato che non è incluso.</string>
+    <string name="data_err_edited_exercise_user_owned">Un esercizio della libreria modificato è contrassegnato come di proprietà dell\'utente.</string>
+    <string name="data_err_exercise_no_category">Un esercizio non ha una categoria.</string>
+    <string name="data_err_exercise_unknown_type">Un esercizio ha un tipo sconosciuto.</string>
+    <string name="data_err_exercise_empty_fields">Un esercizio ha un elenco esplicito di campi vuoto.</string>
+    <string name="data_err_exercise_duplicate_field">Un esercizio elenca due volte lo stesso campo.</string>
+    <string name="data_err_exercise_unknown_field">Un esercizio ha un identificativo di campo sconosciuto.</string>
+    <string name="data_err_exercise_weight_combo">Un esercizio combina peso e peso aggiunto.</string>
+    <string name="data_err_exercise_hold_time_combo">Un esercizio combina mantenimento e tempo.</string>
+    <string name="data_err_custom_exercise_media_ref">Un esercizio personalizzato fa ancora riferimento a un file multimediale escluso.</string>
+    <string name="data_err_exercise_unsafe_media_path">Un esercizio contiene un percorso multimediale non sicuro.</string>
+    <string name="data_err_library_exercise_in_backup">Il backup contiene un esercizio della libreria che non fa parte dei dati dell\'utente.</string>
+    <string name="data_err_session_id_invalid">Una sessione di allenamento ha un identificativo non valido.</string>
+    <string name="data_err_session_duplicate_id">Due sessioni di allenamento condividono lo stesso identificativo.</string>
+    <string name="data_err_session_no_title">Una sessione di allenamento non ha un titolo.</string>
+    <string name="data_err_session_timestamp_invalid">Una sessione di allenamento ha un timestamp non valido.</string>
+    <string name="data_err_session_routine_ref_invalid">Una sessione di allenamento ha un riferimento a una routine non valido.</string>
+    <string name="data_err_session_weekday_invalid">Una sessione di allenamento ha un giorno della settimana non valido.</string>
+    <string name="data_err_session_planned_date_invalid">Una sessione di allenamento ha una data prevista non valida.</string>
+    <string name="data_err_session_planned_date_key_invalid">Una sessione di allenamento ha una chiave della data prevista non valida.</string>
+    <string name="data_err_set_id_invalid">Una serie registrata ha un identificativo non valido.</string>
+    <string name="data_err_set_duplicate_id">Due serie registrate condividono lo stesso identificativo.</string>
+    <string name="data_err_set_orphan">Una serie registrata appartiene a un allenamento che non è nel backup.</string>
+    <string name="data_err_set_exercise_ref_invalid">Una serie registrata ha un riferimento a un esercizio non valido.</string>
+    <string name="data_err_set_no_exercise_name">Una serie registrata non riporta il nome dell\'esercizio.</string>
+    <string name="data_err_set_unknown_exercise_type">Una serie registrata ha un tipo di esercizio sconosciuto.</string>
+    <string name="data_err_set_number_invalid">Una serie registrata ha un numero di serie non valido.</string>
+    <string name="data_err_set_negative_measurement">Una serie registrata ha una misurazione negativa.</string>
+    <string name="data_err_set_timestamp_invalid">Una serie registrata ha un timestamp non valido.</string>
+    <string name="data_err_set_effort_invalid">Una serie registrata ha una valutazione dello sforzo non valida.</string>
+    <string name="data_err_set_superset_id_invalid">Una serie registrata ha un identificativo di superserie non valido.</string>
+    <string name="data_err_superset_pair">Una superserie deve contenere esattamente due esercizi in un allenamento.</string>
+    <string name="data_err_routine_id_invalid">Una routine salvata ha un identificativo non valido.</string>
+    <string name="data_err_routine_duplicate_id">Due routine salvate condividono lo stesso identificativo.</string>
+    <string name="data_err_routine_no_name">Una routine salvata non ha un nome.</string>
+    <string name="data_err_routine_day_count_invalid">Una routine salvata ha un numero di giorni non valido.</string>
+    <string name="data_err_routine_timestamp_invalid">Una routine salvata ha un timestamp non valido.</string>
+    <string name="data_err_routine_exercises_shape">I dati degli esercizi di una routine salvata non sono un oggetto o un array JSON.</string>
+    <string name="data_err_routine_exercises_invalid_json">I dati degli esercizi di una routine salvata non sono un JSON valido.</string>
+    <string name="data_err_scheduled_day_date_invalid">Un giorno pianificato ha una data non valida.</string>
+    <string name="data_err_scheduled_day_duplicate_date">Due giorni pianificati condividono la stessa data.</string>
+    <string name="data_err_scheduled_day_routine_ref_invalid">Un giorno pianificato ha un riferimento a una routine non valido.</string>
+    <string name="data_err_scheduled_day_weekday_invalid">Un giorno pianificato ha un giorno della settimana non valido.</string>
+    <string name="data_err_scheduled_day_count_negative">Un giorno pianificato ha un numero negativo di esercizi.</string>
+    <string name="data_err_scheduled_day_timestamp_invalid">Un giorno pianificato ha un timestamp non valido.</string>
+    <string name="data_err_schedule_id_invalid">Un piano ha un identificativo non valido.</string>
+    <string name="data_err_schedule_duplicate_id">Due piani condividono lo stesso identificativo.</string>
+    <string name="data_err_schedule_no_name">Un piano non ha un nome.</string>
+    <string name="data_err_schedule_timestamp_invalid">Un piano ha un timestamp non valido.</string>
+    <string name="data_err_schedule_day_missing_schedule">Un giorno del piano fa riferimento a un piano mancante.</string>
+    <string name="data_err_schedule_seven_slots">Ogni piano deve contenere esattamente sette fasce giornaliere distinte.</string>
+    <string name="data_err_schedule_day_weekday_invalid">Un giorno del piano ha un giorno della settimana non valido.</string>
+    <string name="data_err_schedule_day_routine_ref_invalid">Un giorno del piano ha un riferimento a una routine non valido.</string>
+    <string name="data_err_schedule_day_routine_missing">Un giorno del piano fa riferimento a una routine che non è nel backup.</string>
+    <string name="data_err_schedule_no_slots">Un piano nel backup non ha fasce giornaliere.</string>
+    <string name="data_err_weigh_in_id_invalid">Una pesatura ha un identificativo non valido.</string>
+    <string name="data_err_weigh_in_duplicate_id">Due pesature condividono lo stesso identificativo.</string>
+    <string name="data_err_weigh_in_weight_invalid">Una pesatura ha un peso non valido.</string>
+    <string name="data_err_weigh_in_timestamp_invalid">Una pesatura ha un timestamp non valido.</string>
+    <string name="data_err_conversation_no_id">Una conversazione non ha un identificativo.</string>
+    <string name="data_err_conversation_duplicate_id">Due conversazioni condividono lo stesso identificativo.</string>
+    <string name="data_err_conversation_timestamp_invalid">Una conversazione ha un timestamp non valido.</string>
+    <string name="data_err_ai_message_no_id">Un messaggio AI non ha un identificativo.</string>
+    <string name="data_err_ai_message_duplicate_id">Due messaggi AI condividono lo stesso identificativo.</string>
+    <string name="data_err_ai_message_orphan">Un messaggio AI appartiene a una conversazione che non è nel backup.</string>
+    <string name="data_err_ai_message_unknown_sender">Un messaggio AI ha un mittente sconosciuto.</string>
+    <string name="data_err_ai_message_timestamp_invalid">Un messaggio AI ha un timestamp non valido.</string>
+    <string name="data_err_ai_message_unknown_kind">Un messaggio AI ha un tipo sconosciuto.</string>
+    <string name="data_err_ai_message_unknown_status">Un messaggio AI ha uno stato di approvazione sconosciuto.</string>
+    <string name="data_err_routine_proposal_no_status">Una proposta di routine non ha uno stato di approvazione.</string>
+    <string name="data_err_ai_summary_id_invalid">Un riepilogo AI salvato ha un identificativo non valido.</string>
+    <string name="data_err_ai_summary_duplicate_id">Due riepiloghi AI salvati condividono lo stesso identificativo.</string>
+    <string name="data_err_ai_summary_no_exercise">Un riepilogo AI salvato non riporta il nome dell\'esercizio.</string>
+    <string name="data_err_ai_summary_window_invalid">Un riepilogo AI salvato ha un intervallo non valido.</string>
+    <string name="data_err_ai_summary_negative_counts">Un riepilogo AI salvato ha conteggi negativi.</string>
+    <string name="data_err_ai_summary_trend_invalid">Un riepilogo AI salvato ha una tendenza non valida.</string>
+    <string name="data_err_ai_summary_timestamp_invalid">Un riepilogo AI salvato ha un timestamp non valido.</string>
+    <string name="data_err_workout_summary_id_invalid">Un riepilogo post-allenamento ha un identificativo non valido.</string>
+    <string name="data_err_workout_summary_duplicate_id">Due riepiloghi post-allenamento condividono lo stesso identificativo.</string>
+    <string name="data_err_workout_summary_duplicate_workout">Due riepiloghi post-allenamento sono associati allo stesso allenamento.</string>
+    <string name="data_err_workout_summary_orphan">Un riepilogo post-allenamento appartiene a un allenamento che non è nel backup.</string>
+    <string name="data_err_workout_summary_no_text">Un riepilogo post-allenamento non ha testo.</string>
+    <string name="data_err_workout_summary_missing_comparison">Un riepilogo post-allenamento fa riferimento a un allenamento di confronto mancante.</string>
+    <string name="data_err_workout_summary_timestamp_invalid">Un riepilogo post-allenamento ha un timestamp non valido.</string>
+
+    <!-- Validation errors with named format arguments. -->
+    <string name="data_err_named_value_negative">%1$s: valore negativo.</string>
+    <string name="data_err_named_value_invalid">%1$s: valore non valido.</string>
+    <string name="data_err_unknown_widget_theme">Il backup contiene un tema Android sconosciuto per il widget %1$s.</string>
+    <string name="data_err_section_count_mismatch">La sezione “%1$s” del backup non corrisponde al numero di record indicato nel manifest.</string>
+    <string name="data_err_restore_mismatch">Il ripristino di %1$s non corrisponde al backup, quindi l\'importazione è stata annullata.</string>
+    <string name="data_err_import_rolled_back">Importazione non riuscita. I tuoi dati precedenti sono stati ripristinati. %1$s</string>
+
+    <!-- Additional errors thrown by the mapper and the orchestration manager. -->
+    <string name="data_err_section_not_object">Una sezione del backup non è un oggetto JSON e non può essere migrata.</string>
+    <string name="data_err_malformed_data">I dati del backup sono danneggiati o contengono valori che quest\'app non può leggere. Non è stato modificato nulla.</string>
+    <string name="data_err_home_photo_restore_failed">Non è stato possibile ripristinare la foto della schermata Home.</string>
+    <string name="data_err_rollback_failed">L\'importazione non è riuscita e i dati precedenti non sono stati ripristinati completamente. Non continuare a usare l\'app finché non ripristini un backup.</string>
+    <string name="data_err_exercise_id_collision">Il backup contiene un identificativo di esercizio che su questo dispositivo appartiene a un esercizio diverso, quindi non è stato modificato nulla.</string>
+    <string name="data_err_home_photo_manifest_mismatch">Il riferimento alla foto della schermata Home nel backup non corrisponde al manifest.</string>
+    <string name="data_err_widget_photo_missing">Nel backup manca la foto del widget.</string>
+
+    <!-- Localizable labels substituted into "%1$s" error slots. -->
+    <string name="data_label_bench_push_up_record">record di flessioni</string>
+    <string name="data_label_bench_push_up_added_weight">peso aggiunto delle flessioni</string>
+    <string name="data_label_bench_pull_up_record">record di trazioni</string>
+    <string name="data_label_bench_pull_up_added_weight">peso aggiunto delle trazioni</string>
+    <string name="data_label_bench_split_squat_record">record di split squat</string>
+    <string name="data_label_bench_split_squat_added_weight">peso aggiunto dello split squat</string>
+    <string name="data_label_widget_streak">streak</string>
+    <string name="data_label_widget_weekly">settimanale</string>
+    <string name="data_label_widget_profile">profilo</string>
+    <string name="data_label_profile_height">altezza del profilo</string>
+    <string name="data_label_profile_weight">peso del profilo</string>
+    <string name="data_label_profile_target_weight">peso target del profilo</string>
+    <string name="data_label_stored_profile_height">altezza del profilo memorizzato</string>
+    <string name="data_label_stored_profile_weight">peso del profilo memorizzato</string>
+    <string name="data_label_stored_profile_target_weight">peso target del profilo memorizzato</string>
+    <string name="data_label_set_weight">peso della serie</string>
+    <string name="data_label_set_added_weight">peso aggiunto della serie</string>
+    <string name="data_label_set_distance">distanza della serie</string>
+    <string name="data_label_set_body_weight">peso del corpo della serie</string>
+    <string name="data_label_saved_ai_summary_estimate">stima del riepilogo AI salvato</string>
+    <string name="data_label_workout_history">storico allenamenti</string>
+    <string name="data_label_logged_sets">serie registrate</string>
+    <string name="data_label_routines">routine</string>
+    <string name="data_label_schedule">piano</string>
+    <string name="data_label_schedules">Piani</string>
+    <string name="data_label_schedule_days">Giorni del piano</string>
+    <string name="data_label_weigh_ins">pesature</string>
+    <string name="data_label_ai_conversations">conversazioni AI</string>
+    <string name="data_label_ai_messages">messaggi AI</string>
+    <string name="data_label_saved_ai_summaries">riepiloghi AI salvati</string>
+    <string name="data_label_post_workout_summaries">riepiloghi post-allenamento</string>
+    <string name="data_label_profile">profilo</string>
+    <string name="data_label_custom_exercise_library">libreria di esercizi personalizzati</string>
+    <string name="data_label_profile_preferences">preferenze del profilo</string>
+    <string name="data_label_preferences">preferenze</string>
+    <string name="data_label_home_dashboard_configuration">configurazione della dashboard Home</string>
+    <string name="data_label_home_photo">foto della schermata Home</string>
+    <string name="data_label_home_photo_reference">riferimento alla foto della schermata Home</string>
+
+    <!-- Progress statuses displayed while a backup is running. The English label property is
+         still used by current UI call sites; displayLabel() exposes the resource for integration. -->
+    <string name="data_phase_preparing">Preparazione</string>
+    <string name="data_phase_reading_user_data">Lettura dei tuoi dati</string>
+    <string name="data_phase_serializing">Serializzazione</string>
+    <string name="data_phase_collecting_files">Raccolta dei file</string>
+    <string name="data_phase_compressing">Compressione dell\'archivio</string>
+    <string name="data_phase_verifying">Verifica dell\'archivio</string>
+    <string name="data_phase_validating">Convalida del backup</string>
+    <string name="data_phase_staging">Allestimento della sostituzione</string>
+    <string name="data_phase_applying_database">Sostituzione del database</string>
+    <string name="data_phase_restoring_files">Ripristino dei file</string>
+    <string name="data_phase_applying_preferences">Ripristino delle preferenze</string>
+    <string name="data_phase_cleaning_up">Pulizia</string>
+    <string name="data_phase_completed">Completato</string>
+    <string name="data_phase_failed">Non riuscito</string>
+</resources>

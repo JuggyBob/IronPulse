@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Weekday display names. Weekday identity (the ISO 1..7 constants) and the English
+        name list used by Weekday.fromName() for matching are untouched in Kotlin; these
+        resources are a separate display path for screens that show the athlete a name.
+        Initials are derived from the resolved localized name at runtime so scripts without
+        case or with multi-character initials are handled correctly.
+    -->
+
+    <string name="weekday_monday" translatable="true">Lunedì</string>
+    <string name="weekday_tuesday" translatable="true">Martedì</string>
+    <string name="weekday_wednesday" translatable="true">Mercoledì</string>
+    <string name="weekday_thursday" translatable="true">Giovedì</string>
+    <string name="weekday_friday" translatable="true">Venerdì</string>
+    <string name="weekday_saturday" translatable="true">Sabato</string>
+    <string name="weekday_sunday" translatable="true">Domenica</string>
+
+    <string name="weekday_monday_short" translatable="true">Lun</string>
+    <string name="weekday_tuesday_short" translatable="true">Mar</string>
+    <string name="weekday_wednesday_short" translatable="true">Mer</string>
+    <string name="weekday_thursday_short" translatable="true">Gio</string>
+    <string name="weekday_friday_short" translatable="true">Ven</string>
+    <string name="weekday_saturday_short" translatable="true">Sab</string>
+    <string name="weekday_sunday_short" translatable="true">Dom</string>
+
+    <!-- Fallback for an out-of-range weekday, mirroring Weekday.name()'s "Day N". -->
+    <string name="weekday_invalid" translatable="true">Giorno %1$d</string>
+    <!-- Non-word fallback used when a short name or initial is unexpectedly unavailable. -->
+    <string name="weekday_unknown" translatable="false">?</string>
+</resources>

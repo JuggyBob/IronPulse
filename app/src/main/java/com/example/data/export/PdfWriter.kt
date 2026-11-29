@@ -7,6 +7,8 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import com.example.R
+import com.example.data.DisplayText
 import java.io.OutputStream
 import kotlin.math.max
 
@@ -23,7 +25,7 @@ object PdfWriter {
     private const val FOOTER = 28f
     private const val BODY_BOTTOM = PAGE_HEIGHT - MARGIN - FOOTER
 
-    fun write(document: ExportDocument, output: OutputStream) {
+    fun write(document: ExportDocument, output: OutputStream, display: DisplayText = DisplayText.ForExportTests) {
         val pdf = PdfDocument()
         try {
         var pageNumber = 1
@@ -44,7 +46,7 @@ object PdfWriter {
 
         fun footer() {
             val footerPaint = textPaint(8f, Color.rgb(125, 132, 142))
-            canvas.drawText("IronPulse", MARGIN, PAGE_HEIGHT - 20f, footerPaint)
+            canvas.drawText(display(R.string.export_data_brand), MARGIN, PAGE_HEIGHT - 20f, footerPaint)
             val label = pageNumber.toString()
             canvas.drawText(
                 label,
@@ -69,23 +71,8 @@ object PdfWriter {
             if (y + height > BODY_BOTTOM) newPage()
         }
 
-        fun wrappedLines(text: String, paint: Paint, width: Float): List<String> {
-            if (text.isBlank()) return listOf("")
-            val words = text.replace("\r", "").split(Regex("\\s+")).filter { it.isNotBlank() }
-            val lines = mutableListOf<String>()
-            var line = StringBuilder()
-            for (word in words) {
-                val candidate = if (line.isEmpty()) word else "$line $word"
-                if (paint.measureText(candidate) <= width) {
-                    line = StringBuilder(candidate)
-                } else {
-                    if (line.isNotEmpty()) lines.add(line.toString())
-                    line = StringBuilder(word)
-                }
-            }
-            if (line.isNotEmpty()) lines.add(line.toString())
-            return lines.ifEmpty { listOf("") }
-        }
+        fun wrappedLines(text: String, paint: Paint, width: Float): List<String> =
+            wrapText(text, width) { paint.measureText(it) }
 
         fun drawParagraph(
             text: String,
@@ -121,24 +108,33 @@ object PdfWriter {
         fun drawTable(table: ExportTable) {
             if (table.columns.isEmpty()) return
             val usable = PAGE_WIDTH - MARGIN * 2
+            // Equal widths keep the existing visual rhythm; every cell (header included) is now
+            // wrapped to its column, so no column needs to be dropped or given a special width.
             val columnWidth = usable / table.columns.size
-            val headerHeight = 20f
             val rowPadding = 3f
+            val headerPaint = textPaint(8f, Color.rgb(30, 38, 48), bold = true)
+            val headerLineHeight = headerPaint.textSize + 2f
             val lineHeight = bodyPaint.textSize + 2f
 
             fun drawHeader() {
+                val headerLines = table.columns.map { column ->
+                    wrapText(column, columnWidth - rowPadding * 2) { headerPaint.measureText(it) }
+                }
+                val headerHeight = max(1, headerLines.maxOf { it.size }) * headerLineHeight + rowPadding * 2
                 ensure(headerHeight)
                 canvas.drawRect(
                     RectF(MARGIN, y, PAGE_WIDTH - MARGIN, y + headerHeight),
                     Paint().apply { color = Color.rgb(236, 241, 246) }
                 )
-                table.columns.forEachIndexed { index, column ->
-                    canvas.drawText(
-                        column,
-                        MARGIN + index * columnWidth + rowPadding,
-                        y + 13f,
-                        textPaint(8f, Color.rgb(30, 38, 48), bold = true)
-                    )
+                headerLines.forEachIndexed { index, lines ->
+                    lines.forEachIndexed { lineIndex, line ->
+                        canvas.drawText(
+                            line,
+                            MARGIN + index * columnWidth + rowPadding,
+                            y + rowPadding + headerLineHeight * (lineIndex + 1) - 1f,
+                            headerPaint
+                        )
+                    }
                 }
                 y += headerHeight
             }
@@ -148,22 +144,39 @@ object PdfWriter {
                 val cells = table.columns.indices.map { index ->
                     wrappedLines(row.getOrNull(index).orEmpty(), bodyPaint, columnWidth - rowPadding * 2)
                 }
-                val rowHeight = max(cells.maxOfOrNull { it.size } ?: 1, 1) * lineHeight + rowPadding * 2
+                val maxLines = max(1, cells.maxOf { it.size })
+                val rowHeight = maxLines * lineHeight + rowPadding * 2
                 if (y + rowHeight > BODY_BOTTOM) {
                     newPage()
                     drawHeader()
                 }
-                cells.forEachIndexed { index, lines ->
-                    lines.forEachIndexed { lineIndex, line ->
-                        canvas.drawText(
-                            line,
-                            MARGIN + index * columnWidth + rowPadding,
-                            y + rowPadding + lineHeight * (lineIndex + 1) - 1f,
-                            bodyPaint
-                        )
+                // Reserve the row exactly: top padding + one lineHeight per line + bottom padding.
+                y += rowPadding
+                // Draw a row line by line (across all columns) so an exceptionally tall localized
+                // cell continues on the next page instead of being clipped off the bottom.
+                // y advances by lineHeight after each line, so the baseline offset from y is
+                // constant: multiplying by the line index would space lines 1x, 2x, 3x... and
+                // push the following rows into the previous row's last line.
+                for (lineIndex in 0 until maxLines) {
+                    if (y + lineHeight + rowPadding > BODY_BOTTOM) {
+                        newPage()
+                        drawHeader()
+                        y += rowPadding
                     }
+                    cells.forEachIndexed { index, lines ->
+                        val line = lines.getOrNull(lineIndex).orEmpty()
+                        if (line.isNotEmpty()) {
+                            canvas.drawText(
+                                line,
+                                MARGIN + index * columnWidth + rowPadding,
+                                tableCellBaseline(y, lineHeight),
+                                bodyPaint
+                            )
+                        }
+                    }
+                    y += lineHeight
                 }
-                y += rowHeight
+                y += rowPadding
                 canvas.drawLine(MARGIN, y, PAGE_WIDTH - MARGIN, y, linePaint)
             }
             y += 8f
@@ -192,13 +205,16 @@ object PdfWriter {
                         style = Paint.Style.FILL
                     }
                 )
-                canvas.drawText("No image", MARGIN + 10f, y + size / 2f, mutedPaint)
+                canvas.drawText(display(R.string.export_data_no_image), MARGIN + 10f, y + size / 2f, mutedPaint)
                 y += size + 3f
             }
-            image.attribution?.takeIf { it.isNotBlank() }?.let {
-                ensure(12f)
-                canvas.drawText(it, MARGIN, y + 8f, mutedPaint)
-                y += 12f
+            image.attribution?.takeIf { it.isNotBlank() }?.let { attribution ->
+                val attributionLineHeight = mutedPaint.textSize + 3f
+                wrappedLines(attribution, mutedPaint, PAGE_WIDTH - MARGIN * 2).forEach { line ->
+                    ensure(attributionLineHeight)
+                    canvas.drawText(line, MARGIN, y + 8f, mutedPaint)
+                    y += attributionLineHeight
+                }
             }
         }
 
@@ -267,7 +283,7 @@ object PdfWriter {
                 }
                 val nameX = x + if (hasImage) imageSize + 8f else 0f
                 val nameWidth = columnWidth - if (hasImage) imageSize + 8f else 0f
-                wrappedLines(block.name, cardNamePaint, nameWidth).take(3).forEach { line ->
+                wrappedLines(block.name, cardNamePaint, nameWidth).forEach { line ->
                     canvas.drawText(line, nameX, localY + 10f, cardNamePaint)
                     localY += 12f
                 }
@@ -277,7 +293,7 @@ object PdfWriter {
                     localY += 11f
                 }
                 if (block.instructions.isNotEmpty()) {
-                    canvas.drawText("INSTRUCTIONS", x, localY + 8f, cardAccentPaint)
+                    canvas.drawText(display(R.string.export_data_instructions_heading), x, localY + 8f, cardAccentPaint)
                     localY += 12f
                     block.instructions.forEach { instruction ->
                         val lines = wrappedLines(instruction, cardBodyPaint, columnWidth - 12f)
@@ -293,7 +309,7 @@ object PdfWriter {
                 }
                 if (block.sets.isNotEmpty()) {
                     localY += 2f
-                    canvas.drawText("SETS", x, localY + 8f, cardAccentPaint)
+                    canvas.drawText(display(R.string.export_data_sets_heading), x, localY + 8f, cardAccentPaint)
                     localY += 12f
                     block.sets.forEach { set ->
                         val indent = if (set.isDrop) 11f else 0f
@@ -398,10 +414,102 @@ object PdfWriter {
         }
     }
 
+    /**
+     * Deliberately keeps [Typeface.DEFAULT] (the `sans-serif` family) for both Latin and CJK text.
+     * Android's Minikin font resolver falls back to the system's CJK faces (Noto Sans CJK
+     * JP/KR/SC/TC) for code points the base face does not cover, including on this PDF canvas, so
+     * Japanese/Chinese text renders without switching typefaces or bundling a large font. Latin
+     * text therefore keeps exactly the same face as before.
+     */
     private fun textPaint(size: Float, color: Int, bold: Boolean = false): Paint = Paint().apply {
         textSize = size
         this.color = color
         isAntiAlias = true
         typeface = if (bold) Typeface.create(Typeface.DEFAULT, Typeface.BOLD) else Typeface.DEFAULT
     }
+}
+
+/**
+ * Baseline for one table body line. The caller adds the row's top padding before the first line
+ * and advances [y] by [lineHeight] after each line, so the offset from [y] is constant — it must
+ * never be multiplied by the line index. (Header lines use their own multiplier because [y] does
+ * not move while they are drawn.)
+ */
+internal fun tableCellBaseline(y: Float, lineHeight: Float): Float = y + lineHeight - 1f
+
+/**
+ * Wraps [text] to [width], preferring word boundaries and falling back to code-point-aware
+ * character breaks when a single token is wider than the available width (CJK sentences have no
+ * spaces, and German/Italian compounds can be very long).
+ *
+ * [measure] is injected so the layout algorithm can be unit tested without Android font metrics;
+ * production callers pass `paint::measureText`.
+ */
+internal fun wrapText(text: String, width: Float, measure: (String) -> Float): List<String> {
+    if (text.isBlank()) return listOf("")
+    // IDEOGRAPHIC SPACE and NO-BREAK SPACE are whitespace to Character.isWhitespace but not to
+    // Java's \s class; treating them as separators avoids forcing an unnecessary character split.
+    val words = text.replace("\r", "").split(Regex("[\\s\\u3000\\u00A0]+")).filter { it.isNotBlank() }
+    val lines = mutableListOf<String>()
+    var line = StringBuilder()
+    for (word in words) {
+        val candidate = if (line.isEmpty()) word else "$line $word"
+        if (measure(candidate) <= width) {
+            line = StringBuilder(candidate)
+            continue
+        }
+        if (line.isNotEmpty()) {
+            lines.add(line.toString())
+            line = StringBuilder()
+        }
+        if (measure(word) <= width) {
+            line = StringBuilder(word)
+        } else {
+            val chunks = splitOversizedToken(word, width, measure)
+            chunks.forEachIndexed { index, chunk ->
+                if (index == chunks.lastIndex) line = StringBuilder(chunk) else lines.add(chunk)
+            }
+        }
+    }
+    if (line.isNotEmpty()) lines.add(line.toString())
+    return lines.ifEmpty { listOf("") }
+}
+
+/**
+ * Splits a token that cannot fit on one line. Cuts are made only at code-point boundaries, so
+ * surrogate pairs (emoji and other supplementary characters) are never broken in half.
+ */
+private fun splitOversizedToken(token: String, width: Float, measure: (String) -> Float): List<String> {
+    val boundaries = ArrayList<Int>(token.length + 1)
+    boundaries.add(0)
+    var offset = 0
+    while (offset < token.length) {
+        offset += Character.charCount(token.codePointAt(offset))
+        boundaries.add(offset)
+    }
+    val result = mutableListOf<String>()
+    var startBoundary = 0
+    while (startBoundary < boundaries.lastIndex) {
+        // Find the furthest code-point boundary whose measured text still fits. Width grows
+        // monotonically as characters are added, so binary search is safe here.
+        var low = startBoundary + 1
+        var high = boundaries.lastIndex
+        var best = startBoundary
+        while (low <= high) {
+            val mid = (low + high) ushr 1
+            if (measure(token.substring(boundaries[startBoundary], boundaries[mid])) <= width) {
+                best = mid
+                low = mid + 1
+            } else {
+                high = mid - 1
+            }
+        }
+        // A single glyph can theoretically be wider than the column. Emit it anyway so the
+        // algorithm makes progress instead of looping forever; it is drawn at worst one glyph
+        // past the margin, which no amount of wrapping can avoid.
+        if (best == startBoundary) best = startBoundary + 1
+        result.add(token.substring(boundaries[startBoundary], boundaries[best]))
+        startBoundary = best
+    }
+    return result
 }

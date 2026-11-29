@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">Exportar %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">rotina</string>
+    <string name="export_ui_target_schedule" translatable="true">plano</string>
+    <string name="export_ui_target_workout" translatable="true">treino</string>
+
+    <string name="export_ui_choose_format" translatable="true">Escolha um formato. A prévia usa os mesmos dados do arquivo salvo.</string>
+    <string name="export_ui_preparing" translatable="true">Preparando %1$s…</string>
+    <string name="export_ui_format_preview" translatable="true">Prévia de %1$s</string>
+    <string name="export_ui_pdf_page" translatable="true">Página %1$d do PDF</string>
+    <string name="export_ui_export" translatable="true">Exportar</string>
+    <string name="export_ui_cancel" translatable="true">Cancelar</string>
+    <string name="export_ui_failed" translatable="true">Falha na exportação</string>
+    <string name="export_ui_close" translatable="true">Fechar</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">Documento com páginas fixas</string>
+    <string name="export_ui_format_csv_desc" translatable="true">Valores separados por vírgula</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Planilha do Excel</string>
+    <string name="export_ui_no_rows" translatable="true">Nenhuma linha para prévia.</string>
+</resources>

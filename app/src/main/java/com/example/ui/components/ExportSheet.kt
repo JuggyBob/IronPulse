@@ -43,10 +43,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.export.ExportFormat
 import com.example.data.export.ExportState
 import com.example.data.export.ExportTarget
@@ -99,12 +101,12 @@ fun ExportSheet(viewModel: MainViewModel) {
             when (val current = state) {
                 is ExportState.Choosing -> {
                     Text(
-                        text = "Export ${targetLabel(current.target)}",
+                        text = stringResource(R.string.export_ui_title, targetLabel(current.target)),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = "Choose a format. The preview uses the same data as the saved file.",
+                        text = stringResource(R.string.export_ui_choose_format),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -127,7 +129,7 @@ fun ExportSheet(viewModel: MainViewModel) {
                         CircularProgressIndicator(color = ElectricCyan, strokeWidth = 2.dp)
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "Preparing ${current.format.label}…",
+                            text = stringResource(R.string.export_ui_preparing, current.format.label),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextWhite
                         )
@@ -143,7 +145,7 @@ fun ExportSheet(viewModel: MainViewModel) {
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${current.format.label} preview",
+                        text = stringResource(R.string.export_ui_format_preview, current.format.label),
                         style = MaterialTheme.typography.labelSmall,
                         color = ElectricCyan
                     )
@@ -160,7 +162,7 @@ fun ExportSheet(viewModel: MainViewModel) {
                             items(current.pdfPages.size) { index ->
                                 Image(
                                     bitmap = current.pdfPages[index].asImageBitmap(),
-                                    contentDescription = "PDF page ${index + 1}",
+                                    contentDescription = stringResource(R.string.export_ui_pdf_page, index + 1),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .background(Color.White, RoundedCornerShape(4.dp)),
@@ -189,12 +191,12 @@ fun ExportSheet(viewModel: MainViewModel) {
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Export",
+                                text = stringResource(R.string.export_ui_export),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                 color = OnAccent
                             )
                         }
-                        ExportTextAction("Cancel", TextMuted, modifier = Modifier.weight(1f)) {
+                        ExportTextAction(stringResource(R.string.export_ui_cancel), TextMuted, modifier = Modifier.weight(1f)) {
                             viewModel.closeExport()
                         }
                     }
@@ -202,13 +204,13 @@ fun ExportSheet(viewModel: MainViewModel) {
 
                 is ExportState.Error -> {
                     Text(
-                        text = "Export failed",
+                        text = stringResource(R.string.export_ui_failed),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = CoralOrange
                     )
                     Text(current.message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(12.dp))
-                    ExportTextAction("Close", ElectricCyan) { viewModel.closeExport() }
+                    ExportTextAction(stringResource(R.string.export_ui_close), ElectricCyan) { viewModel.closeExport() }
                 }
 
                 ExportState.Idle -> Unit
@@ -228,9 +230,9 @@ private fun FormatRow(
         ExportFormat.XLSX -> Icons.Outlined.GridOn
     }
     val description = when (format) {
-        ExportFormat.PDF -> "Fixed-page document"
-        ExportFormat.CSV -> "Comma-separated values"
-        ExportFormat.XLSX -> "Excel workbook"
+        ExportFormat.PDF -> stringResource(R.string.export_ui_format_pdf_desc)
+        ExportFormat.CSV -> stringResource(R.string.export_ui_format_csv_desc)
+        ExportFormat.XLSX -> stringResource(R.string.export_ui_format_xlsx_desc)
     }
     Row(
         modifier = Modifier
@@ -280,7 +282,7 @@ private fun FormatRow(
 private fun DataPreview(state: ExportState.Ready) {
     val table = state.document.tables.firstOrNull()
     if (table == null) {
-        Text("No rows to preview.", color = TextMuted)
+        Text(stringResource(R.string.export_ui_no_rows), color = TextMuted)
         return
     }
     LazyColumn(
@@ -338,9 +340,11 @@ private fun ExportTextAction(
     }
 }
 
+@Composable
 private fun targetLabel(target: ExportTarget): String = when (target) {
-    is ExportTarget.Routine -> "routine"
-    is ExportTarget.Schedule -> "schedule"
-    is ExportTarget.Workout -> "workout"
+    is ExportTarget.Routine -> stringResource(R.string.export_ui_target_routine)
+    is ExportTarget.Schedule -> stringResource(R.string.export_ui_target_schedule)
+    is ExportTarget.Workout -> stringResource(R.string.export_ui_target_workout)
+    // The exercise name comes from the athlete's own history, not from a resource.
     is ExportTarget.ExerciseHistory -> target.exerciseName
 }

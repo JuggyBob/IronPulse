@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI workout summary dialog. -->
+    <string name="summary_title" translatable="true">Trainingszusammenfassung</string>
+    <string name="summary_title_subtitle" translatable="true">%1$s · %2$s</string>
+    <string name="summary_close_a11y" translatable="true">Schließen</string>
+    <string name="summary_comparing" translatable="true">Dieses Training wird mit der ähnlichsten vorherigen Sitzung verglichen...</string>
+    <string name="summary_generation_failed" translatable="true">Zusammenfassung konnte nicht erstellt werden</string>
+    <string name="summary_saved_without_ai" translatable="true">Das Training selbst wurde erfolgreich gespeichert. Es wurde keine Zusammenfassung gespeichert.</string>
+    <string name="summary_unavailable" translatable="true">Für dieses Training ist keine Zusammenfassung verfügbar.</string>
+    <string name="summary_try_again" translatable="true">Erneut versuchen</string>
+    <string name="summary_close" translatable="true">Schließen</string>
+
+    <!-- Workout history list, filters and session detail. -->
+    <string name="history_filter_all_dates" translatable="true">Alle Datumsangaben</string>
+    <string name="history_filter_on_date" translatable="true">Am Datum</string>
+    <string name="history_filter_before_date" translatable="true">Vor dem Datum</string>
+    <string name="history_filter_after_date" translatable="true">Nach dem Datum</string>
+    <string name="history_all_dates" translatable="true">Alle Datumsangaben</string>
+    <string name="history_date_filter_with_date" translatable="true">%1$s: %2$s</string>
+
+    <plurals name="history_workouts_count" translatable="true">
+        <item quantity="one">%1$d von %2$d Training</item>
+        <item quantity="other">%1$d von %2$d Trainings</item>
+    </plurals>
+
+    <string name="history_back_a11y" translatable="true">Zurück</string>
+    <string name="history_title" translatable="true">Trainingsverlauf</string>
+    <string name="history_search_hint" translatable="true">Training nach Name oder Notizen suchen...</string>
+    <string name="history_clear_search_a11y" translatable="true">Suche löschen</string>
+    <string name="history_clear_date_filter_a11y" translatable="true">Datumsfilter löschen</string>
+    <string name="history_all_exercises" translatable="true">Alle Übungen</string>
+    <string name="history_clear_exercise_filter_a11y" translatable="true">Übungsfilter löschen</string>
+    <string name="history_empty_no_workouts" translatable="true">Noch keine vergangenen Trainings protokolliert.</string>
+    <string name="history_empty_no_match" translatable="true">Keine Trainings entsprechen deiner Suche, dem Datums- oder dem Übungsfilter.</string>
+    <string name="history_clear_filters" translatable="true">Filter löschen</string>
+    <string name="history_open_ai_summary_a11y" translatable="true">KI-Trainingszusammenfassung öffnen</string>
+    <string name="history_no_ai_summary_a11y" translatable="true">Keine KI-Zusammenfassung für dieses Training</string>
+    <string name="history_delete_session_a11y" translatable="true">Sitzung löschen</string>
+    <string name="history_tap_to_view_sets" translatable="true">Tippe, um Übungen &amp; Sätze anzuzeigen</string>
+
+    <!-- Delete confirmation. -->
+    <string name="history_delete_workout_session" translatable="true">Trainingssitzung löschen</string>
+    <string name="history_delete_confirm" translatable="true">Möchtest du \'%1$s\' und alle für dieses Training erfassten Sätze wirklich löschen?</string>
+    <string name="history_delete" translatable="true">Löschen</string>
+    <string name="history_cancel" translatable="true">Abbrechen</string>
+
+    <!-- Exercise filter dialog. -->
+    <string name="history_filter_by_exercise" translatable="true">Nach Übung filtern</string>
+    <string name="history_search_exercise_hint" translatable="true">Übung suchen...</string>
+    <string name="history_clear_exercise_search_a11y" translatable="true">Übungssuche löschen</string>
+    <string name="history_no_logged_exercise_match" translatable="true">Keine protokollierte Übung entspricht \"%1$s\".</string>
+
+    <!-- Calendar dialog. -->
+    <string name="history_select_date" translatable="true">Datum auswählen</string>
+    <string name="history_max_today" translatable="true">Max: Heute</string>
+    <string name="history_previous_month_a11y" translatable="true">Vorheriger Monat</string>
+    <string name="history_month_year" translatable="true">%1$s %2$d</string>
+    <string name="history_next_month_a11y" translatable="true">Nächster Monat</string>
+
+    <!-- Session detail. -->
+    <string name="history_back_to_history_a11y" translatable="true">Zurück zum Verlauf</string>
+    <string name="history_session_unavailable" translatable="true">Dieses Training ist nicht mehr verfügbar.</string>
+    <string name="history_diary_notes" translatable="true">Tagebuch: Durchbruch &amp; Notizen</string>
+    <string name="history_stat_exercises" translatable="true">ÜBUNGEN</string>
+    <string name="history_stat_total_sets" translatable="true">SÄTZE INSGESAMT</string>
+    <string name="history_stat_volume" translatable="true">VOLUMEN</string>
+    <string name="history_volume_unit" translatable="true">%1$s-Wdh.</string>
+    <string name="history_exercises_sets_title" translatable="true">Ausgeführte Übungen &amp; Sätze</string>
+    <string name="history_no_sets_logged" translatable="true">Für diese Trainingssitzung wurden keine einzelnen Sätze oder Übungen protokolliert.</string>
+
+    <plurals name="history_set_count" translatable="true">
+        <item quantity="one">%1$d Satz</item>
+        <item quantity="other">%1$d Sätze</item>
+    </plurals>
+    <plurals name="history_drop_count" translatable="true">
+        <item quantity="one">%1$d Dropsatz</item>
+        <item quantity="other">%1$d Dropsätze</item>
+    </plurals>
+    <string name="history_set_drop_summary" translatable="true">%1$s + %2$s</string>
+
+    <string name="history_table_set_header" translatable="true">SATZ</string>
+    <string name="history_table_reps_duration_load" translatable="true">WIEDERHOLUNGEN / DAUER · LAST</string>
+    <string name="history_table_done_header" translatable="true">ERLEDIGT</string>
+    <string name="history_drop_set_label" translatable="true">D%1$d</string>
+    <string name="history_superset_label" translatable="true">A%1$d</string>
+    <string name="history_superset_a11y" translatable="true">Supersatz %1$s</string>
+    <string name="history_completed_a11y" translatable="true">Abgeschlossen</string>
+
+    <!-- Body weight timeline and weigh-in logs (moved from Profile to Progress). -->
+    <string name="history_body_weight_timeline" translatable="true">KÖRPERGEWICHT-ZEITVERLAUF</string>
+    <string name="history_target_reference_hint" translatable="true">Zielreferenzlinie in Grün</string>
+    <string name="history_log_today" translatable="true">Heute protokollieren</string>
+    <string name="history_target_reference_label" translatable="true">Ziel %1$s</string>
+    <string name="history_no_weigh_ins_hint" translatable="true">Noch keine Wiegeeinträge protokolliert. Tippe oben auf \'Heute protokollieren\', um damit zu beginnen.</string>
+    <string name="history_weigh_in_logs_header" translatable="true">WIEGEEINTRÄGE (%1$d)</string>
+    <string name="history_hide_all" translatable="true">Alle ausblenden</string>
+
+    <!-- Log weigh-in dialog. -->
+    <string name="history_log_body_weight" translatable="true">Körpergewicht protokollieren</string>
+    <string name="history_enter_morning_weigh_in" translatable="true">Wiegen am Morgen eingeben:</string>
+    <string name="history_weight_example" translatable="true">z. B. 77.5</string>
+    <string name="history_note_hint" translatable="true">Notiz (z. B. nüchtern, nach dem Training)</string>
+    <string name="history_save_weigh_in" translatable="true">Wiegung speichern</string>
+</resources>

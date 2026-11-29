@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the CSV/PDF/XLSX export data layer (prefix export_data_).
+        Column headers and headings are shown in the preview and in the exported document; they are
+        display labels, not re-imported machine keys. File-name fragments, OOXML/XML tokens,
+        sheet paths, date patterns, superset ids (A1/A2) and set tokens (D1) are not localized.
+    -->
+
+    <!-- Error copy displayed in the export sheet. -->
+    <string name="export_data_error_prepare_failed">无法准备导出。</string>
+    <string name="export_data_error_provider_open_failed">文档提供商未能打开文件。</string>
+    <string name="export_data_error_save_failed">无法保存文件。</string>
+    <string name="export_data_error_routine_missing">训练方案已不存在。</string>
+    <string name="export_data_error_schedule_missing">日程已不存在。</string>
+    <string name="export_data_error_workout_missing">训练已不存在。</string>
+
+    <!-- Headings, section names and cell labels. -->
+    <string name="export_data_table_routine">训练方案</string>
+    <string name="export_data_table_schedule">日程</string>
+    <string name="export_data_table_workout">训练</string>
+    <string name="export_data_exercise_history">动作历史</string>
+    <string name="export_data_heading_exercises">动作</string>
+    <string name="export_data_rest_day">休息日</string>
+    <string name="export_data_no_target">无目标肌群</string>
+    <string name="export_data_type_warmup">热身</string>
+    <string name="export_data_type_drop">递减</string>
+    <string name="export_data_type_main">主要</string>
+    <string name="export_data_no_image">无图片</string>
+    <string name="export_data_instructions_heading">动作说明</string>
+    <string name="export_data_sets_heading">组</string>
+    <string name="export_data_column_value">数值</string>
+    <string name="export_data_col_exercise">动作</string>
+    <string name="export_data_col_set">组</string>
+    <string name="export_data_col_sets">组</string>
+    <string name="export_data_col_reps">次数</string>
+    <string name="export_data_col_load">负重</string>
+    <string name="export_data_col_rest">休息</string>
+    <string name="export_data_col_target_effort">目标用力程度</string>
+    <string name="export_data_col_superset">超级组</string>
+    <string name="export_data_col_day">日</string>
+    <string name="export_data_col_routine">训练方案</string>
+    <string name="export_data_col_date">日期</string>
+    <string name="export_data_col_type">类型</string>
+    <string name="export_data_col_actual_effort">实际用力程度</string>
+    <string name="export_data_col_session">场次</string>
+    <string name="export_data_col_distance">距离</string>
+    <string name="export_data_weekday_monday">星期一</string>
+    <string name="export_data_weekday_tuesday">星期二</string>
+    <string name="export_data_weekday_wednesday">星期三</string>
+    <string name="export_data_weekday_thursday">星期四</string>
+    <string name="export_data_weekday_friday">星期五</string>
+    <string name="export_data_weekday_saturday">星期六</string>
+    <string name="export_data_weekday_sunday">星期日</string>
+
+    <!-- Brand token: identical in every language. -->
+    <string name="export_data_brand" translatable="false">IronPulse</string>
+
+    <!-- Formatted strings. %1$d / %2$s are positional arguments supplied by Kotlin. -->
+    <string name="export_data_goal">目标：%1$s</string>
+    <string name="export_data_subtitle_saved_routine">已保存的训练方案 • %1$s</string>
+    <string name="export_data_subtitle_weekly_schedule">每周日程 • %1$s</string>
+    <string name="export_data_subtitle_completed_workout">已完成的训练 • %1$s</string>
+    <string name="export_data_date_label">日期：%1$s</string>
+    <string name="export_data_notes_label">备注：%1$s</string>
+    <string name="export_data_history_summary">共记录 %1$d 组，涉及 %2$d 场训练。</string>
+    <string name="export_data_superset_label">超级组 %1$s</string>
+    <string name="export_data_superset_paired">" · 与 %1$s 搭配"</string>
+    <string name="export_data_set_number">第 %1$d 组</string>
+    <string name="export_data_drop_number">" 递减 %1$d"</string>
+    <string name="export_data_warmup_suffix">（热身）</string>
+    <string name="export_data_set_bullet">第 %1$d 组：</string>
+    <string name="export_data_drop_bullet">递减 %1$d：</string>
+    <string name="export_data_default_sheet_name">工作表 %1$d</string>
+    <string name="export_data_seconds_suffix">%1$d 秒</string>
+    <string name="export_data_reps_count">%1$d 次</string>
+    <string name="export_data_distance_km">%1$.2f km</string>
+    <string name="export_data_load_with_unit">%1$.1f %2$s</string>
+</resources>

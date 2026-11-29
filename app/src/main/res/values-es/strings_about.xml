@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the About sheet and the app version footer. -->
+
+    <!-- The product name is a brand token and stays identical in every language. -->
+    <string name="about_app_name" translatable="false">IronPulse</string>
+    <string name="about_installed_version" translatable="true">Versión instalada %1$s</string>
+    <string name="about_latest_release_label" translatable="true">ÚLTIMA VERSIÓN</string>
+    <string name="about_latest_version_unavailable" translatable="true">No se pudo leer</string>
+    <string name="about_published_on" translatable="true">Publicado %1$s</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words; month names come from Locale. -->
+    <string name="about_release_date_pattern" translatable="false">d MMMM yyyy</string>
+    <string name="about_cached_release_notice" translatable="true">Copia guardada, mostrada porque no se pudo acceder a GitHub</string>
+    <string name="about_update_available" translatable="true">Actualización disponible</string>
+    <string name="about_try_again" translatable="true">Reintentar</string>
+    <string name="about_whats_new" translatable="true">NOVEDADES</string>
+    <string name="about_release_notes_missing" translatable="true">No se encontraron las notas de la versión. La página oficial de lanzamientos recoge todos los cambios.</string>
+    <string name="about_open_release_page" translatable="true">Abrir la página de lanzamientos</string>
+    <string name="about_close" translatable="true">Cerrar</string>
+
+    <string name="app_version_footer_label" translatable="true">IronPulse %1$s</string>
+</resources>

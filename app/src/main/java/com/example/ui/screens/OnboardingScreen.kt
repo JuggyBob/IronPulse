@@ -86,6 +86,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -93,6 +94,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.WeightConversion
 import com.example.data.model.WeightUnit
 import com.example.data.backup.DataTransferState
@@ -202,7 +204,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
             ) {
                 AnimatedVisibility(visible = !isProfilePage, enter = fadeIn(), exit = fadeOut()) {
                     Text(
-                        text = "Skip",
+                        text = stringResource(R.string.onboarding_skip),
                         style = MaterialTheme.typography.labelLarge,
                         color = TextMuted,
                         modifier = Modifier
@@ -284,7 +286,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
             ) {
                 if (pagerState.currentPage > 0) {
                     OutlinedSecondaryButton(
-                        text = "Previous",
+                        text = stringResource(R.string.onboarding_previous),
                         onClick = {
                             scope.launch {
                                 pagerState.animateScrollToPage(pagerState.currentPage - 1)
@@ -323,7 +325,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                             .testTag("onboarding_finish_button")
                     ) {
                         Text(
-                            text = "Start training",
+                            text = stringResource(R.string.onboarding_start_training),
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontWeight = FontWeight.Bold
                             )
@@ -347,7 +349,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                             .testTag("onboarding_next_button")
                     ) {
                         Text(
-                            text = "Next",
+                            text = stringResource(R.string.onboarding_next),
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontWeight = FontWeight.Bold
                             )
@@ -406,17 +408,14 @@ private fun WelcomePage() {
     PageScaffold(
         icon = Icons.Default.FitnessCenter,
         accent = ElectricCyan,
-        title = "Welcome to IronPulse",
-        subtitle = "A workout logger that keeps the numbers straight",
+        title = stringResource(R.string.onboarding_welcome_title),
+        subtitle = stringResource(R.string.onboarding_welcome_subtitle),
         testTag = "onboarding_page_welcome"
     ) {
-        Bullet("1,300+ built in exercises, each with an animation of the movement.")
-        Bullet("A library sorted into muscle groups, equipment and movement type, so searching by body " +
-            "part finds what you actually did.")
-        Bullet("Build a Routine for each workout, then arrange them into a weekly Schedule with rest " +
-            "days wherever you want them.")
-        Bullet("Everything is stored on your phone. No account to make, and nothing uploaded unless " +
-            "you ask for AI help.")
+        Bullet(stringResource(R.string.onboarding_welcome_bullet_exercises))
+        Bullet(stringResource(R.string.onboarding_welcome_bullet_library))
+        Bullet(stringResource(R.string.onboarding_welcome_bullet_routine))
+        Bullet(stringResource(R.string.onboarding_welcome_bullet_local))
     }
 }
 
@@ -425,15 +424,15 @@ private fun LogPage() {
     PageScaffold(
         icon = Icons.Default.Timer,
         accent = MintGreen,
-        title = "Log a workout",
-        subtitle = "Three ways in, depending on the session",
+        title = stringResource(R.string.onboarding_log_title),
+        subtitle = stringResource(R.string.onboarding_log_subtitle),
         testTag = "onboarding_page_log"
     ) {
-        Bullet("Quick workout: start it, tap the exercises you did, tick the sets off as you go.")
-        Bullet("Saved routine: run a routine you built once, and pick which day of the week it is.")
-        Bullet("Three ready made routines, so you have somewhere to start before you build your own.")
-        Bullet("The rest timer and the set renumbering are handled for you while you lift.")
-        Bullet("Tap an exercise name mid set to check the movement, without leaving the workout.")
+        Bullet(stringResource(R.string.onboarding_log_bullet_quick))
+        Bullet(stringResource(R.string.onboarding_log_bullet_routine))
+        Bullet(stringResource(R.string.onboarding_log_bullet_ready))
+        Bullet(stringResource(R.string.onboarding_log_bullet_timer))
+        Bullet(stringResource(R.string.onboarding_log_bullet_preview))
     }
 }
 
@@ -442,15 +441,15 @@ private fun ProgressPage() {
     PageScaffold(
         icon = Icons.Default.ShowChart,
         accent = GoldenAmber,
-        title = "See your progress",
-        subtitle = "What actually changed this month",
+        title = stringResource(R.string.onboarding_progress_title),
+        subtitle = stringResource(R.string.onboarding_progress_subtitle),
         testTag = "onboarding_page_progress"
     ) {
-        Bullet("Volume, best estimated one rep max, and your training streak, all from your own sets.")
-        Bullet("Every set is remembered with the weight, reps and, for cardio, the distance you ran.")
-        Bullet("Weigh-ins on the profile tab, plotted over time.")
-        Bullet("A monthly summary written from your logged numbers, not from a guess.")
-        Bullet("Your history is searchable and filtered by exercise, so you can see one lift's trend.")
+        Bullet(stringResource(R.string.onboarding_progress_bullet_volume))
+        Bullet(stringResource(R.string.onboarding_progress_bullet_sets))
+        Bullet(stringResource(R.string.onboarding_progress_bullet_weigh_ins))
+        Bullet(stringResource(R.string.onboarding_progress_bullet_summary))
+        Bullet(stringResource(R.string.onboarding_progress_bullet_search))
     }
 }
 
@@ -459,15 +458,15 @@ private fun AiPage() {
     PageScaffold(
         icon = Icons.Default.Bolt,
         accent = ElectricCyan,
-        title = "AI when you want it",
-        subtitle = "Entirely optional, and off by default for your data",
+        title = stringResource(R.string.onboarding_ai_title),
+        subtitle = stringResource(R.string.onboarding_ai_subtitle),
         testTag = "onboarding_page_ai"
     ) {
-        Bullet("Paste any workout program in any format and it becomes a structured routine.")
-        Bullet("Describe a goal and get a plan built from the exercises the app actually has.")
-        Bullet("The coach chat answers questions about the session you just logged.")
-        Bullet("Nothing personal is ever sent unless you turn sharing on in Settings, and it is off.")
-        Bullet("You bring your own API key, so the AI parts work only when you want them to.")
+        Bullet(stringResource(R.string.onboarding_ai_bullet_import))
+        Bullet(stringResource(R.string.onboarding_ai_bullet_goal))
+        Bullet(stringResource(R.string.onboarding_ai_bullet_chat))
+        Bullet(stringResource(R.string.onboarding_ai_bullet_privacy))
+        Bullet(stringResource(R.string.onboarding_ai_bullet_key))
     }
 }
 
@@ -476,15 +475,15 @@ private fun MediaPage() {
     PageScaffold(
         icon = Icons.Default.FitnessCenter,
         accent = MintGreen,
-        title = "See the movement",
-        subtitle = "An animation for nearly every exercise",
+        title = stringResource(R.string.onboarding_media_title),
+        subtitle = stringResource(R.string.onboarding_media_subtitle),
         testTag = "onboarding_page_media"
     ) {
-        Bullet("Tap any exercise to see it demonstrated before you log it.")
-        Bullet("On your own exercises you can attach a photo or video of your exact variation.")
-        Bullet("Animations stream on demand, so the app stays small.")
-        Bullet("The exercise list stays still: an animation appears once you open an exercise.")
-        Bullet("Prefer to tap first? Turn autoplay off in Settings.")
+        Bullet(stringResource(R.string.onboarding_media_bullet_tap))
+        Bullet(stringResource(R.string.onboarding_media_bullet_own))
+        Bullet(stringResource(R.string.onboarding_media_bullet_stream))
+        Bullet(stringResource(R.string.onboarding_media_bullet_list))
+        Bullet(stringResource(R.string.onboarding_media_bullet_autoplay))
     }
 }
 
@@ -532,23 +531,21 @@ private fun DataPage(viewModel: MainViewModel) {
     PageScaffold(
         icon = Icons.Default.Cloud,
         accent = MintGreen,
-        title = "Bring your data",
-        subtitle = "Optional, and you can change all of it later",
+        title = stringResource(R.string.onboarding_data_title),
+        subtitle = stringResource(R.string.onboarding_data_subtitle),
         testTag = "onboarding_page_data"
     ) {
         Text(
-            text = "If you already have an IronPulse backup, you can restore it now instead of " +
-                "finishing setup and hunting through Settings. You can also connect a cloud " +
-                "folder for automatic backups.",
+            text = stringResource(R.string.onboarding_data_intro),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )
 
         DataActionCard(
             icon = Icons.Default.FileUpload,
-            title = "Import a backup",
-            description = "Choose a .ironpulse file and review what it contains before anything is replaced.",
-            actionLabel = "Choose backup",
+            title = stringResource(R.string.onboarding_data_import_title),
+            description = stringResource(R.string.onboarding_data_import_description),
+            actionLabel = stringResource(R.string.onboarding_data_choose_backup),
             accent = MintGreen,
             enabled = !busy,
             onClick = {
@@ -577,8 +574,7 @@ private fun DataPage(viewModel: MainViewModel) {
         )
 
         Text(
-            text = "Not interested right now? Continue to the next page. The same options live in " +
-                "Settings, under Data Management.",
+            text = stringResource(R.string.onboarding_data_later_note),
             style = MaterialTheme.typography.labelSmall,
             color = TextDim
         )
@@ -666,9 +662,9 @@ private fun OnboardingTransferStatus(
             Column {
                 Text(
                     text = if (transfer.operation == com.example.data.backup.BackupOperation.IMPORT) {
-                        "Restoring your backup"
+                        stringResource(R.string.onboarding_transfer_restoring)
                     } else {
-                        "Saving your backup"
+                        stringResource(R.string.onboarding_transfer_saving)
                     },
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = TextWhite
@@ -716,7 +712,7 @@ private fun OnboardingTransferStatus(
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Dismiss", color = TextMuted)
+                    Text(stringResource(R.string.onboarding_dismiss), color = TextMuted)
                 }
             }
         }
@@ -738,7 +734,7 @@ private fun OnboardingTransferStatus(
                     )
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Dismiss", color = TextMuted)
+                    Text(stringResource(R.string.onboarding_dismiss), color = TextMuted)
                 }
             }
         }
@@ -751,7 +747,7 @@ private fun OnboardingTransferStatus(
                     color = TextMuted
                 )
                 TextButton(onClick = onDismiss) {
-                    Text("Dismiss", color = TextMuted)
+                    Text(stringResource(R.string.onboarding_dismiss), color = TextMuted)
                 }
             }
         }
@@ -781,14 +777,14 @@ private fun ProfilePage(
     PageScaffold(
         icon = Icons.Default.Person,
         accent = ElectricCyan,
-        title = "About you",
-        subtitle = "The app needs these to show your progress and progression",
+        title = stringResource(R.string.onboarding_profile_title),
+        subtitle = stringResource(R.string.onboarding_profile_subtitle),
         testTag = "onboarding_page_profile"
     ) {
         OnboardingField(
             value = name,
             onValueChange = onNameChange,
-            label = "Name",
+            label = stringResource(R.string.onboarding_field_name),
             keyboardType = KeyboardType.Text,
             testTag = "onboarding_field_name",
             enterDelayMillis = 0
@@ -825,7 +821,7 @@ private fun ProfilePage(
             OnboardingField(
                 value = age,
                 onValueChange = onAgeChange,
-                label = "Age",
+                label = stringResource(R.string.onboarding_field_age),
                 keyboardType = KeyboardType.Number,
                 modifier = Modifier.weight(1f),
                 testTag = "onboarding_field_age",
@@ -834,7 +830,7 @@ private fun ProfilePage(
             OnboardingField(
                 value = height,
                 onValueChange = onHeightChange,
-                label = "Height (cm)",
+                label = stringResource(R.string.onboarding_field_height),
                 keyboardType = KeyboardType.Decimal,
                 modifier = Modifier.weight(1f),
                 testTag = "onboarding_field_height",
@@ -846,7 +842,7 @@ private fun ProfilePage(
             OnboardingField(
                 value = currentWeight,
                 onValueChange = onCurrentWeightChange,
-                label = "Current weight (${weightUnit.suffix})",
+                label = stringResource(R.string.onboarding_field_current_weight, weightUnit.suffix),
                 keyboardType = KeyboardType.Decimal,
                 modifier = Modifier.weight(1f),
                 testTag = "onboarding_field_current_weight",
@@ -855,7 +851,7 @@ private fun ProfilePage(
             OnboardingField(
                 value = targetWeight,
                 onValueChange = onTargetWeightChange,
-                label = "Target weight (${weightUnit.suffix})",
+                label = stringResource(R.string.onboarding_field_target_weight, weightUnit.suffix),
                 keyboardType = KeyboardType.Decimal,
                 modifier = Modifier.weight(1f),
                 testTag = "onboarding_field_target_weight",
@@ -864,16 +860,24 @@ private fun ProfilePage(
         }
 
         Text(
-            text = "Fitness level",
+            text = stringResource(R.string.onboarding_fitness_level_label),
             style = MaterialTheme.typography.labelMedium,
             color = TextMuted
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Beginner", "Intermediate", "Advanced").forEach { level ->
+            // Stored values stay in English so the profile written on completion keeps matching
+            // everywhere else in the app; only the labels the athlete reads are localized.
+            val storedLevels = listOf("Beginner", "Intermediate", "Advanced")
+            val displayedLevels = listOf(
+                stringResource(R.string.onboarding_level_beginner),
+                stringResource(R.string.onboarding_level_intermediate),
+                stringResource(R.string.onboarding_level_advanced)
+            )
+            storedLevels.forEachIndexed { index, level ->
                 FilterChip(
                     selected = fitnessLevel == level,
                     onClick = { onFitnessLevelChange(level) },
-                    label = { Text(level) },
+                    label = { Text(displayedLevels[index]) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = ElectricCyan,
                         selectedLabelColor = OnAccent,
@@ -891,8 +895,7 @@ private fun ProfilePage(
         }
 
         Text(
-            text = "Your current weight also becomes your first weigh-in, so the Progress tab has a " +
-                "starting point. You can change anything later on the profile tab.",
+            text = stringResource(R.string.onboarding_profile_note),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )

@@ -1,5 +1,7 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
 import java.util.Calendar
 import java.util.Locale
 
@@ -130,4 +132,52 @@ object Weekday {
         return cal.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, locale)
             ?: name(weekday)
     }
+
+    // ---- Display-only resource path -------------------------------------------------------
+    // The ISO constants and [names] above are identity/matching vocabulary used by fromName(),
+    // exports and AI payloads; they must stay canonical English. These helpers are a separate
+    // path for text shown to the athlete.
+
+    fun nameResId(weekday: Int): Int? = when (weekday) {
+        MONDAY -> R.string.weekday_monday
+        TUESDAY -> R.string.weekday_tuesday
+        WEDNESDAY -> R.string.weekday_wednesday
+        THURSDAY -> R.string.weekday_thursday
+        FRIDAY -> R.string.weekday_friday
+        SATURDAY -> R.string.weekday_saturday
+        SUNDAY -> R.string.weekday_sunday
+        else -> null
+    }
+
+    fun shortNameResId(weekday: Int): Int? = when (weekday) {
+        MONDAY -> R.string.weekday_monday_short
+        TUESDAY -> R.string.weekday_tuesday_short
+        WEDNESDAY -> R.string.weekday_wednesday_short
+        THURSDAY -> R.string.weekday_thursday_short
+        FRIDAY -> R.string.weekday_friday_short
+        SATURDAY -> R.string.weekday_saturday_short
+        SUNDAY -> R.string.weekday_sunday_short
+        else -> null
+    }
+
+    /** Localized full name. Out-of-range values fall back the same way as [name]. */
+    fun name(context: Context, weekday: Int): String =
+        nameResId(weekday)?.let { context.getString(it) }
+            ?: context.getString(R.string.weekday_invalid, weekday.coerceIn(1, COUNT))
+
+    /** Localized three-letter name. Out-of-range values fall back the same way as [shortName]. */
+    fun shortName(context: Context, weekday: Int): String =
+        shortNameResId(weekday)?.let { context.getString(it) }
+            ?: context.getString(R.string.weekday_unknown)
+
+    /** First user-perceivable character of the localized name; code-point safe. */
+    fun initial(context: Context, weekday: Int): String {
+        val label = name(context, weekday).trim()
+        if (label.isEmpty()) return context.getString(R.string.weekday_unknown)
+        return String(Character.toChars(label.codePointAt(0)))
+    }
+
+    /** Localized names in the order given by [ordered]. */
+    fun orderedNames(context: Context, weekStartsOnMonday: Boolean): List<String> =
+        ordered(weekStartsOnMonday).map { name(context, it) }
 }

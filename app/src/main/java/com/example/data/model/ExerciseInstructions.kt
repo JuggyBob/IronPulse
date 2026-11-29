@@ -8,19 +8,32 @@ package com.example.data.model
  * length between sets. The exercise page shows them one step per line with a bullet.
  *
  * The split has to be conservative. A period is also the decimal separator and the end of an
- * abbreviation, so only a sentence ending followed by whitespace and a capital letter (or a digit)
- * starts a new step. Lines the author already broke are respected as they are. Leading bullets and
- * numbers are removed, because the UI adds its own.
+ * abbreviation, so only a sentence ending followed by whitespace and a capital letter, digit or
+ * non-Latin letter starts a new step. The full-width CJK terminators (`。！？`) need no following
+ * space. Lines the author already broke are respected as they are. Leading bullets and numbers are
+ * removed, because the UI adds its own, and empty fragments are dropped.
  */
 object ExerciseInstructions {
 
     /**
-     * A sentence boundary the dataset's prose actually uses: `.` `!` or `?`, then whitespace, then
-     * something that starts a sentence. A decimal point is never followed by a space, so "45
-     * degrees" and "12.5 kg" stay in one piece. "e.g." and "i.e." are protected separately because
-     * they do have a space after them.
+     * Hiragana, katakana and CJK ideograph ranges. Translated prose can follow an English `.` or
+     * `!` directly with a non-Latin sentence, so these count as sentence starters too. The ranges
+     * are written as literal characters (rather than `\x{...}`) because the Android regex engine
+     * is ICU-based, not the JDK one.
      */
-    private val SENTENCE_BOUNDARY = Regex("""(?<=[.!?])\s+(?=[A-Z0-9"“])""")
+    private const val CJK_SENTENCE_STARTS = "぀-ヿ㐀-䶿一-鿿豈-﫿"
+
+    /**
+     * A sentence boundary the dataset's prose actually uses:
+     *  - English `.` `!` `?`, then whitespace, then something that starts a sentence;
+     *  - CJK `。` `！` `？`, then optional whitespace (CJK prose usually has no space at all).
+     *
+     * A decimal point is never followed by a space, so "45 degrees" and "12.5 kg" stay in one
+     * piece. "e.g." and "i.e." are protected separately because they do have a space after them.
+     */
+    private val SENTENCE_BOUNDARY = Regex(
+        """(?<=[.!?])\s+(?=[A-Z0-9"“$CJK_SENTENCE_STARTS])|(?<=[。！？])\s*(?=\S)"""
+    )
 
     private val ABBREVIATIONS = listOf("e.g.", "i.e.", "etc.", "vs.", "approx.", "No.")
 

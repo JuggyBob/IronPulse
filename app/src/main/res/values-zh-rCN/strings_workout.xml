@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the workout screens and workout UI components. -->
+    <!-- English is authoritative. All user-visible copy lives here; test tags and internal keys stay in code. -->
+
+    <!-- Exercise type badges (WorkoutBadges.kt and the exercise cards in LogWorkoutScreen.kt). -->
+    <string name="workout_type_added_weight">额外负重 / 自重训练</string>
+    <string name="workout_type_bodyweight">自重</string>
+    <string name="workout_type_cardio">有氧</string>
+    <string name="workout_type_standard_weight">标准负重</string>
+    <string name="workout_badge_added_wt_cali">额外负重 / 自重</string>
+    <string name="workout_badge_bodyweight">自重</string>
+    <string name="workout_badge_cardio">有氧</string>
+    <string name="workout_badge_standard_wt">标准负重</string>
+    <string name="workout_warmup_badge_compact">热身</string>
+    <string name="workout_warmup_badge_full">热身</string>
+
+    <!-- Rest timer: docked button and dialog (RestTimerComponents.kt). -->
+    <string name="workout_timer_done">完成！📳</string>
+    <string name="workout_rest_timer_default_name">休息计时器</string>
+    <string name="workout_hide_timer_a11y">将计时器收起到边缘</string>
+    <string name="workout_expand_timer_a11y">展开计时器</string>
+    <string name="workout_rest_timer_dialog_title">训练休息计时器</string>
+    <string name="workout_close_a11y">关闭</string>
+    <string name="workout_set_timer_tab">设置计时器</string>
+    <string name="workout_saved_tab">已保存 (%1$d)</string>
+    <string name="workout_rest_duration">休息时长</string>
+    <string name="workout_minutes">分钟</string>
+    <string name="workout_minutes_value">%1$d 分钟</string>
+    <string name="workout_seconds">秒</string>
+    <string name="workout_seconds_value">%1$d 秒</string>
+    <string name="workout_preset_30s">30s</string>
+    <string name="workout_preset_60s">60s</string>
+    <string name="workout_preset_90s">90s</string>
+    <string name="workout_preset_2m">2m</string>
+    <string name="workout_preset_3m">3m</string>
+    <string name="workout_timer_name_hint">计时器名称（可选，如复合动作）</string>
+    <string name="workout_custom_timer_default_name">%1$d 分 %2$d 秒休息</string>
+    <string name="workout_save">保存</string>
+    <string name="workout_start_timer">开始计时</string>
+    <string name="workout_no_saved_timers">尚无已保存的计时器。\n在上方自定义并保存你常用的休息时间！</string>
+    <string name="workout_start">开始</string>
+    <string name="workout_delete_a11y">删除</string>
+    <string name="workout_resting_default_name">休息中</string>
+    <string name="workout_rest_finished">休息结束！📳</string>
+    <string name="workout_paused">已暂停</string>
+    <string name="workout_resting_status">休息中...</string>
+    <string name="workout_resume">继续</string>
+    <string name="workout_pause">暂停</string>
+    <string name="workout_add_30s">+30s</string>
+
+    <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
+    <string name="workout_removed_from_workout">已从此训练中移除 %1$s</string>
+    <string name="workout_undo">撤销</string>
+    <string name="workout_no_exercises_yet">此训练中尚无动作。</string>
+    <string name="workout_superset_title">超级组</string>
+    <string name="workout_superset_description">将此动作与相邻动作关联。每个动作保留各自的组。</string>
+    <string name="workout_close_superset_a11y">关闭超级组对话框</string>
+    <string name="workout_link_previous">关联上一个</string>
+    <string name="workout_link_following">关联下一个</string>
+    <string name="workout_unlink_superset">取消超级组关联</string>
+    <string name="workout_manage_superset_a11y">管理超级组</string>
+    <string name="workout_link_superset_a11y">关联超级组</string>
+    <string name="workout_add_exercise_a11y">向此训练添加动作</string>
+    <string name="workout_superset_exercise_number_a11y">超级组动作 %1$d</string>
+    <string name="workout_exercise_number_a11y">动作 %1$d</string>
+    <string name="workout_completed_state">已完成</string>
+    <string name="workout_selected_state">已选择</string>
+    <string name="workout_not_selected_state">未选择</string>
+    <string name="workout_body_parts_a11y">训练部位</string>
+    <string name="workout_target_prescription">目标：%1$s</string>
+    <string name="workout_add_set">添加组</string>
+    <string name="workout_remove_exercise">移除动作</string>
+    <string name="workout_add_drop_set">添加递减组</string>
+    <string name="workout_drop_set_options_a11y">第 %2$d 组的递减组 %1$d 选项</string>
+    <string name="workout_set_options_a11y">第 %1$d 组选项</string>
+    <string name="workout_expanded_state">已展开</string>
+    <string name="workout_collapsed_state">已收起</string>
+    <string name="workout_drop_set_number">D%1$d</string>
+    <string name="workout_uncomplete_set_a11y">取消完成该组</string>
+    <string name="workout_complete_set_a11y">标记该组完成</string>
+    <string name="workout_delete_set_a11y">删除组</string>
+    <string name="workout_more_fields_header">此动作的更多项目</string>
+    <string name="workout_effort_for_set">该组的主观强度</string>
+    <string name="workout_clear_effort">清除强度</string>
+    <string name="workout_rest_for_set">该组的休息</string>
+    <string name="workout_use_inherited_rest_a11y">使用继承的休息设置</string>
+    <string name="workout_rest_seconds_suffix">秒</string>
+    <string name="workout_set_only_rest">仅用于该组</string>
+    <string name="workout_inherited_rest">继承：%1$d 秒</string>
+    <string name="workout_manual_rest">手动——未设置则无计时器</string>
+    <string name="workout_set_type">组类型</string>
+    <string name="workout_warmup_set_a11y">热身组</string>
+    <string name="workout_warmup_state">热身</string>
+    <string name="workout_normal_set_a11y">正式组</string>
+    <string name="workout_warmup_set_label">热身组</string>
+    <string name="workout_normal_set_label">正式组</string>
+    <string name="workout_volume_not_a_pr">训练量，非 PR</string>
+    <string name="workout_decrease_value_a11y">减小数值</string>
+    <string name="workout_increase_value_a11y">增大数值</string>
+    <string name="workout_no_sets_yet">尚无组</string>
+    <string name="workout_add_set_hint">添加一组即可开始记录此动作。</string>
+    <string name="workout_set_column_header">组</string>
+    <string name="workout_body_parts_title">训练部位</string>
+    <string name="workout_body_parts_subtitle">本次训练中已完成的组</string>
+    <string name="workout_no_muscle_data">此训练尚无肌群数据。添加带有身体部位映射的动作后即可查看完成情况。</string>
+    <string name="workout_body_part_sets_completed">已完成 %1$d / %2$d 组</string>
+
+    <!-- Exercise catalog and quick-workout tray (LogWorkoutScreen.kt). -->
+    <string name="workout_quick_workout_name">快速训练</string>
+    <string name="workout_all_category">全部</string>
+    <string name="workout_exercises_title">动作库</string>
+    <string name="workout_exercise_count">%1$d 个动作</string>
+    <string name="workout_choose_body_part_a11y">选择要训练的身体部位</string>
+    <string name="workout_add_custom_exercise_a11y">添加自定义动作</string>
+    <string name="workout_search_exercise_hint">搜索动作</string>
+    <string name="workout_search_a11y">搜索</string>
+    <string name="workout_clear_a11y">清除</string>
+    <string name="workout_exercise_missing_prefix">找不到你的动作，我们一起</string>
+    <string name="workout_create_it">创建一个吧！</string>
+    <string name="workout_no_custom_exercises">你还没有创建任何动作。点按 + 添加。</string>
+    <!-- Kept as plurals: the source appended an "s" only for the singular case. -->
+    <plurals name="workout_custom_exercise_banner">
+        <item quantity="one">显示你创建的 %1$d 个自定义动作 - 可编辑或删除</item>
+        <item quantity="other">显示你创建的 %1$d 个自定义动作 - 可编辑或删除</item>
+    </plurals>
+    <string name="workout_clear_user_filter_a11y">清除 user_generated 筛选</string>
+    <string name="workout_no_ai_exercises">尚无 AI 生成的动作。AI 向训练方案添加新动作后会显示在这里。</string>
+    <plurals name="workout_ai_exercise_banner">
+        <item quantity="one">显示 %1$d 个 AI 生成的动作 - 非你创建，但可编辑或删除</item>
+        <item quantity="other">显示 %1$d 个 AI 生成的动作 - 非你创建，但可编辑或删除</item>
+    </plurals>
+    <string name="workout_clear_ai_filter_a11y">清除 ai_generated 筛选</string>
+    <string name="workout_training_muscle">训练 %1$s</string>
+    <string name="workout_clear">清除</string>
+    <string name="workout_loading_more">正在加载更多动作...</string>
+    <string name="workout_sets_done_minimized">%1$d / %2$d 组已完成</string>
+    <string name="workout_expand_workout_a11y">展开训练</string>
+    <string name="workout_exit_workout_a11y">退出训练</string>
+    <string name="workout_hide_workout_a11y">隐藏训练</string>
+    <string name="workout_half_screen_a11y">半屏</string>
+    <string name="workout_full_screen_a11y">全屏</string>
+    <string name="workout_sets_completed">已完成 %1$d / %2$d 组</string>
+    <string name="workout_elapsed">已用时：%1$s</string>
+    <string name="workout_exit">退出</string>
+    <string name="workout_finish">结束</string>
+    <string name="workout_added_to_workout">已添加到训练</string>
+    <string name="workout_name_this_workout">为此次训练命名</string>
+    <string name="workout_workout_name">训练名称</string>
+    <string name="workout_cancel">取消</string>
+    <string name="workout_exit_workout_question">退出训练？</string>
+    <string name="workout_exit_confirmation">确定要停止本次训练吗？本次未完成的组将被丢弃。</string>
+    <string name="workout_exit_workout_confirm">退出训练</string>
+    <string name="workout_continue_workout">继续训练</string>
+    <string name="workout_routine_in_progress">训练方案进行中</string>
+    <string name="workout_routine_exit_message">当前有一个进行中的方案训练。要退出它并开始快速训练吗？</string>
+    <string name="workout_exit_start_quick">退出并开始快速训练</string>
+    <string name="workout_keep_routine_workout">继续方案训练</string>
+    <string name="workout_complete_workout">完成训练</string>
+    <string name="workout_finish_confirmation">你已将 %1$d / %2$d 组标记为完成。只有勾选的组会保存到历史和进度页面。</string>
+    <string name="workout_no_sets_ticked">未勾选任何组，现在结束将不会保存训练。</string>
+    <string name="workout_finish_notes_hint">状态不错，引体向上破了纪录...</string>
+    <string name="workout_save_to_history">保存到历史</string>
+    <string name="workout_media_import_failed_title">无法添加该媒体</string>
+    <string name="workout_media_import_failed_message">无法从相册读取该文件，因此未附加媒体。请重新选择。</string>
+    <string name="workout_ok">确定</string>
+    <string name="workout_fields_sets_prefix">项目：组</string>
+    <string name="workout_equipment_category">%1$s • %2$s</string>
+    <string name="workout_created_by_you">你创建的</string>
+    <string name="workout_ai_generated">AI 生成</string>
+    <string name="workout_edit_exercise_a11y">编辑你的动作</string>
+    <string name="workout_delete_exercise_a11y">删除你的动作</string>
+</resources>

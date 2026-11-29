@@ -10,12 +10,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
@@ -79,7 +81,7 @@ fun ReleaseNotesText(
                 isBullet -> {
                     Row(modifier = Modifier.padding(vertical = 2.dp)) {
                         Text(
-                            text = "•",
+                            text = stringResource(R.string.update_release_notes_bullet),
                             style = MaterialTheme.typography.bodySmall,
                             color = ElectricCyan,
                             modifier = Modifier.width(12.dp)

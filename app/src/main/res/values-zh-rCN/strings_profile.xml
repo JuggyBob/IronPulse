@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the athlete profile surfaces: ProfileScreen,
+        AthleteProfileCard (hosted in Settings), the avatar cropper and the accent colour picker.
+        English is the authoritative default. Keys are shared by the four files so identical copy is
+        translated once. Technical tokens that must not change across languages are marked
+        translatable="false".
+    -->
+
+    <!-- Profile header -->
+    <string name="profile_header_title" translatable="true">运动员资料 &amp; 指标</string>
+    <string name="profile_header_subtitle" translatable="true">你的个人资料与身体数据</string>
+    <string name="profile_picture" translatable="true">头像</string>
+    <string name="profile_name_fallback" translatable="true">运动员</string>
+    <!-- %1$s = fitness level (stored value), %2$d = age, %3$d = height in cm. -->
+    <string name="profile_metrics_line" translatable="true">%1$s • %2$d 岁 • %3$d cm</string>
+    <string name="profile_edit_content_desc" translatable="true">编辑个人资料</string>
+
+    <!-- Summary card metrics and goal strategy -->
+    <string name="profile_metric_current_weight" translatable="true">当前体重</string>
+    <string name="profile_metric_target_weight" translatable="true">目标体重</string>
+    <string name="profile_metric_bmi" translatable="true">BMI</string>
+    <!-- %1$s = formatted weight difference (already signed where needed), %2$s = weight unit suffix. -->
+    <string name="profile_goal_surplus" translatable="true">距目标 +%1$s %2$s（增肌 / 力量盈余）</string>
+    <string name="profile_goal_deficit" translatable="true">距目标 %1$s %2$s（减脂 / 热量赤字）</string>
+    <string name="profile_goal_maintenance" translatable="true">已达目标！进入保持期。</string>
+    <string name="profile_goal_strategy" translatable="true">目标策略：%1$s</string>
+
+    <!-- Avatar actions dialog -->
+    <string name="profile_avatar_dialog_body" translatable="true">你可以选择其他照片，也可以移除这张。移除时只会删除应用内的副本，相册中的原图不会受影响。</string>
+    <string name="profile_change_picture" translatable="true">更换照片</string>
+    <string name="profile_remove" translatable="true">移除</string>
+    <string name="profile_cancel" translatable="true">取消</string>
+    <string name="profile_avatar_import_failed_title" translatable="true">无法使用这张照片</string>
+    <string name="profile_avatar_import_failed_body" translatable="true">无法将该文件复制到应用中，请另选一张。</string>
+    <string name="profile_ok" translatable="true">确定</string>
+
+    <!-- Log weigh-in dialog -->
+    <string name="profile_log_weight_title" translatable="true">记录体重</string>
+    <string name="profile_enter_weigh_in" translatable="true">输入晨起体重：</string>
+    <string name="profile_weight_example" translatable="true">例如 77.5</string>
+    <string name="profile_weight_note_example" translatable="true">备注（例如空腹、训练后）</string>
+    <string name="profile_save_weigh_in" translatable="true">保存称重记录</string>
+
+    <!-- Edit profile dialog -->
+    <string name="profile_edit_title" translatable="true">编辑运动员资料</string>
+    <!-- %1$d = MainViewModel.MAX_NAME_LENGTH. -->
+    <string name="profile_name_label" translatable="true">姓名（最多 %1$d 个字符）</string>
+    <string name="profile_height_label" translatable="true">身高（cm）</string>
+    <string name="profile_age_label" translatable="true">年龄</string>
+    <string name="profile_current_wt_label" translatable="true">当前体重</string>
+    <string name="profile_target_wt_label" translatable="true">目标体重</string>
+    <string name="profile_fitness_level_label" translatable="true">体能水平：</string>
+    <!-- Display labels. The stored fitness level values stay in English so saved profiles and
+         existing data are unchanged; only what the athlete reads is localized. -->
+    <string name="profile_fitness_beginner" translatable="true">初学者</string>
+    <string name="profile_fitness_intermediate" translatable="true">中级</string>
+    <string name="profile_fitness_advanced" translatable="true">高级</string>
+    <string name="profile_save_changes" translatable="true">保存修改</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words. -->
+    <string name="profile_weight_date_pattern" translatable="false">MMM d, yyyy • h:mm a</string>
+
+    <!-- Weigh-in history -->
+    <plurals name="profile_weigh_in_count" translatable="true">
+        <item quantity="one">已记录 %1$d 次称重</item>
+        <item quantity="other">已记录 %1$d 次称重</item>
+    </plurals>
+    <string name="profile_weigh_in_hint" translatable="true">点击「查看全部」可查看所有称重记录。</string>
+    <string name="profile_view_all" translatable="true">查看全部</string>
+    <string name="profile_entry_type_update" translatable="true">资料更新</string>
+    <string name="profile_entry_type_weigh_in" translatable="true">称重</string>
+    <string name="profile_delete_weigh_in_content_desc" translatable="true">删除称重记录</string>
+
+    <!-- Avatar cropper -->
+    <string name="profile_cropper_title" translatable="true">调整照片取景</string>
+    <string name="profile_cropper_instructions" translatable="true">拖动可移动，双指缩放。照片将裁剪为正方形。</string>
+    <string name="profile_cropper_use" translatable="true">使用这张照片</string>
+
+    <!-- Accent colour picker -->
+    <string name="profile_accent_title" translatable="true">自定义强调色</string>
+    <string name="profile_accent_subtitle" translatable="true">先选择色相，再调整饱和度和亮度。</string>
+    <string name="profile_accent_close_content_desc" translatable="true">关闭</string>
+    <string name="profile_accent_live_preview" translatable="true">实时预览</string>
+    <string name="profile_accent_hex_label" translatable="false">HEX</string>
+    <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
+    <string name="profile_accent_hex_error" translatable="true">请输入六位 HEX 颜色值，例如 #3985E8。</string>
+    <string name="profile_accent_channel_r" translatable="false">R</string>
+    <string name="profile_accent_channel_g" translatable="false">G</string>
+    <string name="profile_accent_channel_b" translatable="false">B</string>
+    <string name="profile_accent_rgb_error" translatable="true">R、G、B 的值都必须在 0 到 255 之间。</string>
+    <string name="profile_accent_apply" translatable="true">应用</string>
+    <string name="profile_accent_wheel_content_desc" translatable="true">色相、饱和度和亮度选择器</string>
+</resources>

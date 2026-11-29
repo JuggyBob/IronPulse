@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI workout summary dialog. -->
+    <string name="summary_title" translatable="true">Résumé de l\'entraînement</string>
+    <string name="summary_title_subtitle" translatable="true">%1$s · %2$s</string>
+    <string name="summary_close_a11y" translatable="true">Fermer</string>
+    <string name="summary_comparing" translatable="true">Comparaison de cet entraînement avec la séance précédente la plus proche...</string>
+    <string name="summary_generation_failed" translatable="true">Impossible de générer le résumé</string>
+    <string name="summary_saved_without_ai" translatable="true">L\'entraînement lui-même a été enregistré avec succès. Aucun résumé n\'a été conservé.</string>
+    <string name="summary_unavailable" translatable="true">Aucun résumé n\'est disponible pour cet entraînement.</string>
+    <string name="summary_try_again" translatable="true">Réessayer</string>
+    <string name="summary_close" translatable="true">Fermer</string>
+
+    <!-- Workout history list, filters and session detail. -->
+    <string name="history_filter_all_dates" translatable="true">Toutes les dates</string>
+    <string name="history_filter_on_date" translatable="true">À une date</string>
+    <string name="history_filter_before_date" translatable="true">Avant une date</string>
+    <string name="history_filter_after_date" translatable="true">Après une date</string>
+    <string name="history_all_dates" translatable="true">Toutes les dates</string>
+    <string name="history_date_filter_with_date" translatable="true">%1$s : %2$s</string>
+
+    <plurals name="history_workouts_count" translatable="true">
+        <item quantity="one">%1$d sur %2$d entraînement</item>
+        <item quantity="other">%1$d sur %2$d entraînements</item>
+    </plurals>
+
+    <string name="history_back_a11y" translatable="true">Retour</string>
+    <string name="history_title" translatable="true">Historique des entraînements</string>
+    <string name="history_search_hint" translatable="true">Rechercher un entraînement par nom ou par notes...</string>
+    <string name="history_clear_search_a11y" translatable="true">Effacer la recherche</string>
+    <string name="history_clear_date_filter_a11y" translatable="true">Effacer le filtre de date</string>
+    <string name="history_all_exercises" translatable="true">Tous les exercices</string>
+    <string name="history_clear_exercise_filter_a11y" translatable="true">Effacer le filtre d\'exercice</string>
+    <string name="history_empty_no_workouts" translatable="true">Aucun entraînement passé enregistré pour l\'instant.</string>
+    <string name="history_empty_no_match" translatable="true">Aucun entraînement ne correspond à votre recherche, à votre filtre de date ou à votre filtre d\'exercice.</string>
+    <string name="history_clear_filters" translatable="true">Effacer les filtres</string>
+    <string name="history_open_ai_summary_a11y" translatable="true">Ouvrir le résumé IA de l\'entraînement</string>
+    <string name="history_no_ai_summary_a11y" translatable="true">Aucun résumé IA pour cet entraînement</string>
+    <string name="history_delete_session_a11y" translatable="true">Supprimer la séance</string>
+    <string name="history_tap_to_view_sets" translatable="true">Touchez pour voir les exercices &amp; séries</string>
+
+    <!-- Delete confirmation. -->
+    <string name="history_delete_workout_session" translatable="true">Supprimer la séance d\'entraînement</string>
+    <string name="history_delete_confirm" translatable="true">Voulez-vous vraiment supprimer \'%1$s\' et toutes les séries enregistrées pour cet entraînement ?</string>
+    <string name="history_delete" translatable="true">Supprimer</string>
+    <string name="history_cancel" translatable="true">Annuler</string>
+
+    <!-- Exercise filter dialog. -->
+    <string name="history_filter_by_exercise" translatable="true">Filtrer par exercice</string>
+    <string name="history_search_exercise_hint" translatable="true">Rechercher un exercice...</string>
+    <string name="history_clear_exercise_search_a11y" translatable="true">Effacer la recherche d\'exercice</string>
+    <string name="history_no_logged_exercise_match" translatable="true">Aucun exercice enregistré ne correspond à \"%1$s\".</string>
+
+    <!-- Calendar dialog. -->
+    <string name="history_select_date" translatable="true">Sélectionner une date</string>
+    <string name="history_max_today" translatable="true">Max. : aujourd\'hui</string>
+    <string name="history_previous_month_a11y" translatable="true">Mois précédent</string>
+    <string name="history_month_year" translatable="true">%1$s %2$d</string>
+    <string name="history_next_month_a11y" translatable="true">Mois suivant</string>
+
+    <!-- Session detail. -->
+    <string name="history_back_to_history_a11y" translatable="true">Retour à l\'historique</string>
+    <string name="history_session_unavailable" translatable="true">Cet entraînement n\'est plus disponible.</string>
+    <string name="history_diary_notes" translatable="true">Percées &amp; notes du journal</string>
+    <string name="history_stat_exercises" translatable="true">EXERCICES</string>
+    <string name="history_stat_total_sets" translatable="true">TOTAL DES SÉRIES</string>
+    <string name="history_stat_volume" translatable="true">VOLUME</string>
+    <string name="history_volume_unit" translatable="true">%1$s-répétitions</string>
+    <string name="history_exercises_sets_title" translatable="true">Exercices &amp; séries réalisés</string>
+    <string name="history_no_sets_logged" translatable="true">Aucune série ni aucun exercice enregistré pour cette séance d\'entraînement.</string>
+
+    <plurals name="history_set_count" translatable="true">
+        <item quantity="one">%1$d série</item>
+        <item quantity="other">%1$d séries</item>
+    </plurals>
+    <plurals name="history_drop_count" translatable="true">
+        <item quantity="one">%1$d série dégressive</item>
+        <item quantity="other">%1$d séries dégressives</item>
+    </plurals>
+    <string name="history_set_drop_summary" translatable="true">%1$s + %2$s</string>
+
+    <string name="history_table_set_header" translatable="true">SÉRIE</string>
+    <string name="history_table_reps_duration_load" translatable="true">RÉPÉTITIONS / DURÉE · CHARGE</string>
+    <string name="history_table_done_header" translatable="true">TERMINÉ</string>
+    <string name="history_drop_set_label" translatable="true">D%1$d</string>
+    <string name="history_superset_label" translatable="true">A%1$d</string>
+    <string name="history_superset_a11y" translatable="true">Supersérie %1$s</string>
+    <string name="history_completed_a11y" translatable="true">Terminé</string>
+
+    <!-- Body weight timeline and weigh-in logs (moved from Profile to Progress). -->
+    <string name="history_body_weight_timeline" translatable="true">CHRONOLOGIE DU POIDS DU CORPS</string>
+    <string name="history_target_reference_hint" translatable="true">Ligne de référence de la cible en vert</string>
+    <string name="history_log_today" translatable="true">Enregistrer aujourd\'hui</string>
+    <string name="history_target_reference_label" translatable="true">Cible %1$s</string>
+    <string name="history_no_weigh_ins_hint" translatable="true">Aucune pesée enregistrée pour l\'instant. Touchez « Enregistrer aujourd\'hui » ci-dessus pour commencer le suivi.</string>
+    <string name="history_weigh_in_logs_header" translatable="true">PESÉES (%1$d)</string>
+    <string name="history_hide_all" translatable="true">Tout masquer</string>
+
+    <!-- Log weigh-in dialog. -->
+    <string name="history_log_body_weight" translatable="true">Enregistrer le poids du corps</string>
+    <string name="history_enter_morning_weigh_in" translatable="true">Saisissez la pesée du matin :</string>
+    <string name="history_weight_example" translatable="true">ex. 77.5</string>
+    <string name="history_note_hint" translatable="true">Note (ex. à jeun, après l\'entraînement)</string>
+    <string name="history_save_weigh_in" translatable="true">Enregistrer la pesée</string>
+</resources>

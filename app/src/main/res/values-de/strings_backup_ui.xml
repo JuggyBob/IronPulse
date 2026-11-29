@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">Cloud-Sicherung</string>
+    <string name="backup_ui_description" translatable="true">Speichern Sie dieselbe .ironpulse-Sicherung, die Sie manuell exportieren können, in einem Ordner Ihrer Wahl, z. B. Google Drive oder OneDrive. Automatische Sicherungen laufen nach jedem Training, nach einer Wiederherstellung und einmal täglich als Sicherheitsnetz.</string>
+    <string name="backup_ui_choose_folder" translatable="true">Ordner auswählen</string>
+    <string name="backup_ui_provider_hint" translatable="true">Google Drive, OneDrive und andere Dokumentanbieter erscheinen in der Systemauswahl, wenn sie installiert sind. Wählen Sie einen Ordner, in den Sie schreiben können.</string>
+    <string name="backup_ui_selected_folder" translatable="true">Ausgewählter Ordner</string>
+    <string name="backup_ui_change_folder" translatable="true">Ordner ändern</string>
+    <string name="backup_ui_disconnect" translatable="true">Trennen</string>
+    <string name="backup_ui_permission_error" translatable="true">IronPulse hat keine Berechtigung mehr, in diesen Ordner zu schreiben. Wählen Sie ihn erneut aus oder suchen Sie einen anderen Ordner.</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled" translatable="true">Automatische Sicherungen deaktiviert</string>
+    <string name="backup_ui_auto_paused" translatable="true">Automatische Sicherungen pausiert</string>
+    <string name="backup_ui_auto_enabled" translatable="true">Automatische Sicherungen aktiviert</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">Aktivieren, um nach Trainings und einmal täglich zu speichern. Manuelle Sicherungen funktionieren weiterhin.</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">Wählen Sie einen funktionierenden Ordner, um automatische Sicherungen fortzusetzen.</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">Speichern nach Trainings, nach einer Wiederherstellung und einmal täglich.</string>
+
+    <string name="backup_ui_last_backup" translatable="true">Letzte Cloud-Sicherung</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">Es ist noch keine Cloud-Sicherung abgeschlossen. Die erste startet in Kürze.</string>
+    <string name="backup_ui_no_backup" translatable="true">Noch keine Cloud-Sicherung. Aktivieren Sie automatische Sicherungen oder nutzen Sie „Jetzt sichern“.</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">Automatische Sicherung läuft</string>
+    <string name="backup_ui_backing_up" translatable="true">Sicherung läuft jetzt</string>
+    <string name="backup_ui_back_up_now" translatable="true">Jetzt sichern</string>
+    <string name="backup_ui_auto_failed" translatable="true">Die letzte automatische Sicherung ist fehlgeschlagen. Versuchen Sie „Jetzt sichern“ oder prüfen Sie den Ordner.</string>
+    <string name="backup_ui_privacy_note" translatable="true">Cloud-Sicherungen enthalten personenbezogene Daten und sind nicht verschlüsselt. Wählen Sie einen privaten Ordner. API-Schlüssel, Ihr Profilbild und Übungsbilder/GIFs sind nie enthalten. IronPulse behält die fünf neuesten Cloud-Sicherungen und überschreibt eine ältere niemals mit einem fehlgeschlagenen Versuch.</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved" translatable="true">Cloud-Sicherung gespeichert</string>
+    <string name="backup_ui_auto_off" translatable="true">Automatische Sicherungen aus</string>
+    <string name="backup_ui_status_disconnected" translatable="true">Cloud-Sicherung getrennt</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">Cloud-Sicherung benötigt Aufmerksamkeit</string>
+</resources>

@@ -6,6 +6,9 @@
  */
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /**
  * One input a set can record.
  *
@@ -129,7 +132,10 @@ object ExerciseFieldCatalog {
     fun safeExplicit(fields: Collection<ExerciseField>, exerciseType: String): List<ExerciseField> =
         runCatching { validate(fields) }.getOrElse { defaultsForType(exerciseType) }
 
-    /** Label for a field, with the athlete's weight/distance unit where relevant. */
+    /**
+     * Canonical, locale-independent label. Display code must use [label] with a [Context]
+     * instead: these literals are only for callers that have no UI context (storage/tests).
+     */
     fun label(field: ExerciseField, unit: WeightUnit): String = when (field) {
         ExerciseField.REPS -> "Reps"
         ExerciseField.WEIGHT -> "Weight (${unit.suffix})"
@@ -139,7 +145,10 @@ object ExerciseFieldCatalog {
         ExerciseField.DISTANCE_KM -> "Distance (${DistanceFormat.suffixFor(unit)})"
     }
 
-    /** Unit-free label for metadata panels, where the athlete has not chosen a unit yet. */
+    /**
+     * Canonical, locale-independent unit-free label. UI callers must use the [Context] overload
+     * so the resource-backed text is shown.
+     */
     fun plainLabel(field: ExerciseField): String = when (field) {
         ExerciseField.REPS -> "Reps"
         ExerciseField.WEIGHT -> "Weight"
@@ -149,7 +158,10 @@ object ExerciseFieldCatalog {
         ExerciseField.DISTANCE_KM -> "Distance"
     }
 
-    /** Short label for column headers and expanded controls. */
+    /**
+     * Canonical, locale-independent short label for column headers and expanded controls.
+     * UI callers must use the [Context] overload.
+     */
     fun shortLabel(field: ExerciseField, unit: WeightUnit): String = when (field) {
         ExerciseField.REPS -> "Reps"
         ExerciseField.WEIGHT -> "Weight (${unit.suffix})"
@@ -158,4 +170,42 @@ object ExerciseFieldCatalog {
         ExerciseField.TIME_SECONDS -> "Time (min)"
         ExerciseField.DISTANCE_KM -> "Distance (${DistanceFormat.suffixFor(unit)})"
     }
+
+    // ---- Display-only resource path -------------------------------------------------------
+    // Field ids above are storage/serialization keys and are never translated. Labels are
+    // resolved by enum value rather than by id string, so a translated label can never leak
+    // into a stored configuration.
+
+    /** Resource id for a field label; [withUnit] selects the compact unit-bearing form. */
+    fun labelResId(field: ExerciseField, withUnit: Boolean): Int = when (field) {
+        ExerciseField.REPS -> R.string.exercise_field_reps
+        ExerciseField.WEIGHT ->
+            if (withUnit) R.string.exercise_field_weight_unit else R.string.exercise_field_weight
+        ExerciseField.ADDED_WEIGHT ->
+            if (withUnit) R.string.exercise_field_added_unit else R.string.exercise_field_added_weight
+        ExerciseField.HOLD_SECONDS ->
+            if (withUnit) R.string.exercise_field_hold_short else R.string.exercise_field_hold_seconds
+        ExerciseField.TIME_SECONDS ->
+            if (withUnit) R.string.exercise_field_time_short else R.string.exercise_field_time_seconds
+        ExerciseField.DISTANCE_KM ->
+            if (withUnit) R.string.exercise_field_distance_unit else R.string.exercise_field_distance
+    }
+
+    /** Localized counterpart of [label]. Unit suffixes remain language-independent. */
+    fun label(context: Context, field: ExerciseField, unit: WeightUnit): String = when (field) {
+        ExerciseField.WEIGHT -> context.getString(R.string.exercise_field_weight_unit, unit.suffix)
+        ExerciseField.ADDED_WEIGHT ->
+            context.getString(R.string.exercise_field_added_unit, unit.suffix)
+        ExerciseField.DISTANCE_KM ->
+            context.getString(R.string.exercise_field_distance_unit, DistanceFormat.suffixFor(unit))
+        else -> context.getString(labelResId(field, true))
+    }
+
+    /** Localized counterpart of [plainLabel]. */
+    fun plainLabel(context: Context, field: ExerciseField): String =
+        context.getString(labelResId(field, false))
+
+    /** Localized counterpart of [shortLabel]; it uses the same compact resources as [label]. */
+    fun shortLabel(context: Context, field: ExerciseField, unit: WeightUnit): String =
+        label(context, field, unit)
 }

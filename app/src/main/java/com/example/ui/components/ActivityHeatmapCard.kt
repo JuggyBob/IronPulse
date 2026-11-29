@@ -30,9 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.ActivityDay
 import com.example.data.model.ActivityHeatmap
 import com.example.ui.theme.DarkBg
@@ -109,12 +111,12 @@ fun ActivityHeatmapCard(
         ) {
             Column {
                 Text(
-                    text = "Activity",
+                    text = stringResource(R.string.home_activity_title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Text(
-                    text = "Last 12 months",
+                    text = stringResource(R.string.home_activity_last_12_months),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -128,13 +130,13 @@ fun ActivityHeatmapCard(
                 horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 HeatmapToggle(
-                    label = "Time",
+                    label = stringResource(R.string.home_activity_time_toggle),
                     selected = !useVolume,
                     onClick = { useVolume = false },
                     modifier = Modifier.testTag("activity_toggle_time")
                 )
                 HeatmapToggle(
-                    label = "Volume",
+                    label = stringResource(R.string.home_metric_volume),
                     selected = useVolume,
                     onClick = { useVolume = true },
                     modifier = Modifier.testTag("activity_toggle_volume")
@@ -233,7 +235,7 @@ fun ActivityHeatmapCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Less",
+                text = stringResource(R.string.home_activity_less),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -253,7 +255,9 @@ fun ActivityHeatmapCard(
             }
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (useVolume) "More volume" else "More time",
+                text = stringResource(
+                    if (useVolume) R.string.home_activity_more_volume else R.string.home_activity_more_time
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )

@@ -36,8 +36,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.ElectricCyan
@@ -90,12 +92,12 @@ fun WorkoutSummaryDialog(
                     }
                     Column(Modifier.padding(start = 6.dp)) {
                         Text(
-                            "Workout Summary",
+                            stringResource(R.string.summary_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
-                            "$workoutTitle · $workoutDate",
+                            stringResource(R.string.summary_title_subtitle, workoutTitle, workoutDate),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -105,7 +107,11 @@ fun WorkoutSummaryDialog(
                     onClick = onDismiss,
                     modifier = Modifier.testTag("close_workout_summary")
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = stringResource(R.string.summary_close_a11y),
+                        tint = TextMuted
+                    )
                 }
             }
         },
@@ -124,7 +130,7 @@ fun WorkoutSummaryDialog(
                     )
                     Spacer(Modifier.size(12.dp))
                     Text(
-                        "Comparing this workout with the closest previous session...",
+                        stringResource(R.string.summary_comparing),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -141,14 +147,14 @@ fun WorkoutSummaryDialog(
                         Icon(Icons.Default.Warning, contentDescription = null, tint = FireRed)
                         Spacer(Modifier.size(8.dp))
                         Text(
-                            "Summary could not be generated",
+                            stringResource(R.string.summary_generation_failed),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = FireRed
                         )
                     }
                     Text(error, style = MaterialTheme.typography.bodySmall, color = TextMuted)
                     Text(
-                        "The workout itself was saved successfully. No summary was stored.",
+                        stringResource(R.string.summary_saved_without_ai),
                         style = MaterialTheme.typography.labelSmall,
                         color = MintGreen
                     )
@@ -168,7 +174,7 @@ fun WorkoutSummaryDialog(
                 }
 
                 else -> Text(
-                    "No summary is available for this workout.",
+                    stringResource(R.string.summary_unavailable),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -185,21 +191,21 @@ fun WorkoutSummaryDialog(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.testTag("retry_workout_summary")
                 ) {
-                    Text("Try again", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.summary_try_again), color = OnAccent, fontWeight = FontWeight.Bold)
                 }
             } else {
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier.testTag("dismiss_workout_summary")
                 ) {
-                    Text("Close", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.summary_close), color = ElectricCyan, fontWeight = FontWeight.Bold)
                 }
             }
         },
         dismissButton = if (error != null) {
             {
                 TextButton(onClick = onDismiss) {
-                    Text("Close", color = TextMuted)
+                    Text(stringResource(R.string.summary_close), color = TextMuted)
                 }
             }
         } else {

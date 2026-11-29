@@ -10,6 +10,7 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
+import com.example.R
 import com.example.data.ai.AiAccessPolicy
 import com.example.data.ai.AiConfigurationRepository
 import com.example.data.ai.AiExerciseFactory
@@ -50,6 +51,8 @@ import com.example.data.backup.cloud.CloudBackupScheduler
 import com.example.data.backup.cloud.CloudBackupUiState
 import com.example.data.backup.cloud.CloudBackupWorkState
 import com.example.data.db.AppDatabase
+import com.example.data.locale.AppLanguage
+import com.example.data.locale.AppLocale
 import com.example.data.model.ActiveRoutineWorkoutState
 import com.example.data.model.ActiveRestTimerState
 import com.example.data.model.BodyWeightTimeline
@@ -121,6 +124,7 @@ import com.example.data.preferences.UserPreferencesRepository
 import com.example.data.repository.FitnessRepository
 import com.example.ui.components.ChartPoint
 import com.example.ui.components.HomeWidget
+import com.example.ui.theme.AppFont
 import com.example.ui.theme.ThemeMode
 import com.example.util.ExerciseMediaStore
 import com.example.util.ExerciseMediaWarmer
@@ -193,6 +197,41 @@ data class ChatMessage(
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val startupStartNs = PerfTrace.start()
+
+    /**
+     * Resolves a display string with the app's selected locale. The Context comes from the
+     * AndroidViewModel itself - there is no global/static Context and no singleton hack.
+     * Safe to call from IO and Main because the Application object is always available here.
+     */
+    private fun vmText(resId: Int, vararg args: Any?): String =
+        getApplication<Application>().getString(resId, *args)
+
+    private fun vmQuantityText(resId: Int, quantity: Int, vararg args: Any?): String =
+        getApplication<Application>().resources.getQuantityString(resId, quantity, *args)
+
+    /** Missing-key explanation; was a compile-time constant before string externalization. */
+    private fun missingApiKeyMessage(): String = vmText(R.string.vm_missing_api_key_message)
+
+    /**
+     * Maps the English feature names callers pass into display resources. Machine-side callers
+     * (including AiConfigurationController, which this file does not own) keep passing their
+     * tokens unchanged; only the rendered message is localized.
+     */
+    private fun localizedFeatureName(featureName: String): String = when (featureName) {
+        "The AI exercise generator" -> vmText(R.string.vm_feature_ai_exercise_generator)
+        "The AI exercise" -> vmText(R.string.vm_feature_ai_exercise)
+        "The post-workout summary" -> vmText(R.string.vm_feature_post_workout_summary)
+        "The monthly summary" -> vmText(R.string.vm_feature_monthly_summary)
+        "AI Coach" -> vmText(R.string.vm_feature_ai_coach)
+        "The AI coach reply" -> vmText(R.string.vm_feature_ai_coach_reply)
+        "The AI routine generator" -> vmText(R.string.vm_feature_ai_routine_generator)
+        "Your AI routine" -> vmText(R.string.vm_feature_your_ai_routine)
+        "The AI parser" -> vmText(R.string.vm_feature_ai_parser)
+        "The workout parser" -> vmText(R.string.vm_feature_workout_parser)
+        "The AI routine prompt" -> vmText(R.string.vm_feature_ai_routine_prompt)
+        "The model list" -> vmText(R.string.vm_feature_model_list)
+        else -> featureName
+    }
 
     private val chatSessionMutex = Mutex()
 
@@ -285,6 +324,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             resetTransientStateForReplacement()
             reloadPendingWorkoutDraftLater()
             applyPendingCloudAutoAfterRestore()
+            // A restored archive can carry a different language. Apply the restored tag now so
+            // the selector, the platform locale and the JVM default all agree.
+            val restoredLanguage = AppLanguage.fromTag(userPreferencesRepo.languageTagFlow.first())
+            AppLocale.applySelection(getApplication(), restoredLanguage)
         },
         onImportCompleted = {
             viewModelScope.launch(Dispatchers.IO) {
@@ -1133,7 +1176,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val duplicate = repository.getAllExercises().first()
                     .firstOrNull { it.name.trim().equals(cleanName, ignoreCase = true) }
                 _customExerciseResult.value = duplicate?.let { CustomExerciseResult.Duplicate(it) }
-                    ?: CustomExerciseResult.Error("Could not save the exercise. Please try again.")
+                    ?: CustomExerciseResult.Error(vmText(R.string.vm_exercise_save_failed))
             } else {
                 _customExerciseResult.value = CustomExerciseResult.Success(exercise.copy(id = id))
             }
@@ -1206,7 +1249,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _customExerciseResult.value = if (success) {
                 CustomExerciseResult.Success(updated)
             } else {
-                CustomExerciseResult.Error("This exercise is part of the IronPulse library and cannot be modified.")
+                CustomExerciseResult.Error(vmText(R.string.vm_exercise_library_modify_denied))
             }
         }
     }
@@ -1254,7 +1297,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val success = repository.deleteUserExercise(exercise.id)
             if (!success) {
                 _customExerciseResult.value =
-                    CustomExerciseResult.Error("This exercise is part of the IronPulse library and cannot be deleted.")
+                    CustomExerciseResult.Error(vmText(R.string.vm_exercise_library_delete_denied))
             }
         }
     }
@@ -1311,7 +1354,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     renamedFrom = previousName?.takeIf { it != edited.name.trim() }
                 )
             } else {
-                LibraryExerciseResult.Failed("This exercise could not be saved. It may have been removed.")
+                LibraryExerciseResult.Failed(vmText(R.string.vm_exercise_edit_failed))
             }
         }
     }
@@ -1820,7 +1863,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             ChatMessageEntity(
                 sessionId = initialSession.id,
                 sender = "AI",
-                text = "Hello! I am IronPulse AI, your calisthenics & strength coach. Ask me anything about muscle-up technique, progressive overload, injury prevention, or routine design."
+                text = vmText(R.string.vm_chat_welcome)
             )
         )
         initialSession
@@ -1837,7 +1880,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 timestamp = log.timestamp,
                 value = log.weightKg,
                 label = dateFormat.format(Date(log.timestamp)),
-                detailText = log.note.ifBlank { "Weigh-in" }
+                detailText = log.note.ifBlank { vmText(R.string.vm_weigh_in_fallback) }
             )
         }
     }
@@ -1944,6 +1987,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             widgetPhotoMutex.withLock {
                 userPreferencesRepo.setActiveScheduleId(0L)
                 userPreferencesRepo.clearAllPreferences()
+                // Clearing DataStore leaves the language at the English default. Reset the
+                // platform locale too, or API 33+ would keep showing the old language while the
+                // stored preference says English.
+                withContext(Dispatchers.Main) {
+                    AppLocale.applySelection(getApplication(), AppLanguage.DEFAULT)
+                }
                 // The profile picture is a file in the app's own storage, not a row in the
                 // database, so the database wipe does not touch it. It has to go explicitly, or
                 // "delete all app data" would leave a copy of the athlete's photo behind.
@@ -1998,7 +2047,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             cloudBackupPreferences.setAutoEnabled(true)
             cloudBackupScheduler.setAutoEnabled(true, scheduleInitial = scheduleInitial)
             cloudBackupRuntime.update {
-                it.copy(message = "Automatic backups are on.", messageIsError = false)
+                it.copy(message = vmText(R.string.vm_cloud_auto_on), messageIsError = false)
             }
         }
     }
@@ -2017,7 +2066,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     throw IllegalStateException("The selected folder cannot be written to.")
                 }
                 val previous = cloudBackupPreferences.folderUri()
-                val folderName = folder.name?.takeIf { it.isNotBlank() } ?: "Selected folder"
+                val folderName = folder.name?.takeIf { it.isNotBlank() }
+                    ?: vmText(R.string.vm_cloud_folder_label)
                 val saved = cloudBackupPreferences.saveFolder(uri, folderName, uri.authority)
                 if (!saved) throw IllegalStateException("The folder could not be saved.")
                 if (previous != null && previous != uri) {
@@ -2035,7 +2085,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     cloudBackupScheduler.cancelAutomatic()
                     cloudBackupRuntime.update {
                         it.copy(
-                            message = "Found ${existing.name}. Review it to restore your data.",
+                            message = vmText(R.string.vm_cloud_found_archive, existing.name),
                             messageIsError = false
                         )
                     }
@@ -2051,9 +2101,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 cloudBackupRuntime.update {
                     it.copy(
                         message = if (autoEnabled) {
-                            "Folder connected. Automatic backups are on."
+                            vmText(R.string.vm_cloud_folder_connected_auto_on)
                         } else {
-                            "Folder connected. Turn on automatic backups when you are ready."
+                            vmText(R.string.vm_cloud_folder_connected_auto_off)
                         },
                         messageIsError = false
                     )
@@ -2067,7 +2117,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 cloudBackupPermissionValid.value = false
                 cloudBackupRuntime.update {
                     it.copy(
-                        message = "That folder could not be used. Choose another folder.",
+                        message = vmText(R.string.vm_cloud_folder_rejected),
                         messageIsError = true
                     )
                 }
@@ -2085,7 +2135,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             cloudBackupPermissionValid.value = false
             cloudBackupRuntime.update {
                 CloudBackupRuntimeState(
-                    message = "Cloud backup disconnected.",
+                    message = vmText(R.string.vm_cloud_disconnected),
                     messageIsError = false
                 )
             }
@@ -2098,7 +2148,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val uri = cloudBackupPreferences.folderUri()
                 if (uri == null) {
                     cloudBackupRuntime.update {
-                        it.copy(message = "Choose a folder before turning on automatic backups.", messageIsError = true)
+                        it.copy(message = vmText(R.string.vm_cloud_choose_folder_for_auto), messageIsError = true)
                     }
                     return@launch
                 }
@@ -2106,7 +2156,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     cloudBackupPermissionValid.value = false
                     cloudBackupRuntime.update {
                         it.copy(
-                            message = "IronPulse no longer has permission to write to this folder. Choose it again or pick another folder.",
+                            message = vmText(R.string.vm_cloud_permission_lost),
                             messageIsError = true
                         )
                     }
@@ -2115,13 +2165,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 cloudBackupPreferences.setAutoEnabled(true)
                 cloudBackupScheduler.setAutoEnabled(true)
                 cloudBackupRuntime.update {
-                    it.copy(message = "Automatic backups are on.", messageIsError = false)
+                    it.copy(message = vmText(R.string.vm_cloud_auto_on), messageIsError = false)
                 }
             } else {
                 cloudBackupPreferences.setAutoEnabled(false)
                 cloudBackupScheduler.setAutoEnabled(false)
                 cloudBackupRuntime.update {
-                    it.copy(message = "Automatic backups are off. Manual backups still work.", messageIsError = false)
+                    it.copy(message = vmText(R.string.vm_cloud_auto_off), messageIsError = false)
                 }
             }
         }
@@ -2132,7 +2182,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val config = cloudBackupPreferences.config.value
         if (!config.isConfigured) {
             cloudBackupRuntime.update {
-                it.copy(message = "Choose a backup folder first.", messageIsError = true)
+                it.copy(message = vmText(R.string.vm_cloud_choose_folder_first), messageIsError = true)
             }
             return
         }
@@ -2141,7 +2191,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             cloudBackupPermissionValid.value = false
             cloudBackupRuntime.update {
                 it.copy(
-                    message = "IronPulse no longer has permission to write to this folder. Choose it again or pick another folder.",
+                    message = vmText(R.string.vm_cloud_permission_lost),
                     messageIsError = true
                 )
             }
@@ -2149,7 +2199,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         cloudBackupRuntime.value = CloudBackupRuntimeState(
             isRunning = true,
-            progressLabel = "Preparing",
+            progressLabel = vmText(R.string.vm_cloud_preparing),
             progressFraction = 0f
         )
         viewModelScope.launch(Dispatchers.IO) {
@@ -2169,7 +2219,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         isRunning = false,
                         progressLabel = null,
                         progressFraction = null,
-                        message = "Backup saved as ${outcome.fileName}.",
+                        message = vmText(R.string.vm_cloud_backup_saved, outcome.fileName),
                         messageIsError = false
                     )
 
@@ -2268,7 +2318,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 withContext(Dispatchers.Main) {
                     _workoutSummaryState.value = WorkoutSummaryState.Error(
                         workoutId,
-                        "Post-workout AI summaries are disabled in Settings."
+                        vmText(R.string.vm_post_workout_summaries_disabled)
                     )
                 }
                 return@launch
@@ -2368,14 +2418,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun requestMonthlySummary() {
         val exerciseName = selectedExerciseForProgress.value.trim()
         if (exerciseName.isBlank()) {
-            _monthlySummaryState.value = MonthlySummaryState.Error("Select an exercise first.")
+            _monthlySummaryState.value = MonthlySummaryState.Error(vmText(R.string.vm_monthly_select_exercise))
             return
         }
         if (_monthlySummaryState.value is MonthlySummaryState.Loading) return
 
         // No key -> the same "API key required" dialog used by every other AI feature
         if (!hasGeminiApiKey()) {
-            _monthlySummaryState.value = MonthlySummaryState.Error(MISSING_API_KEY_MESSAGE)
+            _monthlySummaryState.value = MonthlySummaryState.Error(missingApiKeyMessage())
             return
         }
 
@@ -2413,9 +2463,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // A summary is only meaningful once there is enough data to read a trend from
             if (summary.setCount <= MIN_SETS_FOR_MONTHLY_SUMMARY) {
                 _monthlySummaryState.value = MonthlySummaryState.Error(
-                    "\"$exerciseName\" only has ${summary.setCount} logged set${if (summary.setCount == 1) "" else "s"} " +
-                            "in the last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days. Log more than " +
-                            "$MIN_SETS_FOR_MONTHLY_SUMMARY sets of it before generating a summary."
+                    vmQuantityText(
+                        R.plurals.vm_monthly_not_enough_sets,
+                        summary.setCount,
+                        exerciseName,
+                        summary.setCount,
+                        MonthlyExerciseAnalyzer.WINDOW_DAYS,
+                        MIN_SETS_FOR_MONTHLY_SUMMARY
+                    )
                 )
                 return@launch
             }
@@ -2442,7 +2497,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                     _monthlySummaryState.value = MonthlySummaryState.Success(
                         exerciseName = exerciseName,
-                        windowLabel = "Last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days",
+                        windowLabel = vmText(R.string.vm_monthly_window_label, MonthlyExerciseAnalyzer.WINDOW_DAYS),
                         markdown = report
                     )
                 },
@@ -2495,53 +2550,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     private fun ensureApiKeyOrExplain(featureName: String): Boolean {
         if (hasGeminiApiKey()) return false
-        showAiError("API Key Required", MISSING_API_KEY_MESSAGE)
+        showAiError(vmText(R.string.vm_api_key_required), missingApiKeyMessage())
         Log.w("MainViewModel", "$featureName requires an AI API key")
         return true
     }
 
     /** Translates a normalized provider failure into a message the athlete can act on. */
     private fun aiErrorMessage(error: Throwable, featureName: String): String {
+        // Only the rendered text is localized; the token passed by callers stays untouched.
+        val displayFeature = localizedFeatureName(featureName)
         val ai = error as? AiException
         if (ai == null) {
             val raw = error.message.orEmpty()
-            return if (raw.isBlank()) "$featureName failed. Please try again."
-            else "$featureName failed: $raw"
+            return if (raw.isBlank()) vmText(R.string.vm_error_generic_blank, displayFeature)
+            else vmText(R.string.vm_error_generic_with_reason, displayFeature, raw)
         }
         return when (ai.kind) {
-            AiErrorKind.CONFIGURATION -> ai.message.ifBlank { MISSING_API_KEY_MESSAGE }
+            AiErrorKind.CONFIGURATION -> ai.message.ifBlank { missingApiKeyMessage() }
             AiErrorKind.CONSENT_REQUIRED -> ai.message
             AiErrorKind.AUTHENTICATION ->
-                "The AI provider rejected your API key. Open Profile & Settings and check the key " +
-                    "saved for ${activeAiProvider.value.displayName}."
-            AiErrorKind.PERMISSION ->
-                "The saved API key is not allowed to use this model. Choose another model or check " +
-                    "the key's permissions."
-            AiErrorKind.RATE_LIMIT ->
-                "The AI provider is rate limiting requests right now. Wait about a minute and try again."
-            AiErrorKind.MODEL_NOT_FOUND ->
-                "The selected model or endpoint was not found. Refresh the model list in Profile & Settings."
-            AiErrorKind.INVALID_REQUEST ->
-                "The AI provider could not process the request. ${ai.message}"
+                vmText(R.string.vm_error_auth, activeAiProvider.value.displayName)
+            AiErrorKind.PERMISSION -> vmText(R.string.vm_error_permission)
+            AiErrorKind.RATE_LIMIT -> vmText(R.string.vm_error_rate_limit)
+            AiErrorKind.MODEL_NOT_FOUND -> vmText(R.string.vm_error_model_not_found)
+            AiErrorKind.INVALID_REQUEST -> vmText(R.string.vm_error_invalid_request, ai.message)
             AiErrorKind.UNSUPPORTED_CAPABILITY ->
-                "The selected model does not support this feature. ${ai.message}"
+                vmText(R.string.vm_error_unsupported_capability, ai.message)
             AiErrorKind.NETWORK ->
-                ai.message.ifBlank {
-                    "Could not reach the AI provider. Check your connection and the endpoint URL."
-                }
+                ai.message.ifBlank { vmText(R.string.vm_error_network) }
             AiErrorKind.TIMEOUT ->
-                ai.message.ifBlank { "The AI provider took too long to answer. Please try again." }
-            AiErrorKind.CANCELLED -> "The request was cancelled."
+                ai.message.ifBlank { vmText(R.string.vm_error_timeout_provider) }
+            AiErrorKind.CANCELLED -> vmText(R.string.vm_error_cancelled)
             AiErrorKind.SERVER ->
-                ai.message.ifBlank { "The AI provider is temporarily unavailable. Please try again." }
+                ai.message.ifBlank { vmText(R.string.vm_error_server) }
             AiErrorKind.PARSE ->
-                ai.message.ifBlank {
-                    "The AI provider returned an answer the app could not read. Please try again."
-                }
+                ai.message.ifBlank { vmText(R.string.vm_error_parse) }
             AiErrorKind.TOOL_EXECUTION -> ai.message
             AiErrorKind.UNKNOWN ->
-                if (ai.message.isBlank()) "$featureName failed. Please try again."
-                else "$featureName failed: ${ai.message}"
+                if (ai.message.isBlank()) vmText(R.string.vm_error_generic_blank, displayFeature)
+                else vmText(R.string.vm_error_generic_with_reason, displayFeature, ai.message)
         }
     }
 
@@ -2614,6 +2661,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             SharingStarted.WhileSubscribed(5000),
             UserPreferencesRepository.AppSettings()
         )
+
+    /** The persisted app language, on its own so the selector can observe it. */
+    val languageTag: StateFlow<String> = userPreferencesRepo.languageTagFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppLanguage.DEFAULT_TAG)
 
     /** Explicit permission for personal workout retrieval and routine proposals. */
     val aiWorkoutDataAccess: StateFlow<Boolean> = userPreferencesRepo.aiWorkoutDataAccessFlow
@@ -2704,6 +2755,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setAccentColor(hex: String?) {
         viewModelScope.launch(Dispatchers.IO) {
             userPreferencesRepo.setAccentColorHex(hex)
+        }
+    }
+
+    /**
+     * The selected app typeface.
+     *
+     * Its own flow so a font change never recomposes the whole settings snapshot, and changing any
+     * unrelated preference never re-applies the typography to the entire app.
+     */
+    val appFont: StateFlow<AppFont> = userPreferencesRepo.fontFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppFont.DEFAULT)
+
+    /** Persists a bundled font family, or the platform default sentinel. */
+    fun setFont(font: AppFont) {
+        viewModelScope.launch(Dispatchers.IO) {
+            userPreferencesRepo.setFont(font)
         }
     }
 
@@ -2872,7 +2939,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val path = WidgetPhotoStore.import(getApplication(), uri)
                 if (path == null) {
                     _widgetPhotoError.value =
-                        "That image could not be read. Choose a different photo."
+                        vmText(R.string.vm_widget_image_unreadable)
                     return@withLock
                 }
 
@@ -2888,7 +2955,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 } catch (e: Exception) {
                     Log.w("MainViewModel", "could not save the widget photo path", e)
                     WidgetPhotoStore.delete(getApplication(), path)
-                    _widgetPhotoError.value = "The photo could not be saved. Try again."
+                    _widgetPhotoError.value = vmText(R.string.vm_widget_photo_save_failed)
                     return@withLock
                 }
 
@@ -2982,6 +3049,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         exportController.close()
     }
 
+    /**
+     * Changes the app language only. The tag is written before the platform locale is touched,
+     * because API 33+ and pre-33 recreations both restart the activity and must read the new value.
+     * No unit, weight value or other preference is read or written here.
+     */
+    fun setLanguage(tag: String) {
+        val language = AppLanguage.fromTag(tag)
+        viewModelScope.launch(Dispatchers.IO) {
+            userPreferencesRepo.setLanguageTag(language.tag)
+            withContext(Dispatchers.Main) {
+                AppLocale.applySelection(getApplication(), language)
+            }
+        }
+    }
+
     fun setWeightUnit(unit: String) {
         viewModelScope.launch(Dispatchers.IO) {
             userPreferencesRepo.setWeightUnit(unit)
@@ -3067,7 +3149,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     BodyWeightLog(
                         weightKg = currentKg,
                         timestamp = System.currentTimeMillis(),
-                        note = "Starting weight"
+                        note = vmText(R.string.vm_starting_weight_note)
                     )
                 )
             }
@@ -3348,7 +3430,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     items = items
                 )
                 if (result.scheduleId == null) {
-                    error("The starter schedule did not produce a Schedule.")
+                    error(vmText(R.string.vm_starter_schedule_no_schedule))
                 }
                 refreshAndroidWidgets()
                 withContext(Dispatchers.Main) { onCopied(result) }
@@ -3356,7 +3438,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 withContext(Dispatchers.Main) {
                     onFailed(
                         t.message?.takeIf { it.isNotBlank() }
-                            ?: "The starter schedule could not be copied. Please try again."
+                            ?: vmText(R.string.vm_starter_schedule_copy_failed)
                     )
                 }
             }
@@ -3556,7 +3638,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val welcomeMsg = ChatMessageEntity(
                 sessionId = newSession.id,
                 sender = "AI",
-                text = "Hello! I am IronPulse AI, your calisthenics & strength coach. Ask me anything about muscle-up technique, progressive overload, injury prevention, or routine design."
+                text = vmText(R.string.vm_chat_welcome)
             )
             repository.insertChatMessage(welcomeMsg)
             withContext(Dispatchers.Main) {
@@ -3653,7 +3735,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         withTimeout(120_000L) {
                             val provider = aiService.activeProviderFlow.first()
                             aiService.complete(
-                                systemInstruction = buildCoachSystemInstruction(dataAccessEnabled),
+                                systemInstruction = buildCoachSystemInstruction(dataAccessEnabled) +
+                                    "\n" + aiResponseLanguageDirective(),
                                 messages = conversation,
                                 enableTools = true,
                                 provider = provider,
@@ -3678,8 +3761,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     Result.failure(
                         AiException(
                             AiErrorKind.TIMEOUT,
-                            "The AI coach request exceeded the two-minute limit. " +
-                                "No data was changed. Try a narrower question."
+                            vmText(R.string.vm_ai_coach_timeout)
                         )
                     )
                 } catch (error: Exception) {
@@ -3731,13 +3813,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     },
                     onFailure = { error ->
                         // No mock answers: surface the real reason instead
-                        showAiError("AI Coach Unavailable", geminiErrorMessage(error, "The AI coach reply"))
+                        showAiError(vmText(R.string.vm_ai_coach_unavailable), geminiErrorMessage(error, "The AI coach reply"))
                     }
                 )
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                showAiError("AI Coach Unavailable", geminiErrorMessage(error, "The AI coach reply"))
+                showAiError(vmText(R.string.vm_ai_coach_unavailable), geminiErrorMessage(error, "The AI coach reply"))
             } finally {
                 withContext(Dispatchers.Main) {
                     if (aiChatRequestId == requestId) {
@@ -3782,11 +3864,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 userPreferencesRepo.activeRoutineIdFlow.first() == proposal.routineId
             }
             val result = if (!enabled) {
-                Result.failure(IllegalStateException("AI workout-data access is disabled."))
+                Result.failure(IllegalStateException(vmText(R.string.vm_access_disabled)))
             } else if (!routineExists) {
-                Result.failure(IllegalStateException("The Routine no longer exists."))
+                Result.failure(IllegalStateException(vmText(R.string.vm_routine_gone)))
             } else if (!isActiveRoutine) {
-                Result.failure(IllegalStateException("The active Schedule changed."))
+                Result.failure(IllegalStateException(vmText(R.string.vm_schedule_changed)))
             } else {
                 routineModificationService.apply(
                     proposal,
@@ -3797,9 +3879,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             result.fold(
                 onSuccess = { change ->
                     refreshAndroidWidgets()
-                    val fallback = "Approved and applied: **${change.removedExercise}** was replaced " +
-                        "by **${change.addedExercise}** on ${change.weekdayName}. " +
-                        "The rest of the routine was not changed."
+                    val fallback = vmText(
+                        R.string.vm_proposal_applied_fallback,
+                        change.removedExercise,
+                        change.addedExercise,
+                        change.weekdayName
+                    )
                     val explanation = continueAfterProposalDecision(
                         sessionId = message.sessionId,
                         instruction = "The athlete approved the proposal and IronPulse applied exactly " +
@@ -3826,8 +3911,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         ChatMessageEntity(
                             sessionId = message.sessionId,
                             sender = "AI",
-                            text = "That proposal could not be applied because the routine changed " +
-                                "or is no longer valid. No changes were made. ${error.message.orEmpty()}",
+                            text = vmText(
+                                R.string.vm_proposal_apply_failed,
+                                error.message.orEmpty()
+                            ),
                             timestamp = System.currentTimeMillis()
                         )
                     )
@@ -3848,12 +3935,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
             if (claimed != 1) return@launch
             val fallback = if (proposal != null) {
-                "No changes were made. I suggested replacing **${proposal.removeExerciseName}** " +
-                    "with **${proposal.replacementExerciseName}** on " +
-                    "${com.example.data.model.Weekday.name(proposal.weekday)}. " +
-                    "You can ask me to explain the reasoning or propose a different option."
+                vmText(
+                    R.string.vm_proposal_rejected_with_details,
+                    proposal.removeExerciseName,
+                    proposal.replacementExerciseName,
+                    com.example.data.model.Weekday.name(proposal.weekday)
+                )
             } else {
-                "No changes were made. Ask me for a different routine option when you are ready."
+                vmText(R.string.vm_proposal_rejected_generic)
             }
             val explanation = continueAfterProposalDecision(
                 sessionId = message.sessionId,
@@ -3903,11 +3992,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     val generated = created.createdExercises
                         .takeIf { it.isNotEmpty() }
                         ?.joinToString()
-                        ?.let { " New exercises created: $it." }
+                        ?.let { vmText(R.string.vm_new_exercises_created, it) }
                         .orEmpty()
-                    val fallback = "Saved **${created.routineName}** with ${created.trainingDays} " +
-                        "training day${if (created.trainingDays == 1) "" else "s"} and " +
-                        "${created.exerciseCount} exercises.$generated"
+                    val fallback = vmQuantityText(
+                        R.plurals.vm_new_routine_saved_fallback,
+                        created.trainingDays,
+                        created.routineName,
+                        created.trainingDays,
+                        created.exerciseCount,
+                        generated
+                    )
                     val explanation = continueAfterProposalDecision(
                         sessionId = message.sessionId,
                         instruction = "The athlete approved the new routine proposal and IronPulse " +
@@ -3932,9 +4026,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         ChatMessageEntity(
                             sessionId = message.sessionId,
                             sender = "AI",
-                            text = "That routine could not be saved because the catalog changed or " +
-                                "the proposal is no longer valid. Nothing was created or changed. " +
-                                error.message.orEmpty(),
+                            text = vmText(
+                                R.string.vm_new_routine_save_failed,
+                                error.message.orEmpty()
+                            ),
                             timestamp = System.currentTimeMillis()
                         )
                     )
@@ -3955,10 +4050,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
             if (claimed != 1) return@launch
             val fallback = if (proposal != null) {
-                "No routine was saved. You can ask me to adjust **${proposal.routineName}** or " +
-                    "create a different plan."
+                vmText(R.string.vm_new_routine_rejected_with_details, proposal.routineName)
             } else {
-                "No routine was saved. Ask me for a different plan when you are ready."
+                vmText(R.string.vm_new_routine_rejected_generic)
             }
             val explanation = continueAfterProposalDecision(
                 sessionId = message.sessionId,
@@ -4009,7 +4103,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return try {
             val provider = aiService.activeProviderFlow.first()
             aiService.complete(
-                systemInstruction = "${AiService.DEFAULT_COACH_SYSTEM}\n\n$instruction",
+                systemInstruction = "${AiService.DEFAULT_COACH_SYSTEM}\n\n$instruction" +
+                    "\n" + aiResponseLanguageDirective(),
                 messages = history + buildList {
                     add(AiMessage(AiRole.USER, "I made my decision in the card."))
                     if (details.isNotBlank()) {
@@ -4034,6 +4129,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         } catch (e: Exception) {
             fallback
         }
+    }
+
+    /**
+     * Extra system-instruction text that makes the coach answer in the athlete's selected app
+     * language. English needs no directive: the canonical prompts and tools are already English.
+     * Structured/JSON generation paths deliberately do not use this helper.
+     */
+    private suspend fun aiResponseLanguageDirective(): String {
+        val language = AppLanguage.fromTag(userPreferencesRepo.languageTagFlow.first())
+        if (language.tag == AppLanguage.ENGLISH.tag) return ""
+        return "\n\nRespond in ${language.nativeName}. Write all prose in that language, but keep exercise names, identifiers, JSON keys, code, numeric values and units unchanged."
     }
 
     /**
@@ -4341,9 +4447,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (!parsed.isValid || parsed.items.isEmpty()) {
                         generatedRoutine.value = ""
                         showAiError(
-                            "Routine Generation Failed",
+                            vmText(R.string.vm_routine_generation_failed),
                             parsed.errorReason.ifBlank {
-                                "The AI did not return any usable exercise. Please generate the routine again."
+                                vmText(R.string.vm_routine_no_usable_exercise)
                             }
                         )
                     } else {
@@ -4352,7 +4458,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 },
                 onFailure = { error ->
                     generatedRoutine.value = ""
-                    showAiError("Routine Generation Failed", geminiErrorMessage(error, "Your AI routine"))
+                    showAiError(
+                        vmText(R.string.vm_routine_generation_failed),
+                        geminiErrorMessage(error, "Your AI routine")
+                    )
                 }
             )
             isGeneratingRoutine.value = false
@@ -4528,14 +4637,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun parseAndImportUnstructuredWorkout(rawText: String, customName: String = "") {
         val trimmedInput = rawText.trim()
         if (trimmedInput.isBlank()) {
-            _unstructuredParseState.value = UnstructuredParseState.Error("Please enter or paste your workout program.")
+            _unstructuredParseState.value =
+                UnstructuredParseState.Error(vmText(R.string.vm_parser_empty_input))
             return
         }
 
         // Quick check: if text contains no alphabetical letters at all (e.g. only numbers or punctuation)
         if (trimmedInput.none { it.isLetter() }) {
             _unstructuredParseState.value = UnstructuredParseState.Error(
-                "The text does not contain any readable words or exercise names. Please enter an actual workout (e.g. 'Pushups = 15 reps x 3 sets')."
+                vmText(R.string.vm_parser_no_readable_words)
             )
             return
         }
@@ -4647,7 +4757,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     val errorReason = json.optString("error_reason", "")
 
                     if (isGibberish) {
-                        val reasonText = if (errorReason.isNotBlank()) errorReason else "Unrecognized workout text. The input appears to be unreadable or does not specify recognizable exercises."
+                        val reasonText = if (errorReason.isNotBlank()) errorReason
+                        else vmText(R.string.vm_parser_gibberish_fallback)
                         _unstructuredParseState.value = UnstructuredParseState.Error(reasonText)
                         return@launch
                     }
@@ -4703,7 +4814,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                     bodyPart = ExerciseSchema.categoryToBodyPart("Calisthenics"),
                                     exerciseType = ExerciseType.STANDARD_WEIGHT,
                                     equipment = "Bodyweight",
-                                    description = "Imported custom exercise",
+                                    description = vmText(R.string.vm_imported_exercise_description),
                                     supportedFields = ExerciseFieldCatalog.serialize(
                                         ExerciseFieldCatalog.defaultsForType(
                                             ExerciseType.STANDARD_WEIGHT
@@ -4723,7 +4834,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (!parsed.isValid || parsed.items.isEmpty()) {
                         _unstructuredParseState.value = UnstructuredParseState.Error(
                             parsed.errorReason.ifBlank {
-                                "Could not extract any exercises from the provided text. Please verify the exercises and try again."
+                                vmText(R.string.vm_parser_no_exercises)
                             }
                         )
                         return@launch
@@ -4731,14 +4842,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                     val routineItems = parsed.items
                     val finalTitle = customName.trim().ifBlank {
-                        parsed.routineName.ifBlank { "Imported Routine" }
+                        parsed.routineName.ifBlank { vmText(R.string.vm_imported_routine_title) }
                     }
-                    val goal = parsed.routineGoal.ifBlank { "Custom Workout" }
+                    val goal = parsed.routineGoal.ifBlank { vmText(R.string.vm_custom_workout_goal) }
                     val daysCount = parsed.trainingDays.coerceAtLeast(1)
 
                     val createdPlan = planRepository.createPlanFromItems(
                         name = finalTitle,
-                        description = "AI Parsed Program: ${routineItems.size} exercises, $daysCount training day${if (daysCount > 1) "s" else ""}",
+                        description = vmQuantityText(
+                            R.plurals.vm_parsed_program_description,
+                            daysCount,
+                            routineItems.size,
+                            daysCount
+                        ),
                         goal = goal,
                         items = routineItems
                     )
@@ -4755,7 +4871,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 } catch (e: Exception) {
                     Log.e("MainViewModel", "Failed to parse the Gemini JSON response of the parser", e)
                     _unstructuredParseState.value = UnstructuredParseState.Error(
-                        "The AI answer could not be read as a workout program. Please try again."
+                        vmText(R.string.vm_parser_unreadable_answer)
                     )
                     return@launch
                 }
@@ -4765,7 +4881,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             geminiResult.exceptionOrNull()?.let { error ->
                 _unstructuredParseState.value =
                     UnstructuredParseState.Error(geminiErrorMessage(error, "The workout parser"))
-                showAiError("AI Parser Unavailable", geminiErrorMessage(error, "The workout parser"))
+                showAiError(
+                    vmText(R.string.vm_ai_parser_unavailable),
+                    geminiErrorMessage(error, "The workout parser")
+                )
             }
         }
     }
@@ -4810,14 +4929,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val trimmedInput = userPrompt.trim()
         if (trimmedInput.isBlank()) {
             _customRoutinePromptState.value = CustomRoutinePromptState.Error(
-                "Please enter a prompt describing your desired workout routine."
+                vmText(R.string.vm_prompt_empty)
             )
             return
         }
 
         if (trimmedInput.none { it.isLetter() }) {
             _customRoutinePromptState.value = CustomRoutinePromptState.Error(
-                "The prompt contains no readable words. Please describe what kind of workout routine you would like to generate (e.g. '4-day push/pull/legs split')."
+                vmText(R.string.vm_prompt_no_readable_words)
             )
             return
         }
@@ -4827,7 +4946,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val hasVowel = lettersOnly.any { it in vowels }
         if (lettersOnly.length > 5 && !hasVowel) {
             _customRoutinePromptState.value = CustomRoutinePromptState.Error(
-                "The input appears to be random letters or keyboard mashing. Please enter an actual workout routine request."
+                vmText(R.string.vm_prompt_gibberish)
             )
             return
         }
@@ -4945,7 +5064,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     val errorReason = json.optString("error_reason", "")
 
                     if (!isValidRequest) {
-                        val reasonText = if (errorReason.isNotBlank()) errorReason else "Your prompt does not specify a recognizable workout routine request. Please provide more details on your fitness goals, target muscle groups, or equipment."
+                        val reasonText = if (errorReason.isNotBlank()) errorReason
+                        else vmText(R.string.vm_prompt_unrecognized)
                         _customRoutinePromptState.value = CustomRoutinePromptState.Error(reasonText)
                         return@launch
                     }
@@ -4985,7 +5105,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                     bodyPart = ExerciseSchema.categoryToBodyPart("Calisthenics"),
                                     exerciseType = ExerciseType.STANDARD_WEIGHT,
                                     equipment = "Bodyweight",
-                                    description = "Imported custom exercise",
+                                    description = vmText(R.string.vm_imported_exercise_description),
                                     supportedFields = ExerciseFieldCatalog.serialize(
                                         ExerciseFieldCatalog.defaultsForType(
                                             ExerciseType.STANDARD_WEIGHT
@@ -5005,7 +5125,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (!parsed.isValid || parsed.items.isEmpty()) {
                         _customRoutinePromptState.value = CustomRoutinePromptState.Error(
                             parsed.errorReason.ifBlank {
-                                "Could not generate exercises for the given prompt. Please specify your workout goals more clearly."
+                                vmText(R.string.vm_prompt_no_exercises)
                             }
                         )
                         return@launch
@@ -5013,14 +5133,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                     val routineItems = parsed.items
                     val finalTitle = customName.trim().ifBlank {
-                        parsed.routineName.ifBlank { "AI Custom Routine" }
+                        parsed.routineName.ifBlank { vmText(R.string.vm_ai_custom_routine_title) }
                     }
-                    val goal = parsed.routineGoal.ifBlank { "Custom Workout Goal" }
+                    val goal = parsed.routineGoal.ifBlank { vmText(R.string.vm_custom_workout_goal_prompt) }
                     val daysCount = parsed.trainingDays.coerceAtLeast(1)
 
                     val generatedRoutine = SavedRoutine(
                         name = finalTitle,
-                        description = "AI Prompt Routine ÔÇó ${routineItems.size} exercises ÔÇó $daysCount training day${if (daysCount > 1) "s" else ""}",
+                        description = vmQuantityText(
+                            R.plurals.vm_prompt_routine_description,
+                            daysCount,
+                            routineItems.size,
+                            daysCount
+                        ),
                         daysPerWeek = daysCount,
                         goal = goal,
                         exercisesJson = RoutineParser.serializeExercises(routineItems)
@@ -5037,7 +5162,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 } catch (e: Exception) {
                     Log.e("MainViewModel", "Failed to parse the Gemini JSON prompt routine", e)
                     _customRoutinePromptState.value = CustomRoutinePromptState.Error(
-                        "The AI answer could not be read as a routine. Please try again."
+                        vmText(R.string.vm_prompt_unreadable_answer)
                     )
                     return@launch
                 }
@@ -5047,7 +5172,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             geminiResult.exceptionOrNull()?.let { error ->
                 _customRoutinePromptState.value =
                     CustomRoutinePromptState.Error(geminiErrorMessage(error, "Your AI routine"))
-                showAiError("AI Routine Unavailable", geminiErrorMessage(error, "Your AI routine"))
+                showAiError(
+                    vmText(R.string.vm_ai_routine_unavailable),
+                    geminiErrorMessage(error, "Your AI routine")
+                )
             }
         }
     }
@@ -5090,10 +5218,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
          * Deliberately different so it is never mistaken for a morning weigh-in.
          */
         const val WEIGH_IN_NOTE_PROFILE_UPDATE = "Profile update"
-
-        private const val MISSING_API_KEY_MESSAGE =
-            "No AI API key configured. Open Profile & Settings, choose your AI provider, and save " +
-                "its API key."
 
         private val DATE_FORMAT_DAY = object : ThreadLocal<SimpleDateFormat>() {
             override fun initialValue() = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())

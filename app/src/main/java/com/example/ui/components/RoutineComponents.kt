@@ -21,10 +21,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.RoutineDay
 import com.example.data.model.RoutineExerciseItem
@@ -73,7 +77,7 @@ fun SelectRoutineDayDialog(
                 }
                 Column {
                     Text(
-                        text = "Select Training Day",
+                        text = stringResource(R.string.routine_select_training_day_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -90,7 +94,9 @@ fun SelectRoutineDayDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "This routine trains on ${days.size} day${if (days.size == 1) "" else "s"} a week. Select which workout you want to perform today:",
+                    text = pluralStringResource(
+                        R.plurals.routine_select_training_day_message, days.size, days.size
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -142,7 +148,10 @@ fun SelectRoutineDayDialog(
                                                 color = TextWhite
                                             )
                                             Text(
-                                                text = "${day.exercises.size} prescribed exercises",
+                                                text = pluralStringResource(
+                                                    R.plurals.routine_prescribed_exercises,
+                                                    day.exercises.size, day.exercises.size
+                                                ),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MintGreen
                                             )
@@ -163,7 +172,7 @@ fun SelectRoutineDayDialog(
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text(
-                                            text = "Start",
+                                            text = stringResource(R.string.routine_start_button),
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                             color = OnAccent
                                         )
@@ -189,7 +198,7 @@ fun SelectRoutineDayDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("dismiss_select_day_button")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
             }
         }
     )
@@ -232,7 +241,10 @@ fun RoutineExerciseListDisplay(
                                 border = BorderStroke(1.dp, DarkBorder)
                             ) {
                                 Text(
-                                    text = "${Weekday.shortName(day.weekday)} (${day.exercises.size} ex)",
+                                    text = stringResource(
+                                        R.string.routine_day_exercise_count_short,
+                                        Weekday.shortName(day.weekday), day.exercises.size
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = ElectricCyan,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -240,18 +252,32 @@ fun RoutineExerciseListDisplay(
                             }
                         }
                     }
-                    val firstDayPreview = trainingDays.first().exercises.take(3).joinToString(", ") { "${it.exerciseName} (${RoutineParser.shortPrescription(it.prescription, it.equipment).ifBlank { "${it.targetSets}x${it.targetReps}" }})" }
+                    val firstDayItems = trainingDays.first().exercises.take(3)
+                    val firstDayNames = localizedExerciseNames(firstDayItems, allExercises)
+                    val firstDayPreview = firstDayItems.mapIndexed { i, it ->
+                        "${firstDayNames[i]} (${RoutineParser.shortPrescription(it.prescription, it.equipment).ifBlank { "${it.targetSets}x${it.targetReps}" }})"
+                    }.joinToString(", ")
                     Text(
-                        text = "${Weekday.name(trainingDays.first().weekday)} Preview: $firstDayPreview" + if (trainingDays.first().exercises.size > 3 || trainingDays.size > 1) " ..." else "",
+                        text = stringResource(
+                            R.string.routine_day_preview,
+                            Weekday.name(trainingDays.first().weekday), firstDayPreview
+                        ) + if (trainingDays.first().exercises.size > 3 || trainingDays.size > 1) " ..." else "",
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
                         color = TextWhite,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 } else {
-                    val preview = trainingDays[0].exercises.take(4).joinToString(", ") { "${it.exerciseName} (${RoutineParser.shortPrescription(it.prescription, it.equipment).ifBlank { "${it.targetSets}x${it.targetReps}" }})" }
+                    val previewItems = trainingDays[0].exercises.take(4)
+                    val previewNames = localizedExerciseNames(previewItems, allExercises)
+                    val preview = previewItems.mapIndexed { i, it ->
+                        "${previewNames[i]} (${RoutineParser.shortPrescription(it.prescription, it.equipment).ifBlank { "${it.targetSets}x${it.targetReps}" }})"
+                    }.joinToString(", ")
                     Text(
-                        text = "${trainingDays[0].exercises.size} prescribed exercises: $preview" + if (trainingDays[0].exercises.size > 4) " ..." else "",
+                        text = pluralStringResource(
+                            R.plurals.routine_prescribed_exercises_preview,
+                            trainingDays[0].exercises.size, trainingDays[0].exercises.size, preview
+                        ) + if (trainingDays[0].exercises.size > 4) " ..." else "",
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
                         color = TextWhite,
                         maxLines = 3,
@@ -293,7 +319,7 @@ fun RoutineExerciseListDisplay(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Text(
-                                        text = "• ${day.exercises.size} ex",
+                                        text = stringResource(R.string.routine_day_exercise_count_compact, day.exercises.size),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextMuted,
                                         maxLines = 1,
@@ -333,7 +359,11 @@ fun RoutineExerciseListDisplay(
 
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     day.exercises.forEachIndexed { index, ex ->
-                                        RoutineExerciseItemRow(index = index + 1, item = ex)
+                                        RoutineExerciseItemRow(
+                                            index = index + 1,
+                                            item = ex,
+                                            allExercises = allExercises
+                                        )
                                     }
                                 }
                             }
@@ -351,7 +381,8 @@ fun RoutineExerciseListDisplay(
                     .padding(vertical = 4.dp)
             ) {
                 Text(
-                    text = if (isExpanded) "Tap to collapse ▲" else "Tap to expand routine details ▼",
+                    text = if (isExpanded) stringResource(R.string.routine_tap_to_collapse)
+                    else stringResource(R.string.routine_tap_to_expand),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = ElectricCyan
                 )
@@ -376,13 +407,40 @@ fun RoutineExerciseListDisplay(
                     .padding(vertical = 4.dp)
             ) {
                 Text(
-                    text = if (isExpanded) "Tap to collapse ▲" else "Tap to expand routine details ▼",
+                    text = if (isExpanded) stringResource(R.string.routine_tap_to_collapse)
+                    else stringResource(R.string.routine_tap_to_expand),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = ElectricCyan
                 )
             }
         }
     }
+}
+
+/**
+ * Display name of one routine entry. The routine still holds the canonical snapshot; only the text
+ * shown to the athlete is translated. Entries whose exercise is no longer in the catalogue keep
+ * their stored name.
+ */
+@Composable
+private fun localizedExerciseName(item: RoutineExerciseItem, allExercises: List<Exercise>): String {
+    val exercise = remember(item.exerciseId, item.exerciseName, allExercises) {
+        allExercises.firstOrNull {
+            it.id == item.exerciseId || it.name.equals(item.exerciseName, ignoreCase = true)
+        }
+    }
+    return if (exercise != null) exercise.localized().name else item.exerciseName
+}
+
+/** Resolves a short preview list in composable scope; callers must not call this from plain lambdas. */
+@Composable
+private fun localizedExerciseNames(
+    items: List<RoutineExerciseItem>,
+    allExercises: List<Exercise>
+): List<String> {
+    val names = ArrayList<String>(items.size)
+    items.forEach { names.add(localizedExerciseName(it, allExercises)) }
+    return names
 }
 
 private fun formatExerciseNameForWrap(name: String): String {
@@ -413,7 +471,8 @@ private fun formatExerciseNameForWrap(name: String): String {
 @Composable
 private fun RoutineExerciseItemRow(
     index: Int,
-    item: RoutineExerciseItem
+    item: RoutineExerciseItem,
+    allExercises: List<Exercise>
 ) {
     // The tag is deliberately short: "3 sets x 12 reps" and nothing else. A load or a comment
     // makes it wide enough to wrap onto its own line, and the load belongs to the athlete anyway.
@@ -423,14 +482,31 @@ private fun RoutineExerciseItemRow(
         }
     }
 
-    val formattedExerciseName = remember(item.exerciseName) {
-        formatExerciseNameForWrap(item.exerciseName)
+    val exercise = remember(item.exerciseId, item.exerciseName, allExercises) {
+        allExercises.firstOrNull {
+            it.id == item.exerciseId || it.name.equals(item.exerciseName, ignoreCase = true)
+        }
+    }
+    val display = if (exercise != null) exercise.localized() else null
+    val displayName = display?.name ?: item.exerciseName
+    // Keep the row's original category • equipment order, now with translated labels when present.
+    val displaySubtitle = listOf(
+        display?.category ?: item.category,
+        display?.equipment ?: item.equipment
+    ).filter { it.isNotBlank() }.joinToString(" • ")
+    val formattedExerciseName = remember(displayName) {
+        formatExerciseNameForWrap(displayName)
     }
 
     // The effective rest default is the value stored on this routine entry. The active workout
     // reads exactly the same field when it starts the timer, so the badge cannot drift from it.
-    val restLabel = remember(item.restSeconds) {
-        item.restSeconds.takeIf { it > 0 }?.let { "Rest ${formatRestDuration(it)}" }
+    val restDurationLabel = remember(item.restSeconds) {
+        item.restSeconds.takeIf { it > 0 }?.let { formatRestDuration(it) }
+    }
+    val restLabel = if (restDurationLabel != null) {
+        stringResource(R.string.routine_rest_label, restDurationLabel)
+    } else {
+        null
     }
 
     Surface(
@@ -488,7 +564,7 @@ private fun RoutineExerciseItemRow(
                         if (item.category.isNotBlank() || item.equipment.isNotBlank()) {
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = listOf(item.category, item.equipment).filter { it.isNotBlank() }.joinToString(" • "),
+                                text = displaySubtitle,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted,
                                 fontSize = 11.sp
@@ -534,7 +610,7 @@ private fun RoutineExerciseItemRow(
                             if (item.category.isNotBlank() || item.equipment.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = listOf(item.category, item.equipment).filter { it.isNotBlank() }.joinToString(" • "),
+                                    text = displaySubtitle,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted,
                                     fontSize = 11.sp,

@@ -38,9 +38,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.TextMuted
@@ -119,13 +121,13 @@ fun AvatarCropper(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Frame your picture",
+                text = stringResource(R.string.profile_cropper_title),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Drag to move, pinch to zoom. It is cropped square.",
+                text = stringResource(R.string.profile_cropper_instructions),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -188,7 +190,7 @@ fun AvatarCropper(
                     .testTag("avatar_cropper_confirm")
             ) {
                 Text(
-                    text = "Use this picture",
+                    text = stringResource(R.string.profile_cropper_use),
                     color = OnAccent,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
@@ -199,7 +201,7 @@ fun AvatarCropper(
                 onClick = onCancel,
                 modifier = Modifier.testTag("avatar_cropper_cancel")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.profile_cancel), color = TextMuted)
             }
             Spacer(modifier = Modifier.height(16.dp))
         }

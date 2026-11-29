@@ -74,6 +74,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,6 +84,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import com.example.R
 import com.example.data.model.BodyWeightTimeline
 import com.example.data.model.describeCardioSet
 import com.example.data.model.ExerciseType
@@ -116,11 +119,11 @@ import java.util.Locale
 /**
  * Filter modes for workout history date searching.
  */
-enum class HistoryDateFilterMode(val label: String) {
-    ALL("All Dates"),
-    ON_DATE("On Date"),
-    BEFORE_DATE("Before Date"),
-    AFTER_DATE("After Date")
+enum class HistoryDateFilterMode(val labelRes: Int) {
+    ALL(R.string.history_filter_all_dates),
+    ON_DATE(R.string.history_filter_on_date),
+    BEFORE_DATE(R.string.history_filter_before_date),
+    AFTER_DATE(R.string.history_filter_after_date)
 }
 
 /**
@@ -164,15 +167,29 @@ fun WorkoutHistoryScreen(
 
 
 
-    // Date formatter
-    val dateFormat = remember { SimpleDateFormat("MMM d, yyyy, h:mm a", Locale.getDefault()) }
-    val shortDateFormat = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
-    val dateFilterLabel = remember(dateFilterMode, selectedDateMillis, shortDateFormat) {
+    // Date formatter. Keyed on the current default locale so an app language change rebuilds it
+    // instead of keeping the locale that was active when the formatter was first remembered.
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("MMM d, yyyy, h:mm a", Locale.getDefault())
+    }
+    val shortDateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+    }
+    val modeLabel = stringResource(
         if (dateFilterMode == HistoryDateFilterMode.ALL) {
-            "All dates"
+            R.string.history_all_dates
         } else {
-            "${dateFilterMode.label}: ${shortDateFormat.format(Date(selectedDateMillis))}"
+            dateFilterMode.labelRes
         }
+    )
+    val dateFilterLabel = if (dateFilterMode == HistoryDateFilterMode.ALL) {
+        modeLabel
+    } else {
+        stringResource(
+            R.string.history_date_filter_with_date,
+            modeLabel,
+            shortDateFormat.format(Date(selectedDateMillis))
+        )
     }
     // Compute start and end of selected day
     val (startOfSelectedDay, endOfSelectedDay) = remember(selectedDateMillis) {
@@ -235,7 +252,9 @@ fun WorkoutHistoryScreen(
     // The separators and the session cards have to live in ONE list: a LazyColumn lays out every
     // entry of one items{} block before the next block, so two blocks would stack all the headers
     // above all the cards instead of interleaving them.
-    val dayLabelFormat = remember { SimpleDateFormat("EEEE d MMMM yyyy", Locale.getDefault()) }
+    val dayLabelFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("EEEE d MMMM yyyy", Locale.getDefault())
+    }
     val historyRows = remember(filteredSessions, dayLabelFormat) {
         val sorted = filteredSessions.sortedByDescending { it.startTime }
         sorted.flatMap { session ->
@@ -274,19 +293,24 @@ fun WorkoutHistoryScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = stringResource(R.string.history_back_a11y),
                                 tint = ElectricCyan
                             )
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Workout History",
+                                text = stringResource(R.string.history_title),
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite
                             )
                             Text(
-                                text = "${filteredSessions.size} of ${allSessions.size} workouts",
+                                text = pluralStringResource(
+                                    R.plurals.history_workouts_count,
+                                    allSessions.size,
+                                    filteredSessions.size,
+                                    allSessions.size
+                                ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -302,14 +326,19 @@ fun WorkoutHistoryScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("search_workout_history_input"),
-                        placeholder = { Text("Search workout by name or notes...", color = TextMuted, fontSize = 13.sp) },
+                        placeholder = { Text(stringResource(R.string.history_search_hint), color = TextMuted, fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(Icons.Default.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(18.dp))
                         },
                         trailingIcon = {
                             if (searchQuery.isNotBlank()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextMuted, modifier = Modifier.size(16.dp))
+                                    Icon(
+                                        Icons.Default.Close,
+                                        contentDescription = stringResource(R.string.history_clear_search_a11y),
+                                        tint = TextMuted,
+                                        modifier = Modifier.size(16.dp)
+                                    )
                                 }
                             }
                         },
@@ -377,7 +406,7 @@ fun WorkoutHistoryScreen(
                                 ) {
                                     Icon(
                                         Icons.Default.Close,
-                                        contentDescription = "Clear date filter",
+                                        contentDescription = stringResource(R.string.history_clear_date_filter_a11y),
                                         tint = TextMuted,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -394,7 +423,7 @@ fun WorkoutHistoryScreen(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = mode.label,
+                                            text = stringResource(mode.labelRes),
                                             color = if (dateFilterMode == mode) ElectricCyan else TextWhite,
                                             fontWeight = if (dateFilterMode == mode) FontWeight.Bold else FontWeight.Normal
                                         )
@@ -448,7 +477,7 @@ fun WorkoutHistoryScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = selectedExercise ?: "All exercises",
+                                text = selectedExercise ?: stringResource(R.string.history_all_exercises),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = if (selectedExercise == null) TextMuted else ElectricCyan,
                                 maxLines = 1,
@@ -471,7 +500,7 @@ fun WorkoutHistoryScreen(
                             ) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = "Clear exercise filter",
+                                    contentDescription = stringResource(R.string.history_clear_exercise_filter_a11y),
                                     tint = TextMuted,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -500,7 +529,11 @@ fun WorkoutHistoryScreen(
                                     modifier = Modifier.size(36.dp)
                                 )
                                 Text(
-                                    text = if (allSessions.isEmpty()) "No past workouts logged yet." else "No workouts match your search, date or exercise filter.",
+                                    text = if (allSessions.isEmpty()) {
+                                        stringResource(R.string.history_empty_no_workouts)
+                                    } else {
+                                        stringResource(R.string.history_empty_no_match)
+                                    },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextMuted,
                                     textAlign = TextAlign.Center
@@ -513,7 +546,7 @@ fun WorkoutHistoryScreen(
                                             selectedExercise = null
                                         }
                                     ) {
-                                        Text("Clear Filters", color = ElectricCyan)
+                                        Text(stringResource(R.string.history_clear_filters), color = ElectricCyan)
                                     }
                                 }
                             }
@@ -582,9 +615,9 @@ fun WorkoutHistoryScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.AssignmentTurnedIn,
                                                     contentDescription = if (summaryByWorkout[session.id] != null) {
-                                                        "Open AI workout summary"
+                                                        stringResource(R.string.history_open_ai_summary_a11y)
                                                     } else {
-                                                        "No AI summary for this workout"
+                                                        stringResource(R.string.history_no_ai_summary_a11y)
                                                     },
                                                     tint = if (summaryByWorkout[session.id] != null) {
                                                         ElectricCyan
@@ -602,7 +635,7 @@ fun WorkoutHistoryScreen(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Delete,
-                                                    contentDescription = "Delete Session",
+                                                    contentDescription = stringResource(R.string.history_delete_session_a11y),
                                                     tint = FireRed.copy(alpha = 0.8f),
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -637,7 +670,7 @@ fun WorkoutHistoryScreen(
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
                                             Text(
-                                                text = "Tap to view exercises & sets",
+                                                text = stringResource(R.string.history_tap_to_view_sets),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                                 color = MintGreen,
                                                 fontSize = 11.sp
@@ -694,10 +727,16 @@ fun WorkoutHistoryScreen(
         AlertDialog(
             onDismissRequest = { sessionToDelete = null },
             containerColor = DarkSurface,
-            title = { Text("Delete Workout Session", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.history_delete_workout_session),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Text(
-                    text = "Are you sure you want to delete '${sessionToDelete!!.title}' and all sets recorded for this workout?",
+                    text = stringResource(R.string.history_delete_confirm, sessionToDelete!!.title),
                     color = TextMuted
                 )
             },
@@ -709,12 +748,12 @@ fun WorkoutHistoryScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger)
                 ) {
-                    Text("Delete", color = OnDanger, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.history_delete), color = OnDanger, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { sessionToDelete = null }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.history_cancel), color = TextMuted)
                 }
             }
         )
@@ -742,7 +781,13 @@ private fun ExerciseHistoryFilterDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
-        title = { Text("Filter by exercise", color = TextWhite, fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                stringResource(R.string.history_filter_by_exercise),
+                color = TextWhite,
+                fontWeight = FontWeight.Bold
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -751,7 +796,7 @@ private fun ExerciseHistoryFilterDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("history_exercise_search_input"),
-                    placeholder = { Text("Search exercise...", color = TextMuted, fontSize = 13.sp) },
+                    placeholder = { Text(stringResource(R.string.history_search_exercise_hint), color = TextMuted, fontSize = 13.sp) },
                     leadingIcon = {
                         Icon(
                             Icons.Default.Search,
@@ -765,7 +810,7 @@ private fun ExerciseHistoryFilterDialog(
                             IconButton(onClick = { query = "" }) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = "Clear exercise search",
+                                    contentDescription = stringResource(R.string.history_clear_exercise_search_a11y),
                                     tint = TextMuted,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -796,7 +841,7 @@ private fun ExerciseHistoryFilterDialog(
                         .clickable { onSelect(null) }
                 ) {
                     Text(
-                        text = "All exercises",
+                        text = stringResource(R.string.history_all_exercises),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                         color = if (selected == null) ElectricCyan else TextWhite,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp)
@@ -805,7 +850,7 @@ private fun ExerciseHistoryFilterDialog(
 
                 if (matches.isEmpty()) {
                     Text(
-                        text = "No logged exercise matches \"${query.trim()}\".",
+                        text = stringResource(R.string.history_no_logged_exercise_match, query.trim()),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         modifier = Modifier.padding(vertical = 12.dp)
@@ -851,7 +896,7 @@ private fun ExerciseHistoryFilterDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.history_cancel), color = TextMuted)
             }
         }
     )
@@ -899,7 +944,7 @@ fun CalendarPickerDialog(
         else viewedMonth < todayMonth
     }
 
-    val monthName = remember(viewedMonth) {
+    val monthName = remember(viewedMonth, Locale.getDefault()) {
         val cal = Calendar.getInstance().apply { set(Calendar.MONTH, viewedMonth) }
         SimpleDateFormat("MMMM", Locale.getDefault()).format(cal.time)
     }
@@ -933,12 +978,12 @@ fun CalendarPickerDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Select Date",
+                    text = stringResource(R.string.history_select_date),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Text(
-                    text = "Max: Today",
+                    text = stringResource(R.string.history_max_today),
                     style = MaterialTheme.typography.labelSmall,
                     color = ElectricCyan
                 )
@@ -962,11 +1007,11 @@ fun CalendarPickerDialog(
                             }
                         }
                     ) {
-                        Icon(Icons.Default.ChevronLeft, contentDescription = "Previous Month", tint = TextWhite)
+                        Icon(Icons.Default.ChevronLeft, contentDescription = stringResource(R.string.history_previous_month_a11y), tint = TextWhite)
                     }
 
                     Text(
-                        text = "$monthName $viewedYear",
+                        text = stringResource(R.string.history_month_year, monthName, viewedYear),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -986,7 +1031,7 @@ fun CalendarPickerDialog(
                     ) {
                         Icon(
                             Icons.Default.ChevronRight,
-                            contentDescription = "Next Month",
+                            contentDescription = stringResource(R.string.history_next_month_a11y),
                             tint = if (canGoNextMonth) TextWhite else TextMuted.copy(alpha = 0.3f)
                         )
                     }
@@ -1096,12 +1141,12 @@ fun CalendarPickerDialog(
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent)
             ) {
-                Text("Select Date", color = OnAccent, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.history_select_date), color = OnAccent, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.history_cancel), color = TextMuted)
             }
         }
     )
@@ -1131,12 +1176,12 @@ fun WorkoutDayDetailScreen(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back to History",
+                    contentDescription = stringResource(R.string.history_back_to_history_a11y),
                     tint = ElectricCyan
                 )
             }
             Text(
-                text = "This workout is no longer available.",
+                text = stringResource(R.string.history_session_unavailable),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 modifier = Modifier.padding(16.dp)
@@ -1175,7 +1220,9 @@ private fun WorkoutDayDetailContent(
     val weightUnit = WeightUnit.fromLabel(userProfile.preferredUnit)
     val unit = weightUnit.suffix
 
-    val dateFormat = remember { SimpleDateFormat("EEEE, MMMM d, yyyy, h:mm a", Locale.getDefault()) }
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("EEEE, MMMM d, yyyy, h:mm a", Locale.getDefault())
+    }
 
     // Group sets by exercise name (preserving execution order)
     val groupedExercises = remember(setsForSession) {
@@ -1189,7 +1236,7 @@ private fun WorkoutDayDetailContent(
     // A1/A2 is derived from the same group id stored on the recorded sets. Supersets are shown
     // with a paperclip badge in each exercise header instead of indenting one exercise under the
     // other, which used to consume a large part of the row on phones.
-    val supersetLabels = remember(setsForSession) {
+    val supersetGroups = remember(setsForSession) {
         val groups = LinkedHashMap<String, LinkedHashSet<String>>()
         setsForSession.forEach { set ->
             val groupId = set.supersetGroupId
@@ -1197,11 +1244,12 @@ private fun WorkoutDayDetailContent(
                 groups.getOrPut(groupId) { LinkedHashSet() }.add(set.exerciseName)
             }
         }
-        buildMap {
-            groups.values.filter { it.size == 2 }.forEach { names ->
-                names.forEachIndexed { index, name ->
-                    put(name, "A${index + 1}")
-                }
+        groups.values.filter { it.size == 2 }
+    }
+    val supersetLabels = buildMap {
+        supersetGroups.forEach { names ->
+            names.forEachIndexed { index, name ->
+                put(name, stringResource(R.string.history_superset_label, index + 1))
             }
         }
     }
@@ -1239,7 +1287,7 @@ private fun WorkoutDayDetailContent(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back to History",
+                    contentDescription = stringResource(R.string.history_back_to_history_a11y),
                     tint = ElectricCyan
                 )
             }
@@ -1291,7 +1339,7 @@ private fun WorkoutDayDetailContent(
                                         .background(ElectricCyan, CircleShape)
                                 )
                                 Text(
-                                    text = "Diary Breakthrough & Notes",
+                                    text = stringResource(R.string.history_diary_notes),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = ElectricCyan
                                 )
@@ -1325,7 +1373,12 @@ private fun WorkoutDayDetailContent(
                             .fillMaxHeight()
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            Text("EXERCISES", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp)
+                            Text(
+                                        stringResource(R.string.history_stat_exercises),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = TextMuted,
+                                        fontSize = 10.sp
+                                    )
                             Text(
                                 text = "${groupedExercises.size}",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -1343,7 +1396,12 @@ private fun WorkoutDayDetailContent(
                             .fillMaxHeight()
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            Text("TOTAL SETS", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp)
+                            Text(
+                                        stringResource(R.string.history_stat_total_sets),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = TextMuted,
+                                        fontSize = 10.sp
+                                    )
                             Text(
                                 text = "${setsForSession.size}",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -1362,7 +1420,12 @@ private fun WorkoutDayDetailContent(
                                 .fillMaxHeight()
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text("VOLUME", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp)
+                                Text(
+                                    stringResource(R.string.history_stat_volume),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted,
+                                    fontSize = 10.sp
+                                )
                                 // The number on its own line and the unit under it: "1280 kg-reps"
                                 // does not fit on one line in a tile this narrow.
                                 Row(verticalAlignment = Alignment.Bottom) {
@@ -1376,7 +1439,7 @@ private fun WorkoutDayDetailContent(
                                     )
                                     Spacer(modifier = Modifier.width(2.dp))
                                     Text(
-                                        text = "$unit-reps",
+                                        text = stringResource(R.string.history_volume_unit, unit),
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                                         color = TextMuted,
                                         maxLines = 1,
@@ -1396,7 +1459,7 @@ private fun WorkoutDayDetailContent(
             // Exercise & Sets Section Header
             item {
                 Text(
-                    text = "Exercises & Sets Performed",
+                    text = stringResource(R.string.history_exercises_sets_title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite,
                     modifier = Modifier.padding(top = 4.dp)
@@ -1412,7 +1475,7 @@ private fun WorkoutDayDetailContent(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "No individual sets or exercises logged for this workout session.",
+                            text = stringResource(R.string.history_no_sets_logged),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
                             modifier = Modifier.padding(16.dp),
@@ -1472,11 +1535,23 @@ private fun WorkoutDayDetailContent(
                                 ) {
                                     val mainCount = sets.count { !it.isDropSet }
                                     val dropCount = sets.count { it.isDropSet }
-                                    val mainLabel = "$mainCount Set${if (mainCount == 1) "" else "s"}"
+                                    val mainLabel = pluralStringResource(
+                                        R.plurals.history_set_count,
+                                        mainCount,
+                                        mainCount
+                                    )
                                     Text(
                                         text = if (dropCount > 0) {
-                                            val dropLabel = "$dropCount Drop${if (dropCount == 1) "" else "s"}"
-                                            "$mainLabel + $dropLabel"
+                                            val dropLabel = pluralStringResource(
+                                                R.plurals.history_drop_count,
+                                                dropCount,
+                                                dropCount
+                                            )
+                                            stringResource(
+                                                R.string.history_set_drop_summary,
+                                                mainLabel,
+                                                dropLabel
+                                            )
                                         } else {
                                             mainLabel
                                         },
@@ -1497,9 +1572,28 @@ private fun WorkoutDayDetailContent(
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("SET", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp, modifier = Modifier.width(34.dp))
-                                Text("REPS / DURATION · LOAD", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp, modifier = Modifier.weight(1f))
-                                Text("DONE", style = MaterialTheme.typography.labelSmall, color = TextMuted, fontSize = 10.sp, modifier = Modifier.width(28.dp), textAlign = TextAlign.End)
+                                Text(
+                                    stringResource(R.string.history_table_set_header),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted,
+                                    fontSize = 10.sp,
+                                    modifier = Modifier.width(34.dp)
+                                )
+                                Text(
+                                    stringResource(R.string.history_table_reps_duration_load),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted,
+                                    fontSize = 10.sp,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    stringResource(R.string.history_table_done_header),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted,
+                                    fontSize = 10.sp,
+                                    modifier = Modifier.width(28.dp),
+                                    textAlign = TextAlign.End
+                                )
                             }
 
                             Spacer(modifier = Modifier.height(4.dp))
@@ -1525,7 +1619,7 @@ private fun WorkoutDayDetailContent(
                                         ) {
                                             HistoryRecordedSetRow(
                                                 set = ordered.set,
-                                                label = "D${ordered.set.dropIndex}",
+                                                label = stringResource(R.string.history_drop_set_label, ordered.set.dropIndex),
                                                 isDrop = true,
                                                 currentBodyWeightKg = userProfile.currentWeightKg,
                                                 weightUnit = weightUnit,
@@ -1576,7 +1670,7 @@ private fun SupersetHistoryBadge(label: String) {
         ) {
             Icon(
                 imageVector = Icons.Default.AttachFile,
-                contentDescription = "Superset $label",
+                contentDescription = stringResource(R.string.history_superset_a11y, label),
                 tint = ElectricCyan,
                 modifier = Modifier.size(12.dp)
             )
@@ -1675,7 +1769,7 @@ private fun HistoryRecordedSetRow(
             if (set.isCompleted) {
                 Icon(
                     imageVector = Icons.Default.Check,
-                    contentDescription = "Completed",
+                    contentDescription = stringResource(R.string.history_completed_a11y),
                     tint = MintGreen,
                     modifier = Modifier.size(16.dp)
                 )

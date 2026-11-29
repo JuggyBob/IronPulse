@@ -14,10 +14,14 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [36])
+@Config(qualifiers = ScreenshotLocale.QUALIFIER_PREFIX + RobolectricDeviceQualifiers.Pixel8, sdk = [36])
 class GreetingScreenshotTest {
 
   @get:Rule val composeTestRule = createComposeRule()
+
+  // Keeps the committed English golden stable. Per-locale goldens are recorded explicitly in a
+  // later task under a pinned locale, never automatically by this suite.
+  @get:Rule val enUsLocale = EnUsLocaleRule()
 
   @Test
   fun greeting_screenshot() {

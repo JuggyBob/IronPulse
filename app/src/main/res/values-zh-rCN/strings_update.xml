@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the settings update dialog, the startup update prompt and the
+         release-notes renderer. English is authoritative. -->
+
+    <!-- Settings "Check for updates" dialog -->
+    <string name="update_check_for_updates" translatable="true">检查更新</string>
+    <string name="update_idle_description" translatable="true">当前运行的是 IronPulse %1$s。请查看官方发布页是否有更新版本。</string>
+    <string name="update_check_now" translatable="true">立即检查</string>
+    <string name="update_checking" translatable="true">正在查看官方发布...</string>
+    <string name="update_up_to_date" translatable="true">IronPulse %1$s 已是最新版本。</string>
+    <string name="update_newest_release" translatable="true">%1$s 是最新版本。</string>
+    <string name="update_version_available" translatable="true">版本 %1$s 可用。</string>
+    <string name="update_available_detail" translatable="true">当前运行 %1$s。更新将从官方发布页下载，Android 会要求你确认安装。</string>
+    <string name="update_no_asset" translatable="true">此版本不含可安装的 Android 安装包，无法在此安装。详情请见发布页面。</string>
+    <string name="update_open_release_page" translatable="true">打开发布页面</string>
+    <string name="update_download_update" translatable="true">下载更新</string>
+    <string name="update_downloading" translatable="true">正在下载 %1$s...</string>
+    <string name="update_download_progress" translatable="true">已下载 %1$d%%，共 %2$d MB</string>
+    <string name="update_ready_to_install" translatable="true">更新已准备好安装。</string>
+    <string name="update_confirm_install" translatable="true">Android 会要求你确认安装。</string>
+    <string name="update_install_update" translatable="true">安装更新</string>
+    <string name="update_try_again" translatable="true">重试</string>
+    <string name="update_cancelled" translatable="true">检查已取消。</string>
+    <string name="update_check_again" translatable="true">再次检查</string>
+    <string name="update_close" translatable="true">关闭</string>
+
+    <!-- Automatic startup update prompt -->
+    <string name="update_available_title" translatable="true">有可用更新</string>
+    <string name="update_startup_available" translatable="true">IronPulse %1$s 可用，当前运行 %2$s。</string>
+    <string name="update_whats_new" translatable="true">新功能</string>
+    <string name="update_dont_show_again" translatable="true">不再显示</string>
+    <string name="update_dont_show_detail" translatable="true">安装新版本后会再次出现。</string>
+    <string name="update_startup_downloading" translatable="true">正在下载更新... %1$d%%</string>
+    <string name="update_download_ready" translatable="true">下载已校验完成。Android 会要求你确认安装。</string>
+    <string name="update_download" translatable="true">下载</string>
+    <string name="update_install" translatable="true">安装</string>
+
+    <!-- Release notes renderer: the bullet is a typographic symbol, not a translatable word. -->
+    <string name="update_release_notes_bullet" translatable="false">•</string>
+</resources>

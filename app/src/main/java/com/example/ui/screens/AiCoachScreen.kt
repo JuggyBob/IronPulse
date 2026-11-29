@@ -104,6 +104,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -111,6 +113,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.ChatSession
 import com.example.data.model.SavedRoutine
 import kotlinx.coroutines.delay
@@ -159,7 +162,10 @@ fun AiCoachScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedSubTab by remember { mutableIntStateOf(0) }
-    val subTabs = listOf("AI Coach Chat", "Routine Generator")
+    val subTabs = listOf(
+        stringResource(R.string.ai_tab_chat),
+        stringResource(R.string.ai_tab_routine_generator)
+    )
 
     Column(
         modifier = modifier
@@ -365,7 +371,7 @@ fun AiChatView(
                             }
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "Chat History",
+                                text = stringResource(R.string.ai_chat_history_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite
                             )
@@ -379,7 +385,7 @@ fun AiChatView(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close Menu",
+                                contentDescription = stringResource(R.string.ai_close_menu_content_desc),
                                 tint = TextMuted,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -411,7 +417,7 @@ fun AiChatView(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "New Chat",
+                            text = stringResource(R.string.ai_new_chat),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
                         )
                     }
@@ -423,7 +429,7 @@ fun AiChatView(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "PREVIOUS CONVERSATIONS",
+                            text = stringResource(R.string.ai_previous_conversations),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.sp),
                             color = TextMuted
                         )
@@ -453,14 +459,16 @@ fun AiChatView(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "No saved chats yet",
+                                    text = stringResource(R.string.ai_no_saved_chats),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted
                                 )
                             }
                         }
                     } else {
-                        val dateFormat = remember { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
+                        val dateFormat = remember(Locale.getDefault()) {
+                            SimpleDateFormat("MMM d, h:mm a", Locale.getDefault())
+                        }
                         LazyColumn(
                             modifier = Modifier
                                 .weight(1f)
@@ -527,7 +535,7 @@ fun AiChatView(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Delete,
-                                                contentDescription = "Delete chat",
+                                                contentDescription = stringResource(R.string.ai_delete_chat_content_desc),
                                                 tint = FireRed.copy(alpha = 0.8f),
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -586,7 +594,7 @@ fun AiChatView(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Menu,
-                        contentDescription = "Open Chat Menu",
+                        contentDescription = stringResource(R.string.ai_open_chat_menu_content_desc),
                         tint = ElectricCyan,
                         modifier = Modifier.size(18.dp)
                     )
@@ -596,7 +604,7 @@ fun AiChatView(
 
                 // Session Title - safely occupies remaining space without clipping buttons
                 Text(
-                    text = currentSession?.title ?: "IronPulse Coach",
+                    text = currentSession?.title ?: stringResource(R.string.ai_coach_session_title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite,
                     maxLines = 1,
@@ -618,7 +626,7 @@ fun AiChatView(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "New Chat",
+                        contentDescription = stringResource(R.string.ai_new_chat),
                         tint = ElectricCyan,
                         modifier = Modifier.size(18.dp)
                     )
@@ -658,7 +666,7 @@ fun AiChatView(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "IronPulse AI is analyzing biomechanics...",
+                                text = stringResource(R.string.ai_analyzing_loading),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted
                             )
@@ -695,7 +703,7 @@ fun AiChatView(
                     OutlinedTextField(
                         value = inputQuery,
                         onValueChange = { inputQuery = it },
-                        placeholder = { Text("Ask IronPulse AI...", color = TextMuted) },
+                        placeholder = { Text(stringResource(R.string.ai_composer_placeholder), color = TextMuted) },
                         modifier = Modifier
                             .weight(1f)
                             .testTag("ai_chat_input"),
@@ -744,7 +752,7 @@ fun AiChatView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Send,
-                            contentDescription = "Send",
+                            contentDescription = stringResource(R.string.ai_send_content_desc),
                             tint = OnAccent,
                             modifier = Modifier.size(20.dp)
                         )
@@ -784,7 +792,7 @@ private fun RoutineProposalContent(
             )
             Spacer(modifier = Modifier.width(7.dp))
             Text(
-                text = "Proposed routine modification",
+                text = stringResource(R.string.ai_modification_title),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
@@ -798,27 +806,34 @@ private fun RoutineProposalContent(
         }
         if (proposal == null) {
             Text(
-                text = "This proposal could not be read. No changes were made.",
+                text = stringResource(R.string.ai_modification_unreadable),
                 style = MaterialTheme.typography.bodySmall,
                 color = FireRed
             )
             return@Column
         }
         Text(
-            text = "Day: ${Weekday.name(proposal.weekday)}" +
-                if (proposal.dayTitle.isNotBlank()) " (${proposal.dayTitle})" else "",
+            text = stringResource(R.string.ai_proposal_day, Weekday.name(proposal.weekday)) +
+                if (proposal.dayTitle.isNotBlank()) {
+                    stringResource(R.string.ai_proposal_day_title_suffix, proposal.dayTitle)
+                } else "",
             style = MaterialTheme.typography.labelMedium,
             color = ElectricCyan
         )
         Text(
-            text = "Remove: ${proposal.removeExerciseName}\nReplace with: ${proposal.replacementExerciseName}" +
-                if (proposal.generatedExercise != null) " (new AI-generated exercise)" else "",
+            text = stringResource(
+                R.string.ai_proposal_remove_replace,
+                proposal.removeExerciseName,
+                proposal.replacementExerciseName
+            ) + if (proposal.generatedExercise != null) {
+                stringResource(R.string.ai_proposal_new_exercise_suffix)
+            } else "",
             style = MaterialTheme.typography.bodySmall,
             color = TextWhite
         )
         if (proposal.reason.isNotBlank()) {
             Text(
-                text = "Reason: ${proposal.reason}",
+                text = stringResource(R.string.ai_proposal_reason, proposal.reason),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -833,42 +848,41 @@ private fun RoutineProposalContent(
                             shape = RoundedCornerShape(9.dp),
                             modifier = Modifier.testTag("approve_routine_proposal")
                         ) {
-                            Text("Grant permission", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ai_grant_permission), color = OnAccent, fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
                             onClick = onReject,
                             shape = RoundedCornerShape(9.dp),
                             modifier = Modifier.testTag("reject_routine_proposal")
                         ) {
-                            Text("Reject", color = TextMuted)
+                            Text(stringResource(R.string.ai_reject), color = TextMuted)
                         }
                     }
                 } else {
                     Text(
-                        text = "AI workout-data access is disabled. Enable it in Settings before acting " +
-                            "on this proposal. Nothing has been changed.",
+                        text = stringResource(R.string.ai_modification_access_disabled),
                         style = MaterialTheme.typography.labelSmall,
                         color = FireRed
                     )
                 }
             }
             ChatMessageStatus.APPROVED -> Text(
-                "Approved and applied.",
+                stringResource(R.string.ai_modification_approved),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = MintGreen
             )
             ChatMessageStatus.REJECTED -> Text(
-                "Rejected. No changes were made.",
+                stringResource(R.string.ai_modification_rejected),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = TextMuted
             )
             ChatMessageStatus.EXPIRED -> Text(
-                "Expired or invalidated. No changes were made.",
+                stringResource(R.string.ai_modification_expired),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = FireRed
             )
             else -> Text(
-                "This proposal is not actionable.",
+                stringResource(R.string.ai_proposal_not_actionable),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -905,7 +919,7 @@ private fun NewRoutineProposalContent(
             )
             Spacer(modifier = Modifier.width(7.dp))
             Text(
-                text = "Proposed new routine",
+                text = stringResource(R.string.ai_new_routine_title),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite
             )
@@ -919,7 +933,7 @@ private fun NewRoutineProposalContent(
         }
         if (proposal == null) {
             Text(
-                text = "This routine proposal could not be read. Nothing was saved.",
+                text = stringResource(R.string.ai_new_routine_unreadable),
                 style = MaterialTheme.typography.bodySmall,
                 color = FireRed
             )
@@ -933,7 +947,7 @@ private fun NewRoutineProposalContent(
         )
         if (proposal.goal.isNotBlank()) {
             Text(
-                text = "Goal: ${proposal.goal}",
+                text = stringResource(R.string.ai_routine_goal, proposal.goal),
                 style = MaterialTheme.typography.labelMedium,
                 color = TextMuted
             )
@@ -946,9 +960,11 @@ private fun NewRoutineProposalContent(
             )
         }
         Text(
-            text = "${proposal.trainingDays} training day" +
-                (if (proposal.trainingDays == 1) "" else "s") +
-                " • ${proposal.exerciseCount} exercises",
+            text = pluralStringResource(
+                R.plurals.ai_routine_training_days,
+                proposal.trainingDays,
+                proposal.trainingDays
+            ) + stringResource(R.string.ai_routine_exercise_count, proposal.exerciseCount),
             style = MaterialTheme.typography.labelMedium,
             color = TextMuted
         )
@@ -957,13 +973,19 @@ private fun NewRoutineProposalContent(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = Weekday.name(day.weekday) +
-                        if (day.focus.isNotBlank()) " — ${day.focus}" else "",
+                        if (day.focus.isNotBlank()) {
+                            stringResource(R.string.ai_routine_day_focus_suffix, day.focus)
+                        } else "",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan
                 )
                 day.exercises.forEach { exercise ->
                     Text(
-                        text = "• ${exercise.name} — ${exercise.prescription}",
+                        text = stringResource(
+                            R.string.ai_routine_exercise_row,
+                            exercise.name,
+                            exercise.prescription
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextWhite
                     )
@@ -984,42 +1006,41 @@ private fun NewRoutineProposalContent(
                             shape = RoundedCornerShape(9.dp),
                             modifier = Modifier.testTag("approve_new_routine")
                         ) {
-                            Text("Save routine", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ai_save_routine), color = OnAccent, fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
                             onClick = onReject,
                             shape = RoundedCornerShape(9.dp),
                             modifier = Modifier.testTag("reject_new_routine")
                         ) {
-                            Text("Reject", color = TextMuted)
+                            Text(stringResource(R.string.ai_reject), color = TextMuted)
                         }
                     }
                 } else {
                     Text(
-                        text = "AI workout-data access is disabled. Enable it in Settings before " +
-                            "saving this plan. Nothing has been created.",
+                        text = stringResource(R.string.ai_new_routine_access_disabled),
                         style = MaterialTheme.typography.labelSmall,
                         color = FireRed
                     )
                 }
             }
             ChatMessageStatus.APPROVED -> Text(
-                "Saved to your routines.",
+                stringResource(R.string.ai_new_routine_saved),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = MintGreen
             )
             ChatMessageStatus.REJECTED -> Text(
-                "Rejected. Nothing was saved.",
+                stringResource(R.string.ai_new_routine_rejected),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = TextMuted
             )
             ChatMessageStatus.EXPIRED -> Text(
-                "Expired or invalidated. Nothing was saved.",
+                stringResource(R.string.ai_new_routine_expired),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = FireRed
             )
             else -> Text(
-                "This proposal is not actionable.",
+                stringResource(R.string.ai_proposal_not_actionable),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -1085,7 +1106,7 @@ fun ChatBubble(
             ) {
                 Icon(
                     imageVector = Icons.Default.SmartToy,
-                    contentDescription = "IronPulse coach",
+                    contentDescription = stringResource(R.string.ai_coach_badge_content_desc),
                     tint = ElectricCyan,
                     modifier = Modifier.size(16.dp)
                 )
@@ -1184,7 +1205,7 @@ fun ChatBubble(
                         ) {
                             Icon(
                                 imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
-                                contentDescription = "Copy message",
+                                contentDescription = stringResource(R.string.ai_copy_message_content_desc),
                                 tint = if (copied) MintGreen else TextMuted,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -1228,17 +1249,17 @@ fun AiRoutineGeneratorView(
     }
 
     val goals = listOf(
-        "Strength & Power",
-        "Hypertrophy & Muscle Mass",
-        "Muscle-up & Calisthenics Mastery",
-        "Fat Loss & Conditioning"
+        stringResource(R.string.ai_goal_strength_power),
+        stringResource(R.string.ai_goal_hypertrophy),
+        stringResource(R.string.ai_goal_calisthenics),
+        stringResource(R.string.ai_goal_fat_loss)
     )
 
     val equipmentOptions = listOf(
-        "Pull-up Bar, Dip Bars, & Dumbbells",
-        "Full Gym & Heavy Free Weights",
-        "Pure Bodyweight / No Equipment",
-        "Gymnastic Rings & Weight Vest"
+        stringResource(R.string.ai_equipment_pullup_dips_dumbbells),
+        stringResource(R.string.ai_equipment_full_gym),
+        stringResource(R.string.ai_equipment_bodyweight),
+        stringResource(R.string.ai_equipment_rings_vest)
     )
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -1274,7 +1295,7 @@ fun AiRoutineGeneratorView(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "AI Routine Generator",
+                                text = stringResource(R.string.ai_routine_generator_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite,
                                 maxLines = 1,
@@ -1299,13 +1320,13 @@ fun AiRoutineGeneratorView(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.AutoFixHigh,
-                                contentDescription = "Prompt for a workout routine",
+                                contentDescription = stringResource(R.string.ai_prompt_workout_content_desc),
                                 tint = OnAccent,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Prompt for Routine",
+                                text = stringResource(R.string.ai_prompt_routine),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = OnAccent,
@@ -1318,7 +1339,7 @@ fun AiRoutineGeneratorView(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // Goal selector
-                    Text("FITNESS GOAL", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                    Text(stringResource(R.string.ai_fitness_goal), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(goals) { g ->
@@ -1339,7 +1360,7 @@ fun AiRoutineGeneratorView(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // How many days of the week the generated routine trains on.
-                    Text("TRAINING DAYS PER WEEK", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                    Text(stringResource(R.string.ai_training_days_per_week), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -1389,7 +1410,7 @@ fun AiRoutineGeneratorView(
                                         textAlign = TextAlign.Center
                                     )
                                     Text(
-                                        text = "days",
+                                        text = stringResource(R.string.ai_days_unit),
                                         fontSize = 9.sp,
                                         color = if (selected) {
                                             ElectricCyan.copy(alpha = 0.82f)
@@ -1408,7 +1429,7 @@ fun AiRoutineGeneratorView(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // Equipment selector
-                    Text("AVAILABLE EQUIPMENT", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                    Text(stringResource(R.string.ai_available_equipment), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(equipmentOptions) { eq ->
@@ -1444,7 +1465,7 @@ fun AiRoutineGeneratorView(
                                 strokeWidth = 2.dp
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Formulating Program...", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ai_formulating_program), color = OnAccent, fontWeight = FontWeight.Bold)
                         } else {
                             Icon(
                                 imageVector = Icons.Default.AutoAwesome,
@@ -1453,7 +1474,7 @@ fun AiRoutineGeneratorView(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Generate Structured Routine", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ai_generate_routine), color = OnAccent, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -1476,13 +1497,13 @@ fun AiRoutineGeneratorView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.AutoFixHigh,
-                            contentDescription = "AI Parser",
+                            contentDescription = stringResource(R.string.ai_parser),
                             tint = ElectricCyan,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "AI Parser",
+                            text = stringResource(R.string.ai_parser),
                             color = ElectricCyan,
                             fontWeight = FontWeight.Bold
                         )
@@ -1509,18 +1530,27 @@ fun AiRoutineGeneratorView(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "GENERATED PROGRAM",
+                                text = stringResource(R.string.ai_generated_program_header),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MintGreen
                             )
 
+                            val generatedRoutineName = stringResource(
+                                R.string.ai_generated_name_template,
+                                goal
+                            )
+                            val generatedRoutineDescription = stringResource(
+                                R.string.ai_generated_description_template,
+                                goal,
+                                equipment
+                            )
                             Button(
                                 onClick = {
                                     val items = RoutineParser.parseExercises(generatedText, allExercises)
                                     if (items.isNotEmpty()) {
                                         viewModel.createPlanFromItems(
-                                            name = "AI $goal",
-                                            description = "AI Generated for $goal using $equipment",
+                                            name = generatedRoutineName,
+                                            description = generatedRoutineDescription,
                                             goal = goal,
                                             items = items
                                         )
@@ -1538,7 +1568,7 @@ fun AiRoutineGeneratorView(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Save", color = OnAccent, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, softWrap = false)
+                                Text(stringResource(R.string.ai_save), color = OnAccent, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, softWrap = false)
                             }
                         }
 
@@ -1553,9 +1583,14 @@ fun AiRoutineGeneratorView(
                         }
                         // The real day count comes from the parsed answer, not from the preset
                         val actualDayCount = generatedDays.size.coerceAtLeast(1)
-                        val previewRoutine = remember(generatedText, actualDayCount) {
+                        val previewRoutineName = stringResource(
+                            R.string.ai_preview_routine_name,
+                            goal,
+                            actualDayCount
+                        )
+                        val previewRoutine = remember(generatedText, actualDayCount, previewRoutineName) {
                             SavedRoutine(
-                                name = "AI $goal ($actualDayCount-Day)",
+                                name = previewRoutineName,
                                 description = "",
                                 daysPerWeek = actualDayCount,
                                 goal = goal,
@@ -1572,14 +1607,16 @@ fun AiRoutineGeneratorView(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         // Start Workout
+                        val sessionName = stringResource(R.string.ai_session_name_template, goal)
+                        val sessionDescription = stringResource(R.string.ai_program_protocol)
                         Button(
                             onClick = {
                                 val items = RoutineParser.parseExercises(generatedText, allExercises)
                                 if (items.isNotEmpty()) {
                                     val realDays = items.map { it.weekday }.distinct().size.coerceAtLeast(1)
                                     viewModel.createPlanFromItems(
-                                        name = "AI $goal Session",
-                                        description = "AI Program Protocol",
+                                        name = sessionName,
+                                        description = sessionDescription,
                                         goal = goal,
                                         items = items,
                                         onCreated = { created ->
@@ -1602,7 +1639,7 @@ fun AiRoutineGeneratorView(
                                 tint = OnAccent
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Start Workout", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ai_start_workout), color = OnAccent, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -1640,14 +1677,14 @@ fun AiRoutineGeneratorView(
                 containerColor = DarkSurface,
                 title = {
                     Text(
-                        text = "Workout in Progress",
+                        text = stringResource(R.string.ai_workout_in_progress_title),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                 },
                 text = {
                     Text(
-                        text = "You currently have a Quick Workout in progress. Would you like to exit your current workout to start this routine?",
+                        text = stringResource(R.string.ai_exit_workout_dialog_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
@@ -1664,7 +1701,7 @@ fun AiRoutineGeneratorView(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            text = "Exit & Start Routine",
+                            text = stringResource(R.string.ai_exit_start_routine),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = OnDanger
                         )
@@ -1677,7 +1714,7 @@ fun AiRoutineGeneratorView(
                             pendingRoutineLaunch = null
                         }
                     ) {
-                        Text("Keep Current Workout", color = ElectricCyan)
+                        Text(stringResource(R.string.ai_keep_current_workout), color = ElectricCyan)
                     }
                 }
             )
@@ -1763,12 +1800,12 @@ fun SavedRoutinesView(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "My Saved Routines (${routines.size})",
+                            text = stringResource(R.string.ai_saved_routines_count, routines.size),
                             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
-                            text = "Launch workouts directly with your prescribed exercises in exact order",
+                            text = stringResource(R.string.ai_saved_routines_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -1788,7 +1825,7 @@ fun SavedRoutinesView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "Create Routine",
+                            contentDescription = stringResource(R.string.ai_create_routine_content_desc),
                             tint = ElectricCyan,
                             modifier = Modifier.size(20.dp)
                         )
@@ -1811,13 +1848,13 @@ fun SavedRoutinesView(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "No saved routines yet",
+                                text = stringResource(R.string.ai_no_saved_routines),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Create your own custom routine using the button below or generate one with the AI Coach!",
+                                text = stringResource(R.string.ai_saved_routines_empty_help),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
                                 textAlign = TextAlign.Center
@@ -1881,7 +1918,7 @@ fun SavedRoutinesView(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Create New Routine",
+                            text = stringResource(R.string.ai_create_new_routine),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan
                         )
@@ -1904,7 +1941,7 @@ fun SavedRoutinesView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.FitnessCenter,
-                            contentDescription = "Browse starter routines",
+                            contentDescription = stringResource(R.string.ai_browse_starter_routines_content_desc),
                             tint = ElectricCyan,
                             modifier = Modifier.size(20.dp)
                         )
@@ -1967,14 +2004,14 @@ fun SavedRoutinesView(
                 containerColor = DarkSurface,
                 title = {
                     Text(
-                        text = "Workout in Progress",
+                        text = stringResource(R.string.ai_workout_in_progress_title),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                 },
                 text = {
                     Text(
-                        text = "You currently have a Quick Workout in progress. Would you like to exit your current workout to start this routine?",
+                        text = stringResource(R.string.ai_exit_workout_dialog_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
@@ -1991,7 +2028,7 @@ fun SavedRoutinesView(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            text = "Exit & Start Routine",
+                            text = stringResource(R.string.ai_exit_start_routine),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = OnDanger
                         )
@@ -2004,7 +2041,7 @@ fun SavedRoutinesView(
                             pendingRoutineLaunch = null
                         }
                     ) {
-                        Text("Keep Current Workout", color = ElectricCyan)
+                        Text(stringResource(R.string.ai_keep_current_workout), color = ElectricCyan)
                     }
                 }
             )
@@ -2053,7 +2090,7 @@ private fun DeleteRoutineConfirmDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Delete Routine?",
+                    text = stringResource(R.string.ai_delete_routine_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -2062,13 +2099,13 @@ private fun DeleteRoutineConfirmDialog(
         text = {
             Column {
                 Text(
-                    text = "\"${routine.name}\" will be permanently removed from your saved routines.",
+                    text = stringResource(R.string.ai_delete_routine_body, routine.name),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "This cannot be undone.",
+                    text = stringResource(R.string.ai_delete_routine_irreversible),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                     color = FireRed
                 )
@@ -2081,7 +2118,7 @@ private fun DeleteRoutineConfirmDialog(
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.testTag("confirm_delete_routine_button")
             ) {
-                Text("Delete", color = OnDanger, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.ai_delete), color = OnDanger, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -2089,7 +2126,7 @@ private fun DeleteRoutineConfirmDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("cancel_delete_routine_button")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.ai_cancel), color = TextMuted)
             }
         }
     )
@@ -2130,7 +2167,7 @@ private fun SavedRoutineCard(
                         color = TextWhite
                     )
                     Text(
-                        text = "${routine.daysPerWeek} Days/Week • ${routine.goal}",
+                        text = stringResource(R.string.ai_routine_days_per_week, routine.daysPerWeek, routine.goal),
                         style = MaterialTheme.typography.bodySmall,
                         color = ElectricCyan
                     )
@@ -2139,7 +2176,7 @@ private fun SavedRoutineCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Delete",
+                        contentDescription = stringResource(R.string.ai_delete),
                         tint = FireRed.copy(alpha = 0.7f),
                         modifier = Modifier.size(20.dp)
                     )
@@ -2195,7 +2232,11 @@ private fun SavedRoutineCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isScheduledWeek) "Scheduled for this week" else "Schedule this week",
+                    text = if (isScheduledWeek) {
+                        stringResource(R.string.ai_scheduled_this_week)
+                    } else {
+                        stringResource(R.string.ai_schedule_this_week)
+                    },
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = if (isScheduledWeek) MintGreen else ElectricCyan
                 )
@@ -2227,7 +2268,7 @@ private fun SavedRoutineCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Start Workout",
+                        text = stringResource(R.string.ai_start_workout),
                         color = OnAccent,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelLarge,
@@ -2248,7 +2289,7 @@ private fun SavedRoutineCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
-                        contentDescription = "Duplicate routine",
+                        contentDescription = stringResource(R.string.ai_duplicate_routine_content_desc),
                         tint = MintGreen,
                         modifier = Modifier.size(20.dp)
                     )
@@ -2265,7 +2306,7 @@ private fun SavedRoutineCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Edit routine",
+                        contentDescription = stringResource(R.string.ai_edit_routine_content_desc),
                         tint = ElectricCyan,
                         modifier = Modifier.size(20.dp)
                     )

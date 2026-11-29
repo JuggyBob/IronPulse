@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">选择身体部位</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">动作列表将按所选肌群筛选。</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">搜索肌群（如臀肌）</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">没有匹配 \"%1$s\" 的肌群。</string>
+    <string name="exercise_detail_clear" translatable="true">清除</string>
+    <string name="exercise_detail_done" translatable="true">完成</string>
+
+    <string name="exercise_detail_add_set" translatable="true">添加组</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">编辑此动作</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">额外负重</string>
+    <string name="exercise_detail_bodyweight" translatable="true">自重</string>
+    <string name="exercise_detail_cardio" translatable="true">有氧</string>
+    <string name="exercise_detail_standard_weight" translatable="true">标准负重</string>
+    <string name="exercise_detail_ai_generated" translatable="true">AI 生成</string>
+    <string name="exercise_detail_created_by_you" translatable="true">你创建的</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">记录项目</string>
+    <string name="exercise_detail_instructions_title" translatable="true">动作说明</string>
+    <string name="exercise_detail_targets_title" translatable="true">目标肌群</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">训练部位</string>
+    <string name="exercise_detail_default_rest" translatable="true">默认休息</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">添加自己的照片 / 视频</string>
+    <string name="exercise_detail_replace_media" translatable="true">替换</string>
+    <string name="exercise_detail_remove_media" translatable="true">移除</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">每组后休息 %1$d 秒</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">不自动休息</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">此动作用于开始快速训练或新训练方案时采用。已保存训练方案自身的休息设置仍然优先。</string>
+    <string name="exercise_detail_off" translatable="true">关闭</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$ds</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">15 秒一档</string>
+</resources>

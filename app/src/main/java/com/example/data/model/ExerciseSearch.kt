@@ -1,5 +1,8 @@
 package com.example.data.model
 
+import java.text.Normalizer
+import java.util.Locale
+
 /**
  * Fuzzy, character aware search over the exercise catalog.
  *
@@ -28,11 +31,26 @@ object ExerciseSearch {
     /** Fuzzy matching short queries is pure noise, so it is only used from this length on. */
     private const val MIN_FUZZY_QUERY_LENGTH = 3
 
-    /** Lower case, drop everything that is not a letter or a digit, single spaces. */
+    /**
+     * Lower case, Unicode-folded, punctuation-free text used for matching.
+     *
+     * NFKC folds compatibility forms (full-width letters, ligatures such as `ﬁ`), then NFD pulls
+     * accents off their base letter so the combining marks can be dropped: "Développé",
+     * "développé" and "developpe" all end up as the same key, whether the accent was typed as one
+     * code point or as a base letter plus a combining mark. Lower-casing uses [Locale.ROOT] so a
+     * Turkish device does not turn "I" into "ı". CJK ideographs and kana are letters, so they
+     * survive this unchanged and substring/bigram matching works on them as it does on English.
+     * Everything else becomes a single word separator.
+     */
     fun normalize(raw: String): String {
-        val sb = StringBuilder(raw.length)
+        val decomposed = Normalizer.normalize(
+            Normalizer.normalize(raw, Normalizer.Form.NFKC),
+            Normalizer.Form.NFD
+        )
+        val sb = StringBuilder(decomposed.length)
         var pendingSpace = false
-        for (ch in raw.lowercase()) {
+        for (ch in decomposed.lowercase(Locale.ROOT)) {
+            if (isCombiningMark(ch)) continue
             if (ch.isLetterOrDigit()) {
                 if (pendingSpace && sb.isNotEmpty()) sb.append(' ')
                 pendingSpace = false
@@ -42,6 +60,28 @@ object ExerciseSearch {
             }
         }
         return sb.toString()
+    }
+
+    /** General category M (Mn/Mc/Me): accents and other marks attached to the previous letter. */
+    private fun isCombiningMark(ch: Char): Boolean {
+        val type = Character.getType(ch)
+        return type == Character.NON_SPACING_MARK.toInt() ||
+            type == Character.COMBINING_SPACING_MARK.toInt() ||
+            type == Character.ENCLOSING_MARK.toInt()
+    }
+
+    /**
+     * CJK queries are often only one or two characters, so bigrams matter even when short. The
+     * ranges are checked inline: several similarly named `Char` helpers exist in the stdlib, and a
+     * callable reference to an extension with the same name is ambiguous on newer Kotlin versions.
+     */
+    private fun String.hasCjkForSearch(): Boolean = any { ch ->
+        val c = ch.code
+        c in 0x3040..0x30FF || // Hiragana and Katakana
+            c in 0x3400..0x4DBF || // CJK Unified Ideographs Extension A
+            c in 0x4E00..0x9FFF || // CJK Unified Ideographs
+            c in 0xF900..0xFAFF || // CJK Compatibility Ideographs
+            c in 0xFF66..0xFF9F    // Halfwidth Katakana
     }
 
     /**
@@ -98,7 +138,9 @@ object ExerciseSearch {
         if (query.isEmpty()) return exercises
         if (exercises.size < 2) return exercises
 
-        val allowFuzzy = query.length >= MIN_FUZZY_QUERY_LENGTH
+        // Short English queries are pure noise, but a two-character CJK query still carries a
+        // meaningful bigram, so it is allowed to take part in fuzzy matching.
+        val allowFuzzy = query.length >= MIN_FUZZY_QUERY_LENGTH || query.hasCjkForSearch()
         // Reused for every candidate so it is only built once per keystroke
         val queryBigrams = bigramCounts(query)
 
@@ -151,7 +193,7 @@ object ExerciseSearch {
                     .thenByDescending { it.score }
                     // A shorter name is the closer match ("push up" before "archer push ups")
                     .thenBy { it.exercise.name.length }
-                    .thenBy { it.exercise.name.lowercase() }
+                    .thenBy { it.exercise.name.lowercase(Locale.ROOT) }
             )
             .map { it.exercise }
     }

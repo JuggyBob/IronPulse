@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -70,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
 import com.example.ui.theme.AccentColors
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -185,14 +187,14 @@ fun AccentColorPickerDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Custom Accent Color",
+                                text = stringResource(R.string.profile_accent_title),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = TextWhite
                             )
                             Text(
-                                text = "Pick a hue, then tune saturation and brightness.",
+                                text = stringResource(R.string.profile_accent_subtitle),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -203,7 +205,7 @@ fun AccentColorPickerDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
+                                contentDescription = stringResource(R.string.profile_accent_close_content_desc),
                                 tint = TextMuted
                             )
                         }
@@ -230,7 +232,7 @@ fun AccentColorPickerDialog(
                                 color = TextWhite
                             )
                             Text(
-                                text = "Live preview",
+                                text = stringResource(R.string.profile_accent_live_preview),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -275,12 +277,12 @@ fun AccentColorPickerDialog(
                                 setFromColor(color, updateHex = false, updateRgb = true)
                             }
                         },
-                        label = { Text("HEX") },
-                        placeholder = { Text("#3985E8") },
+                        label = { Text(stringResource(R.string.profile_accent_hex_label)) },
+                        placeholder = { Text(stringResource(R.string.profile_accent_hex_placeholder)) },
                         singleLine = true,
                         isError = hexText.isNotEmpty() && !hexValid,
                         supportingText = if (hexText.isNotEmpty() && !hexValid) {
-                            { Text("Enter a six-digit HEX color, for example #3985E8.") }
+                            { Text(stringResource(R.string.profile_accent_hex_error)) }
                         } else {
                             null
                         },
@@ -301,7 +303,7 @@ fun AccentColorPickerDialog(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         ChannelField(
-                            label = "R",
+                            label = stringResource(R.string.profile_accent_channel_r),
                             value = redText,
                             onValueChange = {
                                 redText = it.filter(Char::isDigit).take(3)
@@ -311,7 +313,7 @@ fun AccentColorPickerDialog(
                             modifier = Modifier.weight(1f)
                         )
                         ChannelField(
-                            label = "G",
+                            label = stringResource(R.string.profile_accent_channel_g),
                             value = greenText,
                             onValueChange = {
                                 greenText = it.filter(Char::isDigit).take(3)
@@ -321,7 +323,7 @@ fun AccentColorPickerDialog(
                             modifier = Modifier.weight(1f)
                         )
                         ChannelField(
-                            label = "B",
+                            label = stringResource(R.string.profile_accent_channel_b),
                             value = blueText,
                             onValueChange = {
                                 blueText = it.filter(Char::isDigit).take(3)
@@ -335,7 +337,7 @@ fun AccentColorPickerDialog(
                     if (!rgbValid) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "R, G and B must each be between 0 and 255.",
+                            text = stringResource(R.string.profile_accent_rgb_error),
                             style = MaterialTheme.typography.labelSmall,
                             color = FireRed
                         )
@@ -352,7 +354,11 @@ fun AccentColorPickerDialog(
                             onClick = onDismiss,
                             modifier = Modifier.testTag("accent_picker_cancel")
                         ) {
-                            Text("Cancel", color = TextMuted, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                stringResource(R.string.profile_cancel),
+                                color = TextMuted,
+                                fontWeight = FontWeight.SemiBold
+                            )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -370,7 +376,10 @@ fun AccentColorPickerDialog(
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.testTag("accent_picker_apply")
                         ) {
-                            Text("Apply", fontWeight = FontWeight.Bold)
+                            Text(
+                                stringResource(R.string.profile_accent_apply),
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
@@ -432,10 +441,12 @@ private fun HueSaturationWheel(
 ) {
     val currentOnHueChange by rememberUpdatedState(onHueChange)
     val currentOnSaturationValueChange by rememberUpdatedState(onSaturationValueChange)
+    // Resolved here: the semantics lambda is not composable, so it captures a plain String.
+    val wheelContentDescription = stringResource(R.string.profile_accent_wheel_content_desc)
 
     Canvas(
         modifier = modifier
-            .semantics { contentDescription = "Hue, saturation and brightness picker" }
+            .semantics { contentDescription = wheelContentDescription }
             .pointerInput(Unit) {
                 fun update(position: Offset) {
                     val diameter = minOf(size.width, size.height).toFloat()

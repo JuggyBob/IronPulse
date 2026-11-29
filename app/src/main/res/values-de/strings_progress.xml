@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress / analytics screen: header -->
+    <string name="progress_title_analytics_progress">Analyse &amp; Fortschritt</string>
+    <string name="progress_subtitle_analytics_progress">Training, Körpergewicht und Übungsfortschritt</string>
+    <string name="progress_title_exercise_progression">Übungsfortschritt</string>
+    <string name="progress_subtitle_exercise_progression">Analyse, Verlauf und KI-Zusammenfassung der ausgewählten Übung</string>
+    <string name="progress_cd_back_to_progress">Zurück zum Fortschritt</string>
+    <string name="progress_cd_export_exercise_history">Übungsverlauf exportieren</string>
+    <string name="progress_cd_workout_history">Trainingsverlauf</string>
+
+    <!-- Searchable exercise selector -->
+    <string name="progress_select_exercise_header">ÜBUNG AUSWÄHLEN</string>
+    <string name="progress_completed_count">%1$d abgeschlossen</string>
+    <string name="progress_no_exercises_logged">Keine Übungen protokolliert</string>
+    <string name="progress_select_completed_exercise">Abgeschlossene Übung auswählen</string>
+    <string name="progress_cd_open_menu">Menü öffnen</string>
+    <string name="progress_cd_close_menu">Menü schließen</string>
+    <string name="progress_search_placeholder">%1$d abgeschlossene Übungen suchen...</string>
+    <string name="progress_cd_search">Suchen</string>
+    <string name="progress_cd_clear_search">Suche löschen</string>
+    <string name="progress_no_completed_exercises_yet">Noch keine abgeschlossenen Übungen protokolliert</string>
+    <string name="progress_no_matching_exercise">Keine abgeschlossene Übung entspricht \"%1$s\"</string>
+    <string name="progress_cd_selected">Ausgewählt</string>
+
+    <!-- Selected-exercise muscle map card -->
+    <string name="progress_muscles_trained_header">TRAINIERTE MUSKELN</string>
+    <string name="progress_select_exercise_anatomy">Wähle eine Übung aus, um ihre Anatomie zu sehen.</string>
+
+    <!-- Gemini monthly summary card -->
+    <string name="progress_ai_monthly_summary_header">MONATLICHE KI-ZUSAMMENFASSUNG</string>
+    <string name="progress_last_n_days">Letzte %1$d Tage</string>
+    <string name="progress_summary_cta_with_selection">Sende die letzten %1$d Tage von \"%2$s\" an deinen KI-Anbieter und erhalte eine Analyse des Krafttrends.</string>
+    <string name="progress_summary_cta_no_selection">Wähle oben eine Übung aus, um ihren Krafttrend mit KI zu analysieren.</string>
+    <string name="progress_ai_monthly_summary">Monatliche KI-Zusammenfassung</string>
+    <string name="progress_cd_saved_monthly_summaries">Gespeicherte monatliche Zusammenfassungen</string>
+
+    <!-- Isolated added-weight filter -->
+    <string name="progress_isolated_added_weight_header">ISOLIERTES ZUSATZGEWICHTS-TAG</string>
+    <string name="progress_isolated_weight_header">ISOLIERTES GEWICHTS-TAG</string>
+    <string name="progress_isolates_weighted_curve">Isoliert die Kurve mit Zusatzgewicht</string>
+    <string name="progress_isolates_logged_weight">Isoliert nach protokolliertem Gewicht</string>
+    <string name="progress_all_weights">Alle Gewichte</string>
+    <string name="progress_weight_filter_added">+%1$s %2$s</string>
+    <string name="progress_weight_filter_logged">%1$s %2$s</string>
+    <string name="progress_weight_filter_bodyweight">Eigengewicht: %1$s %2$s</string>
+
+    <!-- Chart units and summary statistic boxes -->
+    <string name="progress_unit_reps">Wdh.</string>
+    <string name="progress_unit_total_volume">%1$s-Wdh.</string>
+    <string name="progress_reps_value">%1$d Wdh.</string>
+    <string name="progress_value_with_unit">%1$s %2$s</string>
+    <string name="progress_stat_all_time_best">Bestwert aller Zeiten</string>
+    <string name="progress_stat_latest">Letzter</string>
+    <string name="progress_stat_sets_logged">Protokollierte Sätze</string>
+
+    <!-- Session history -->
+    <string name="progress_session_history_header">SITZUNGSVERLAUF</string>
+    <string name="progress_loading_history">Verlauf wird geladen...</string>
+    <plurals name="progress_logged_days">
+        <item quantity="one">%1$d protokollierter Tag</item>
+        <item quantity="other">%1$d protokollierte Tage</item>
+    </plurals>
+    <string name="progress_tap_to_expand">Tippe zum Ausklappen</string>
+    <string name="progress_cd_collapse">Einklappen</string>
+    <string name="progress_cd_expand">Ausklappen</string>
+    <string name="progress_no_exercises_history_hint">Keine Übungen protokolliert. Protokolliere ein Training und markiere die abgeschlossenen Sätze, um sie hier zu sehen.</string>
+    <string name="progress_no_history_sets">Keine Sätze im Verlauf für diese Übung gefunden.</string>
+    <string name="progress_no_sets_match_filter">Keine geladenen Sätze entsprechen dem gewählten Gewichtsfilter.</string>
+    <string name="progress_loading">Lädt...</string>
+    <string name="progress_load_more">Mehr laden</string>
+
+    <!-- Monthly-summary dialogs (loading / report / saved list) -->
+    <string name="progress_summary_unavailable">Zusammenfassung nicht verfügbar</string>
+    <string name="progress_generated_window">Erstellt %1$s • letzte %2$d Tage</string>
+    <string name="progress_analysing_summary">Analysiere die letzten %1$d Tage von \"%2$s\"...</string>
+    <string name="progress_cancel">Abbrechen</string>
+    <string name="progress_ai_analysis">KI-Analyse • %1$s</string>
+    <string name="progress_cd_close_summary">Zusammenfassung schließen</string>
+    <string name="progress_done">Fertig</string>
+    <string name="progress_saved_monthly_summaries">Gespeicherte monatliche Zusammenfassungen</string>
+    <plurals name="progress_coach_reports_stored">
+        <item quantity="one">%1$d Coach-Bericht auf diesem Gerät gespeichert</item>
+        <item quantity="other">%1$d Coach-Berichte auf diesem Gerät gespeichert</item>
+    </plurals>
+    <string name="progress_cd_close_summaries">Zusammenfassungen schließen</string>
+    <string name="progress_what_is_monthly_summary">💡 Was ist eine monatliche Zusammenfassung?</string>
+    <string name="progress_what_is_summary_body">Der IronPulse-Coach liest deine letzten %1$d Tage protokollierter Sätze für eine Übung und erstellt einen Bericht im Coach-Stil: Gesamtvolumen, bestes geschätztes 1RM, Fortschrittstrend, Beständigkeit und was du als Nächstes ändern solltest. Jeder Bericht wird offline auf diesem Gerät gespeichert, du kannst ihn also jederzeit erneut lesen (sie werden mit \"App-Daten löschen\" entfernt).</string>
+    <string name="progress_no_saved_summaries">Noch keine gespeicherten Zusammenfassungen</string>
+    <string name="progress_pick_exercise_hint">Wähle oben eine Übung aus und tippe auf \"KI-Zusammenfassung\", um eine zu erstellen.</string>
+    <string name="progress_tap_report_header">TIPPE AUF EINEN BERICHT, UM IHN ZU LESEN</string>
+    <plurals name="progress_summary_meta">
+        <item quantity="one">%1$s • %2$d Sätze • %3$d Tag</item>
+        <item quantity="other">%1$s • %2$d Sätze • %3$d Tage</item>
+    </plurals>
+    <!-- Quoted to keep the double space before "trend"; %% renders the literal percent sign. -->
+    <string name="progress_summary_trend">"Gesch. 1RM %1$s %2$s  Trend %3$s%%"</string>
+    <string name="progress_cd_delete_summary">Zusammenfassung löschen</string>
+
+    <!-- Per-day session history rows -->
+    <string name="progress_sets_count">• %1$d Sätze</string>
+    <string name="progress_cd_session_options">Sitzungsoptionen</string>
+    <string name="progress_export_workout">Training exportieren</string>
+    <string name="progress_delete_all_sets">Alle %1$d Sätze für dieses Datum löschen</string>
+    <string name="progress_drop_label">D%1$d</string>
+    <string name="progress_set_label">Satz %1$d</string>
+    <string name="progress_superset_label">A1·A2</string>
+    <!-- Quoted to keep the leading space of the separator. -->
+    <string name="progress_effort_suffix">" · %1$s"</string>
+    <string name="progress_cd_delete_drop_set">Dropsatz löschen</string>
+    <string name="progress_cd_delete_set">Satz löschen</string>
+
+    <!-- Progression line chart -->
+    <string name="progress_chart_no_data">Keine Fortschrittsdaten für den gewählten Filter</string>
+    <string name="progress_chart_no_data_hint">Protokolliere Trainingssätze oder passe dein Zusatzgewicht-Tag an, um die Kurven im Diagramm zu sehen.</string>
+    <string name="progress_chart_value_unit">%1$s %2$s</string>
+    <string name="progress_chart_delta">%1$s%2$s %3$s</string>
+    <string name="progress_chart_date_detail">%1$s • %2$s</string>
+    <string name="progress_chart_latest_hint">Letzter Wert: %1$s • Tippe auf Diagrammpunkte zur Ansicht</string>
+
+    <!-- Muscle body map illustration -->
+    <string name="progress_body_parts_in_progress">%1$d Körperteile in Bearbeitung</string>
+    <string name="progress_muscles_trained_label">Trainierte Muskeln: %1$s</string>
+    <string name="progress_muscles_trained">Trainierte Muskeln</string>
+    <string name="progress_tap_muscle_filter">Tippe auf einen Muskel, um die Übungen zu filtern</string>
+    <string name="progress_front_label">VORN</string>
+    <string name="progress_back_label">HINTEN</string>
+</resources>

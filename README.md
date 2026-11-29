@@ -1,9 +1,9 @@
-# IronPulse 5.1.0
+# IronPulse 5.2.0
 
 [![License](https://img.shields.io/badge/license-source--available-lightgrey.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF.svg)](https://kotlinlang.org)
 [![Android](https://img.shields.io/badge/Android-7.1%2B-3DDC84.svg)](https://developer.android.com)
-[![Release](https://img.shields.io/badge/release-v5.1.0-blue.svg)](https://github.com/JuggyBob/IronPulse/releases/tag/v5.1.0)
+[![Release](https://img.shields.io/badge/release-v5.2.0-blue.svg)](https://github.com/JuggyBob/IronPulse/releases/tag/v5.2.0)
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/JuggyBob/IronPulse)
 
 **IronPulse is a local-first strength and calisthenics trainer for Android.** It keeps the plan, the
@@ -13,12 +13,31 @@ RIR/RPE effort tracking, PDF/CSV/Excel export, progress analytics, body-weight t
 optional AI coach that works with the provider you already use. No account, no tracking, and no
 server-side copy of your training data.
 
-IronPulse 5.1.0 adds **supersets**, **RIR/RPE effort tracking** and **training-data export**, and
-hardens the AI Coach tool loop and its networking. Room is **20** and the `.ironpulse` schema is
-**7**; both upgrades are additive, so existing workouts, schedules, widgets and backups keep
-working. The full record is in [CHANGELOG.md](CHANGELOG.md).
+IronPulse 5.2.0 adds **selectable app fonts**, a **fully localized interface** in eight languages,
+**localized exports** and **large-text accessibility layouts**. The interface is available in
+English plus German, Spanish, French, Italian, Japanese, Brazilian Portuguese and Simplified
+Chinese, including all 1,334 exercise translations and the AI Coach, Settings and launcher widgets.
+Room stays at **20** and the `.ironpulse` schema stays at **7**, unchanged from 5.1.x, so existing
+workouts, schedules, widgets and backups keep working. The full record is in
+[CHANGELOG.md](CHANGELOG.md).
 
-## What is new in 5.1
+## What is new in 5.2
+
+- **Choose your font.** Eleven OFL-licensed families — JetBrains Mono, Inter, Lato, Open Sans,
+  Montserrat, Poppins, Nunito Sans, Source Sans 3, Work Sans, Playfair Display and Fira Code — plus
+  **System default**, applied across the whole app and saved between launches.
+- **Eight-language interface.** English plus German, Spanish, French, Italian, Japanese, Brazilian
+  Portuguese and Simplified Chinese, with all 1,334 exercise translations and localized AI Coach,
+  Settings and launcher widgets.
+- **Exports in your language.** PDF, CSV and Excel reports use the app language, including exercise
+  names, goal labels, weekdays and dates. Custom and AI-authored text stays as authored.
+- **Large-text layouts.** At accessibility font scales of 1.5× and above, Home, Plan, Profile,
+  Settings and workout controls reflow so labels stay complete and nothing clips.
+- **GitHub support card.** A localized card in Settings → Support links to the project repository.
+- **Document and control polish.** PDF tables keep consistent row spacing, dates follow the
+  selected locale, and the RIR/RPE effort controls are centered and evenly sized.
+
+## What was new in 5.1
 
 - **Supersets.** Link two adjacent exercises with the paperclip in the Routine editor or an active
   workout. Paired chips carry a dark/cyan border, history shows compact A1/A2 paperclip badges, and
@@ -493,6 +512,10 @@ step is optional and skippable; the same actions live in Settings.
 ## Appearance and personalization
 
 - **Four themes:** IronPulse, Dark, Light and AMOLED Dark (true black).
+- **App font:** eleven OFL-licensed families — JetBrains Mono, Inter, Lato, Open Sans, Montserrat,
+  Poppins, Nunito Sans, Source Sans 3, Work Sans, Playfair Display and Fira Code — plus **System
+  default**. The choice is persisted and applied app-wide; see
+  [FONT_LICENSES.md](docs/FONT_LICENSES.md).
 - **Accent color:** eight presets plus a custom hue ring, saturation/brightness square, HEX and RGB
   inputs. The choice applies to buttons, tabs, focused fields, checkboxes, sliders, progress
   indicators, selected chips and switches.
@@ -526,7 +549,7 @@ BMI, goal strategy and benchmark records, with an editable avatar. The categorie
 - **AI Tools** — data access and provider credentials.
 - **Data** — exercise database maintenance, portable backup/restore, cloud backup and Delete App Data.
 - **About** — installed version, Check for updates, startup update check and release notes.
-- **Support** — ways to support the project.
+- **Support** — ways to support the project, including a GitHub card that links to the repository.
 
 **Check for updates** reads the public releases of this repository, verifies a downloaded APK against
 the published checksum and the package inside the file, and hands it to the Android installer.
@@ -559,7 +582,7 @@ Android still asks for install permission. No token or credential is built into 
 | | |
 |---|---|
 | Package | `com.aistudio.fitness.ironpulse` |
-| Version | **5.1.0 (15)** |
+| Version | **5.2.0 (19)** |
 | Minimum Android | 7.1 (API 24) |
 | Target / compile SDK | 36 |
 | Database | Room 20 |
@@ -569,14 +592,16 @@ Android still asks for install permission. No token or credential is built into 
 - **Public 4.4.0 installs upgrade in place.** The package and signing certificate are unchanged, so
   Android keeps the database. Room migrates 15 → 20, each legacy multi-day routine becomes a
   Schedule plus standalone Routines, and completed sessions and sets are preserved.
-- **Public 5.0.0 and 5.0.1 installs upgrade in place to 5.1.0.** Room migrates 19 → 20 and the
-  `.ironpulse` data schema moves 6 → 7, adding nullable effort and superset fields; existing rows
-  stay ungrouped and effort-free. No other database or backup migration is involved.
+- **Public 5.1.0 installs update in place to 5.2.0.** The package and signing certificate are
+  unchanged; Room stays at 20 and backup data schema stays at 7, so no migration is required.
+- **Public 5.0.0 and 5.0.1 installs upgrade in place.** Room migrates 19 → 20 and adds nullable
+  effort and superset columns; existing rows stay ungrouped and effort-free.
 - **Backups from 4.4.0 and earlier** import through the v1-v7 migration chain. A schema-2 4.4.0
   archive was restored into a fresh install during release validation, including its logged sets
   and active Schedule.
-- **Internal debug builds 13-25** were never public and were debug-signed. A device carrying one must
-  uninstall it before installing a release-signed build. Public installs are unaffected.
+- **Internal debug builds through 5.1.3 (18)** were never public and are debug-signed. A device
+  carrying one must uninstall it before installing a release-signed 5.2.0 build. Public installs
+  are unaffected.
 - **Not carried in backups:** API keys, the profile picture, exercise media, per-exercise rest
   defaults and the launcher-icon choice.
 
@@ -624,7 +649,7 @@ Never commit the keystore, a password file, `.env`, `local.properties` or a sign
 ### Tests and lint
 
 ```bash
-./gradlew testDebugUnitTest     # 964 JVM/Robolectric tests, 0 failures, 1 skipped
+./gradlew testDebugUnitTest     # 1,043 JVM/Robolectric tests, 0 failures, 1 skipped
 ./gradlew lintDebug             # lint gates the build
 ```
 
@@ -633,12 +658,13 @@ Never commit the keystore, a password file, `.env`, `local.properties` or a sign
 ## Download
 
 Prebuilt APKs are attached to the
-[releases page](https://github.com/JuggyBob/IronPulse/releases). The 5.1.0 release also carries its
-SHA-256 file and source/documentation archives.
+[releases page](https://github.com/JuggyBob/IronPulse/releases). Each release carries a published
+SHA-256 checksum file.
 
 | Version | File |
 |---|---|
-| **v5.1.0** | [`IronPulse-5.1.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.1.0/IronPulse-5.1.0.apk) |
+| **v5.2.0** | [`IronPulse-5.2.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.2.0/IronPulse-5.2.0.apk) |
+| v5.1.0 | [`IronPulse-5.1.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.1.0/IronPulse-5.1.0.apk) |
 | v5.0.1 | [`IronPulse-5.0.1.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.0.1/IronPulse-5.0.1.apk) |
 | v5.0.0 | [`IronPulse-5.0.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.0.0/IronPulse-5.0.0.apk) |
 | v4.4.0 | [`IronPulse-4.4.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v4.4.0/IronPulse-4.4.0.apk) |
@@ -696,7 +722,7 @@ IronPulse/
 │   │   │   ├── util/                   # Coil loaders, media, timers, launcher icons
 │   │   │   └── widget/                 # Android launcher widgets
 │   │   └── res/                        # Icons, strings, themes, backup rules
-│   └── src/test/                       # 964 JVM tests (JUnit + Robolectric)
+│   └── src/test/                       # 1,043 JVM tests (JUnit + Robolectric)
 ├── docs/
 │   ├── screenshots/5.1.0,5.0.0/        # Final 5.1 and 5.0 screenshots used in the READMEs
 │   ├── ARCHITECTURE.md

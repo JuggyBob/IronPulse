@@ -30,7 +30,7 @@
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="IP"
+            android:text="@string/widget_profile_initial_placeholder"
             android:textColor="#0D1117"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -45,7 +45,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_profile_name"
+            android:text="@string/widget_profile_title"
             android:textAlignment="center"
             android:textColor="#F0F6FC"
             android:textSize="10sp"
@@ -59,7 +59,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_profile_subtitle"
+            android:text="@string/widget_profile_subtitle_label"
             android:textAlignment="center"
             android:textColor="#8B949E"
             android:textSize="7sp" />
@@ -85,7 +85,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_profile_weight"
+            android:text="@string/widget_profile_weight_label"
             android:textAlignment="center"
             android:textColor="#8B949E"
             android:textSize="7sp" />
@@ -126,7 +126,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_profile_height"
+            android:text="@string/widget_profile_height_label"
             android:textAlignment="center"
             android:textColor="#8B949E"
             android:textSize="7sp" />
@@ -167,7 +167,7 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_profile_bmi"
+            android:text="@string/widget_profile_bmi_label"
             android:textAlignment="center"
             android:textColor="#8B949E"
             android:textSize="7sp" />

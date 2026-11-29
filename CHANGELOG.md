@@ -7,6 +7,64 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.2.0] - 2026-11-29
+
+IronPulse 5.2.0 adds selectable app fonts, a fully localized interface and exports, and large-text
+accessibility layouts. The public version code is **19**. Room stays at **20** and the `.ironpulse`
+backup format stays at data schema **7**; existing workouts, schedules, widgets and backups are
+preserved. It also rolls up the internal 5.1.1-5.1.3 patch work, including full-screen workout
+history with date/exercise filters, improved AI provider error recovery, performance work and
+smaller UI fixes.
+
+### Added
+
+- **Selectable app fonts.** Eleven OFL-licensed families — JetBrains Mono, Inter, Lato, Open Sans,
+  Montserrat, Poppins, Nunito Sans, Source Sans 3, Work Sans, Playfair Display and Fira Code — plus
+  **System default**, in Settings → Appearance. The selection is stored as a stable key and applied
+  app-wide to all Material 3 text styles; sizes, weights and system font scaling are unchanged.
+  The full licence texts ship in `app/src/main/assets/font-licenses/` and are indexed in
+  [docs/FONT_LICENSES.md](docs/FONT_LICENSES.md).
+- **Full interface localization.** Eight languages: English plus German, Spanish, French, Italian,
+  Japanese, Brazilian Portuguese and Simplified Chinese. All 1,334 exercise names and instructions,
+  Plan goals, the AI Coach, Settings and launcher widgets follow the selected app language.
+- **Localized exports.** PDF, CSV and Excel reports use the app language for tables, instructions,
+  set/rep labels and effort targets, including exercise names, goal labels, weekdays and dates.
+  Custom and AI-authored text keeps its authored wording.
+- **Large-font layouts.** At accessibility font scales of 1.5× and above, Home, Plan, Profile,
+  Settings and workout controls reflow so long labels stay complete and controls stay reachable.
+  Normal-scale layouts are unchanged.
+- **GitHub support card.** A localized card in Settings → Support links to the public repository.
+- **RIR/RPE control polish.** The preference options use equal heights and centered labels; at
+  large font scales they stack full-width, and the target-effort **None** value is localized.
+
+### Changed
+
+- **Locale-aware dates and times.** Exports and history follow the selected app language instead of
+  a fixed formatter, so dates and times read consistently across the UI and exported documents.
+- **PDF table spacing.** Wrapped table rows reserve their full top padding, line height and bottom
+  padding, and pagination repeats the same top gap, so multi-line cells no longer crowd adjacent
+  rows.
+
+### Fixed
+
+- **PDF table collisions.** Wrapped cells in localized schedules and workout documents no longer
+  overlap the row above or below them, including in German, Japanese and Chinese output.
+- **Exercise names and categories.** The routine editor now shows localized exercise names and
+  category/equipment labels instead of canonical English text.
+- **Stale date formatters.** History and export dates no longer reuse a previously cached formatter
+  when the app language changes.
+- **Picker long names.** The exercise picker no longer clips long localized names at large font
+  scales.
+
+### Compatibility
+
+- Room **20** and `.ironpulse` schema **7** are unchanged from 5.1.x; version code **19**; the same
+  production signing key as every public release; minimum Android **7.1 (API 24)**.
+- Public 5.1.0 installs upgrade in place. Settings, history, routines and schedules are preserved,
+  and custom or AI-authored text stays authored rather than being rewritten by localization.
+- Internal debug builds through 5.1.3 (18) are debug-signed and must be uninstalled before a
+  release-signed build is installed. Public installs are unaffected.
+
 ## [5.1.0] - 2026-11-24
 
 IronPulse 5.1.0 adds **supersets**, **RIR/RPE effort tracking**, **training-data export** and a

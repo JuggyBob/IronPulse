@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -125,12 +126,17 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -142,6 +148,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.BuildConfig
+import com.example.R
 import com.example.data.backup.BackupOperation
 import com.example.data.backup.BackupPreview
 import com.example.data.backup.DataTransferState
@@ -150,6 +157,7 @@ import com.example.data.ai.AiEndpointValidator
 import com.example.data.ai.AiModelDescriptor
 import com.example.data.ai.AiProviderId
 import com.example.data.ai.AiToolMode
+import com.example.data.locale.AppLanguage
 import com.example.data.model.EffortDisplay
 import com.example.data.model.UserProfile
 import com.example.data.preferences.UserPreferencesRepository
@@ -166,6 +174,8 @@ import com.example.ui.components.UpdateDialog
 import com.example.util.ApkInstaller
 import com.example.ui.theme.AccentColors
 import com.example.ui.theme.AccentPreset
+import com.example.ui.theme.AppFont
+import com.example.ui.theme.rememberFontFamily
 import com.example.ui.theme.AppPalettes
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -195,19 +205,19 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 
 /** The destinations in the reorganised Settings hub. */
-private enum class SettingsPage(val title: String, val subtitle: String, val depth: Int) {
-    HUB("Settings", "Your account, appearance, tools and data", 0),
-    APPEARANCE("Appearance", "Theme, accent colour, glass, widgets and animation", 1),
-    APP_ICON("App Icon", "Choose the icon Android shows on your home screen", 2),
-    USER_PREFERENCES("User Preferences", "Units, week start, autosave, rest alerts and demos", 1),
-    AI_TOOLS("AI Tools", "Data access and provider credentials", 1),
-    AI_DATA_ACCESS("AI Data Access", "Choose what the AI Coach may read", 2),
-    API_KEY_SETUP("API Key Setup", "Provider, key, endpoint and model", 2),
-    DATA("Data", "Exercise database and app data", 1),
-    EXERCISE_DATABASE("Exercise Database Options", "Library maintenance", 2),
-    DATA_MANAGEMENT("Data Management", "Backup, restore and deletion", 2),
-    ABOUT("About", "Version, updates and release notes", 1),
-    SUPPORT("Support", "Ways to support IronPulse", 1)
+private enum class SettingsPage(val titleRes: Int, val subtitleRes: Int, val depth: Int) {
+    HUB(R.string.settings_page_hub_title, R.string.settings_page_hub_subtitle, 0),
+    APPEARANCE(R.string.settings_page_appearance_title, R.string.settings_page_appearance_subtitle, 1),
+    APP_ICON(R.string.settings_page_app_icon_title, R.string.settings_page_app_icon_subtitle, 2),
+    USER_PREFERENCES(R.string.settings_page_user_preferences_title, R.string.settings_page_user_preferences_subtitle, 1),
+    AI_TOOLS(R.string.settings_page_ai_tools_title, R.string.settings_page_ai_tools_subtitle, 1),
+    AI_DATA_ACCESS(R.string.settings_page_ai_data_access_title, R.string.settings_page_ai_data_access_subtitle, 2),
+    API_KEY_SETUP(R.string.settings_page_api_key_setup_title, R.string.settings_page_api_key_setup_subtitle, 2),
+    DATA(R.string.settings_page_data_title, R.string.settings_page_data_subtitle, 1),
+    EXERCISE_DATABASE(R.string.settings_page_exercise_database_title, R.string.settings_page_exercise_database_subtitle, 2),
+    DATA_MANAGEMENT(R.string.settings_page_data_management_title, R.string.settings_page_data_management_subtitle, 2),
+    ABOUT(R.string.settings_page_about_title, R.string.settings_page_about_subtitle, 1),
+    SUPPORT(R.string.settings_page_support_title, R.string.settings_page_support_subtitle, 1)
 }
 
 /**
@@ -492,13 +502,22 @@ fun SettingsScreen(
         },
         label = "settings_page_transition"
     ) { page ->
+    // Appearance rows grow with the accessibility text scale, and so does the bottom dock.
+    // A fixed bottom inset leaves the last card (Font/Accent/Liquid Glass/etc.) trapped under
+    // the dock at 2.0, so scale only this page's clearance; every other page keeps 120.dp.
+    val density = LocalDensity.current
+    val settingsBottomPadding = if (page == SettingsPage.APPEARANCE) {
+        (120f * density.fontScale.coerceIn(1f, 2.5f)).dp
+    } else {
+        120.dp
+    }
     LazyColumn(
         state = if (page == SettingsPage.HUB) hubListState else subListState,
         modifier = Modifier
             .fillMaxSize()
             .background(DarkBg)
             .padding(horizontal = 16.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 120.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = settingsBottomPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 
@@ -518,7 +537,7 @@ fun SettingsScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.settings_back),
                         tint = ElectricCyan,
                         modifier = Modifier.size(22.dp)
                     )
@@ -526,12 +545,12 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = page.title,
+                        text = stringResource(page.titleRes),
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = page.subtitle,
+                        text = stringResource(page.subtitleRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -592,14 +611,14 @@ fun SettingsScreen(
                     onOpen = { settingsPage = it },
                     rows = listOf(
                         SettingsCategory(
-                            title = "AI Data Access",
-                            subtitle = "What the coach may read and when it may write a summary",
+                            title = stringResource(R.string.settings_page_ai_data_access_title),
+                            subtitle = stringResource(R.string.settings_category_ai_data_access_subtitle),
                             icon = Icons.Default.Key,
                             page = SettingsPage.AI_DATA_ACCESS
                         ),
                         SettingsCategory(
-                            title = "API Key Setup",
-                            subtitle = "Provider, API key, endpoint and model",
+                            title = stringResource(R.string.settings_page_api_key_setup_title),
+                            subtitle = stringResource(R.string.settings_category_api_key_setup_subtitle),
                             icon = Icons.Default.Code,
                             page = SettingsPage.API_KEY_SETUP
                         )
@@ -612,14 +631,14 @@ fun SettingsScreen(
                     onOpen = { settingsPage = it },
                     rows = listOf(
                         SettingsCategory(
-                            title = "Exercise Database Options",
-                            subtitle = "Revert the catalog without losing your own exercises",
+                            title = stringResource(R.string.settings_page_exercise_database_title),
+                            subtitle = stringResource(R.string.settings_category_exercise_database_subtitle),
                             icon = Icons.Default.TrendingUp,
                             page = SettingsPage.EXERCISE_DATABASE
                         ),
                         SettingsCategory(
-                            title = "Data Management",
-                            subtitle = "Export, restore and delete app data",
+                            title = stringResource(R.string.settings_page_data_management_title),
+                            subtitle = stringResource(R.string.settings_category_data_management_subtitle),
                             icon = Icons.Default.FileDownload,
                             page = SettingsPage.DATA_MANAGEMENT
                         )
@@ -652,7 +671,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "AI Data Access",
+                            text = stringResource(R.string.settings_page_ai_data_access_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
@@ -663,7 +682,7 @@ fun SettingsScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Info,
-                                contentDescription = "What the AI can access",
+                                contentDescription = stringResource(R.string.settings_ai_data_access_info_content_description),
                                 tint = ElectricCyan,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -671,9 +690,7 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Two independent permissions. Workout-data access is for the AI Coach " +
-                            "chat; athlete-data sharing also applies to workout generation and routine " +
-                            "parsing. Both are off by default.",
+                        text = stringResource(R.string.settings_ai_data_access_intro),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -681,11 +698,11 @@ fun SettingsScreen(
                     // Permission A: the existing profile/benchmark sharing used by workout
                     // generation and routine parsing. Moving it here must not change its behavior.
                     SettingSwitchRow(
-                        title = "Share athlete data with AI",
+                        title = stringResource(R.string.settings_share_athlete_data_title),
                         subtitle = if (appSettings.shareAthleteDataWithAi) {
-                            "Your name, weight, fitness level and benchmark records are sent with every AI request."
+                            stringResource(R.string.settings_share_athlete_data_on)
                         } else {
-                            "AI requests are sent without any of your personal data."
+                            stringResource(R.string.settings_share_athlete_data_off)
                         },
                         checked = appSettings.shareAthleteDataWithAi,
                         onCheckedChange = { viewModel.setShareAthleteDataWithAi(it) },
@@ -697,11 +714,11 @@ fun SettingsScreen(
                     // Permission B: AI Coach workout-history tools. It is checked independently from
                     // Permission A in every code path.
                     SettingSwitchRow(
-                        title = "Allow AI Coach to access workout data",
+                        title = stringResource(R.string.settings_ai_workout_data_title),
                         subtitle = if (aiWorkoutDataAccess) {
-                            "The Coach can retrieve your workouts, schedule, exercise history and catalog, and can propose routine changes for approval."
+                            stringResource(R.string.settings_ai_workout_data_on)
                         } else {
-                            "The Coach can chat normally but cannot read or change any workout data."
+                            stringResource(R.string.settings_ai_workout_data_off)
                         },
                         checked = aiWorkoutDataAccess,
                         onCheckedChange = { viewModel.setAiWorkoutDataAccess(it) },
@@ -711,11 +728,11 @@ fun SettingsScreen(
                     HorizontalDivider(color = DarkBorder)
                     Spacer(modifier = Modifier.height(4.dp))
                     SettingSwitchRow(
-                        title = "Post-workout AI summaries",
+                        title = stringResource(R.string.settings_post_workout_summaries_title),
                         subtitle = if (postWorkoutAiSummaries) {
-                            "After you finish a workout, IronPulse sends that session and its closest previous comparison to your AI provider and saves the result."
+                            stringResource(R.string.settings_post_workout_summaries_on)
                         } else {
-                            "No automatic summaries are generated. Previously saved summaries stay available."
+                            stringResource(R.string.settings_post_workout_summaries_off)
                         },
                         checked = postWorkoutAiSummaries,
                         onCheckedChange = { viewModel.setPostWorkoutAiSummaries(it) },
@@ -728,10 +745,9 @@ fun SettingsScreen(
                     if (!hasConfiguredAiKey) {
                         Spacer(modifier = Modifier.height(10.dp))
                         OperationStatusCard(
-                            label = "Setup needed",
-                            title = "No AI provider connected",
-                            detail = "Post-workout AI summaries may not work correctly until you " +
-                                "connect a provider and save its API key.",
+                            label = stringResource(R.string.settings_setup_needed_label),
+                            title = stringResource(R.string.settings_no_provider_title),
+                            detail = stringResource(R.string.settings_no_provider_detail),
                             isError = true,
                             modifier = Modifier.testTag("post_workout_ai_key_warning"),
                             action = {
@@ -748,7 +764,7 @@ fun SettingsScreen(
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                 ) {
                                     Text(
-                                        text = "Connect a provider",
+                                        text = stringResource(R.string.settings_connect_provider),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold
                                         )
@@ -784,7 +800,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "AI Fitness Coach",
+                            text = stringResource(R.string.settings_ai_fitness_coach_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
@@ -804,7 +820,7 @@ fun SettingsScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "?",
+                                    text = stringResource(R.string.settings_help_question_mark),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = MintGreen
                                 )
@@ -814,7 +830,7 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "The provider and model used for coaching, workout generation and routine parsing.",
+                        text = stringResource(R.string.settings_ai_provider_description),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -851,16 +867,16 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Model",
+                                text = stringResource(R.string.settings_model_label),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
                             Text(
                                 text = aiConfiguration.model.ifBlank {
                                     if (activeAiProvider == AiProviderId.GOOGLE) {
-                                        "gemini-3.5-flash-lite (default)"
+                                        stringResource(R.string.settings_default_model_label)
                                     } else {
-                                        "Not selected"
+                                        stringResource(R.string.settings_model_not_selected)
                                     }
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -878,7 +894,7 @@ fun SettingsScreen(
                             modifier = Modifier.testTag("ai_model_info_button")
                         ) {
                             Text(
-                                text = "Choose model",
+                                text = stringResource(R.string.settings_choose_model),
                                 color = ElectricCyan,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp
@@ -892,17 +908,17 @@ fun SettingsScreen(
                     val isKeyConfirmed = aiConfiguration.apiKey.isNotBlank() || hasBuiltinKey
                     val statusText = when {
                         activeAiProvider.isCustomEndpoint && aiConfiguration.baseUrl.isBlank() ->
-                            "Status: endpoint not configured"
+                            stringResource(R.string.settings_status_endpoint_not_configured)
                         activeAiProvider.isCustomEndpoint && !aiConfiguration.isEndpointAcknowledged() ->
-                            "Status: endpoint needs privacy confirmation"
-                        isKeyConfirmed -> "Status: API key saved"
+                            stringResource(R.string.settings_status_endpoint_needs_confirmation)
+                        isKeyConfirmed -> stringResource(R.string.settings_status_api_key_saved)
                         activeAiProvider.isCustomEndpoint ->
-                            "Status: endpoint ready; no key (optional for local servers)"
-                        else -> "Status: not configured"
+                            stringResource(R.string.settings_status_endpoint_ready_no_key)
+                        else -> stringResource(R.string.settings_status_not_configured)
                     }
                     val statusColor = when {
-                        statusText == "Status: API key saved" -> Color.Green
-                        statusText.contains("ready") -> MintGreen
+                        statusText == stringResource(R.string.settings_status_api_key_saved) -> Color.Green
+                        statusText.contains(stringResource(R.string.settings_status_ready_keyword)) -> MintGreen
                         else -> GoldenAmber
                     }
 
@@ -935,10 +951,11 @@ fun SettingsScreen(
                         placeholder = {
                             Text(
                                 when {
-                                    activeAiProvider == AiProviderId.GOOGLE -> "AIzaSy..."
+                                    activeAiProvider == AiProviderId.GOOGLE ->
+                                        stringResource(R.string.settings_api_key_placeholder_google)
                                     activeAiProvider.isCustomEndpoint ->
-                                        "API key (optional for a local endpoint)"
-                                    else -> "API key"
+                                        stringResource(R.string.settings_api_key_placeholder_custom)
+                                    else -> stringResource(R.string.settings_api_key_placeholder)
                                 },
                                 color = TextMuted
                             )
@@ -956,7 +973,9 @@ fun SettingsScreen(
                         trailingIcon = {
                             TextButton(onClick = { showApiKeyValue = !showApiKeyValue }) {
                                 Text(
-                                    text = if (showApiKeyValue) "Hide" else "Show",
+                                    text = stringResource(
+                                        if (showApiKeyValue) R.string.settings_hide else R.string.settings_show
+                                    ),
                                     color = ElectricCyan,
                                     fontSize = 11.sp
                                 )
@@ -972,8 +991,8 @@ fun SettingsScreen(
                                 customBaseUrlInput = it
                                 connectionTestMessage = null
                             },
-                            label = { Text("Endpoint base URL") },
-                            placeholder = { Text("https://host/v1", color = TextMuted) },
+                            label = { Text(stringResource(R.string.settings_endpoint_base_url_label)) },
+                            placeholder = { Text(stringResource(R.string.settings_endpoint_placeholder), color = TextMuted) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("ai_custom_base_url_input"),
@@ -991,7 +1010,7 @@ fun SettingsScreen(
                         endpointCheck?.exceptionOrNull()?.let { error ->
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = error.message ?: "Invalid endpoint URL.",
+                                text = error.message ?: stringResource(R.string.settings_invalid_endpoint_url),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = FireRed,
                                 lineHeight = 15.sp,
@@ -1002,8 +1021,7 @@ fun SettingsScreen(
                         if (endpoint != null && !endpoint.isHttps) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Plain HTTP is allowed only for a local or private-network host. " +
-                                    "Prompts and credentials are not encrypted on this connection.",
+                                text = stringResource(R.string.settings_plain_http_warning),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = GoldenAmber,
                                 lineHeight = 15.sp,
@@ -1024,14 +1042,13 @@ fun SettingsScreen(
                             ) {
                                 Column {
                                     Text(
-                                        text = "Privacy & security confirmation required",
+                                        text = stringResource(R.string.settings_privacy_confirmation_required),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = GoldenAmber
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = "Nothing is sent to this endpoint until you review where your " +
-                                            "prompts, athlete context and tool results go.",
+                                        text = stringResource(R.string.settings_endpoint_privacy_detail),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextWhite,
                                         lineHeight = 15.sp
@@ -1040,7 +1057,11 @@ fun SettingsScreen(
                                         onClick = { showEndpointConsentDialog = true },
                                         modifier = Modifier.testTag("ai_custom_endpoint_warning")
                                     ) {
-                                        Text("Review warning", color = GoldenAmber, fontWeight = FontWeight.Bold)
+                                        Text(
+                                            stringResource(R.string.settings_review_warning),
+                                            color = GoldenAmber,
+                                            fontWeight = FontWeight.Bold
+                                        )
                                     }
                                 }
                             }
@@ -1052,12 +1073,16 @@ fun SettingsScreen(
                                 viewModel.saveAiBaseUrl(customBaseUrlInput, acknowledge = false)
                                 connectionTestSucceeded = false
                                 connectionTestMessage =
-                                    "Endpoint saved. Confirm the privacy warning before sending data."
+                                    context.getString(R.string.settings_endpoint_saved_confirm_privacy)
                             },
                             enabled = endpoint != null,
                             modifier = Modifier.testTag("save_ai_endpoint_button")
                         ) {
-                            Text("Save endpoint", color = ElectricCyan, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                stringResource(R.string.settings_save_endpoint),
+                                color = ElectricCyan,
+                                fontWeight = FontWeight.SemiBold
+                            )
                         }
                     }
 
@@ -1076,7 +1101,11 @@ fun SettingsScreen(
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.testTag("save_api_key_button")
                         ) {
-                            Text("Save API Key", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(
+                                stringResource(R.string.settings_save_api_key),
+                                color = OnAccent,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
 
                         OutlinedButton(
@@ -1094,10 +1123,17 @@ fun SettingsScreen(
                                     connectionTestSucceeded = result.isSuccess
                                     connectionTestMessage = result.fold(
                                         onSuccess = {
-                                            "${activeAiProvider.displayName} answered with " +
-                                                aiConfiguration.model.ifBlank { "the selected model" } + "."
+                                            context.getString(
+                                                R.string.settings_connection_success,
+                                                activeAiProvider.displayName,
+                                                aiConfiguration.model.ifBlank {
+                                                    context.getString(R.string.settings_the_selected_model)
+                                                }
+                                            )
                                         },
-                                        onFailure = { it.message ?: "The connection test failed." }
+                                        onFailure = {
+                                            it.message ?: context.getString(R.string.settings_connection_test_failed)
+                                        }
                                     )
                                 }
                             },
@@ -1111,9 +1147,18 @@ fun SettingsScreen(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Testing...", color = ElectricCyan, fontSize = 12.sp)
+                                Text(
+                                    stringResource(R.string.settings_testing),
+                                    color = ElectricCyan,
+                                    fontSize = 12.sp
+                                )
                             } else {
-                                Text("Save & test", color = ElectricCyan, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                                Text(
+                                    stringResource(R.string.settings_save_and_test),
+                                    color = ElectricCyan,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 12.sp
+                                )
                             }
                         }
                     }
@@ -1168,13 +1213,13 @@ fun SettingsScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Check,
-                                    contentDescription = "Confirmed",
+                                    contentDescription = stringResource(R.string.settings_confirmed_content_description),
                                     tint = Color.Green,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "API key saved",
+                                    text = stringResource(R.string.settings_api_key_saved_badge),
                                     color = Color.Green,
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
                                 )
@@ -1205,13 +1250,13 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "IronPulse",
+                            text = stringResource(R.string.settings_ironpulse),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "version ${aboutState.installedVersion}",
+                            text = stringResource(R.string.settings_version, aboutState.installedVersion),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -1240,12 +1285,12 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "About IronPulse",
+                                text = stringResource(R.string.settings_about_ironpulse),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextWhite
                             )
                             Text(
-                                text = "The version, and what is new in the official releases",
+                                text = stringResource(R.string.settings_about_subtitle),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -1276,12 +1321,12 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Check for updates",
+                                text = stringResource(R.string.settings_check_for_updates),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextWhite
                             )
                             Text(
-                                text = updateStatusText(updateState, aboutState),
+                                text = updateStatusText(context, updateState, aboutState),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -1292,11 +1337,11 @@ fun SettingsScreen(
                     // The startup half of the update checker. The manual entry above always works;
                     // this decides whether opening the app is enough to hear about a release.
                     SettingSwitchRow(
-                        title = "Check for updates on app start",
+                        title = stringResource(R.string.settings_auto_check_updates_title),
                         subtitle = if (appSettings.autoCheckUpdatesOnStart) {
-                            "A new release is looked up when IronPulse opens, and its changes are shown once."
+                            stringResource(R.string.settings_auto_check_updates_on)
                         } else {
-                            "Updates are only looked up when you tap Check for updates."
+                            stringResource(R.string.settings_auto_check_updates_off)
                         },
                         checked = appSettings.autoCheckUpdatesOnStart,
                         onCheckedChange = { viewModel.setAutoCheckUpdatesOnStart(it) },
@@ -1337,7 +1382,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Home Widgets",
+                            text = stringResource(R.string.settings_home_widgets_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
@@ -1345,8 +1390,7 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Choose, arrange and personalize the cards on your Home tab. " +
-                            "Restoring the defaults brings back IronPulse's original dashboard.",
+                        text = stringResource(R.string.settings_home_widgets_description),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1373,7 +1417,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Restore Default Home Widgets",
+                            text = stringResource(R.string.settings_restore_default_widgets),
                             color = GoldenAmber,
                             fontWeight = FontWeight.Bold
                         )
@@ -1382,7 +1426,7 @@ fun SettingsScreen(
                     if (widgetsRestored) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Default Home widgets restored.",
+                            text = stringResource(R.string.settings_widgets_restored),
                             style = MaterialTheme.typography.bodySmall,
                             color = MintGreen,
                             modifier = Modifier.testTag("widgets_restored_message")
@@ -1392,7 +1436,7 @@ fun SettingsScreen(
                     if (widgetsRestoreFailed) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "The Home widgets could not be restored. Your current setup was kept. Try again.",
+                            text = stringResource(R.string.settings_widgets_restore_failed),
                             style = MaterialTheme.typography.bodySmall,
                             color = FireRed,
                             modifier = Modifier.testTag("widgets_restore_failed_message")
@@ -1422,14 +1466,14 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Android Home Screen Widgets",
+                            text = stringResource(R.string.settings_android_widgets_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Add the Workout Streak, Weekly Workout Overview and Workout Profile widgets from your launcher's widget picker. Their appearances are independent of the app theme.",
+                        text = stringResource(R.string.settings_android_widgets_description),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1443,7 +1487,10 @@ fun SettingsScreen(
                         border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.65f)),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan)
                     ) {
-                        Text("Widget appearance", fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.settings_widget_appearance),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -1470,7 +1517,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Data Management",
+                            text = stringResource(R.string.settings_page_data_management_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
@@ -1478,7 +1525,7 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Create a portable .ironpulse backup of your IronPulse data, or replace this device's data with a backup you made earlier.",
+                        text = stringResource(R.string.settings_data_management_description),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1510,7 +1557,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(17.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Export", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.settings_export), fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
                             onClick = {
@@ -1532,7 +1579,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(17.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Import", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.settings_import), fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -1545,9 +1592,9 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = if (transfer.operation == BackupOperation.EXPORT) {
-                                        "Exporting your data"
+                                        stringResource(R.string.settings_exporting_data)
                                     } else {
-                                        "Restoring your backup"
+                                        stringResource(R.string.settings_restoring_backup)
                                     },
                                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                     color = TextWhite,
@@ -1575,7 +1622,7 @@ fun SettingsScreen(
                                     onClick = { viewModel.cancelDataTransfer() },
                                     modifier = Modifier.testTag("cancel_data_transfer_button")
                                 ) {
-                                    Text("Cancel", color = TextMuted)
+                                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
                                 }
                             }
                         }
@@ -1583,7 +1630,7 @@ fun SettingsScreen(
                         is DataTransferState.ReadyToImport -> {
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = "The backup passed validation and is ready for you to review.",
+                                text = stringResource(R.string.settings_backup_ready),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MintGreen
                             )
@@ -1591,7 +1638,11 @@ fun SettingsScreen(
                                 onClick = { showImportDialog = true },
                                 modifier = Modifier.testTag("review_backup_button")
                             ) {
-                                Text("Review backup", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.settings_review_backup),
+                                    color = ElectricCyan,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
 
@@ -1599,9 +1650,9 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.height(12.dp))
                             OperationStatusCard(
                                 label = if (transfer.operation == BackupOperation.EXPORT) {
-                                    "Export complete"
+                                    stringResource(R.string.settings_export_complete)
                                 } else {
-                                    "Import complete"
+                                    stringResource(R.string.settings_import_complete)
                                 },
                                 title = transfer.title,
                                 detail = transfer.detail,
@@ -1614,12 +1665,13 @@ fun SettingsScreen(
                         is DataTransferState.Error -> {
                             Spacer(modifier = Modifier.height(12.dp))
                             OperationStatusCard(
-                                label = "Backup not completed",
-                                title = "Nothing was replaced",
+                                label = stringResource(R.string.settings_backup_not_completed),
+                                title = stringResource(R.string.settings_nothing_replaced),
                                 detail = buildString {
                                     append(transfer.message)
                                     if (transfer.destinationPreserved) {
-                                        append(" Your existing IronPulse data was not replaced.")
+                                        append(" ")
+                                        append(stringResource(R.string.settings_existing_data_not_replaced))
                                     }
                                 },
                                 isError = true,
@@ -1632,8 +1684,8 @@ fun SettingsScreen(
                         is DataTransferState.Cancelled -> {
                             Spacer(modifier = Modifier.height(12.dp))
                             OperationStatusCard(
-                                label = "Backup cancelled",
-                                title = "No changes were made",
+                                label = stringResource(R.string.settings_backup_cancelled),
+                                title = stringResource(R.string.settings_no_changes_made),
                                 detail = transfer.message,
                                 neutral = true,
                                 onDismiss = { viewModel.dismissDataTransferMessage() },
@@ -1647,7 +1699,7 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Backups contain personal data and are not encrypted. Store the file somewhere secure. API keys, your profile picture and exercise images/GIFs are never included; your current API keys and profile picture stay on this device.",
+                        text = stringResource(R.string.settings_backup_privacy_note),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextDim,
                         lineHeight = 16.sp
@@ -1689,20 +1741,20 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Delete App Data",
+                            text = stringResource(R.string.settings_delete_app_data),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Permanently erase workout sessions, logged sets, routines, weigh-ins, AI chat history and summaries, AI provider settings and API keys, your profile, rest timer presets, the Home widget layout and saved widget photos.",
+                        text = stringResource(R.string.settings_delete_description),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "The exercise library is kept, including exercises created by the AI parser and your own custom exercises.",
+                        text = stringResource(R.string.settings_delete_kept_library),
                         style = MaterialTheme.typography.bodySmall,
                         color = MintGreen
                     )
@@ -1724,7 +1776,11 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Delete App Data", color = FireRed, fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.settings_delete_app_data),
+                            color = FireRed,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -1748,9 +1804,12 @@ fun SettingsScreen(
             ) + fadeOut(tween(140))
         ) {
             OperationStatusCard(
-                label = "App icon",
-                title = "${launcherIconNotice?.label ?: ""} selected",
-                detail = "The launcher icon has been updated.",
+                label = stringResource(R.string.settings_app_icon_notice_label),
+                title = stringResource(
+                    R.string.settings_app_icon_selected,
+                    launcherIconNotice?.label ?: ""
+                ),
+                detail = stringResource(R.string.settings_app_icon_updated),
                 onDismiss = { launcherIconNotice = null }
             )
         }
@@ -1813,16 +1872,14 @@ fun SettingsScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Allow the installation",
+                    text = stringResource(R.string.settings_allow_installation_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Text(
-                    text = "Android only lets an app install a package when you allow it. " +
-                        "Turn on \"Install unknown apps\" for IronPulse in the system settings, " +
-                        "then come back and the update will install.",
+                    text = stringResource(R.string.settings_allow_installation_body),
                     color = TextMuted
                 )
             },
@@ -1839,12 +1896,16 @@ fun SettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Open the settings", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_open_settings),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { installPermissionNeeded = false }) {
-                    Text("Not now", color = TextMuted)
+                    Text(stringResource(R.string.settings_not_now), color = TextMuted)
                 }
             }
         )
@@ -1866,7 +1927,7 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Restore default Home widgets?",
+                        text = stringResource(R.string.settings_restore_widgets_dialog_title),
                         color = TextWhite,
                         fontWeight = FontWeight.Bold
                     )
@@ -1875,27 +1936,24 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "This permanently discards your current Home widget configuration:",
+                        text = stringResource(R.string.settings_restore_widgets_dialog_intro),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextWhite,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "• Your widget selection and order\n" +
-                            "• Your weekly goal target\n" +
-                            "• Your photo widget image and its app-private copy",
+                        text = stringResource(R.string.settings_restore_widgets_dialog_items),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         lineHeight = 18.sp
                     )
                     Text(
-                        text = "Your workouts, weigh-ins, profile, routines, exercise library and " +
-                            "every other setting are not touched.",
+                        text = stringResource(R.string.settings_restore_widgets_dialog_untouched),
                         style = MaterialTheme.typography.bodySmall,
                         color = MintGreen
                     )
                     Text(
-                        text = "This cannot be undone.",
+                        text = stringResource(R.string.settings_cannot_be_undone),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                         color = FireRed
                     )
@@ -1915,7 +1973,11 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.testTag("confirm_restore_widgets")
                 ) {
-                    Text("Restore Defaults", color = OnDanger, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_restore_defaults),
+                        color = OnDanger,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
@@ -1923,7 +1985,7 @@ fun SettingsScreen(
                     onClick = { showRestoreWidgetsDialog = false },
                     modifier = Modifier.testTag("cancel_restore_widgets")
                 ) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
                 }
             }
         )
@@ -1943,40 +2005,36 @@ fun SettingsScreen(
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Delete All App Data?", color = TextWhite, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_delete_all_dialog_title),
+                        color = TextWhite,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "This permanently deletes:",
+                        text = stringResource(R.string.settings_delete_all_dialog_intro),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextWhite,
                         fontWeight = FontWeight.Bold
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "• All workout sessions, logged sets and diary notes\n" +
-                                    "• All saved & AI generated routines\n" +
-                                    "• All Schedules and their weekday assignments, including the active Schedule\n" +
-                                    "• All body weight entries and profile data (name, height, weights, age)\n" +
-                                    "• The entire AI coach chat history\n" +
-                                    "• All saved AI monthly summaries\n" +
-                                    "• Your AI provider settings, API keys and selected model\n" +
-                                    "• Your custom rest timer presets and any running rest timer\n" +
-                                    "• Your Home widget layout, customizations and saved widget photos",
+                            text = stringResource(R.string.settings_delete_all_dialog_items),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
                             lineHeight = 18.sp
                         )
                     }
                     Text(
-                        text = "Kept: your full exercise library, including exercises generated by the AI parser and the custom exercises you created.",
+                        text = stringResource(R.string.settings_delete_all_dialog_kept),
                         style = MaterialTheme.typography.bodySmall,
                         color = MintGreen
                     )
                     Text(
-                        text = "This cannot be undone.",
+                        text = stringResource(R.string.settings_cannot_be_undone),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                         color = FireRed
                     )
@@ -1991,12 +2049,16 @@ fun SettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Delete App Data", color = OnDanger, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_delete_app_data),
+                        color = OnDanger,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDataDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
                 }
             }
         )
@@ -2018,14 +2080,14 @@ fun SettingsScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "?",
+                            text = stringResource(R.string.settings_help_question_mark),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = MintGreen
                         )
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "How to Get Your API Key",
+                        text = stringResource(R.string.settings_api_key_help_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -2068,7 +2130,7 @@ fun SettingsScreen(
                                 color = ElectricCyan
                             )
                             Text(
-                                text = "opens in your browser",
+                                text = stringResource(R.string.settings_opens_in_browser),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -2091,7 +2153,7 @@ fun SettingsScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Warning,
-                                contentDescription = "Important",
+                                contentDescription = stringResource(R.string.settings_important_content_description),
                                 tint = GoldenAmber,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -2125,7 +2187,11 @@ fun SettingsScreen(
                     onClick = { showApiKeyHelpDialog = false },
                     modifier = Modifier.testTag("close_api_key_help_button")
                 ) {
-                    Text("Got it", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_got_it),
+                        color = ElectricCyan,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = null
@@ -2159,7 +2225,7 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "AI Model Settings",
+                        text = stringResource(R.string.settings_model_settings_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -2168,8 +2234,10 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Provider: ${activeAiProvider.displayName}. The model id is sent exactly " +
-                            "as written, so a manually typed id is never rewritten.",
+                        text = stringResource(
+                            R.string.settings_provider_model_note,
+                            activeAiProvider.displayName
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -2184,9 +2252,12 @@ fun SettingsScreen(
                         Column {
                             Text(
                                 text = if (activeAiProvider == AiProviderId.GOOGLE) {
-                                    "Default: gemini-3.5-flash-lite"
+                                    stringResource(R.string.settings_default_model_description)
                                 } else {
-                                    "Live catalog: ${activeAiProvider.displayName}"
+                                    stringResource(
+                                        R.string.settings_live_catalog,
+                                        activeAiProvider.displayName
+                                    )
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = ElectricCyan
@@ -2194,10 +2265,9 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = if (activeAiProvider == AiProviderId.GOOGLE) {
-                                    "Leave the field blank to use Google's default model."
+                                    stringResource(R.string.settings_leave_blank_default_model)
                                 } else {
-                                    "Refresh to load the provider's model list, or type a model id " +
-                                        "manually. An empty catalog does not prevent a manual id."
+                                    stringResource(R.string.settings_model_refresh_note)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextWhite,
@@ -2217,7 +2287,7 @@ fun SettingsScreen(
                         Row(verticalAlignment = Alignment.Top) {
                             Icon(
                                 imageVector = Icons.Default.Warning,
-                                contentDescription = "Model Selection Warning",
+                                contentDescription = stringResource(R.string.settings_model_warning_content_description),
                                 tint = GoldenAmber,
                                 modifier = Modifier
                                     .size(18.dp)
@@ -2226,15 +2296,13 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "Model Compatibility Warning",
+                                    text = stringResource(R.string.settings_model_compatibility_title),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = GoldenAmber
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = "A smaller or older model may not follow the app's formatting " +
-                                        "requirements. Tools fall back to the text protocol automatically " +
-                                        "when native tool calling is unavailable.",
+                                    text = stringResource(R.string.settings_model_compatibility_body),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextWhite,
                                     fontSize = 12.sp,
@@ -2250,11 +2318,16 @@ fun SettingsScreen(
                             modelInputText = it
                             modelValidationErrorMessage = null
                         },
-                        label = { Text("Model ID") },
+                        label = { Text(stringResource(R.string.settings_model_id_label)) },
                         placeholder = {
                             Text(
-                                if (activeAiProvider == AiProviderId.GOOGLE) "gemini-3.5-flash-lite"
-                                else "model-id",
+                                stringResource(
+                                    if (activeAiProvider == AiProviderId.GOOGLE) {
+                                        R.string.settings_default_model_id
+                                    } else {
+                                        R.string.settings_model_id_placeholder
+                                    }
+                                ),
                                 color = TextMuted
                             )
                         },
@@ -2285,7 +2358,7 @@ fun SettingsScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Info,
-                                        contentDescription = "Show available models",
+                                        contentDescription = stringResource(R.string.settings_show_available_models_content_description),
                                         tint = ElectricCyan,
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -2317,7 +2390,10 @@ fun SettingsScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "AVAILABLE MODELS (${availableModels.size})",
+                                        text = stringResource(
+                                            R.string.settings_available_models_header,
+                                            availableModels.size
+                                        ),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = ElectricCyan,
                                         fontSize = 11.sp
@@ -2333,7 +2409,11 @@ fun SettingsScreen(
                                             onClick = { viewModel.loadAvailableModels() },
                                             modifier = Modifier.testTag("refresh_models_button")
                                         ) {
-                                            Text("Refresh", color = ElectricCyan, fontSize = 10.sp)
+                                            Text(
+                                                stringResource(R.string.settings_refresh),
+                                                color = ElectricCyan,
+                                                fontSize = 10.sp
+                                            )
                                         }
                                     }
                                 }
@@ -2359,7 +2439,7 @@ fun SettingsScreen(
 
                                 if (!isLoadingModels && availableModels.isEmpty()) {
                                     Text(
-                                        text = "No models were returned. Type a model id manually.",
+                                        text = stringResource(R.string.settings_no_models_returned),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TextMuted,
                                         fontSize = 10.5.sp,
@@ -2424,9 +2504,12 @@ fun SettingsScreen(
 
                                                 Column(horizontalAlignment = Alignment.End) {
                                                     val toolLabel = when (model.capabilities.nativeToolCalling) {
-                                                        com.example.data.ai.AiCapability.SUPPORTED -> "Native tools"
-                                                        com.example.data.ai.AiCapability.UNSUPPORTED -> "Text tools"
-                                                        com.example.data.ai.AiCapability.UNKNOWN -> "Tools ?"
+                                                        com.example.data.ai.AiCapability.SUPPORTED ->
+                                                            stringResource(R.string.settings_tool_native)
+                                                        com.example.data.ai.AiCapability.UNSUPPORTED ->
+                                                            stringResource(R.string.settings_tool_text)
+                                                        com.example.data.ai.AiCapability.UNKNOWN ->
+                                                            stringResource(R.string.settings_tool_unknown)
                                                     }
                                                     val toolColor = when (model.capabilities.nativeToolCalling) {
                                                         com.example.data.ai.AiCapability.SUPPORTED -> MintGreen
@@ -2440,7 +2523,10 @@ fun SettingsScreen(
                                                         color = toolColor
                                                     )
                                                     Text(
-                                                        text = if (model.isLive) "Live" else "Known",
+                                                        text = stringResource(
+                                                            if (model.isLive) R.string.settings_model_live
+                                                            else R.string.settings_model_known
+                                                        ),
                                                         fontSize = 9.sp,
                                                         color = if (model.isLive) MintGreen else TextMuted
                                                     )
@@ -2454,7 +2540,7 @@ fun SettingsScreen(
                     }
 
                     Text(
-                        text = "Tool calling",
+                        text = stringResource(R.string.settings_tool_calling),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -2470,11 +2556,13 @@ fun SettingsScreen(
                                 onClick = { viewModel.saveAiToolMode(mode) },
                                 label = {
                                     Text(
-                                        when (mode) {
-                                            AiToolMode.AUTO -> "Auto"
-                                            AiToolMode.NATIVE -> "Native only"
-                                            AiToolMode.COMPATIBILITY -> "Text fallback"
-                                        },
+                                        stringResource(
+                                            when (mode) {
+                                                AiToolMode.AUTO -> R.string.settings_tool_mode_auto
+                                                AiToolMode.NATIVE -> R.string.settings_tool_mode_native
+                                                AiToolMode.COMPATIBILITY -> R.string.settings_tool_mode_compatibility
+                                            }
+                                        ),
                                         fontSize = 10.5.sp
                                     )
                                 },
@@ -2489,11 +2577,13 @@ fun SettingsScreen(
                         }
                     }
                     Text(
-                        text = when (aiConfiguration.toolMode) {
-                            AiToolMode.AUTO -> "Try native tools first; fall back to the text protocol if the model rejects them."
-                            AiToolMode.NATIVE -> "Only the provider's structured tool protocol. A model without it reports an error."
-                            AiToolMode.COMPATIBILITY -> "Always use the bounded JSON text protocol, even if the model supports native tools."
-                        },
+                        text = stringResource(
+                            when (aiConfiguration.toolMode) {
+                                AiToolMode.AUTO -> R.string.settings_tool_mode_auto_desc
+                                AiToolMode.NATIVE -> R.string.settings_tool_mode_native_desc
+                                AiToolMode.COMPATIBILITY -> R.string.settings_tool_mode_compatibility_desc
+                            }
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
                         lineHeight = 15.sp
@@ -2511,7 +2601,7 @@ fun SettingsScreen(
                             Row(verticalAlignment = Alignment.Top) {
                                 Icon(
                                     imageVector = Icons.Default.Warning,
-                                    contentDescription = "Error",
+                                    contentDescription = stringResource(R.string.settings_error_content_description),
                                     tint = FireRed,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -2538,7 +2628,10 @@ fun SettingsScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Testing with ${activeAiProvider.displayName}...",
+                                text = stringResource(
+                                    R.string.settings_testing_with_provider,
+                                    activeAiProvider.displayName
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = ElectricCyan
                             )
@@ -2560,7 +2653,11 @@ fun SettingsScreen(
                         enabled = !isValidatingModel,
                         modifier = Modifier.testTag("cancel_model_button")
                     ) {
-                        Text("Cancel", color = TextMuted, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            stringResource(R.string.settings_cancel),
+                            color = TextMuted,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2576,14 +2673,18 @@ fun SettingsScreen(
                                         modelValidationErrorMessage = null
                                     } else {
                                         modelValidationErrorMessage = result.exceptionOrNull()?.message
-                                            ?: "Could not verify the model. Check the model id and API key."
+                                            ?: context.getString(R.string.settings_model_verify_failed)
                                     }
                                 }
                             },
                             enabled = !isValidatingModel,
                             modifier = Modifier.testTag("test_model_button")
                         ) {
-                            Text("Test & save", color = ElectricCyan, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                stringResource(R.string.settings_test_and_save),
+                                color = ElectricCyan,
+                                fontWeight = FontWeight.SemiBold
+                            )
                         }
 
                         Button(
@@ -2598,7 +2699,11 @@ fun SettingsScreen(
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier.testTag("save_model_button")
                         ) {
-                            Text("Save model", color = OnAccent, fontWeight = FontWeight.Bold)
+                            Text(
+                                stringResource(R.string.settings_save_model),
+                                color = OnAccent,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
@@ -2615,7 +2720,7 @@ fun SettingsScreen(
             shape = RoundedCornerShape(16.dp),
             title = {
                 Text(
-                    text = "Custom endpoint warning",
+                    text = stringResource(R.string.settings_endpoint_warning_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -2623,7 +2728,7 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "You are about to send data to:",
+                        text = stringResource(R.string.settings_endpoint_send_data_to),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -2633,10 +2738,7 @@ fun SettingsScreen(
                         color = ElectricCyan
                     )
                     Text(
-                        text = "• Your prompts and the athlete context you enabled in Settings.\n" +
-                            "• Tool results such as exercise names, instructions and saved routines.\n" +
-                            "• The API key, if one is set. It is sent only to this endpoint, never to another provider.\n" +
-                            "• IronPulse does not disable TLS certificate checks and does not follow redirects from this endpoint.",
+                        text = stringResource(R.string.settings_endpoint_consent_items),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextWhite,
                         fontSize = 12.sp,
@@ -2644,15 +2746,14 @@ fun SettingsScreen(
                     )
                     if (endpoint != null && !endpoint.isHttps) {
                         Text(
-                            text = "This endpoint uses plain HTTP. Prompts and the key are not encrypted " +
-                                "in transit. Only continue on a local or private network you control.",
+                            text = stringResource(R.string.settings_endpoint_http_warning),
                             style = MaterialTheme.typography.labelSmall,
                             color = GoldenAmber,
                             lineHeight = 15.sp
                         )
                     }
                     Text(
-                        text = "Only continue if you control or trust this server.",
+                        text = stringResource(R.string.settings_endpoint_trust_warning),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = GoldenAmber
                     )
@@ -2665,11 +2766,15 @@ fun SettingsScreen(
                         showEndpointConsentDialog = false
                         connectionTestSucceeded = false
                         connectionTestMessage =
-                            "Endpoint confirmed. Use Save & test to verify it before sending a real request."
+                            context.getString(R.string.settings_endpoint_confirmed_message)
                     },
                     modifier = Modifier.testTag("confirm_custom_endpoint")
                 ) {
-                    Text("I understand, use this endpoint", color = GoldenAmber, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.settings_endpoint_understand),
+                        color = GoldenAmber,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
@@ -2677,7 +2782,7 @@ fun SettingsScreen(
                     onClick = { showEndpointConsentDialog = false },
                     modifier = Modifier.testTag("cancel_custom_endpoint")
                 ) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
                 }
             }
         )
@@ -2783,12 +2888,12 @@ private fun AppIconEntryCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "App Icon",
+                    text = stringResource(R.string.settings_page_app_icon_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Text(
-                    text = "${selected.label} - Tap to choose another",
+                    text = stringResource(R.string.settings_app_icon_tap_to_choose, selected.label),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -2816,13 +2921,12 @@ private fun AppIconPickerSection(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            "Choose your launcher icon",
+            stringResource(R.string.settings_choose_launcher_icon),
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = TextWhite
         )
         Text(
-            "The selected icon becomes the real Android launcher icon. Some launchers take a " +
-                "moment to refresh their cache. The setting is kept across restarts and updates.",
+            stringResource(R.string.settings_launcher_icon_description),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
             lineHeight = 18.sp
@@ -2913,7 +3017,9 @@ private fun AppIconPickerSection(
                                 }
                             }
                             Text(
-                                if (isSelected) "Selected" else "Tap to use",
+                                stringResource(
+                                    if (isSelected) R.string.settings_selected else R.string.settings_tap_to_use
+                                ),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = if (isSelected) ElectricCyan else TextMuted
                             )
@@ -2923,8 +3029,7 @@ private fun AppIconPickerSection(
             }
         }
         Text(
-            "Icon changes use Android activity aliases. IronPulse keeps one launcher entry active " +
-                "at a time; returning to IronPulse restores the original icon.",
+            stringResource(R.string.settings_launcher_icon_footnote),
             style = MaterialTheme.typography.labelSmall,
             color = TextDim
         )
@@ -2951,15 +3056,14 @@ private fun HomeTabWidgetConfigurationCard(onConfigure: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Home Tab Widgets",
+                    text = stringResource(R.string.settings_home_tab_widgets_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Choose which cards appear on Home, reorder them, restore removed cards, " +
-                    "set the weekly goal and personalize the motivation photo.",
+                text = stringResource(R.string.settings_home_tab_widgets_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
@@ -2973,7 +3077,10 @@ private fun HomeTabWidgetConfigurationCard(onConfigure: () -> Unit) {
                 border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.65f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan)
             ) {
-                Text("Configure Home widgets", fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.settings_configure_home_widgets),
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
@@ -2991,38 +3098,38 @@ private fun SettingsCategoryHub(
     onOpen: (SettingsPage) -> Unit,
     rows: List<SettingsCategory> = listOf(
         SettingsCategory(
-            title = "Appearance",
-            subtitle = "Theme, accent colour, Liquid Glass, widgets and animation",
+            title = stringResource(R.string.settings_page_appearance_title),
+            subtitle = stringResource(R.string.settings_category_appearance_subtitle),
             icon = Icons.Default.Palette,
             page = SettingsPage.APPEARANCE
         ),
         SettingsCategory(
-            title = "User Preferences",
-            subtitle = "Units, week start, autosave, rest alerts and demos",
+            title = stringResource(R.string.settings_page_user_preferences_title),
+            subtitle = stringResource(R.string.settings_category_user_preferences_subtitle),
             icon = Icons.Default.Tune,
             page = SettingsPage.USER_PREFERENCES
         ),
         SettingsCategory(
-            title = "AI Tools",
-            subtitle = "Data access and provider credentials",
+            title = stringResource(R.string.settings_page_ai_tools_title),
+            subtitle = stringResource(R.string.settings_category_ai_tools_subtitle),
             icon = Icons.Default.Code,
             page = SettingsPage.AI_TOOLS
         ),
         SettingsCategory(
-            title = "Data",
-            subtitle = "Exercise database, backup and deletion",
+            title = stringResource(R.string.settings_page_data_title),
+            subtitle = stringResource(R.string.settings_category_data_subtitle),
             icon = Icons.Default.FileDownload,
             page = SettingsPage.DATA
         ),
         SettingsCategory(
-            title = "About",
-            subtitle = "Version, updates and release notes",
+            title = stringResource(R.string.settings_page_about_title),
+            subtitle = stringResource(R.string.settings_page_about_subtitle),
             icon = Icons.Default.Info,
             page = SettingsPage.ABOUT
         ),
         SettingsCategory(
-            title = "Support",
-            subtitle = "Ways to support the project",
+            title = stringResource(R.string.settings_page_support_title),
+            subtitle = stringResource(R.string.settings_category_support_subtitle),
             icon = Icons.Default.Subscriptions,
             page = SettingsPage.SUPPORT
         )
@@ -3119,7 +3226,7 @@ private fun AppearanceSettingsCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Look & Feel",
+                    text = stringResource(R.string.settings_look_and_feel_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -3129,6 +3236,16 @@ private fun AppearanceSettingsCard(
             ThemeSelector(
                 selected = appSettings.themeMode,
                 onSelect = { viewModel.setThemeMode(it) }
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = DarkBorder)
+            Spacer(modifier = Modifier.height(12.dp))
+
+            val selectedFont by viewModel.appFont.collectAsStateWithLifecycle()
+            FontSelector(
+                selected = selectedFont,
+                onSelect = { viewModel.setFont(it) }
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -3147,7 +3264,7 @@ private fun AppearanceSettingsCard(
             if (savedCustomAccents.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "SAVED CUSTOM COLORS",
+                    text = stringResource(R.string.settings_saved_custom_colors),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextMuted
                 )
@@ -3179,7 +3296,7 @@ private fun AppearanceSettingsCard(
                             if (selected) {
                                 Icon(
                                     imageVector = Icons.Default.Check,
-                                    contentDescription = "Selected saved accent",
+                                    contentDescription = stringResource(R.string.settings_selected_saved_accent_content_description),
                                     tint = AccentColors.contrastTextColor(color),
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -3189,7 +3306,7 @@ private fun AppearanceSettingsCard(
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Tap a saved color to use it again.",
+                    text = stringResource(R.string.settings_tap_saved_color),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -3200,11 +3317,11 @@ private fun AppearanceSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             SettingSwitchRow(
-                title = "Liquid Glass",
+                title = stringResource(R.string.settings_liquid_glass_title),
                 subtitle = if (appSettings.liquidGlassEnabled) {
-                    "Translucent glass surfaces are on. Press and hold the navigation bar to magnify it."
+                    stringResource(R.string.settings_liquid_glass_on)
                 } else {
-                    "Glass surfaces and the navigation bar magnifier are off. The original look is restored."
+                    stringResource(R.string.settings_liquid_glass_off)
                 },
                 checked = appSettings.liquidGlassEnabled,
                 onCheckedChange = { viewModel.setLiquidGlassEnabled(it) },
@@ -3212,19 +3329,19 @@ private fun AppearanceSettingsCard(
             )
 
             SettingSwitchRow(
-                title = "Fullscreen Mode",
-                subtitle = "Hide system status and navigation bars to maximize available screen space.",
+                title = stringResource(R.string.settings_fullscreen_title),
+                subtitle = stringResource(R.string.settings_fullscreen_subtitle),
                 checked = appSettings.fullscreenEnabled,
                 onCheckedChange = { viewModel.setFullscreenEnabled(it) },
                 tag = "settings_fullscreen_mode"
             )
 
             SettingSwitchRow(
-                title = "Material Expressive 3",
+                title = stringResource(R.string.settings_material_expressive_title),
                 subtitle = if (appSettings.materialExpressive3) {
-                    "Continuous accent-coloured snake and line animations show set and timer progress."
+                    stringResource(R.string.settings_material_expressive_on)
                 } else {
-                    "Standard set indicators and timer display."
+                    stringResource(R.string.settings_material_expressive_off)
                 },
                 checked = appSettings.materialExpressive3,
                 onCheckedChange = { viewModel.setMaterialExpressive3(it) },
@@ -3257,7 +3374,7 @@ private fun MaterialExpressivePreview() {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            "COUNTDOWN LINES",
+            stringResource(R.string.settings_countdown_lines),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = TextMuted
         )
@@ -3280,7 +3397,7 @@ private fun MaterialExpressivePreview() {
             }
         }
         Text(
-            "SET PROGRESS SNAKE",
+            stringResource(R.string.settings_set_progress_snake),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = TextMuted
         )
@@ -3299,12 +3416,140 @@ private fun MaterialExpressivePreview() {
     }
 }
 
+/**
+ * Language row inside User Preferences.
+ *
+ * The native name and flag stay identical in every language on purpose. Selecting an entry
+ * persists the canonical tag through [MainViewModel.setLanguage], which applies it immediately;
+ * the row reads its state from the same preference so a platform-side change is reflected too.
+ */
+@Composable
+internal fun LanguageSettingsRow(
+    selectedTag: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var showLanguageDialog by remember { mutableStateOf(false) }
+    val currentLanguage = AppLanguage.fromTag(selectedTag)
+
+    Text(
+        text = stringResource(R.string.language_settings_title),
+        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+        color = TextWhite
+    )
+    Text(
+        text = stringResource(R.string.language_settings_subtitle),
+        style = MaterialTheme.typography.labelSmall,
+        color = TextMuted
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable { showLanguageDialog = true }
+            .testTag("settings_language_selector"),
+        color = DarkBg,
+        shape = RoundedCornerShape(10.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(text = currentLanguage.flagEmoji, fontSize = 18.sp)
+                Spacer(modifier = Modifier.width(8.dp))
+                Column {
+                    Text(
+                        text = currentLanguage.nativeName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                        color = TextWhite
+                    )
+                    Text(
+                        text = stringResource(R.string.language_settings_current, currentLanguage.tag),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.Default.ExpandMore,
+                contentDescription = null,
+                tint = ElectricCyan
+            )
+        }
+    }
+
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = {
+                Text(
+                    text = stringResource(R.string.language_settings_dialog_title),
+                    color = TextWhite
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    AppLanguage.entries.forEach { language ->
+                        val isSelected = language.tag == currentLanguage.tag
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(
+                                    if (isSelected) ElectricCyan.copy(alpha = 0.15f) else Color.Transparent,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable {
+                                    onSelect(language.tag)
+                                    showLanguageDialog = false
+                                }
+                                .padding(horizontal = 10.dp, vertical = 9.dp)
+                                .testTag("settings_language_${language.tag}")
+                                .semantics { selected = isSelected },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(text = language.flagEmoji, fontSize = 20.sp)
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text(
+                                text = language.nativeName,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                ),
+                                color = if (isSelected) ElectricCyan else TextWhite,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = stringResource(R.string.language_settings_dialog_selected),
+                                    tint = ElectricCyan
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(stringResource(R.string.language_settings_dialog_cancel))
+                }
+            }
+        )
+    }
+}
+
 @Composable
 private fun UserPreferencesSettingsCard(
     viewModel: MainViewModel,
     appSettings: UserPreferencesRepository.AppSettings
 ) {
     val autoplayExerciseDemos by viewModel.autoplayExerciseDemos.collectAsStateWithLifecycle()
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -3323,20 +3568,30 @@ private fun UserPreferencesSettingsCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Training Preferences",
+                    text = stringResource(R.string.settings_training_preferences_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
             }
             Spacer(modifier = Modifier.height(14.dp))
 
+            // Language comes first: it changes the wording of every setting below it.
+            LanguageSettingsRow(
+                selectedTag = appSettings.languageTag,
+                onSelect = { tag -> viewModel.setLanguage(tag) }
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = DarkBorder)
+            Spacer(modifier = Modifier.height(2.dp))
+
             Text(
-                text = "Weight unit",
+                text = stringResource(R.string.settings_weight_unit_title),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = TextWhite
             )
             Text(
-                text = "Used by every weight, chart and AI calculation.",
+                text = stringResource(R.string.settings_weight_unit_subtitle),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -3363,7 +3618,9 @@ private fun UserPreferencesSettingsCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = if (option == "kg") "Kilograms (kg)" else "Pounds (lb)",
+                            text = stringResource(
+                                if (option == "kg") R.string.settings_unit_kg else R.string.settings_unit_lb
+                            ),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                             ),
@@ -3378,13 +3635,12 @@ private fun UserPreferencesSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             Text(
-                text = "Week starts on",
+                text = stringResource(R.string.settings_week_start_title),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = TextWhite
             )
             Text(
-                text = "Used by the week planner, the weekly summaries and the Home schedule. " +
-                    "A workout already on a day stays on that day.",
+                text = stringResource(R.string.settings_week_start_subtitle),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -3396,29 +3652,30 @@ private fun UserPreferencesSettingsCard(
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                listOf(true to "Monday", false to "Sunday").forEach { (option, label) ->
-                    val isSelected = appSettings.weekStartsOnMonday == option
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .background(
-                                if (isSelected) ElectricCyan else Color.Transparent,
-                                RoundedCornerShape(8.dp)
+                listOf(true to R.string.settings_monday, false to R.string.settings_sunday)
+                    .forEach { (option, labelRes) ->
+                        val isSelected = appSettings.weekStartsOnMonday == option
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .background(
+                                    if (isSelected) ElectricCyan else Color.Transparent,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable { viewModel.setWeekStartsOnMonday(option) }
+                                .padding(vertical = 10.dp)
+                                .testTag("settings_week_start_${if (option) "monday" else "sunday"}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(labelRes),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                ),
+                                color = if (isSelected) OnAccent else TextMuted
                             )
-                            .clickable { viewModel.setWeekStartsOnMonday(option) }
-                            .padding(vertical = 10.dp)
-                            .testTag("settings_week_start_${label.lowercase(Locale.US)}"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            ),
-                            color = if (isSelected) OnAccent else TextMuted
-                        )
+                        }
                     }
-                }
             }
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -3426,49 +3683,110 @@ private fun UserPreferencesSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             Text(
-                text = "Effort display",
+                text = stringResource(R.string.settings_effort_display_title),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = TextWhite
             )
             Text(
-                text = "RIR counts reps left in reserve; RPE is a 6–10 perceived effort. " +
-                    "Changing this only changes the label — recorded values stay the same.",
+                text = stringResource(R.string.settings_effort_display_subtitle),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(DarkBg, RoundedCornerShape(10.dp))
-                    .padding(3.dp),
-                horizontalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                listOf(EffortDisplay.RIR to "RIR", EffortDisplay.RPE to "RPE").forEach { (option, label) ->
-                    val isSelected = appSettings.effortDisplay == option
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .background(
-                                if (isSelected) ElectricCyan else Color.Transparent,
-                                RoundedCornerShape(8.dp)
+            if (largeText) {
+                // At large font scales the two full labels cannot share a row without being
+                // sliced mid-word (e.g. "Wiederho / lungen"), so stack them full width in the
+                // same container. minLines keeps both boxes the same height.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(DarkBg, RoundedCornerShape(10.dp))
+                        .padding(3.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    listOf(EffortDisplay.RIR to "RIR", EffortDisplay.RPE to "RPE").forEach { (option, label) ->
+                        val isSelected = appSettings.effortDisplay == option
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    if (isSelected) ElectricCyan else Color.Transparent,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable { viewModel.setEffortDisplay(option) }
+                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .testTag("settings_effort_display_${label.lowercase(Locale.US)}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (option == EffortDisplay.RIR) {
+                                        R.string.settings_effort_rir
+                                    } else {
+                                        R.string.settings_effort_rpe
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                ),
+                                color = if (isSelected) OnAccent else TextMuted,
+                                textAlign = TextAlign.Center,
+                                minLines = 3,
+                                maxLines = 5,
+                                overflow = TextOverflow.Ellipsis
                             )
-                            .clickable { viewModel.setEffortDisplay(option) }
-                            .padding(vertical = 10.dp)
-                            .testTag("settings_effort_display_${label.lowercase(Locale.US)}"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = if (option == EffortDisplay.RIR) {
-                                "Reps in reserve (RIR)"
-                            } else {
-                                "Perceived exertion (RPE)"
-                            },
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            ),
-                            color = if (isSelected) OnAccent else TextMuted
-                        )
+                        }
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // The row takes the height of its tallest option, so both buttons grow
+                        // together when a localized label wraps (e.g. at font scale 2.0).
+                        .height(IntrinsicSize.Min)
+                        .background(DarkBg, RoundedCornerShape(10.dp))
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    listOf(EffortDisplay.RIR to "RIR", EffortDisplay.RPE to "RPE").forEach { (option, label) ->
+                        val isSelected = appSettings.effortDisplay == option
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                // Fill the row's intrinsic height so the selected/unselected
+                                // backgrounds are exactly the same height on both sides.
+                                .fillMaxHeight()
+                                .background(
+                                    if (isSelected) ElectricCyan else Color.Transparent,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable { viewModel.setEffortDisplay(option) }
+                                // Horizontal padding leaves room for wrapped text; vertical
+                                // padding keeps the label clear of the top/bottom edges.
+                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .testTag("settings_effort_display_${label.lowercase(Locale.US)}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (option == EffortDisplay.RIR) {
+                                        R.string.settings_effort_rir
+                                    } else {
+                                        R.string.settings_effort_rpe
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                ),
+                                color = if (isSelected) OnAccent else TextMuted,
+                                // Center within the box's content area; allow up to five
+                                // wrapped lines and ellipsize rather than clip at huge scales.
+                                textAlign = TextAlign.Center,
+                                maxLines = 5,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
@@ -3478,13 +3796,12 @@ private fun UserPreferencesSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             Text(
-                text = "Autosave interval",
+                text = stringResource(R.string.settings_autosave_title),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = TextWhite
             )
             Text(
-                text = "How often the workout in progress is saved. The timer in the workout " +
-                    "flashes its cloud on every save.",
+                text = stringResource(R.string.settings_autosave_subtitle),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
             )
@@ -3498,7 +3815,11 @@ private fun UserPreferencesSettingsCard(
             ) {
                 UserPreferencesRepository.AUTO_SAVE_INTERVAL_OPTIONS.forEach { seconds ->
                     val isSelected = appSettings.autoSaveIntervalSeconds == seconds
-                    val label = if (seconds < 60) "${seconds}s" else "${seconds / 60}m"
+                    val label = if (seconds < 60) {
+                        stringResource(R.string.settings_autosave_seconds, seconds)
+                    } else {
+                        stringResource(R.string.settings_autosave_minutes, seconds / 60)
+                    }
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -3527,25 +3848,25 @@ private fun UserPreferencesSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             SettingSwitchRow(
-                title = "Rest timer vibration",
-                subtitle = "Vibrate when a rest period finishes.",
+                title = stringResource(R.string.settings_rest_vibration_title),
+                subtitle = stringResource(R.string.settings_rest_vibration_subtitle),
                 checked = appSettings.restTimerVibration,
                 onCheckedChange = { viewModel.setRestTimerVibration(it) },
                 tag = "settings_rest_timer_vibration"
             )
             SettingSwitchRow(
-                title = "Rest timer sound",
-                subtitle = "Play a sound when a rest period finishes.",
+                title = stringResource(R.string.settings_rest_sound_title),
+                subtitle = stringResource(R.string.settings_rest_sound_subtitle),
                 checked = appSettings.restTimerSound,
                 onCheckedChange = { viewModel.setRestTimerSound(it) },
                 tag = "settings_rest_timer_sound"
             )
             SettingSwitchRow(
-                title = "Autoplay exercise demos",
+                title = stringResource(R.string.settings_autoplay_title),
                 subtitle = if (autoplayExerciseDemos) {
-                    "Exercise animations start as soon as you open one."
+                    stringResource(R.string.settings_autoplay_on)
                 } else {
-                    "Exercise animations only play after you tap them."
+                    stringResource(R.string.settings_autoplay_off)
                 },
                 checked = autoplayExerciseDemos,
                 onCheckedChange = { viewModel.setAutoplayExerciseDemos(it) },
@@ -3562,18 +3883,22 @@ private fun UserPreferencesSettingsCard(
  * last check found.
  */
 private fun updateStatusText(
+    context: Context,
     updateState: com.example.data.model.UpdateState,
     aboutState: com.example.data.model.AboutState
 ): String = when {
-    updateState is com.example.data.model.UpdateState.Checking -> "Checking the official releases..."
+    updateState is com.example.data.model.UpdateState.Checking ->
+        context.getString(R.string.settings_update_checking)
     updateState is com.example.data.model.UpdateState.Available ->
-        "Version ${updateState.release.versionText} is available"
+        context.getString(R.string.settings_update_version_available, updateState.release.versionText)
     updateState is com.example.data.model.UpdateState.UpToDate ->
-        "Version ${aboutState.installedVersion} is the latest version"
+        context.getString(R.string.settings_update_latest_version, aboutState.installedVersion)
     updateState is com.example.data.model.UpdateState.Failed -> updateState.message
-    aboutState.hasUpdate -> "Version ${aboutState.latestVersion} is available"
-    aboutState.latestVersion != null -> "Version ${aboutState.installedVersion} is the latest version"
-    else -> "Installed version ${aboutState.installedVersion}"
+    aboutState.hasUpdate ->
+        context.getString(R.string.settings_update_version_available, aboutState.latestVersion)
+    aboutState.latestVersion != null ->
+        context.getString(R.string.settings_update_latest_version, aboutState.installedVersion)
+    else -> context.getString(R.string.settings_update_installed_version, aboutState.installedVersion)
 }
 
 /**
@@ -3593,91 +3918,93 @@ private data class AiKeyHelp(
     val steps: List<String> = emptyList(),
     val warningTitle: String? = null,
     val warningBody: String? = null,
-    val storageNote: String = "The key is stored only on your phone and is removed if you tap \"Delete App Data\"."
+    val storageNote: String = ""
 )
 
+@Composable
 private fun aiKeyHelp(provider: AiProviderId): AiKeyHelp = when (provider) {
     AiProviderId.GOOGLE -> AiKeyHelp(
-        intro = "IronPulse can use a Google AI Studio API key. It takes about a minute and unlocks the AI coach, the routine generator and the AI parser.",
-        firstStep = "Open Google AI Studio by tapping the link below:",
-        consoleName = "Google AI Studio",
+        intro = stringResource(R.string.settings_key_help_google_intro),
+        firstStep = stringResource(R.string.settings_key_help_google_first_step),
+        consoleName = stringResource(R.string.settings_key_help_google_console),
         consoleUrl = "https://aistudio.google.com/apikey",
         steps = listOf(
-            "Sign in with your Google account (a free Gmail account is enough).",
-            "Click \"Create API key\", then choose an existing Google Cloud project or create a new one.",
-            "Google will show you the generated key. Copy it with the copy button next to it.",
-            "Paste the key in the API Key field above and tap \"Save & test\". Leave the model as default unless you want a different one."
+            stringResource(R.string.settings_key_help_google_step1),
+            stringResource(R.string.settings_key_help_google_step2),
+            stringResource(R.string.settings_key_help_google_step3),
+            stringResource(R.string.settings_key_help_google_step4)
         ),
-        warningTitle = "You need a verified phone number",
-        warningBody = "Google requires a phone number verified on your Google account before it lets you create an API key. If key creation is blocked, add and verify a phone number in your Google account settings and try again."
+        warningTitle = stringResource(R.string.settings_key_help_google_warning_title),
+        warningBody = stringResource(R.string.settings_key_help_google_warning_body),
+        storageNote = stringResource(R.string.settings_key_storage_default)
     )
 
     AiProviderId.OPENAI -> AiKeyHelp(
-        intro = "OpenAI keys are created in the OpenAI platform dashboard. Usage is billed by OpenAI according to your account plan.",
-        firstStep = "Open the OpenAI API keys page by tapping the link below:",
-        consoleName = "OpenAI API keys",
+        intro = stringResource(R.string.settings_key_help_openai_intro),
+        firstStep = stringResource(R.string.settings_key_help_openai_first_step),
+        consoleName = stringResource(R.string.settings_key_help_openai_console),
         consoleUrl = "https://platform.openai.com/api-keys",
         steps = listOf(
-            "Sign in or create an OpenAI account.",
-            "Tap \"Create new secret key\", name it and copy the key immediately; it is shown only once.",
-            "Paste the key in the API Key field above and tap \"Save & test\".",
-            "Use \"Choose model\" above to pick from your live model list, or type a model id manually."
+            stringResource(R.string.settings_key_help_openai_step1),
+            stringResource(R.string.settings_key_help_openai_step2),
+            stringResource(R.string.settings_key_help_openai_step3),
+            stringResource(R.string.settings_key_help_openai_step4)
         ),
-        storageNote = "The key is stored only on your phone and is sent only to api.openai.com. It is removed if you tap \"Delete App Data\"."
+        storageNote = stringResource(R.string.settings_key_help_openai_storage)
     )
 
     AiProviderId.ANTHROPIC -> AiKeyHelp(
-        intro = "Anthropic keys are created in the Claude developer console. Usage is billed by Anthropic according to your account plan.",
-        firstStep = "Open the Anthropic API keys page by tapping the link below:",
-        consoleName = "Anthropic API keys",
+        intro = stringResource(R.string.settings_key_help_anthropic_intro),
+        firstStep = stringResource(R.string.settings_key_help_anthropic_first_step),
+        consoleName = stringResource(R.string.settings_key_help_anthropic_console),
         consoleUrl = "https://console.anthropic.com/settings/keys",
         steps = listOf(
-            "Sign in or create an Anthropic account.",
-            "Tap \"Create Key\", name it and copy the key immediately.",
-            "Paste the key in the API Key field above and tap \"Save & test\".",
-            "Use \"Choose model\" above to pick a Claude model, or type a model id manually."
+            stringResource(R.string.settings_key_help_anthropic_step1),
+            stringResource(R.string.settings_key_help_anthropic_step2),
+            stringResource(R.string.settings_key_help_anthropic_step3),
+            stringResource(R.string.settings_key_help_anthropic_step4)
         ),
-        storageNote = "The key is stored only on your phone and is sent only to api.anthropic.com. It is removed if you tap \"Delete App Data\"."
+        storageNote = stringResource(R.string.settings_key_help_anthropic_storage)
     )
 
     AiProviderId.OPENROUTER -> AiKeyHelp(
-        intro = "OpenRouter gives you one key for models from many vendors. Usage is billed by OpenRouter according to your account balance.",
-        firstStep = "Open the OpenRouter keys page by tapping the link below:",
-        consoleName = "OpenRouter API keys",
+        intro = stringResource(R.string.settings_key_help_openrouter_intro),
+        firstStep = stringResource(R.string.settings_key_help_openrouter_first_step),
+        consoleName = stringResource(R.string.settings_key_help_openrouter_console),
         consoleUrl = "https://openrouter.ai/keys",
         steps = listOf(
-            "Sign in or create an OpenRouter account and add credit if needed.",
-            "Tap \"Create Key\", name it and copy the key immediately.",
-            "Paste the key in the API Key field above and tap \"Save & test\".",
-            "Use \"Choose model\" above to search the live catalog, or type a model id such as vendor/model-name."
+            stringResource(R.string.settings_key_help_openrouter_step1),
+            stringResource(R.string.settings_key_help_openrouter_step2),
+            stringResource(R.string.settings_key_help_openrouter_step3),
+            stringResource(R.string.settings_key_help_openrouter_step4)
         ),
-        storageNote = "The key is stored only on your phone and is sent only to openrouter.ai. It is removed if you tap \"Delete App Data\"."
+        storageNote = stringResource(R.string.settings_key_help_openrouter_storage)
     )
 
     AiProviderId.XAI -> AiKeyHelp(
-        intro = "xAI keys are created in the xAI console. Usage is billed by xAI according to your account plan.",
-        firstStep = "Open the xAI console by tapping the link below:",
-        consoleName = "xAI console",
+        intro = stringResource(R.string.settings_key_help_xai_intro),
+        firstStep = stringResource(R.string.settings_key_help_xai_first_step),
+        consoleName = stringResource(R.string.settings_key_help_xai_console),
         consoleUrl = "https://console.x.ai/",
         steps = listOf(
-            "Sign in or create an xAI account.",
-            "Create an API key in the console and copy it immediately.",
-            "Paste the key in the API Key field above and tap \"Save & test\".",
-            "Use \"Choose model\" above to pick a Grok model, or type a model id manually."
+            stringResource(R.string.settings_key_help_xai_step1),
+            stringResource(R.string.settings_key_help_xai_step2),
+            stringResource(R.string.settings_key_help_xai_step3),
+            stringResource(R.string.settings_key_help_xai_step4)
         ),
-        storageNote = "The key is stored only on your phone and is sent only to api.x.ai. It is removed if you tap \"Delete App Data\"."
+        storageNote = stringResource(R.string.settings_key_help_xai_storage)
     )
 
     AiProviderId.CUSTOM_OPENAI -> AiKeyHelp(
-        intro = "A custom endpoint is any server that speaks the OpenAI chat-completions API, such as a local LLM runner or your own gateway. You control where your data goes.",
-        firstStep = "Enter the endpoint base URL above, for example http://192.168.1.10:11434/v1 or https://ai.example.com/v1.",
+        intro = stringResource(R.string.settings_key_help_custom_intro),
+        firstStep = stringResource(R.string.settings_key_help_custom_first_step),
         steps = listOf(
-            "Start your local or hosted OpenAI-compatible server and make sure this phone can reach it.",
-            "Tap \"Save endpoint\". The first use of a custom endpoint requires the privacy confirmation shown above.",
-            "Most local servers need no key. If yours does, paste it in the API Key field and tap \"Save API Key\"; it is sent only to this endpoint.",
-            "Tap \"Save & test\", then choose a discovered model or type its id manually."
+            stringResource(R.string.settings_key_help_custom_step1),
+            stringResource(R.string.settings_key_help_custom_step2),
+            stringResource(R.string.settings_key_help_custom_step3),
+            stringResource(R.string.settings_key_help_custom_step4)
         ),
-        storageNote = "The endpoint and any key stay on your phone. HTTP is allowed only for loopback and private-network hosts; use HTTPS for public hosts. TLS certificate checks are never disabled."
+        storageNote = stringResource(R.string.settings_key_help_custom_storage)
     )
 }
 
@@ -3725,12 +4052,12 @@ private fun ThemeSelector(
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Theme",
+            text = stringResource(R.string.settings_theme_title),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
             color = TextWhite
         )
         Text(
-            text = "Applies immediately. Liquid Glass works with every theme.",
+            text = stringResource(R.string.settings_theme_subtitle),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted
         )
@@ -3754,14 +4081,14 @@ private fun ThemeSelector(
                         color = TextWhite
                     )
                     Text(
-                        text = selected.description,
+                        text = stringResource(selected.descriptionRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
                 }
                 Icon(
                     imageVector = Icons.Default.ExpandMore,
-                    contentDescription = "Choose theme",
+                    contentDescription = stringResource(R.string.settings_choose_theme_content_description),
                     tint = TextMuted,
                     modifier = Modifier.size(20.dp)
                 )
@@ -3787,7 +4114,7 @@ private fun ThemeSelector(
                                     }
                                 )
                                 Text(
-                                    text = mode.description,
+                                    text = stringResource(mode.descriptionRes),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -3815,6 +4142,180 @@ private fun ThemeSelector(
 }
 
 /**
+ * The app font row inside Appearance.
+ *
+ * A scrollable dialog instead of a dropdown: eleven families, each with a live typeface preview,
+ * would overflow a menu. Rows have no fixed height, the list has a max height, and Cancel sits
+ * outside the list, so a 2.0 system text scale cannot clip a row or hide the button.
+ */
+@Composable
+private fun FontSelector(
+    selected: AppFont,
+    onSelect: (AppFont) -> Unit
+) {
+    var showFontDialog by remember { mutableStateOf(false) }
+    val defaultName = stringResource(R.string.settings_font_default_name)
+    val currentName = selected.displayName ?: defaultName
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.settings_font_title),
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = TextWhite
+        )
+        Text(
+            text = stringResource(R.string.settings_font_subtitle),
+            style = MaterialTheme.typography.labelSmall,
+            color = TextMuted
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .clickable { showFontDialog = true }
+                .testTag("settings_font_selector"),
+            color = DarkBg,
+            shape = RoundedCornerShape(10.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = currentName,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                        color = TextWhite
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_font_current, currentName),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.ExpandMore,
+                    contentDescription = stringResource(R.string.settings_font_choose_content_description),
+                    tint = ElectricCyan,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+
+    if (showFontDialog) {
+        // Keep the dialog inside the screen at any accessibility text scale. The title, the preview
+        // label and the Cancel button all grow with fontScale, so the list budget must shrink with
+        // it; capping against the screen height also protects short devices at scale 1.0.
+        val density = LocalDensity.current
+        val maxListHeight = minOf(
+            440f / density.fontScale.coerceAtLeast(1f),
+            LocalConfiguration.current.screenHeightDp * 0.5f
+        ).dp
+        AlertDialog(
+            onDismissRequest = { showFontDialog = false },
+            title = {
+                Text(
+                    text = stringResource(R.string.settings_font_dialog_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = TextWhite
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = stringResource(R.string.settings_font_preview_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = maxListHeight),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        items(items = AppFont.entries, key = { it.storageKey }) { font ->
+                            FontChoiceRow(
+                                font = font,
+                                isSelected = font == selected,
+                                onSelect = {
+                                    onSelect(font)
+                                    showFontDialog = false
+                                }
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showFontDialog = false }) {
+                    Text(stringResource(R.string.settings_font_dialog_cancel))
+                }
+            }
+        )
+    }
+}
+
+/** One selectable family: the brand name, a sample in that face, and a check when selected. */
+@Composable
+private fun FontChoiceRow(
+    font: AppFont,
+    isSelected: Boolean,
+    onSelect: () -> Unit
+) {
+    val name = font.displayName ?: stringResource(R.string.settings_font_default_name)
+    val previewFamily = font.rememberFontFamily()
+    val baseNameStyle = MaterialTheme.typography.bodyMedium.copy(
+        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+    )
+    val nameStyle = if (previewFamily != null) baseNameStyle.copy(fontFamily = previewFamily) else baseNameStyle
+    val basePreviewStyle = MaterialTheme.typography.bodySmall
+    val previewStyle = if (previewFamily != null) {
+        basePreviewStyle.copy(fontFamily = previewFamily)
+    } else {
+        basePreviewStyle
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(
+                if (isSelected) ElectricCyan.copy(alpha = 0.15f) else Color.Transparent,
+                RoundedCornerShape(8.dp)
+            )
+            .clickable(onClick = onSelect)
+            .padding(horizontal = 10.dp, vertical = 10.dp)
+            .testTag("settings_font_${font.storageKey}")
+            .semantics { selected = isSelected },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = name, style = nameStyle, color = if (isSelected) ElectricCyan else TextWhite)
+            Text(
+                text = stringResource(R.string.settings_font_preview_sample),
+                style = previewStyle,
+                color = TextMuted
+            )
+        }
+        if (isSelected) {
+            Spacer(modifier = Modifier.width(8.dp))
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = stringResource(R.string.settings_font_dialog_selected),
+                tint = ElectricCyan,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+/**
  * The accent section inside Preferences.
  *
  * Presets are a compact four-column swatch grid. A custom colour owns the row below, which also
@@ -3836,8 +4337,8 @@ private fun AccentColorSelector(
     val currentColor = AccentColors.parseHex(selectedHex) ?: defaultColor
     val selectionLabel = when {
         selectedPreset != null -> selectedPreset.displayName
-        customSelected -> "Custom ${normalized.orEmpty()}"
-        else -> "IronPulse Blue"
+        customSelected -> stringResource(R.string.settings_custom_accent_label, normalized.orEmpty())
+        else -> stringResource(R.string.settings_ironpulse_blue)
     }
 
     Column(
@@ -3846,12 +4347,12 @@ private fun AccentColorSelector(
             .testTag("settings_accent_section")
     ) {
         Text(
-            text = "Accent Color",
+            text = stringResource(R.string.settings_accent_color_title),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
             color = TextWhite
         )
         Text(
-            text = "Changes buttons, tabs, selections and controls throughout IronPulse.",
+            text = stringResource(R.string.settings_accent_color_subtitle),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted
         )
@@ -3886,7 +4387,7 @@ private fun AccentColorSelector(
 
         Spacer(modifier = Modifier.height(9.dp))
         Text(
-            text = "Selected: $selectionLabel",
+            text = stringResource(R.string.settings_selected_accent, selectionLabel),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
             color = ElectricCyan
         )
@@ -3922,7 +4423,7 @@ private fun AccentColorSelector(
             Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Custom Color",
+                    text = stringResource(R.string.settings_custom_color_title),
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold
                     ),
@@ -3930,9 +4431,9 @@ private fun AccentColorSelector(
                 )
                 Text(
                     text = if (customSelected) {
-                        "Using ${normalized.orEmpty()}"
+                        stringResource(R.string.settings_using_color, normalized.orEmpty())
                     } else {
-                        "Pick any color with the wheel, HEX or RGB"
+                        stringResource(R.string.settings_pick_color_hint)
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
@@ -3941,7 +4442,7 @@ private fun AccentColorSelector(
             if (customSelected) {
                 Icon(
                     imageVector = Icons.Default.Check,
-                    contentDescription = "Custom accent selected",
+                    contentDescription = stringResource(R.string.settings_custom_accent_selected_content_description),
                     tint = ElectricCyan,
                     modifier = Modifier.size(20.dp)
                 )
@@ -3964,12 +4465,16 @@ private fun AccentSwatch(
     selected: Boolean,
     onClick: () -> Unit
 ) {
+    val swatchDescription = stringResource(
+        R.string.settings_accent_swatch_content_description,
+        preset.displayName
+    )
     Box(
         modifier = Modifier
             .size(44.dp)
             .clip(CircleShape)
             .clickable { onClick() }
-            .semantics { contentDescription = "${preset.displayName} accent" }
+            .semantics { contentDescription = swatchDescription }
             .border(
                 width = if (selected) 2.dp else 1.dp,
                 color = if (selected) TextWhite else DarkBorder,
@@ -4079,7 +4584,7 @@ private fun RevertCatalogCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Revert to Original Database",
+                    text = stringResource(R.string.settings_revert_catalog_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -4087,15 +4592,14 @@ private fun RevertCatalogCard(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Restores every IronPulse library exercise to the values it shipped with, " +
-                    "undoing any library edits. Use this if an edit went wrong.",
+                text = stringResource(R.string.settings_revert_catalog_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = "KEEP AFTER REVERTING",
+                text = stringResource(R.string.settings_keep_after_reverting),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
@@ -4105,15 +4609,15 @@ private fun RevertCatalogCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             SettingSwitchRow(
-                title = "My custom exercises",
-                subtitle = "Exercises you created by hand",
+                title = stringResource(R.string.settings_keep_my_exercises_title),
+                subtitle = stringResource(R.string.settings_keep_my_exercises_subtitle),
                 checked = keepUserCreated,
                 onCheckedChange = { keepUserCreated = it },
                 tag = "revert_keep_user_created"
             )
             SettingSwitchRow(
-                title = "AI generated exercises",
-                subtitle = "Exercises the AI parser added",
+                title = stringResource(R.string.settings_keep_ai_exercises_title),
+                subtitle = stringResource(R.string.settings_keep_ai_exercises_subtitle),
                 checked = keepAiCreated,
                 onCheckedChange = { keepAiCreated = it },
                 tag = "revert_keep_ai_created"
@@ -4122,10 +4626,9 @@ private fun RevertCatalogCard(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = if (keepUserCreated && keepAiCreated) {
-                    "Both are kept, so only the library is restored."
+                    stringResource(R.string.settings_revert_both_kept)
                 } else {
-                    "Turning a switch off deletes those exercises permanently. Your logged workouts " +
-                        "stay exactly as they are."
+                    stringResource(R.string.settings_revert_delete_warning)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = if (keepUserCreated && keepAiCreated) MintGreen else FireRed
@@ -4149,7 +4652,11 @@ private fun RevertCatalogCard(
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Revert to Original Database", color = GoldenAmber, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.settings_revert_catalog_title),
+                    color = GoldenAmber,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
@@ -4169,7 +4676,7 @@ private fun RevertCatalogCard(
             },
             title = {
                 Text(
-                    "Revert to the original database?",
+                    stringResource(R.string.settings_revert_dialog_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
@@ -4177,29 +4684,32 @@ private fun RevertCatalogCard(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Every IronPulse library exercise goes back to the values it shipped " +
-                            "with.",
+                        text = stringResource(R.string.settings_revert_dialog_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextWhite
                     )
                     BulletLine(
-                        "Your workouts, logged sets, routines, weigh-ins and summaries are not touched.",
+                        stringResource(R.string.settings_revert_dialog_untouched),
                         MintGreen
                     )
                     BulletLine(
-                        if (keepUserCreated) {
-                            "Your custom exercises are kept."
-                        } else {
-                            "Your custom exercises are deleted."
-                        },
+                        stringResource(
+                            if (keepUserCreated) {
+                                R.string.settings_custom_exercises_kept
+                            } else {
+                                R.string.settings_custom_exercises_deleted
+                            }
+                        ),
                         if (keepUserCreated) MintGreen else FireRed
                     )
                     BulletLine(
-                        if (keepAiCreated) {
-                            "AI generated exercises are kept."
-                        } else {
-                            "AI generated exercises are deleted."
-                        },
+                        stringResource(
+                            if (keepAiCreated) {
+                                R.string.settings_ai_exercises_kept
+                            } else {
+                                R.string.settings_ai_exercises_deleted
+                            }
+                        ),
                         if (keepAiCreated) MintGreen else FireRed
                     )
                 }
@@ -4214,7 +4724,7 @@ private fun RevertCatalogCard(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.testTag("confirm_revert_catalog_button")
                 ) {
-                    Text("Revert", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.settings_revert), color = OnAccent, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
@@ -4222,7 +4732,7 @@ private fun RevertCatalogCard(
                     onClick = { showConfirm = false },
                     modifier = Modifier.testTag("cancel_revert_catalog_button")
                 ) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
                 }
             }
         )
@@ -4246,7 +4756,7 @@ private fun AiWorkoutAccessInfoDialog(onDismiss: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "What the AI Coach can access",
+                    text = stringResource(R.string.settings_ai_coach_access_title),
                     color = TextWhite,
                     fontWeight = FontWeight.Bold
                 )
@@ -4258,55 +4768,43 @@ private fun AiWorkoutAccessInfoDialog(onDismiss: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "ATHLETE DATA SHARING (SEPARATE PERMISSION)",
+                    text = stringResource(R.string.settings_athlete_data_section),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = GoldenAmber
                 )
-                BulletLine(
-                    "Controlled by \"Share athlete data with AI\". It is independent from the AI Coach workout-data switch; changing one never changes the other.",
-                    TextMuted
-                )
-                BulletLine(
-                    "When on, every AI request may include your name, age, height, current and target weight, fitness level, goal and benchmark records.",
-                    TextMuted
-                )
-                BulletLine(
-                    "Benchmark records are the best reps logged for Push Ups, Pull Ups and a single-leg squat variant, with the added load used for each. They are read-only, never typed by hand, and never drop when a workout is deleted.",
-                    TextMuted
-                )
-                BulletLine(
-                    "The AI uses this basic athlete data to tailor coaching, workout generation and routine parsing. Turn it off to send requests without any personal data.",
-                    TextMuted
-                )
+                BulletLine(stringResource(R.string.settings_athlete_data_bullet1), TextMuted)
+                BulletLine(stringResource(R.string.settings_athlete_data_bullet2), TextMuted)
+                BulletLine(stringResource(R.string.settings_athlete_data_bullet3), TextMuted)
+                BulletLine(stringResource(R.string.settings_athlete_data_bullet4), TextMuted)
 
                 Text(
-                    text = "THE AI COACH CAN RETRIEVE",
+                    text = stringResource(R.string.settings_coach_can_retrieve_section),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = MintGreen
                 )
-                BulletLine("Recent completed workouts and their sets, repetitions, weight, holds and cardio duration.", TextMuted)
-                BulletLine("Your current weekly scheduled routine, including rest days and exercise order.", TextMuted)
-                BulletLine("The exercise catalog, including your custom and AI-generated exercises.", TextMuted)
-                BulletLine("Historical completed performance for an individual exercise.", TextMuted)
-                BulletLine("Relevant retrieved information is sent to the AI provider you selected so it can answer the question.", TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet1), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet2), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet3), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet4), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet5), TextMuted)
 
                 Text(
-                    text = "THE AI COACH CANNOT",
+                    text = stringResource(R.string.settings_coach_cannot_section),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = FireRed
                 )
-                BulletLine("Access the database directly, run SQL, read arbitrary files, or change app settings.", TextMuted)
-                BulletLine("Delete or modify completed workout history, your profile, body measurements, or existing catalog entries.", TextMuted)
-                BulletLine("Create or modify exercises freely, or apply any change without an explicit approval.", TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_cannot_bullet1), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_cannot_bullet2), TextMuted)
+                BulletLine(stringResource(R.string.settings_coach_cannot_bullet3), TextMuted)
 
                 Text(
-                    text = "THE ONLY PERMITTED CHANGES",
+                    text = stringResource(R.string.settings_permitted_changes_section),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = GoldenAmber
                 )
-                BulletLine("Propose a change to your weekly routine. It appears as a card in the conversation and is applied only after you press Grant permission.", TextMuted)
-                BulletLine("If no existing exercise fits, the same approved proposal may create one AI-generated exercise and add it to that routine day in one transaction.", TextMuted)
-                BulletLine("A proposal is one-time, scoped to the exact displayed change, and expires if the routine changes or permission is revoked.", TextMuted)
+                BulletLine(stringResource(R.string.settings_permitted_changes_bullet1), TextMuted)
+                BulletLine(stringResource(R.string.settings_permitted_changes_bullet2), TextMuted)
+                BulletLine(stringResource(R.string.settings_permitted_changes_bullet3), TextMuted)
             }
         },
         confirmButton = {
@@ -4314,7 +4812,7 @@ private fun AiWorkoutAccessInfoDialog(onDismiss: () -> Unit) {
                 onClick = onDismiss,
                 modifier = Modifier.testTag("close_ai_workout_access_info")
             ) {
-                Text("Got it", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_got_it), color = ElectricCyan, fontWeight = FontWeight.Bold)
             }
         }
     )
@@ -4333,6 +4831,7 @@ internal fun ImportDataConfirmationDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
@@ -4346,44 +4845,69 @@ internal fun ImportDataConfirmationDialog(
                     modifier = Modifier.size(22.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Replace all IronPulse data?", color = TextWhite, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.settings_import_dialog_title),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
             }
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "This is a replacement, not a merge. Every workout, routine, weigh-in, AI conversation, saved summary, custom exercise, preference and Home customization currently on this device will be replaced by the backup's contents.",
+                    text = stringResource(R.string.settings_import_dialog_intro),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextWhite
                 )
+                val workoutCount = preview.sectionCounts["workouts"] ?: 0
+                val routineCount = preview.sectionCounts["routines"] ?: 0
+                val exerciseCount = preview.sectionCounts["exercises"] ?: 0
+                val aiCount = preview.sectionCounts["ai"] ?: 0
+                val progressCount = preview.sectionCounts["progress"] ?: 0
                 Text(
-                    text = "Backup: ${preview.fileName ?: "selected file"}\n" +
-                        "Created: ${formatBackupDate(preview.exportedAtEpochMillis)}\n" +
-                        "Source: IronPulse ${preview.appVersionName} (${preview.appVersionCode})\n" +
-                        "Size: ${formatBackupBytes(preview.archiveSizeBytes)}",
+                    text = stringResource(
+                        R.string.settings_import_backup_details,
+                        preview.fileName ?: stringResource(R.string.settings_selected_file),
+                        formatBackupDate(context, preview.exportedAtEpochMillis),
+                        preview.appVersionName,
+                        preview.appVersionCode,
+                        formatBackupBytes(context, preview.archiveSizeBytes)
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted,
                     lineHeight = 17.sp
                 )
                 Text(
-                    text = "Contents: ${preview.sectionCounts["workouts"] ?: 0} workout records, " +
-                        "${preview.sectionCounts["routines"] ?: 0} routine records, " +
-                        "${preview.sectionCounts["exercises"] ?: 0} custom/edited exercises, " +
-                        "${preview.sectionCounts["ai"] ?: 0} AI records, " +
-                        "${preview.sectionCounts["progress"] ?: 0} weigh-ins.",
+                    text = stringResource(
+                        R.string.settings_import_contents,
+                        pluralStringResource(
+                            R.plurals.settings_import_workout_records, workoutCount, workoutCount
+                        ),
+                        pluralStringResource(
+                            R.plurals.settings_import_routine_records, routineCount, routineCount
+                        ),
+                        pluralStringResource(
+                            R.plurals.settings_import_exercise_records, exerciseCount, exerciseCount
+                        ),
+                        pluralStringResource(
+                            R.plurals.settings_import_ai_records, aiCount, aiCount
+                        ),
+                        pluralStringResource(
+                            R.plurals.settings_import_progress_records, progressCount, progressCount
+                        )
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MintGreen,
                     lineHeight = 17.sp
                 )
                 Text(
-                    text = "Kept on this device: your API keys and your current profile picture. " +
-                        "Exercise images and GIF animations are not restored. Your current data cannot be recovered after this completes.",
+                    text = stringResource(R.string.settings_import_kept_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted,
                     lineHeight = 17.sp
                 )
                 Text(
-                    text = "This cannot be undone.",
+                    text = stringResource(R.string.settings_cannot_be_undone),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                     color = FireRed
                 )
@@ -4396,7 +4920,7 @@ internal fun ImportDataConfirmationDialog(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.testTag("confirm_import_data")
             ) {
-                Text("Replace My Data", color = OnDanger, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_replace_my_data), color = OnDanger, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -4404,21 +4928,26 @@ internal fun ImportDataConfirmationDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("cancel_import_data")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.settings_cancel), color = TextMuted)
             }
         }
     )
 }
 
-private fun formatBackupBytes(bytes: Long): String {
-    if (bytes < 1024L) return "$bytes B"
+private fun formatBackupBytes(context: Context, bytes: Long): String {
+    if (bytes < 1024L) return context.getString(R.string.settings_backup_size_bytes, bytes)
     val kb = bytes / 1024.0
-    if (kb < 1024.0) return String.format(Locale.US, "%.1f KB", kb)
-    return String.format(Locale.US, "%.1f MB", kb / 1024.0)
+    if (kb < 1024.0) {
+        return String.format(Locale.US, context.getString(R.string.settings_backup_size_kb), kb)
+    }
+    return String.format(Locale.US, context.getString(R.string.settings_backup_size_mb), kb / 1024.0)
 }
 
-private fun formatBackupDate(epochMillis: Long): String =
-    SimpleDateFormat("MMM d, yyyy, HH:mm", Locale.getDefault()).format(Date(epochMillis))
+private fun formatBackupDate(context: Context, epochMillis: Long): String =
+    SimpleDateFormat(
+        context.getString(R.string.settings_backup_date_pattern),
+        Locale.getDefault()
+    ).format(Date(epochMillis))
 
 @Composable
 private fun BulletLine(text: String, color: Color) {

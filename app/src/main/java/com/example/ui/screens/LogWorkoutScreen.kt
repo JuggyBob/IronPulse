@@ -65,6 +65,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Splitscreen
 import androidx.compose.material3.AlertDialog
 import com.example.util.ExerciseMediaStore
+import com.example.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -112,6 +113,8 @@ import com.example.ui.components.ExerciseGif
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -124,8 +127,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.EffortDisplay
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseFieldCatalog
+import com.example.data.model.ExerciseSchema
 import com.example.data.model.ExerciseType
 import com.example.data.model.LoggedSet
 import com.example.data.model.WeightUnit
@@ -171,6 +176,9 @@ enum class QuickWorkoutTrayState {
 }
 
 private const val EXERCISE_PAGE_SIZE = 30
+
+/** Canonical value stored by the "All" chip; its visible label is localized separately. */
+private const val ALL_CATEGORY_KEY = "All"
 
 /** How long the "Added to workout" banner stays visible before it slides back out. */
 private const val ADDED_BANNER_DURATION_MS = 1500L
@@ -243,6 +251,8 @@ fun LogWorkoutScreen(
     var pendingMediaAfterCreate by remember { mutableStateOf(false) }
     var mediaImportFailed by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    // Resolved in composition so non-composable callbacks can use the default session name.
+    val quickWorkoutLabel = stringResource(R.string.workout_quick_workout_name)
 
     // PickVisualMedia is the modern picker: it needs no storage permission at all.
     //
@@ -306,12 +316,12 @@ fun LogWorkoutScreen(
         autoCollapseJob?.cancel()
         if (activeRoutineWorkout != null) {
             pendingQuickWorkoutAction = {
-                viewModel.startNewSession("Quick Workout")
+                viewModel.startNewSession(quickWorkoutLabel)
                 trayState = QuickWorkoutTrayState.PARTIAL
             }
             showExitRoutinePrompt = true
         } else {
-            viewModel.startNewSession("Quick Workout")
+            viewModel.startNewSession(quickWorkoutLabel)
             trayState = QuickWorkoutTrayState.PARTIAL
         }
     }
@@ -345,7 +355,12 @@ fun LogWorkoutScreen(
         trayState = QuickWorkoutTrayState.PARTIAL
     }
 
-    val categories = remember { listOf("All") + MuscleCategory.ALL }
+    val allCategoryLabel = stringResource(R.string.workout_all_category)
+    // Canonical values drive selection and filtering; labels are display-only.
+    val categories = remember(allCategoryLabel, context) {
+        listOf(ALL_CATEGORY_KEY to allCategoryLabel) +
+            MuscleCategory.ALL.map { it to ExerciseSchema.muscleCategoryLabel(context, it) }
+    }
 
     // Progressive loading / Pagination state
     val listState = rememberLazyListState()
@@ -430,7 +445,7 @@ fun LogWorkoutScreen(
                     // The title column shrinks first so the action row on the right keeps its natural width
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Exercises",
+                            text = stringResource(R.string.workout_exercises_title),
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite,
                             maxLines = 1,
@@ -438,7 +453,10 @@ fun LogWorkoutScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "${filteredExercises.size} exercises",
+                            text = stringResource(
+                                R.string.workout_exercise_count,
+                                filteredExercises.size
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = when {
                                 isUserGeneratedSearch -> MintGreen
@@ -470,7 +488,7 @@ fun LogWorkoutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.AccessibilityNew,
-                                contentDescription = "Choose the body part to train",
+                                contentDescription = stringResource(R.string.workout_choose_body_part_a11y),
                                 tint = if (selectedMusclePart != null) ElectricCyan else ElectricCyan.copy(alpha = 0.7f),
                                 modifier = Modifier.size(22.dp)
                             )
@@ -489,7 +507,7 @@ fun LogWorkoutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add Custom Exercise",
+                                contentDescription = stringResource(R.string.workout_add_custom_exercise_a11y),
                                 tint = MintGreen
                             )
                         }
@@ -512,7 +530,7 @@ fun LogWorkoutScreen(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Start",
+                                    text = stringResource(R.string.workout_start),
                                     fontWeight = FontWeight.Bold,
                                     color = OnAccent,
                                     maxLines = 1,
@@ -529,11 +547,16 @@ fun LogWorkoutScreen(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { viewModel.searchQuery.value = it },
-                    placeholder = { Text("Search exercise", color = TextMuted) },
+                    placeholder = {
+                        Text(
+                            stringResource(R.string.workout_search_exercise_hint),
+                            color = TextMuted
+                        )
+                    },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Search",
+                            contentDescription = stringResource(R.string.workout_search_a11y),
                             tint = ElectricCyan
                         )
                     },
@@ -542,7 +565,7 @@ fun LogWorkoutScreen(
                             IconButton(onClick = { viewModel.searchQuery.value = "" }) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear",
+                                    contentDescription = stringResource(R.string.workout_clear_a11y),
                                     tint = TextMuted
                                 )
                             }
@@ -583,12 +606,13 @@ fun LogWorkoutScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Your exercise does not exist, let's ",
+                            // Trailing space moved here: AAPT trims resource whitespace.
+                            text = stringResource(R.string.workout_exercise_missing_prefix) + " ",
                             style = MaterialTheme.typography.bodySmall,
                             color = TextWhite
                         )
                         Text(
-                            text = "create it!",
+                            text = stringResource(R.string.workout_create_it),
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = ElectricCyan,
                             modifier = Modifier
@@ -626,9 +650,13 @@ fun LogWorkoutScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = if (filteredExercises.isEmpty()) {
-                                    "You have not created any exercise yet. Tap + to add one."
+                                    stringResource(R.string.workout_no_custom_exercises)
                                 } else {
-                                    "Showing your ${filteredExercises.size} custom exercise${if (filteredExercises.size == 1) "" else "s"} - you can edit or delete them"
+                                    pluralStringResource(
+                                        R.plurals.workout_custom_exercise_banner,
+                                        filteredExercises.size,
+                                        filteredExercises.size
+                                    )
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MintGreen
@@ -640,7 +668,7 @@ fun LogWorkoutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear user_generated filter",
+                                contentDescription = stringResource(R.string.workout_clear_user_filter_a11y),
                                 tint = MintGreen,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -671,9 +699,13 @@ fun LogWorkoutScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = if (filteredExercises.isEmpty()) {
-                                    "No AI generated exercise yet. They appear here when the AI adds a new one to a routine."
+                                    stringResource(R.string.workout_no_ai_exercises)
                                 } else {
-                                    "Showing ${filteredExercises.size} AI generated exercise${if (filteredExercises.size == 1) "" else "s"} - not made by you, but you can edit or delete them"
+                                    pluralStringResource(
+                                        R.plurals.workout_ai_exercise_banner,
+                                        filteredExercises.size,
+                                        filteredExercises.size
+                                    )
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = AiBlue
@@ -685,7 +717,7 @@ fun LogWorkoutScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear ai_generated filter",
+                                contentDescription = stringResource(R.string.workout_clear_ai_filter_a11y),
                                 tint = AiBlue,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -701,32 +733,32 @@ fun LogWorkoutScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(bottom = 4.dp)
                 ) {
-                    items(categories, key = { it }, contentType = { "category_chip" }) { cat ->
-                    val isSelected = selectedCategory == cat
-                    FilterChip(
-                        selected = isSelected,
-                        onClick = { viewModel.selectCategory(cat) },
-                        label = {
-                            Text(
-                                text = cat,
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                )
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = ElectricCyan,
-                            selectedLabelColor = OnAccent,
-                            containerColor = DarkSurfaceVariant,
-                            labelColor = TextWhite
-                        ),
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true,
+                    items(categories, key = { it.first }, contentType = { "category_chip" }) { (canonical, label) ->
+                        val isSelected = selectedCategory == canonical
+                        FilterChip(
                             selected = isSelected,
-                            borderColor = DarkBorder,
-                            selectedBorderColor = ElectricCyan
+                            onClick = { viewModel.selectCategory(canonical) },
+                            label = {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                    )
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = ElectricCyan,
+                                selectedLabelColor = OnAccent,
+                                containerColor = DarkSurfaceVariant,
+                                labelColor = TextWhite
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = DarkBorder,
+                                selectedBorderColor = ElectricCyan
+                            )
                         )
-                    )
                     }
                 }
 
@@ -750,7 +782,10 @@ fun LogWorkoutScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Training ${selectedMusclePart?.label}",
+                            text = stringResource(
+                                R.string.workout_training_muscle,
+                                selectedMusclePart?.label.orEmpty()
+                            ),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = ElectricCyan,
                             modifier = Modifier.weight(1f)
@@ -760,7 +795,7 @@ fun LogWorkoutScreen(
                             modifier = Modifier.testTag("clear_muscle_filter_button")
                         ) {
                             Text(
-                                text = "Clear",
+                                text = stringResource(R.string.workout_clear),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = ElectricCyan
                             )
@@ -827,7 +862,7 @@ fun LogWorkoutScreen(
                                     strokeWidth = 2.dp
                                 )
                                 Text(
-                                    text = "Loading more exercises...",
+                                    text = stringResource(R.string.workout_loading_more),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted
                                 )
@@ -932,7 +967,11 @@ fun LogWorkoutScreen(
 
                         // Center: Sets done
                         Text(
-                            text = "$completedSetsCount / $totalSetsCount Sets Done",
+                            text = stringResource(
+                                R.string.workout_sets_done_minimized,
+                                completedSetsCount,
+                                totalSetsCount
+                            ),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = TextWhite,
                             maxLines = 1,
@@ -942,7 +981,7 @@ fun LogWorkoutScreen(
                         // Right: Expand arrow up
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowUp,
-                            contentDescription = "Expand Workout",
+                            contentDescription = stringResource(R.string.workout_expand_workout_a11y),
                             tint = ElectricCyan,
                             modifier = Modifier.size(22.dp)
                         )
@@ -1002,7 +1041,7 @@ fun LogWorkoutScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = "Exit Workout",
+                                            contentDescription = stringResource(R.string.workout_exit_workout_a11y),
                                             tint = FireRed,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -1018,7 +1057,7 @@ fun LogWorkoutScreen(
                                             .testTag("quick_workout_title")
                                     ) {
                                         Text(
-                                            text = activeSession?.title?.ifBlank { "Quick Workout" } ?: "Quick Workout",
+                                            text = activeSession?.title?.ifBlank { quickWorkoutLabel } ?: quickWorkoutLabel,
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                             color = TextWhite,
                                             maxLines = 1,
@@ -1078,7 +1117,7 @@ fun LogWorkoutScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.KeyboardArrowDown,
-                                            contentDescription = "Hide Workout",
+                                            contentDescription = stringResource(R.string.workout_hide_workout_a11y),
                                             tint = if (trayState == QuickWorkoutTrayState.MINIMIZED) ElectricCyan else TextMuted,
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -1096,7 +1135,7 @@ fun LogWorkoutScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Splitscreen,
-                                            contentDescription = "Half Screen",
+                                            contentDescription = stringResource(R.string.workout_half_screen_a11y),
                                             tint = if (trayState == QuickWorkoutTrayState.PARTIAL) ElectricCyan else TextMuted,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -1114,7 +1153,7 @@ fun LogWorkoutScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Fullscreen,
-                                            contentDescription = "Full Screen",
+                                            contentDescription = stringResource(R.string.workout_full_screen_a11y),
                                             tint = if (trayState == QuickWorkoutTrayState.EXPANDED) ElectricCyan else TextMuted,
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -1228,14 +1267,18 @@ fun LogWorkoutScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "$completedSetsCount / $totalSetsCount Sets Completed",
+                                        text = stringResource(
+                                            R.string.workout_sets_completed,
+                                            completedSetsCount,
+                                            totalSetsCount
+                                        ),
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                         color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "Elapsed: $timerFormatted",
+                                        text = stringResource(R.string.workout_elapsed, timerFormatted),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MintGreen,
                                         maxLines = 1,
@@ -1255,7 +1298,12 @@ fun LogWorkoutScreen(
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                         modifier = Modifier.testTag("exit_quick_workout_btn")
                                     ) {
-                                        Text("Exit", color = FireRed, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        Text(
+                                            stringResource(R.string.workout_exit),
+                                            color = FireRed,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 12.sp
+                                        )
                                     }
 
                                     Button(
@@ -1272,7 +1320,12 @@ fun LogWorkoutScreen(
                                             modifier = Modifier.size(15.dp)
                                         )
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Finish", color = OnAccent, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        Text(
+                                            stringResource(R.string.workout_finish),
+                                            color = OnAccent,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 12.sp
+                                        )
                                     }
                                 }
                             }
@@ -1318,7 +1371,7 @@ fun LogWorkoutScreen(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Added to workout",
+                        text = stringResource(R.string.workout_added_to_workout),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = MintGreen
                     )
@@ -1336,13 +1389,13 @@ fun LogWorkoutScreen(
 
     // Rename Workout Dialog
     if (showRenameWorkoutDialog) {
-        var renameValue by remember { mutableStateOf(activeSession?.title ?: "Quick Workout") }
+        var renameValue by remember { mutableStateOf(activeSession?.title ?: quickWorkoutLabel) }
         AlertDialog(
             onDismissRequest = { showRenameWorkoutDialog = false },
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Name this workout",
+                    text = stringResource(R.string.workout_name_this_workout),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -1352,7 +1405,7 @@ fun LogWorkoutScreen(
                     value = renameValue,
                     onValueChange = { renameValue = it.take(60) },
                     singleLine = true,
-                    label = { Text("Workout name", color = TextMuted) },
+                    label = { Text(stringResource(R.string.workout_workout_name), color = TextMuted) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = ElectricCyan,
                         unfocusedBorderColor = DarkBorder,
@@ -1374,7 +1427,7 @@ fun LogWorkoutScreen(
                     modifier = Modifier.testTag("confirm_rename_workout_button")
                 ) {
                     Text(
-                        text = "Save",
+                        text = stringResource(R.string.workout_save),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = OnAccent
                     )
@@ -1385,7 +1438,7 @@ fun LogWorkoutScreen(
                     onClick = { showRenameWorkoutDialog = false },
                     modifier = Modifier.testTag("cancel_rename_workout_button")
                 ) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.workout_cancel), color = TextMuted)
                 }
             }
         )
@@ -1398,14 +1451,14 @@ fun LogWorkoutScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Exit Workout?",
+                    text = stringResource(R.string.workout_exit_workout_question),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
             },
             text = {
                 Text(
-                    text = "Are you sure you want to stop this workout? Any in-progress sets from this session will be discarded.",
+                    text = stringResource(R.string.workout_exit_confirmation),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -1421,7 +1474,7 @@ fun LogWorkoutScreen(
                     modifier = Modifier.testTag("confirm_exit_workout_button")
                 ) {
                     Text(
-                        text = "Exit Workout",
+                        text = stringResource(R.string.workout_exit_workout_confirm),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = OnDanger
                     )
@@ -1432,7 +1485,7 @@ fun LogWorkoutScreen(
                     onClick = { showExitWorkoutDialog = false },
                     modifier = Modifier.testTag("cancel_exit_workout_button")
                 ) {
-                    Text("Continue Workout", color = ElectricCyan)
+                    Text(stringResource(R.string.workout_continue_workout), color = ElectricCyan)
                 }
             }
         )
@@ -1448,14 +1501,14 @@ fun LogWorkoutScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Routine in Progress",
+                    text = stringResource(R.string.workout_routine_in_progress),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
             },
             text = {
                 Text(
-                    text = "You currently have an active routine workout in progress. Would you like to exit it to start a Quick Workout?",
+                    text = stringResource(R.string.workout_routine_exit_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -1472,7 +1525,7 @@ fun LogWorkoutScreen(
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(
-                        text = "Exit & Start Quick Workout",
+                        text = stringResource(R.string.workout_exit_start_quick),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = OnDanger
                     )
@@ -1485,7 +1538,7 @@ fun LogWorkoutScreen(
                         pendingQuickWorkoutAction = null
                     }
                 ) {
-                    Text("Keep Routine Workout", color = ElectricCyan)
+                    Text(stringResource(R.string.workout_keep_routine_workout), color = ElectricCyan)
                 }
             }
         )
@@ -1497,18 +1550,28 @@ fun LogWorkoutScreen(
         AlertDialog(
             onDismissRequest = { showFinishDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Complete Workout", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.workout_complete_workout),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Column {
                     Text(
-                        text = "You ticked $completedCount of ${activeSets.size} sets as done. Only the ticked sets are saved to your history and the Progress page.",
+                        text = stringResource(
+                            R.string.workout_finish_confirmation,
+                            completedCount,
+                            activeSets.size
+                        ),
                         color = TextMuted,
                         style = MaterialTheme.typography.bodyMedium
                     )
                     if (completedCount == 0) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "No sets are ticked, so finishing now will not save a workout.",
+                            text = stringResource(R.string.workout_no_sets_ticked),
                             color = FireRed,
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold)
                         )
@@ -1517,7 +1580,9 @@ fun LogWorkoutScreen(
                     OutlinedTextField(
                         value = finishNotes,
                         onValueChange = { finishNotes = it },
-                        placeholder = { Text("Felt strong, hit PR on pull-ups...", color = TextMuted) },
+                        placeholder = {
+                            Text(stringResource(R.string.workout_finish_notes_hint), color = TextMuted)
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("workout_finish_notes_input"),
@@ -1543,12 +1608,16 @@ fun LogWorkoutScreen(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.testTag("save_workout_to_history_button")
                 ) {
-                    Text("Save to History", color = OnAccent, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.workout_save_to_history),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showFinishDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.workout_cancel), color = TextMuted)
                 }
             }
         )
@@ -1777,7 +1846,7 @@ fun LogWorkoutScreen(
             containerColor = DarkSurface,
             title = {
                 Text(
-                    text = "Could not add that media",
+                    text = stringResource(R.string.workout_media_import_failed_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite,
                     modifier = Modifier.testTag("media_import_failed_title")
@@ -1785,8 +1854,7 @@ fun LogWorkoutScreen(
             },
             text = {
                 Text(
-                    text = "The file could not be read from your gallery, so no media was attached. " +
-                        "Try picking it again.",
+                    text = stringResource(R.string.workout_media_import_failed_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -1796,7 +1864,7 @@ fun LogWorkoutScreen(
                     onClick = { mediaImportFailed = false },
                     modifier = Modifier.testTag("media_import_failed_dismiss")
                 ) {
-                    Text("OK", color = ElectricCyan)
+                    Text(stringResource(R.string.workout_ok), color = ElectricCyan)
                 }
             }
         )
@@ -1812,19 +1880,39 @@ fun ExerciseCard(
     onEdit: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null
 ) {
-    val (badgeBg, badgeText, badgeColor) = remember(exercise.exerciseType) {
+    val context = LocalContext.current
+    // Display-only translation: the canonical exercise row (name, sourceId, fields) stays untouched.
+    val display = exercise.localized()
+    val addedWtCaliLabel = stringResource(R.string.workout_badge_added_wt_cali)
+    val bodyweightLabel = stringResource(R.string.workout_badge_bodyweight)
+    val cardioLabel = stringResource(R.string.workout_badge_cardio)
+    val standardWtLabel = stringResource(R.string.workout_badge_standard_wt)
+    val (badgeBg, badgeText, badgeColor) = remember(
+        exercise.exerciseType,
+        addedWtCaliLabel,
+        bodyweightLabel,
+        cardioLabel,
+        standardWtLabel
+    ) {
         when (exercise.exerciseType) {
-            ExerciseType.ADDED_WEIGHT -> Triple(AddedWtBadgeBg, "Added Wt / Cali", CoralOrange)
-            ExerciseType.PURE_BODYWEIGHT -> Triple(BodyweightBadgeBg, "Bodyweight", MintGreen)
-            ExerciseType.CARDIO -> Triple(CardioBadgeBg, "Cardio", GoldenAmber)
-            else -> Triple(StandardWtBadgeBg, "Standard Wt", ElectricCyan)
+            ExerciseType.ADDED_WEIGHT -> Triple(AddedWtBadgeBg, addedWtCaliLabel, CoralOrange)
+            ExerciseType.PURE_BODYWEIGHT -> Triple(BodyweightBadgeBg, bodyweightLabel, MintGreen)
+            ExerciseType.CARDIO -> Triple(CardioBadgeBg, cardioLabel, GoldenAmber)
+            else -> Triple(StandardWtBadgeBg, standardWtLabel, ElectricCyan)
         }
     }
 
-    val fieldsSummary = remember(exercise.supportedFields, exercise.exerciseType, unit) {
+    val fieldsSetsPrefix = stringResource(R.string.workout_fields_sets_prefix)
+    val fieldsSummary = remember(
+        exercise.supportedFields,
+        exercise.exerciseType,
+        unit,
+        fieldsSetsPrefix,
+        context
+    ) {
         val suffix = WeightUnit.fromLabel(unit)
-        "Fields: Sets  " + exercise.exerciseFields.joinToString("  ") {
-            ExerciseFieldCatalog.shortLabel(it, suffix)
+        fieldsSetsPrefix + "  " + exercise.exerciseFields.joinToString("  ") {
+            ExerciseFieldCatalog.shortLabel(context, it, suffix)
         }
     }
 
@@ -1864,7 +1952,7 @@ fun ExerciseCard(
                     // Tapping the name opens the same dialog the Exercises tab uses, so the detail is
                     // one tap away from inside a workout rather than only from the catalog list.
                     Text(
-                        text = exercise.name,
+                        text = display.name,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite,
                         modifier = Modifier
@@ -1881,7 +1969,11 @@ fun ExerciseCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${exercise.equipment} • ${exercise.category}",
+                        text = stringResource(
+                            R.string.workout_equipment_category,
+                            display.equipment,
+                            display.category
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1935,7 +2027,10 @@ fun ExerciseCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (isUserOwned) "Created by you" else "AI generated",
+                            text = stringResource(
+                                if (isUserOwned) R.string.workout_created_by_you
+                                else R.string.workout_ai_generated
+                            ),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = markerColor
                         )
@@ -1950,7 +2045,7 @@ fun ExerciseCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Edit,
-                                    contentDescription = "Edit your exercise",
+                                    contentDescription = stringResource(R.string.workout_edit_exercise_a11y),
                                     tint = ElectricCyan,
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -1965,7 +2060,7 @@ fun ExerciseCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete your exercise",
+                                    contentDescription = stringResource(R.string.workout_delete_exercise_a11y),
                                     tint = FireRed.copy(alpha = 0.85f),
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -1975,7 +2070,7 @@ fun ExerciseCard(
                 }
             }
 
-            val inlineGuidance = exercise.instructions.ifBlank { exercise.description }
+            val inlineGuidance = display.instructions.ifBlank { exercise.description }
             if (inlineGuidance.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -2020,7 +2115,7 @@ fun ExerciseCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Add Set",
+                        text = stringResource(R.string.workout_add_set),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = ElectricCyan,
                         maxLines = 1,

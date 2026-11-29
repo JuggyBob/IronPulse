@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Unit symbols. These are deliberately language-independent: the kg/lb and km/mi
+        preferences are independent of the app language, so a language change must never
+        change a measurement unit and a unit change must never change the language. They are
+        resources only so every display path resolves its unit symbol through one place;
+        the conversion and numeric formatting logic stays in Kotlin and is untouched.
+    -->
+
+    <string name="unit_weight_kg" translatable="false">kg</string>
+    <string name="unit_weight_lb" translatable="false">lb</string>
+    <string name="unit_distance_km" translatable="false">km</string>
+    <string name="unit_distance_mi" translatable="false">mi</string>
+</resources>

@@ -8,7 +8,7 @@ verified. It is the coverage contract for the `.ironpulse` format.
 
 | Mechanism | Exact location | User data? | Backup treatment |
 |---|---|---|---|
-| Room database | `ironpulse_database`, schema 19, `AppDatabase` | Yes | Tables below are exported section by section inside one Room transaction. |
+| Room database | `ironpulse_database`, schema 20, `AppDatabase` | Yes | Tables below are exported section by section inside one Room transaction. |
 | Preferences DataStore | `user_preferences.preferences_pb` via `Context.userDataStore` | Mixed | Explicit allowlist. Credentials and the avatar path are never read into the archive. |
 | SharedPreferences `ironpulse_library_edits` | `edited_exercise_ids` | Yes | Exported as `editedLibraryExerciseIds`; used to stop the dataset reseed overwriting restored edits. |
 | SharedPreferences `rest_timer_alert_prefs` | `vibration_enabled`, `sound_enabled` | Derived | Mirror of the two DataStore alert settings. Rebuilt from the imported preferences. |

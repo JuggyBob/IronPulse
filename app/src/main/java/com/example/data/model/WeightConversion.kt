@@ -1,5 +1,7 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
 import java.util.Locale
 
 /**
@@ -15,6 +17,19 @@ enum class WeightUnit(val suffix: String) {
 
     /** True when the athlete wants to see (and type) pounds. */
     val isPounds: Boolean get() = this == LB
+
+    /**
+     * Resource id for the unit symbol. kg/lb are language-independent by design: they follow
+     * the athlete's unit preference, never the app language. [suffix] stays the canonical value
+     * used by parsing and serialization; this is only a display path.
+     */
+    fun suffixResId(): Int = when (this) {
+        KG -> R.string.unit_weight_kg
+        LB -> R.string.unit_weight_lb
+    }
+
+    /** Resource-backed display of the unit symbol. */
+    fun suffix(context: Context): String = context.getString(suffixResId())
 
     companion object {
         /** Pounds in one kilogram, the conversion used everywhere in the app. */
@@ -62,6 +77,26 @@ object WeightConversion {
 
     /** Short label for a chart axis or a column header. */
     fun axisLabel(unit: WeightUnit): String = unit.suffix
+
+    /**
+     * Resource-backed counterpart of [format]. The numeric conversion, rounding and trailing
+     * ".0" trimming are delegated to the original function unchanged; only the unit symbol is
+     * resolved through resources, and it is language-independent.
+     */
+    fun format(
+        context: Context,
+        kg: Double,
+        unit: WeightUnit,
+        decimals: Int = 1,
+        withUnit: Boolean = true
+    ): String = if (withUnit) {
+        "${format(kg, unit, decimals, withUnit = false)} ${context.getString(unit.suffixResId())}"
+    } else {
+        format(kg, unit, decimals, withUnit = false)
+    }
+
+    /** Resource-backed counterpart of [axisLabel]. */
+    fun axisLabel(context: Context, unit: WeightUnit): String = context.getString(unit.suffixResId())
 
     /**
      * Parses what the athlete typed into the stored kilograms.

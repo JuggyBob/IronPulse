@@ -1,5 +1,8 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /**
  * The closed vocabularies of the exercise catalog.
  *
@@ -167,6 +170,102 @@ object ExerciseSchema {
         MuscleCategory.CALISTHENICS -> "Cardio"
         else -> "Chest"
     }
+
+    // ---- Display-only resource path -------------------------------------------------------
+    //
+    // Everything above is canonical/machine data: the stored Title Case values are what the
+    // database, the AI parser, the seeder and the matching helpers speak, so they must never be
+    // translated. The maps below resolve those *stored values* to display resources, giving a
+    // screen a localized label without ever writing a localized value back into a row. Unknown
+    // or free-text values simply fall back to the canonical value unchanged.
+
+    private val BODY_PART_LABEL_RES: Map<String, Int> = mapOf(
+        "chest" to R.string.exercise_body_part_chest,
+        "back" to R.string.exercise_body_part_back,
+        "shoulders" to R.string.exercise_body_part_shoulders,
+        "upper arms" to R.string.exercise_body_part_upper_arms,
+        "lower arms" to R.string.exercise_body_part_lower_arms,
+        "waist" to R.string.exercise_body_part_waist,
+        "upper legs" to R.string.exercise_body_part_upper_legs,
+        "lower legs" to R.string.exercise_body_part_lower_legs,
+        "cardio" to R.string.exercise_body_part_cardio,
+        "neck" to R.string.exercise_body_part_neck
+    )
+
+    private val TARGET_LABEL_RES: Map<String, Int> = mapOf(
+        "pectorals" to R.string.exercise_target_pectorals,
+        "lats" to R.string.exercise_target_lats,
+        "upper back" to R.string.exercise_target_upper_back,
+        "lower back" to R.string.exercise_target_lower_back,
+        "trapezius" to R.string.exercise_target_trapezius,
+        "deltoids" to R.string.exercise_target_deltoids,
+        "rotator cuff" to R.string.exercise_target_rotator_cuff,
+        "biceps" to R.string.exercise_target_biceps,
+        "triceps" to R.string.exercise_target_triceps,
+        "forearms" to R.string.exercise_target_forearms,
+        "abdominals" to R.string.exercise_target_abdominals,
+        "obliques" to R.string.exercise_target_obliques,
+        "serratus anterior" to R.string.exercise_target_serratus_anterior,
+        "hip flexors" to R.string.exercise_target_hip_flexors,
+        "adductors" to R.string.exercise_target_adductors,
+        "abductors" to R.string.exercise_target_abductors,
+        "glutes" to R.string.exercise_target_glutes,
+        "hamstrings" to R.string.exercise_target_hamstrings,
+        "quadriceps" to R.string.exercise_target_quadriceps,
+        "calves" to R.string.exercise_target_calves,
+        "soleus" to R.string.exercise_target_soleus,
+        "tibialis" to R.string.exercise_target_tibialis,
+        "ankles" to R.string.exercise_target_ankles,
+        "neck" to R.string.exercise_target_neck,
+        "cardiovascular system" to R.string.exercise_target_cardiovascular_system,
+        "full body" to R.string.exercise_target_full_body
+    )
+
+    private val CATEGORY_LABEL_RES: Map<String, Int> = mapOf(
+        "chest" to R.string.exercise_category_chest,
+        "back" to R.string.exercise_category_back,
+        "legs" to R.string.exercise_category_legs,
+        "shoulders" to R.string.exercise_category_shoulders,
+        "arms" to R.string.exercise_category_arms,
+        "core" to R.string.exercise_category_core,
+        "calisthenics" to R.string.exercise_category_calisthenics
+    )
+
+    /** Resource id for a localized body-part label, or null for a value outside the vocabulary. */
+    fun bodyPartLabelResId(stored: String): Int? =
+        BODY_PART_LABEL_RES[canonicalBodyPart(stored).lowercase()]
+
+    /** Localized label for a stored body part, falling back to the canonical value. */
+    fun bodyPartLabel(context: Context, stored: String): String =
+        bodyPartLabelResId(stored)?.let { context.getString(it) } ?: canonicalBodyPart(stored)
+
+    /** Display labels aligned by index with [BODY_PART_OPTIONS] / [DATASET_BODY_PARTS]. */
+    fun bodyPartLabels(context: Context): List<String> =
+        BODY_PART_BY_KEY.keys.map { bodyPartLabel(context, it) }
+
+    /** Resource id for a localized target label, or null for a value outside the vocabulary. */
+    fun targetLabelResId(stored: String): Int? =
+        TARGET_LABEL_RES[canonicalTarget(stored).lowercase()]
+
+    /** Localized label for a stored target, falling back to the canonical value. */
+    fun targetLabel(context: Context, stored: String): String =
+        targetLabelResId(stored)?.let { context.getString(it) } ?: canonicalTarget(stored)
+
+    /** Display labels aligned by index with [TARGET_MUSCLES]. */
+    fun targetLabels(context: Context): List<String> =
+        TARGET_MUSCLES.map { targetLabel(context, it) }
+
+    /** Resource id for a localized muscle-group chip label. */
+    fun muscleCategoryLabelResId(category: String): Int? =
+        CATEGORY_LABEL_RES[category.trim().lowercase()]
+
+    /** Localized label for a stored muscle category, falling back to the canonical value. */
+    fun muscleCategoryLabel(context: Context, category: String): String =
+        muscleCategoryLabelResId(category)?.let { context.getString(it) } ?: category
+
+    /** Localized equivalents of [MUSCLE_GROUP_CHIPS] in the same order. */
+    fun muscleGroupChips(context: Context): List<String> =
+        MuscleCategory.ALL.map { muscleCategoryLabel(context, it) }
 
     private fun titleCase(value: String): String =
         value.split(' ').joinToString(" ") { word ->

@@ -6,6 +6,9 @@
  */
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /**
  * The single BMI calculation used by the Profile tab and the launcher widget.
  *
@@ -25,4 +28,31 @@ object ProfileMetrics {
         val value = bmi(weightKg, heightCm)
         return if (value > 0.0) String.format(java.util.Locale.US, "%.1f", value) else "—"
     }
+
+    /**
+     * Localized counterpart of [bmiText]. The number format is unchanged; only the
+     * "unavailable" placeholder is resolved through a resource.
+     */
+    fun bmiText(context: Context, weightKg: Double, heightCm: Double): String {
+        val value = bmi(weightKg, heightCm)
+        return if (value > 0.0) {
+            String.format(java.util.Locale.US, "%.1f", value)
+        } else {
+            context.getString(R.string.exercise_bmi_unavailable)
+        }
+    }
+
+    /**
+     * Display label for a stored fitness level. The stored values stay canonical English for
+     * matching, exports and preferences; this resolves them through the localized profile
+     * strings only at the point where the athlete sees them. An unrecognised (custom) value is
+     * returned unchanged.
+     */
+    fun fitnessLevelDisplay(context: Context, level: String): String =
+        when (level.trim().lowercase(java.util.Locale.US)) {
+            "beginner" -> context.getString(R.string.profile_fitness_beginner)
+            "intermediate" -> context.getString(R.string.profile_fitness_intermediate)
+            "advanced" -> context.getString(R.string.profile_fitness_advanced)
+            else -> level
+        }
 }

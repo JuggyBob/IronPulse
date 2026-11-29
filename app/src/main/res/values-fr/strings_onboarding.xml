@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the first-run onboarding pages. English is the
+        authoritative default. The fitness-level labels shown on the final form are display strings;
+        the values written into the profile remain the existing English tokens so saved data and the
+        existing unit/level logic are unaffected.
+    -->
+
+    <!-- Navigation -->
+    <string name="onboarding_skip" translatable="true">Passer</string>
+    <string name="onboarding_previous" translatable="true">Précédent</string>
+    <string name="onboarding_next" translatable="true">Suivant</string>
+    <string name="onboarding_start_training" translatable="true">Commencer l\'entraînement</string>
+    <string name="onboarding_dismiss" translatable="true">Ignorer</string>
+
+    <!-- Welcome page -->
+    <string name="onboarding_welcome_title" translatable="true">Bienvenue sur IronPulse</string>
+    <string name="onboarding_welcome_subtitle" translatable="true">Un carnet d\'entraînement qui garde vos chiffres en ordre</string>
+    <string name="onboarding_welcome_bullet_exercises" translatable="true">Plus de 1 300 exercices intégrés, chacun avec une animation du mouvement.</string>
+    <string name="onboarding_welcome_bullet_library" translatable="true">Une bibliothèque classée par groupes musculaires, équipement et type de mouvement : chercher par partie du corps trouve ce que vous avez réellement fait.</string>
+    <string name="onboarding_welcome_bullet_routine" translatable="true">Créez une Routine pour chaque entraînement, puis organisez-les dans un Planning hebdomadaire avec des jours de repos où vous voulez.</string>
+    <string name="onboarding_welcome_bullet_local" translatable="true">Tout est stocké sur votre téléphone. Aucun compte à créer et rien n\'est envoyé, sauf si vous demandez l\'aide de l\'IA.</string>
+
+    <!-- Log page -->
+    <string name="onboarding_log_title" translatable="true">Enregistrer un entraînement</string>
+    <string name="onboarding_log_subtitle" translatable="true">Trois façons de commencer, selon la séance</string>
+    <string name="onboarding_log_bullet_quick" translatable="true">Entraînement rapide : démarrez-le, touchez les exercices réalisés et cochez les séries au fur et à mesure.</string>
+    <string name="onboarding_log_bullet_routine" translatable="true">Routine enregistrée : suivez une routine créée une fois et choisissez son jour de la semaine.</string>
+    <string name="onboarding_log_bullet_ready" translatable="true">Trois routines prêtes à l\'emploi pour commencer avant de créer les vôtres.</string>
+    <string name="onboarding_log_bullet_timer" translatable="true">Le minuteur de repos et la renumérotation des séries sont gérés pour vous pendant que vous soulevez.</string>
+    <string name="onboarding_log_bullet_preview" translatable="true">Touchez le nom d\'un exercice pendant une série pour voir le mouvement, sans quitter l\'entraînement.</string>
+
+    <!-- Progress page -->
+    <string name="onboarding_progress_title" translatable="true">Voir votre progression</string>
+    <string name="onboarding_progress_subtitle" translatable="true">Ce qui a vraiment changé ce mois-ci</string>
+    <string name="onboarding_progress_bullet_volume" translatable="true">Volume, meilleur 1RM estimé et série d\'entraînement, le tout issu de vos séries.</string>
+    <string name="onboarding_progress_bullet_sets" translatable="true">Chaque série est mémorisée avec la charge, les répétitions et, pour le cardio, la distance parcourue.</string>
+    <string name="onboarding_progress_bullet_weigh_ins" translatable="true">Les pesées sur l\'onglet Profil, tracées au fil du temps.</string>
+    <string name="onboarding_progress_bullet_summary" translatable="true">Un résumé mensuel basé sur vos données enregistrées, pas sur une estimation.</string>
+    <string name="onboarding_progress_bullet_search" translatable="true">Votre historique est consultable et filtrable par exercice, pour suivre la tendance d\'un seul mouvement.</string>
+
+    <!-- AI page -->
+    <string name="onboarding_ai_title" translatable="true">L\'IA quand vous voulez</string>
+    <string name="onboarding_ai_subtitle" translatable="true">Entièrement facultative et désactivée par défaut pour vos données</string>
+    <string name="onboarding_ai_bullet_import" translatable="true">Collez un programme d\'entraînement dans n\'importe quel format : il devient une routine structurée.</string>
+    <string name="onboarding_ai_bullet_goal" translatable="true">Décrivez un objectif et obtenez un plan basé sur les exercices réellement présents dans l\'application.</string>
+    <string name="onboarding_ai_bullet_chat" translatable="true">Le chat du coach répond à vos questions sur la séance que vous venez d\'enregistrer.</string>
+    <string name="onboarding_ai_bullet_privacy" translatable="true">Rien de personnel n\'est envoyé, sauf si vous activez le partage dans les Paramètres ; il est désactivé.</string>
+    <string name="onboarding_ai_bullet_key" translatable="true">Vous fournissez votre propre clé API : les fonctions IA ne marchent que quand vous le voulez.</string>
+
+    <!-- Media page -->
+    <string name="onboarding_media_title" translatable="true">Voir le mouvement</string>
+    <string name="onboarding_media_subtitle" translatable="true">Une animation pour presque tous les exercices</string>
+    <string name="onboarding_media_bullet_tap" translatable="true">Touchez un exercice pour le voir en action avant de l\'enregistrer.</string>
+    <string name="onboarding_media_bullet_own" translatable="true">Sur vos propres exercices, vous pouvez joindre une photo ou une vidéo de votre variante exacte.</string>
+    <string name="onboarding_media_bullet_stream" translatable="true">Les animations sont diffusées à la demande, pour garder l\'application légère.</string>
+    <string name="onboarding_media_bullet_list" translatable="true">La liste des exercices reste statique : une animation apparaît quand vous ouvrez un exercice.</string>
+    <string name="onboarding_media_bullet_autoplay" translatable="true">Vous préférez toucher d\'abord ? Désactivez la lecture automatique dans les Paramètres.</string>
+
+    <!-- Data page -->
+    <string name="onboarding_data_title" translatable="true">Apportez vos données</string>
+    <string name="onboarding_data_subtitle" translatable="true">Facultatif, et vous pourrez tout modifier plus tard</string>
+    <string name="onboarding_data_intro" translatable="true">Si vous avez déjà une sauvegarde IronPulse, vous pouvez la restaurer maintenant plutôt que de terminer la configuration et de chercher dans les Paramètres. Vous pouvez aussi connecter un dossier cloud pour des sauvegardes automatiques.</string>
+    <string name="onboarding_data_import_title" translatable="true">Importer une sauvegarde</string>
+    <string name="onboarding_data_import_description" translatable="true">Choisissez un fichier .ironpulse et examinez son contenu avant de remplacer quoi que ce soit.</string>
+    <string name="onboarding_data_choose_backup" translatable="true">Choisir une sauvegarde</string>
+    <string name="onboarding_data_later_note" translatable="true">Pas intéressé pour l\'instant ? Passez à la page suivante. Ces options se trouvent dans les Paramètres, sous Gestion des données.</string>
+    <string name="onboarding_transfer_restoring" translatable="true">Restauration de votre sauvegarde</string>
+    <string name="onboarding_transfer_saving" translatable="true">Enregistrement de votre sauvegarde</string>
+
+    <!-- "About you" profile form. %1$s = the selected weight-unit suffix. -->
+    <string name="onboarding_profile_title" translatable="true">À propos de vous</string>
+    <string name="onboarding_profile_subtitle" translatable="true">L\'application en a besoin pour afficher votre progression et votre évolution</string>
+    <string name="onboarding_field_name" translatable="true">Nom</string>
+    <string name="onboarding_field_age" translatable="true">Âge</string>
+    <string name="onboarding_field_height" translatable="true">Taille (cm)</string>
+    <string name="onboarding_field_current_weight" translatable="true">Poids actuel (%1$s)</string>
+    <string name="onboarding_field_target_weight" translatable="true">Poids cible (%1$s)</string>
+    <string name="onboarding_fitness_level_label" translatable="true">Niveau de forme</string>
+    <string name="onboarding_level_beginner" translatable="true">Débutant</string>
+    <string name="onboarding_level_intermediate" translatable="true">Intermédiaire</string>
+    <string name="onboarding_level_advanced" translatable="true">Avancé</string>
+    <string name="onboarding_profile_note" translatable="true">Votre poids actuel devient aussi votre première pesée, afin que l\'onglet Progression ait un point de départ. Vous pourrez tout modifier plus tard dans l\'onglet Profil.</string>
+</resources>

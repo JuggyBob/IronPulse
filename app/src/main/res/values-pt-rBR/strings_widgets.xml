@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the three home-screen widgets.
+
+        These keys are deliberately distinct from the legacy widget_* keys in strings.xml so this
+        file can land without a shared-file edit. The manifest keeps resolving the legacy receiver
+        labels/descriptions; every RemoteViews text and every widget picker description resolves
+        here. Counts use plurals so translators can choose the right form for their language.
+    -->
+
+    <!-- Streak widget -->
+    <string name="widget_streak_title">SEQUÊNCIA DE TREINOS</string>
+    <string name="widget_streak_broken">sequência quebrada</string>
+    <!-- Preview-only values. The updater replaces them with plural/localized text on first render. -->
+    <string name="widget_streak_count_placeholder" translatable="false">0</string>
+    <string name="widget_streak_days_preview">dias de treino</string>
+    <string name="widget_streak_best_preview">Melhor: 0 dias de treino</string>
+    <string name="widget_streak_flame_description">Chama da sequência de treinos</string>
+
+    <plurals name="widget_streak_days">
+        <item quantity="one">dia de treino</item>
+        <item quantity="other">dias de treino</item>
+    </plurals>
+    <!-- The leading number is the best streak, already shown as the large count above the label. -->
+    <plurals name="widget_streak_best">
+        <item quantity="one">Melhor: %1$d dia de treino</item>
+        <item quantity="other">Melhor: %1$d dias de treino</item>
+    </plurals>
+
+    <!-- Weekly widget -->
+    <string name="widget_today_workout">Hoje: %1$s</string>
+    <string name="widget_today_rest">Hoje é dia de descanso</string>
+    <string name="widget_action_start">Iniciar</string>
+    <string name="widget_action_open">Abrir</string>
+    <!-- Used only when a localized weekday name is unexpectedly empty. -->
+    <string name="widget_weekly_day_initial_fallback" translatable="false">?</string>
+
+    <!-- Profile widget -->
+    <string name="widget_profile_title">Perfil de treino</string>
+    <string name="widget_profile_subtitle_label">Perfil</string>
+    <string name="widget_profile_weight_label">PESO</string>
+    <string name="widget_profile_height_label">ALTURA</string>
+    <string name="widget_profile_bmi_label">BMI</string>
+    <string name="widget_profile_initial_placeholder" translatable="false">IP</string>
+    <string name="widget_profile_name_fallback">Atleta</string>
+    <string name="widget_profile_missing">Nenhum perfil ainda</string>
+    <string name="widget_value_unavailable" translatable="false">—</string>
+    <string name="widget_profile_height_value">%1$d cm</string>
+
+    <!-- Widget picker (AppWidgetProviderInfo) descriptions. Receiver labels stay in strings.xml
+         because the AndroidManifest.xml resolves them and the manifest is outside this file's
+         ownership; those labels are already resource-backed, not hardcoded. -->
+    <string name="widget_streak_picker_description">Sequência atual e melhor, com a chama acesa ou apagada</string>
+    <string name="widget_weekly_picker_description">Sete dias de treino e o treino de hoje</string>
+    <string name="widget_profile_picker_description">Nome, peso, altura e BMI</string>
+</resources>

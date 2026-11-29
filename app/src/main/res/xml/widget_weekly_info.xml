@@ -11,5 +11,5 @@
     android:resizeMode="horizontal"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen"
-    android:description="@string/widget_weekly_description" />
+    android:description="@string/widget_weekly_picker_description" />
 

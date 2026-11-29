@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings shared by small UI components that do not own a feature resource file.
+         English is authoritative. -->
+
+    <!-- Support the Project card -->
+    <string name="common_support_project" translatable="true">プロジェクトを支援</string>
+    <string name="common_support_description" translatable="true">私の2つのチャンネルを登録していただくと、プロジェクトの継続に大変助かります。</string>
+    <string name="common_subscribe_main_channel" translatable="true">メインチャンネルを登録 (@juggybob)</string>
+    <string name="common_subscribe_coding_channel" translatable="true">コーディングチャンネルを登録 (@juggycode)</string>
+
+    <!-- GitHub スターカード -->
+    <string name="common_github_title" translatable="true">GitHub で IronPulse にスターをつける</string>
+    <string name="common_github_description" translatable="true">リポジトリにスターをつけると、より多くの人が IronPulse を見つけられ、プロジェクトの支援になります。</string>
+    <string name="common_github_button" translatable="true">GitHub でスターをつける</string>
+    <string name="common_github_content_desc" translatable="true">GitHub のロゴ</string>
+
+    <!-- Markdown renderer: only the numbering punctuation is owned here; all prose is dynamic. -->
+    <string name="common_markdown_number" translatable="false">%1$s.</string>
+
+    <!-- Shared operation notice -->
+    <string name="common_dismiss" translatable="true">閉じる</string>
+
+    <!-- Autosave notice -->
+    <string name="common_autosave_not_saved" translatable="true">ワークアウトはまだ保存されていません</string>
+    <string name="common_autosave_saved" translatable="true">ワークアウトを保存しました</string>
+    <string name="common_autosave_saved_automatically" translatable="true">ワークアウトが自動的に保存されました</string>
+
+    <!-- Exercise media placeholders and accessibility labels -->
+    <string name="common_play_your_video" translatable="true">動画を再生</string>
+    <string name="common_exercise_animation_desc" translatable="true">このエクササイズのアニメーション</string>
+    <string name="common_play" translatable="true">再生</string>
+    <string name="common_no_animation" translatable="true">アニメーションなし</string>
+    <string name="common_loading_animation" translatable="true">アニメーションを読み込み中</string>
+    <string name="common_could_not_load_animation" translatable="true">アニメーションを読み込めませんでした</string>
+</resources>

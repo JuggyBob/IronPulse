@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy home-screen widget receiver labels and descriptions; Italian counterpart of
+         values/strings.xml. Kept distinct from the feature-owned keys in strings_widgets.xml
+         because the manifest still resolves these names. -->
+
+    <string name="app_name">IronPulse</string>
+    <string name="widget_streak_name">Streak di allenamento</string>
+    <string name="widget_streak_description">Streak attuale e migliore con la fiamma accesa o spenta</string>
+    <string name="widget_streak_flame">Fiamma dello streak di allenamento</string>
+    <string name="widget_weekly_name">Panoramica settimanale degli allenamenti</string>
+    <string name="widget_weekly_description">Sette giorni di allenamento e l\'allenamento di oggi</string>
+    <string name="widget_weekly_title">LA TUA SETTIMANA</string>
+    <string name="widget_weekly_today_workout">Oggi: %1$s</string>
+    <string name="widget_weekly_today_rest">Oggi è un giorno di riposo</string>
+    <string name="widget_weekly_start">Avvia</string>
+    <string name="widget_weekly_choose">Apri</string>
+    <string name="widget_profile_name">Profilo di allenamento</string>
+    <string name="widget_profile_description">Nome, peso, altezza e BMI</string>
+    <string name="widget_profile_subtitle">Profilo</string>
+    <string name="widget_profile_weight">PESO</string>
+    <string name="widget_profile_height">ALTEZZA</string>
+    <string name="widget_profile_bmi">BMI</string>
+</resources>

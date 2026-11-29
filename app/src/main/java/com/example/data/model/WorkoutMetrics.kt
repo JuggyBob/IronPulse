@@ -1,5 +1,8 @@
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /**
  * The measurements of a finished workout.
  *
@@ -240,4 +243,113 @@ object WorkoutMetrics {
     /** A weight in the athlete's unit, without the trailing ",0" noise. */
     private fun format(kg: Double, unit: WeightUnit): String =
         WeightConversion.format(kg, unit, decimals = 1, withUnit = false)
+
+    // ---- Display-only resource path -------------------------------------------------------
+    // The builders above are the canonical text used by exports and history snapshots and are
+    // left intact. These overloads assemble the same structure with translated words; numbers,
+    // unit symbols and separators stay language-independent.
+
+    /** Localized counterpart of [loadLabel]. */
+    fun loadLabel(
+        context: Context,
+        set: LoggedSet,
+        bodyWeightKg: Double?,
+        unit: WeightUnit
+    ): String {
+        val suffix = context.getString(unit.suffixResId())
+        return when {
+            set.addedWeight > 0.0 -> {
+                val bw = bodyWeightKg?.let {
+                    context.getString(
+                        R.string.exercise_load_body_weight_note,
+                        format(it, unit),
+                        suffix
+                    )
+                }.orEmpty()
+                context.getString(
+                    R.string.exercise_load_added,
+                    format(set.addedWeight, unit),
+                    suffix
+                ) + bw
+            }
+            set.exerciseType == ExerciseType.CARDIO -> describeCardioSet(set, unit)
+            set.weight > 0.0 ->
+                context.getString(R.string.exercise_load_value, format(set.weight, unit), suffix)
+            ExerciseType.isBodyweight(set.exerciseType) && bodyWeightKg != null ->
+                context.getString(
+                    R.string.exercise_load_body_weight_only,
+                    format(bodyWeightKg, unit),
+                    suffix
+                )
+            ExerciseType.isBodyweight(set.exerciseType) ->
+                context.getString(R.string.exercise_load_own_body_weight)
+            else -> context.getString(R.string.exercise_load_value, "0", suffix)
+        }
+    }
+
+    /** Localized counterpart of [recordedEffortLabel]. */
+    fun recordedEffortLabel(context: Context, set: LoggedSet, unit: WeightUnit): String {
+        val parts = mutableListOf<String>()
+        if (set.reps > 0) {
+            parts += context.getString(R.string.exercise_effort_reps, set.reps.toString())
+        }
+        if (set.holdDurationSeconds > 0) {
+            val timedWork = set.distanceKm > 0.0 || set.exerciseType == ExerciseType.CARDIO
+            when {
+                !timedWork -> parts += context.getString(
+                    R.string.exercise_effort_hold,
+                    set.holdDurationSeconds.toString()
+                )
+                set.holdDurationSeconds < 60 -> parts += context.getString(
+                    R.string.exercise_effort_seconds,
+                    set.holdDurationSeconds.toString()
+                )
+                else -> {
+                    val minutes = set.holdDurationSeconds / 60
+                    val seconds = set.holdDurationSeconds % 60
+                    parts += if (seconds == 0) {
+                        context.getString(
+                            R.string.exercise_effort_minutes,
+                            minutes.toString()
+                        )
+                    } else {
+                        context.getString(
+                            R.string.exercise_effort_minutes_seconds,
+                            minutes.toString(),
+                            seconds.toString().padStart(2, '0')
+                        )
+                    }
+                }
+            }
+        }
+        if (set.distanceKm > 0.0) {
+            parts += DistanceFormat.format(set.distanceKm, unit) + " " +
+                context.getString(DistanceFormat.suffixResId(unit))
+        }
+        return if (parts.isEmpty()) {
+            context.getString(R.string.exercise_effort_empty)
+        } else {
+            parts.joinToString(" · ")
+        }
+    }
+
+    /** Localized counterpart of [historyLine]. */
+    fun historyLine(
+        context: Context,
+        set: LoggedSet,
+        bodyWeightKg: Double?,
+        unit: WeightUnit
+    ): String {
+        val effort = recordedEffortLabel(context, set, unit)
+        val distanceOnly = set.distanceKm > 0.0 &&
+            set.reps <= 0 &&
+            set.weight <= 0.0 &&
+            set.addedWeight <= 0.0
+        val holdOnly = set.holdDurationSeconds > 0 &&
+            set.reps <= 0 &&
+            set.weight <= 0.0 &&
+            set.addedWeight <= 0.0
+        if (distanceOnly || holdOnly) return effort
+        return loadLabel(context, set, bodyWeightKg, unit) + "  " + effort
+    }
 }

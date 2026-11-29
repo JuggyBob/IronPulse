@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings shared by small UI components that do not own a feature resource file.
+         Italian counterpart of values/strings_common.xml. -->
+
+    <!-- Support the Project card -->
+    <string name="common_support_project" translatable="true">Sostieni il progetto</string>
+    <string name="common_support_description" translatable="true">Iscriverti ai miei 2 canali aiuterà a mantenere il progetto attivo, e l\'iscrizione è molto apprezzata.</string>
+    <string name="common_subscribe_main_channel" translatable="true">Iscriviti al canale principale (@juggybob)</string>
+    <string name="common_subscribe_coding_channel" translatable="true">Iscriviti al canale di programmazione (@juggycode)</string>
+
+    <!-- Scheda stella GitHub -->
+    <string name="common_github_title" translatable="true">Metti una stella a IronPulse su GitHub</string>
+    <string name="common_github_description" translatable="true">Aggiungere una stella al repository aiuta più persone a scoprire IronPulse e sostiene il progetto.</string>
+    <string name="common_github_button" translatable="true">Metti una stella su GitHub</string>
+    <string name="common_github_content_desc" translatable="true">Logo di GitHub</string>
+
+    <!-- Markdown renderer: only the numbering punctuation is owned here; all prose is dynamic. -->
+    <string name="common_markdown_number" translatable="false">%1$s.</string>
+
+    <!-- Shared operation notice -->
+    <string name="common_dismiss" translatable="true">Chiudi</string>
+
+    <!-- Auto-save cloud accessibility labels -->
+    <string name="common_autosave_not_saved" translatable="true">Allenamento non ancora salvato</string>
+    <string name="common_autosave_saved" translatable="true">Allenamento salvato</string>
+    <string name="common_autosave_saved_automatically" translatable="true">Allenamento salvato automaticamente</string>
+
+    <!-- Exercise media placeholders and accessibility labels -->
+    <string name="common_play_your_video" translatable="true">Riproduci il tuo video</string>
+    <string name="common_exercise_animation_desc" translatable="true">Animazione di questo esercizio</string>
+    <string name="common_play" translatable="true">Riproduci</string>
+    <string name="common_no_animation" translatable="true">Nessuna animazione</string>
+    <string name="common_loading_animation" translatable="true">Caricamento animazione</string>
+    <string name="common_could_not_load_animation" translatable="true">Impossibile caricare l\'animazione</string>
+</resources>

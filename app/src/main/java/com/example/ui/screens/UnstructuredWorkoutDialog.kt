@@ -58,12 +58,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.SavedRoutine
 import com.example.data.model.RoutineParser
 import com.example.data.model.UnstructuredParseState
@@ -97,9 +100,9 @@ fun UnstructuredWorkoutDialog(
     var showDayPickerForRoutine by remember { mutableStateOf<SavedRoutine?>(null) }
 
     val exampleSnippets = listOf(
-        "Bench Press = 8 reps x 4 sets, Nordic Curls = 6 reps x 3 sets",
-        "Incline Dumbbell Press 3x10, Pelican Curls 3x8, Dragon Flag 4x6",
-        "Weighted Dips 4x6 @ 20kg, Zercher Squat 3x8, L-Sit Hold 3x20s"
+        stringResource(R.string.plan_example_snippet_bench),
+        stringResource(R.string.plan_example_snippet_incline),
+        stringResource(R.string.plan_example_snippet_weighted)
     )
 
     Dialog(
@@ -153,12 +156,12 @@ fun UnstructuredWorkoutDialog(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "AI Program Parser",
+                                    text = stringResource(R.string.plan_unstructured_title),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 Text(
-                                    text = "Convert unrecognized workout text into a structured routine",
+                                    text = stringResource(R.string.plan_unstructured_subtitle),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     fontSize = 11.sp
@@ -172,7 +175,7 @@ fun UnstructuredWorkoutDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
+                                contentDescription = stringResource(R.string.plan_action_close),
                                 tint = TextMuted
                             )
                         }
@@ -196,13 +199,13 @@ fun UnstructuredWorkoutDialog(
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
-                                    text = "💡 Enter any workout protocol:",
+                                    text = stringResource(R.string.plan_unstructured_hint_title),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = ElectricCyan
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Type or paste your unstructured workout (e.g. \"exercise a = 8 reps x 4 sets\", shorthand, or bulleted notes). If any exercise isn't in your database yet, the AI coach will automatically generate and register it to your local database!",
+                                    text = stringResource(R.string.plan_unstructured_description),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     lineHeight = 18.sp
@@ -213,7 +216,7 @@ fun UnstructuredWorkoutDialog(
                         // Quick Example Chips
                         Column {
                             Text(
-                                text = "TAP TO TRY EXAMPLES",
+                                text = stringResource(R.string.plan_tap_to_try_examples),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextMuted
                             )
@@ -223,6 +226,8 @@ fun UnstructuredWorkoutDialog(
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 exampleSnippets.forEachIndexed { idx, snippet ->
+                                    val customProtocolName =
+                                        stringResource(R.string.plan_custom_protocol_name, idx + 1)
                                     Box(
                                         modifier = Modifier
                                             .background(DarkSurfaceVariant, RoundedCornerShape(8.dp))
@@ -230,7 +235,7 @@ fun UnstructuredWorkoutDialog(
                                             .clickable {
                                                 workoutTextInput = snippet
                                                 if (routineNameInput.isBlank()) {
-                                                    routineNameInput = "Custom Protocol #${idx + 1}"
+                                                    routineNameInput = customProtocolName
                                                 }
                                                 viewModel.resetUnstructuredParseState()
                                             }
@@ -251,8 +256,8 @@ fun UnstructuredWorkoutDialog(
                         OutlinedTextField(
                             value = routineNameInput,
                             onValueChange = { routineNameInput = it },
-                            label = { Text("Routine Name (Optional)") },
-                            placeholder = { Text("e.g. Upper Body Hypertrophy") },
+                            label = { Text(stringResource(R.string.plan_routine_name_optional)) },
+                            placeholder = { Text(stringResource(R.string.plan_unstructured_name_hint)) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = ElectricCyan,
@@ -273,7 +278,7 @@ fun UnstructuredWorkoutDialog(
                         // Unstructured Workout Text Field
                         Column {
                             Text(
-                                text = "YOUR WORKOUT TEXT",
+                                text = stringResource(R.string.plan_unstructured_text_label),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextMuted
                             )
@@ -288,7 +293,7 @@ fun UnstructuredWorkoutDialog(
                                 },
                                 placeholder = {
                                     Text(
-                                        "e.g.\nexercise a = 8 reps x 4 sets\nNordic Curls = 6 reps x 3 sets\nIncline Dumbbell Press = 10 reps x 3 sets",
+                                        stringResource(R.string.plan_unstructured_text_hint),
                                         color = TextMuted.copy(alpha = 0.6f),
                                         fontSize = 13.sp
                                     )
@@ -331,27 +336,28 @@ fun UnstructuredWorkoutDialog(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.ErrorOutline,
-                                        contentDescription = "Error",
+                                        contentDescription = stringResource(R.string.plan_error_a11y),
                                         tint = FireRed,
                                         modifier = Modifier.size(22.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
                                         Text(
-                                            text = "Parse Error",
+                                            text = stringResource(R.string.plan_parse_error_title),
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                             color = FireRed
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = errorState?.reason ?: "Unrecognized or unreadable text. Please check your workout formatting.",
+                                            text = errorState?.reason
+                                                ?: stringResource(R.string.plan_parse_error_default),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = TextWhite,
                                             lineHeight = 18.sp
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
-                                            text = "Tip: Make sure you include exercise names and sets/reps (e.g. 'Pushups = 15 reps x 3 sets').",
+                                            text = stringResource(R.string.plan_parse_error_tip),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = TextMuted
                                         )
@@ -386,7 +392,7 @@ fun UnstructuredWorkoutDialog(
                                             )
                                             Spacer(modifier = Modifier.width(8.dp))
                                             Text(
-                                                text = "Workout Successfully Parsed!",
+                                                text = stringResource(R.string.plan_parse_success_title),
                                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = MintGreen
                                             )
@@ -394,7 +400,12 @@ fun UnstructuredWorkoutDialog(
 
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
-                                            text = "Saved '${successState.routine.name}' with ${successState.exerciseCount} exercises under Saved Routines.",
+                                            text = pluralStringResource(
+                                                R.plurals.plan_parse_saved_message,
+                                                successState.exerciseCount,
+                                                successState.routine.name,
+                                                successState.exerciseCount
+                                            ),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = TextWhite
                                         )
@@ -419,7 +430,11 @@ fun UnstructuredWorkoutDialog(
                                                         )
                                                         Spacer(modifier = Modifier.width(6.dp))
                                                         Text(
-                                                            text = "Added ${successState.newExercisesCreated.size} New Exercise(s) to Local Database:",
+                                                            text = pluralStringResource(
+                                                                R.plurals.plan_added_new_exercises,
+                                                                successState.newExercisesCreated.size,
+                                                                successState.newExercisesCreated.size
+                                                            ),
                                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                             color = ElectricCyan
                                                         )
@@ -427,14 +442,19 @@ fun UnstructuredWorkoutDialog(
                                                     Spacer(modifier = Modifier.height(4.dp))
                                                     successState.newExercisesCreated.forEach { ex ->
                                                         Text(
-                                                            text = "• ${ex.name} (${ex.category} • ${ex.equipment})",
+                                                            text = stringResource(
+                                                                R.string.plan_new_exercise_bullet,
+                                                                ex.name,
+                                                                ex.category,
+                                                                ex.equipment
+                                                            ),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = TextWhite
                                                         )
                                                     }
                                                     Spacer(modifier = Modifier.height(4.dp))
                                                     Text(
-                                                        text = "These exercises are now permanently stored in your database and appear in your Log Workout search!",
+                                                        text = stringResource(R.string.plan_parse_new_exercises_note),
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = TextMuted,
                                                         fontSize = 10.sp
@@ -482,7 +502,7 @@ fun UnstructuredWorkoutDialog(
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
-                                                text = "Start Workout Now",
+                                                text = stringResource(R.string.plan_start_workout_now),
                                                 color = OnAccent,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -501,7 +521,7 @@ fun UnstructuredWorkoutDialog(
                                                 .testTag("view_saved_routines_from_parser_button")
                                         ) {
                                             Text(
-                                                text = "Go to Saved Routines Tab",
+                                                text = stringResource(R.string.plan_go_to_saved_routines),
                                                 color = ElectricCyan,
                                                 fontWeight = FontWeight.SemiBold
                                             )
@@ -532,7 +552,7 @@ fun UnstructuredWorkoutDialog(
                                 .weight(1f)
                                 .height(46.dp)
                         ) {
-                            Text("Cancel", color = TextMuted)
+                            Text(stringResource(R.string.plan_action_cancel), color = TextMuted)
                         }
 
                         Button(
@@ -557,7 +577,11 @@ fun UnstructuredWorkoutDialog(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Parsing Program...", color = OnAccent, fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_parsing_program),
+                                    color = OnAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.AutoAwesome,
@@ -566,7 +590,11 @@ fun UnstructuredWorkoutDialog(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Parse & Save Routine", color = OnAccent, fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_parse_save_routine),
+                                    color = OnAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }

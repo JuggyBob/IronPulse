@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the workout screens and workout UI components.
+         Japanese translation of the authoritative English file. -->
+
+    <!-- Exercise type badges (WorkoutBadges.kt and the exercise cards in LogWorkoutScreen.kt). -->
+    <string name="workout_type_added_weight">追加ウエイト / カリステニクス</string>
+    <string name="workout_type_bodyweight">自重</string>
+    <string name="workout_type_cardio">カーディオ</string>
+    <string name="workout_type_standard_weight">標準ウエイト</string>
+    <string name="workout_badge_added_wt_cali">追加Wt / カリ</string>
+    <string name="workout_badge_bodyweight">自重</string>
+    <string name="workout_badge_cardio">カーディオ</string>
+    <string name="workout_badge_standard_wt">標準Wt</string>
+    <string name="workout_warmup_badge_compact">ウォーム</string>
+    <string name="workout_warmup_badge_full">ウォームアップ</string>
+
+    <!-- Rest timer: docked button and dialog (RestTimerComponents.kt). -->
+    <string name="workout_timer_done">完了！📳</string>
+    <string name="workout_rest_timer_default_name">休憩タイマー</string>
+    <string name="workout_hide_timer_a11y">タイマーを端に隠す</string>
+    <string name="workout_expand_timer_a11y">タイマーを展開</string>
+    <string name="workout_rest_timer_dialog_title">ワークアウト休憩タイマー</string>
+    <string name="workout_close_a11y">閉じる</string>
+    <string name="workout_set_timer_tab">タイマーを設定</string>
+    <string name="workout_saved_tab">保存済み（%1$d）</string>
+    <string name="workout_rest_duration">休憩時間</string>
+    <string name="workout_minutes">分</string>
+    <string name="workout_minutes_value">%1$d分</string>
+    <string name="workout_seconds">秒</string>
+    <string name="workout_seconds_value">%1$d秒</string>
+    <string name="workout_preset_30s">30s</string>
+    <string name="workout_preset_60s">60s</string>
+    <string name="workout_preset_90s">90s</string>
+    <string name="workout_preset_2m">2m</string>
+    <string name="workout_preset_3m">3m</string>
+    <string name="workout_timer_name_hint">タイマー名（任意、例：複合種目）</string>
+    <string name="workout_custom_timer_default_name">%1$dm %2$ds 休憩</string>
+    <string name="workout_save">保存</string>
+    <string name="workout_start_timer">タイマーを開始</string>
+    <string name="workout_no_saved_timers">保存済みのタイマーはまだありません。\n上の設定で好みの休憩時間をカスタマイズして保存しましょう！</string>
+    <string name="workout_start">開始</string>
+    <string name="workout_delete_a11y">削除</string>
+    <string name="workout_resting_default_name">休憩中</string>
+    <string name="workout_rest_finished">休憩終了！📳</string>
+    <string name="workout_paused">一時停止中</string>
+    <string name="workout_resting_status">休憩中...</string>
+    <string name="workout_resume">再開</string>
+    <string name="workout_pause">一時停止</string>
+    <string name="workout_add_30s">+30s</string>
+
+    <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
+    <string name="workout_removed_from_workout">%1$sをこのワークアウトから取り除きました</string>
+    <string name="workout_undo">元に戻す</string>
+    <string name="workout_no_exercises_yet">このワークアウトにはまだエクササイズがありません。</string>
+    <string name="workout_superset_title">スーパーセット</string>
+    <string name="workout_superset_description">このエクササイズを隣のエクササイズとリンクします。それぞれ独自のセットを保持します。</string>
+    <string name="workout_close_superset_a11y">スーパーセットのダイアログを閉じる</string>
+    <string name="workout_link_previous">前のエクササイズとリンク</string>
+    <string name="workout_link_following">次のエクササイズとリンク</string>
+    <string name="workout_unlink_superset">スーパーセットのリンクを解除</string>
+    <string name="workout_manage_superset_a11y">スーパーセットを管理</string>
+    <string name="workout_link_superset_a11y">スーパーセットにリンク</string>
+    <string name="workout_add_exercise_a11y">このワークアウトにエクササイズを追加</string>
+    <string name="workout_superset_exercise_number_a11y">スーパーセットのエクササイズ%1$d</string>
+    <string name="workout_exercise_number_a11y">エクササイズ%1$d</string>
+    <string name="workout_completed_state">完了</string>
+    <string name="workout_selected_state">選択済み</string>
+    <string name="workout_not_selected_state">未選択</string>
+    <string name="workout_body_parts_a11y">鍛えた部位</string>
+    <string name="workout_target_prescription">ターゲット：%1$s</string>
+    <string name="workout_add_set">セットを追加</string>
+    <string name="workout_remove_exercise">エクササイズを取り除く</string>
+    <string name="workout_add_drop_set">ドロップセットを追加</string>
+    <string name="workout_drop_set_options_a11y">セット%2$dのドロップセット%1$dのオプション</string>
+    <string name="workout_set_options_a11y">セット%1$dのオプション</string>
+    <string name="workout_expanded_state">展開済み</string>
+    <string name="workout_collapsed_state">折りたたみ済み</string>
+    <string name="workout_drop_set_number">D%1$d</string>
+    <string name="workout_uncomplete_set_a11y">セットの完了を取り消す</string>
+    <string name="workout_complete_set_a11y">セットを完了</string>
+    <string name="workout_delete_set_a11y">セットを削除</string>
+    <string name="workout_more_fields_header">このエクササイズのその他の項目</string>
+    <string name="workout_effort_for_set">このセットの強度</string>
+    <string name="workout_clear_effort">強度をクリア</string>
+    <string name="workout_rest_for_set">このセットの休憩時間</string>
+    <string name="workout_use_inherited_rest_a11y">継承した休憩時間を使用</string>
+    <string name="workout_rest_seconds_suffix">s</string>
+    <string name="workout_set_only_rest">このセットのみに設定</string>
+    <string name="workout_inherited_rest">継承：%1$d秒</string>
+    <string name="workout_manual_rest">手動 — 設定しない限りタイマーは動作しません</string>
+    <string name="workout_set_type">セットの種類</string>
+    <string name="workout_warmup_set_a11y">ウォームアップセット</string>
+    <string name="workout_warmup_state">ウォームアップ</string>
+    <string name="workout_normal_set_a11y">通常セット</string>
+    <string name="workout_warmup_set_label">ウォームアップセット</string>
+    <string name="workout_normal_set_label">通常セット</string>
+    <string name="workout_volume_not_a_pr">PRではなくボリューム</string>
+    <string name="workout_decrease_value_a11y">値を減らす</string>
+    <string name="workout_increase_value_a11y">値を増やす</string>
+    <string name="workout_no_sets_yet">セットがまだありません</string>
+    <string name="workout_add_set_hint">セットを追加するとこのエクササイズの記録を開始できます。</string>
+    <string name="workout_set_column_header">セット</string>
+    <string name="workout_body_parts_title">鍛えた部位</string>
+    <string name="workout_body_parts_subtitle">このワークアウトで完了したセット</string>
+    <string name="workout_no_muscle_data">このワークアウトの筋肉データはまだありません。部位が設定されたエクササイズを追加すると完了状況が表示されます。</string>
+    <string name="workout_body_part_sets_completed">%1$d / %2$dセット完了</string>
+
+    <!-- Exercise catalog and quick-workout tray (LogWorkoutScreen.kt). -->
+    <string name="workout_quick_workout_name">クイックワークアウト</string>
+    <string name="workout_all_category">すべて</string>
+    <string name="workout_exercises_title">エクササイズ</string>
+    <string name="workout_exercise_count">エクササイズ%1$d件</string>
+    <string name="workout_choose_body_part_a11y">鍛える部位を選択</string>
+    <string name="workout_add_custom_exercise_a11y">カスタムエクササイズを追加</string>
+    <string name="workout_search_exercise_hint">エクササイズを検索</string>
+    <string name="workout_search_a11y">検索</string>
+    <string name="workout_clear_a11y">クリア</string>
+    <string name="workout_exercise_missing_prefix">お探しのエクササイズはありません。</string>
+    <string name="workout_create_it">作成します！</string>
+    <string name="workout_no_custom_exercises">カスタムエクササイズはまだ作成していません。+をタップして追加してください。</string>
+    <!-- Kept as plurals: Japanese uses the same form for one and other. -->
+    <plurals name="workout_custom_exercise_banner">
+        <item quantity="one">カスタムエクササイズ%1$d件を表示中。編集・削除できます</item>
+        <item quantity="other">カスタムエクササイズ%1$d件を表示中。編集・削除できます</item>
+    </plurals>
+    <string name="workout_clear_user_filter_a11y">user_generatedフィルターをクリア</string>
+    <string name="workout_no_ai_exercises">AI生成のエクササイズはまだありません。AIがルーチンに追加するとここに表示されます。</string>
+    <plurals name="workout_ai_exercise_banner">
+        <item quantity="one">AI生成のエクササイズ%1$d件を表示中。自分で作成したものではありませんが、編集・削除できます</item>
+        <item quantity="other">AI生成のエクササイズ%1$d件を表示中。自分で作成したものではありませんが、編集・削除できます</item>
+    </plurals>
+    <string name="workout_clear_ai_filter_a11y">ai_generatedフィルターをクリア</string>
+    <string name="workout_training_muscle">%1$sを鍛える</string>
+    <string name="workout_clear">クリア</string>
+    <string name="workout_loading_more">エクササイズをさらに読み込み中...</string>
+    <string name="workout_sets_done_minimized">%1$d / %2$dセット完了</string>
+    <string name="workout_expand_workout_a11y">ワークアウトを展開</string>
+    <string name="workout_exit_workout_a11y">ワークアウトを終了</string>
+    <string name="workout_hide_workout_a11y">ワークアウトを非表示</string>
+    <string name="workout_half_screen_a11y">ハーフスクリーン</string>
+    <string name="workout_full_screen_a11y">全画面</string>
+    <string name="workout_sets_completed">%1$d / %2$dセット完了</string>
+    <string name="workout_elapsed">経過時間：%1$s</string>
+    <string name="workout_exit">終了</string>
+    <string name="workout_finish">終了</string>
+    <string name="workout_added_to_workout">ワークアウトに追加しました</string>
+    <string name="workout_name_this_workout">このワークアウトに名前を付ける</string>
+    <string name="workout_workout_name">ワークアウト名</string>
+    <string name="workout_cancel">キャンセル</string>
+    <string name="workout_exit_workout_question">ワークアウトを終了しますか？</string>
+    <string name="workout_exit_confirmation">このワークアウトを停止してもよろしいですか？このセッションで途中のセットは破棄されます。</string>
+    <string name="workout_exit_workout_confirm">ワークアウトを終了</string>
+    <string name="workout_continue_workout">ワークアウトを続ける</string>
+    <string name="workout_routine_in_progress">進行中のルーチン</string>
+    <string name="workout_routine_exit_message">現在、ルーチンのワークアウトが進行中です。終了してクイックワークアウトを開始しますか？</string>
+    <string name="workout_exit_start_quick">終了&amp;クイックワークアウトを開始</string>
+    <string name="workout_keep_routine_workout">ルーチンのワークアウトを続ける</string>
+    <string name="workout_complete_workout">ワークアウトを完了</string>
+    <string name="workout_finish_confirmation">%2$dセットのうち%1$dセットを完了としてチェックしました。チェックしたセットのみが履歴と進捗ページに保存されます。</string>
+    <string name="workout_no_sets_ticked">チェックされたセットがないため、終了してもワークアウトは保存されません。</string>
+    <string name="workout_finish_notes_hint">調子が良かった、懸垂でPRを出した...</string>
+    <string name="workout_save_to_history">履歴に保存</string>
+    <string name="workout_media_import_failed_title">メディアを追加できませんでした</string>
+    <string name="workout_media_import_failed_message">ギャラリーからファイルを読み取れなかったため、メディアは添付されませんでした。もう一度選んでください。</string>
+    <string name="workout_ok">OK</string>
+    <string name="workout_fields_sets_prefix">項目：セット</string>
+    <string name="workout_equipment_category">%1$s • %2$s</string>
+    <string name="workout_created_by_you">自分で作成</string>
+    <string name="workout_ai_generated">AI生成</string>
+    <string name="workout_edit_exercise_a11y">エクササイズを編集</string>
+    <string name="workout_delete_exercise_a11y">エクササイズを削除</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        3つのホーム画面ウィジェット用の機能専用英語文字列の日本語訳。
+
+        これらのkeyはstrings.xmlの既存のwidget_*系keyと意図的に区別されている。これにより共有ファイルを
+        編集せずに追加できる。マニフェストは従来のレシーバーのラベル／説明を解決したままだが、RemoteViewsの
+        テキストとウィジェットピッカーの説明はすべてここで解決される。件数は複数形にしているため、
+        翻訳者は言語に合った形を選べる。
+    -->
+
+    <!-- ストリークウィジェット -->
+    <string name="widget_streak_title">ワークアウトストリーク</string>
+    <string name="widget_streak_broken">ストリークが途切れました</string>
+    <!-- プレビュー専用の値。初回描画時に更新処理が複数形／ローカライズ済みテキストへ置き換える。 -->
+    <string name="widget_streak_count_placeholder" translatable="false">0</string>
+    <string name="widget_streak_days_preview">ワークアウト日</string>
+    <string name="widget_streak_best_preview">最高：0ワークアウト日</string>
+    <string name="widget_streak_flame_description">ワークアウトストリークの炎</string>
+
+    <plurals name="widget_streak_days">
+        <item quantity="one">ワークアウト日</item>
+        <item quantity="other">ワークアウト日</item>
+    </plurals>
+    <!-- 先頭の数字は最高ストリークで、ラベルの上の大きな件数としてすでに表示されている。 -->
+    <plurals name="widget_streak_best">
+        <item quantity="one">最高：%1$dワークアウト日</item>
+        <item quantity="other">最高：%1$dワークアウト日</item>
+    </plurals>
+
+    <!-- 週間ウィジェット -->
+    <string name="widget_today_workout">今日：%1$s</string>
+    <string name="widget_today_rest">今日は休養日です</string>
+    <string name="widget_action_start">開始</string>
+    <string name="widget_action_open">開く</string>
+    <!-- ローカライズ済みの曜日名が予期せず空になった場合にのみ使用する。 -->
+    <string name="widget_weekly_day_initial_fallback" translatable="false">?</string>
+
+    <!-- プロフィールウィジェット -->
+    <string name="widget_profile_title">ワークアウトプロフィール</string>
+    <string name="widget_profile_subtitle_label">プロフィール</string>
+    <string name="widget_profile_weight_label">ウエイト</string>
+    <string name="widget_profile_height_label">身長</string>
+    <string name="widget_profile_bmi_label">BMI</string>
+    <string name="widget_profile_initial_placeholder" translatable="false">IP</string>
+    <string name="widget_profile_name_fallback">選手</string>
+    <string name="widget_profile_missing">プロフィールがまだありません</string>
+    <string name="widget_value_unavailable" translatable="false">—</string>
+    <string name="widget_profile_height_value">%1$d cm</string>
+
+    <!-- ウィジェットピッカー（AppWidgetProviderInfo）の説明。レシーバーのラベルはAndroidManifest.xmlが
+         解決するためstrings.xmlに残す。このファイルの管理外であり、ラベルはすでにリソース化されている。 -->
+    <string name="widget_streak_picker_description">現在と最高のストリークを、継続中／途切れた炎で表示</string>
+    <string name="widget_weekly_picker_description">7日間のトレーニングと今日のワークアウト</string>
+    <string name="widget_profile_picker_description">名前、ウエイト、身長、BMI</string>
+</resources>

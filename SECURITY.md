@@ -10,9 +10,10 @@ else finds them.
 
 | Version | Supported |
 |---|---|
-| **5.1.x** | **Yes** |
-| 5.0.x | No - upgrade to 5.1.x |
-| 4.4.x and older | No - upgrade to 5.1.x |
+| **5.2.x** | **Yes** |
+| 5.1.x | No - upgrade to 5.2.x |
+| 5.0.x | No - upgrade to 5.2.x |
+| 4.4.x and older | No - upgrade to 5.2.x |
 
 Only the latest released version receives security fixes. If you are on an older build, upgrade —
 there is no patched older branch.
@@ -140,8 +141,8 @@ Release APKs are attached to the
 checksums.
 
 ```bash
-sha256sum IronPulse-5.1.0.apk
-apksigner verify --print-certs IronPulse-5.1.0.apk
+sha256sum IronPulse-5.2.0.apk
+apksigner verify --print-certs IronPulse-5.2.0.apk
 ```
 
 Compare the file hash against the published `.sha256` before installing an APK you did not build

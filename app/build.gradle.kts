@@ -18,8 +18,8 @@ android {
     applicationId = "com.aistudio.fitness.ironpulse"
     minSdk = 24
     targetSdk = 36
-    versionCode = 15
-    versionName = "5.1.0"
+    versionCode = 19
+    versionName = "5.2.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -72,6 +72,12 @@ android {
   buildFeatures {
     compose = true
     buildConfig = true
+  }
+  androidResources {
+    // AGP generates the locale config from the bundled values-* trees and injects
+    // android:localeConfig into the merged manifest. Never add a hand-written
+    // res/xml/locale_config.xml as well: the build rejects both.
+    generateLocaleConfig = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI workout summary dialog. -->
+    <string name="summary_title" translatable="true">ワークアウトのサマリー</string>
+    <string name="summary_title_subtitle" translatable="true">%1$s · %2$s</string>
+    <string name="summary_close_a11y" translatable="true">閉じる</string>
+    <string name="summary_comparing" translatable="true">このワークアウトを最も近い過去のセッションと比較しています...</string>
+    <string name="summary_generation_failed" translatable="true">サマリーを生成できませんでした</string>
+    <string name="summary_saved_without_ai" translatable="true">ワークアウト自体は正常に保存されました。サマリーは保存されませんでした。</string>
+    <string name="summary_unavailable" translatable="true">このワークアウトのサマリーはありません。</string>
+    <string name="summary_try_again" translatable="true">再試行</string>
+    <string name="summary_close" translatable="true">閉じる</string>
+
+    <!-- Workout history list, filters and session detail. -->
+    <string name="history_filter_all_dates" translatable="true">すべての日付</string>
+    <string name="history_filter_on_date" translatable="true">指定日</string>
+    <string name="history_filter_before_date" translatable="true">指定日より前</string>
+    <string name="history_filter_after_date" translatable="true">指定日より後</string>
+    <string name="history_all_dates" translatable="true">すべての日付</string>
+    <string name="history_date_filter_with_date" translatable="true">%1$s：%2$s</string>
+
+    <plurals name="history_workouts_count" translatable="true">
+        <item quantity="one">%2$d件のワークアウトのうち%1$d件</item>
+        <item quantity="other">%2$d件のワークアウトのうち%1$d件</item>
+    </plurals>
+
+    <string name="history_back_a11y" translatable="true">戻る</string>
+    <string name="history_title" translatable="true">ワークアウト履歴</string>
+    <string name="history_search_hint" translatable="true">名前やメモでワークアウトを検索...</string>
+    <string name="history_clear_search_a11y" translatable="true">検索をクリア</string>
+    <string name="history_clear_date_filter_a11y" translatable="true">日付フィルターをクリア</string>
+    <string name="history_all_exercises" translatable="true">すべてのエクササイズ</string>
+    <string name="history_clear_exercise_filter_a11y" translatable="true">エクササイズフィルターをクリア</string>
+    <string name="history_empty_no_workouts" translatable="true">過去のワークアウトはまだ記録されていません。</string>
+    <string name="history_empty_no_match" translatable="true">検索、日付、エクササイズのフィルターに一致するワークアウトはありません。</string>
+    <string name="history_clear_filters" translatable="true">フィルターをクリア</string>
+    <string name="history_open_ai_summary_a11y" translatable="true">AIワークアウトサマリーを開く</string>
+    <string name="history_no_ai_summary_a11y" translatable="true">このワークアウトにAIサマリーはありません</string>
+    <string name="history_delete_session_a11y" translatable="true">セッションを削除</string>
+    <string name="history_tap_to_view_sets" translatable="true">タップするとエクササイズ &amp; セットを表示</string>
+
+    <!-- Delete confirmation. -->
+    <string name="history_delete_workout_session" translatable="true">ワークアウトセッションを削除</string>
+    <string name="history_delete_confirm" translatable="true">\'%1$s\'とこのワークアウトに記録されたすべてのセットを削除してもよろしいですか？</string>
+    <string name="history_delete" translatable="true">削除</string>
+    <string name="history_cancel" translatable="true">キャンセル</string>
+
+    <!-- Exercise filter dialog. -->
+    <string name="history_filter_by_exercise" translatable="true">エクササイズで絞り込む</string>
+    <string name="history_search_exercise_hint" translatable="true">エクササイズを検索...</string>
+    <string name="history_clear_exercise_search_a11y" translatable="true">エクササイズの検索をクリア</string>
+    <string name="history_no_logged_exercise_match" translatable="true">\"%1$s\"に一致する記録済みエクササイズはありません。</string>
+
+    <!-- Calendar dialog. -->
+    <string name="history_select_date" translatable="true">日付を選択</string>
+    <string name="history_max_today" translatable="true">最大：今日</string>
+    <string name="history_previous_month_a11y" translatable="true">前の月</string>
+    <string name="history_month_year" translatable="true">%1$s %2$d</string>
+    <string name="history_next_month_a11y" translatable="true">次の月</string>
+
+    <!-- Session detail. -->
+    <string name="history_back_to_history_a11y" translatable="true">履歴に戻る</string>
+    <string name="history_session_unavailable" translatable="true">このワークアウトは利用できなくなりました。</string>
+    <string name="history_diary_notes" translatable="true">日記のブレイクスルー &amp; メモ</string>
+    <string name="history_stat_exercises" translatable="true">エクササイズ</string>
+    <string name="history_stat_total_sets" translatable="true">合計セット数</string>
+    <string name="history_stat_volume" translatable="true">ボリューム</string>
+    <string name="history_volume_unit" translatable="true">%1$s-レップ</string>
+    <string name="history_exercises_sets_title" translatable="true">実施したエクササイズ &amp; セット</string>
+    <string name="history_no_sets_logged" translatable="true">このワークアウトセッションには個別のセットやエクササイズが記録されていません。</string>
+
+    <plurals name="history_set_count" translatable="true">
+        <item quantity="one">%1$dセット</item>
+        <item quantity="other">%1$dセット</item>
+    </plurals>
+    <plurals name="history_drop_count" translatable="true">
+        <item quantity="one">%1$dドロップ</item>
+        <item quantity="other">%1$dドロップ</item>
+    </plurals>
+    <string name="history_set_drop_summary" translatable="true">%1$s + %2$s</string>
+
+    <string name="history_table_set_header" translatable="true">セット</string>
+    <string name="history_table_reps_duration_load" translatable="true">レップ / 時間 · 負荷</string>
+    <string name="history_table_done_header" translatable="true">完了</string>
+    <string name="history_drop_set_label" translatable="true">D%1$d</string>
+    <string name="history_superset_label" translatable="true">A%1$d</string>
+    <string name="history_superset_a11y" translatable="true">スーパーセット%1$s</string>
+    <string name="history_completed_a11y" translatable="true">完了</string>
+
+    <!-- Body weight timeline and weigh-in logs (moved from Profile to Progress). -->
+    <string name="history_body_weight_timeline" translatable="true">体重タイムライン</string>
+    <string name="history_target_reference_hint" translatable="true">緑色の線は目標値の基準線です</string>
+    <string name="history_log_today" translatable="true">今日の体重を記録</string>
+    <string name="history_target_reference_label" translatable="true">目標%1$s</string>
+    <string name="history_no_weigh_ins_hint" translatable="true">体重記録はまだありません。上の\'今日の体重を記録\'をタップして記録を始めましょう。</string>
+    <string name="history_weigh_in_logs_header" translatable="true">体重記録ログ（%1$d）</string>
+    <string name="history_hide_all" translatable="true">すべて非表示</string>
+
+    <!-- Log weigh-in dialog. -->
+    <string name="history_log_body_weight" translatable="true">体重を記録</string>
+    <string name="history_enter_morning_weigh_in" translatable="true">朝の体重を入力してください：</string>
+    <string name="history_weight_example" translatable="true">例：77.5</string>
+    <string name="history_note_hint" translatable="true">メモ（例：空腹時、運動後）</string>
+    <string name="history_save_weigh_in" translatable="true">体重記録を保存</string>
+</resources>

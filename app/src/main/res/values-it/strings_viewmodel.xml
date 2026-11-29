@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- User-facing display strings owned by MainViewModel. English is authoritative. -->
+    <!-- Machine tokens, AI prompts, JSON/schema keys, log messages, testTags and stored
+         enum/comparison values are deliberately NOT listed here. -->
+
+    <!-- Feature names used inside AI error messages (display mapper below). -->
+    <string name="vm_feature_ai_exercise_generator" translatable="true">Il generatore di esercizi AI</string>
+    <string name="vm_feature_ai_exercise" translatable="true">L\'esercizio AI</string>
+    <string name="vm_feature_post_workout_summary" translatable="true">Il riepilogo post-allenamento</string>
+    <string name="vm_feature_monthly_summary" translatable="true">Il riepilogo mensile</string>
+    <string name="vm_feature_ai_coach" translatable="true">Coach AI</string>
+    <string name="vm_feature_ai_coach_reply" translatable="true">La risposta del coach AI</string>
+    <string name="vm_feature_ai_routine_generator" translatable="true">Il generatore di routine AI</string>
+    <string name="vm_feature_your_ai_routine" translatable="true">La tua routine AI</string>
+    <string name="vm_feature_ai_parser" translatable="true">Il parser AI</string>
+    <string name="vm_feature_workout_parser" translatable="true">Il parser degli allenamenti</string>
+    <string name="vm_feature_ai_routine_prompt" translatable="true">Il prompt della routine AI</string>
+    <string name="vm_feature_model_list" translatable="true">L\'elenco dei modelli</string>
+
+    <!-- Error dialog titles and the shared missing-key explanation. -->
+    <string name="vm_api_key_required" translatable="true">Chiave API richiesta</string>
+    <string name="vm_ai_coach_unavailable" translatable="true">Coach AI non disponibile</string>
+    <string name="vm_routine_generation_failed" translatable="true">Generazione della routine non riuscita</string>
+    <string name="vm_ai_parser_unavailable" translatable="true">Parser AI non disponibile</string>
+    <string name="vm_ai_routine_unavailable" translatable="true">Routine AI non disponibile</string>
+    <string name="vm_missing_api_key_message" translatable="true">Nessuna chiave API per l\'AI configurata. Apri Profilo &amp; Impostazioni, scegli il tuo provider AI e salva la chiave API.</string>
+
+    <!-- AI failure mapping. %1$s is a localized feature name; %2$s is provider text. -->
+    <string name="vm_error_generic_blank" translatable="true">%1$s non ha funzionato. Riprova.</string>
+    <string name="vm_error_generic_with_reason" translatable="true">%1$s non ha funzionato: %2$s</string>
+    <string name="vm_error_auth" translatable="true">Il provider AI ha rifiutato la tua chiave API. Apri Profilo &amp; Impostazioni e controlla la chiave salvata per %1$s.</string>
+    <string name="vm_error_permission" translatable="true">La chiave API salvata non è autorizzata a usare questo modello. Scegli un altro modello o controlla i permessi della chiave.</string>
+    <string name="vm_error_rate_limit" translatable="true">Il provider AI sta limitando le richieste in questo momento. Attendi circa un minuto e riprova.</string>
+    <string name="vm_error_model_not_found" translatable="true">Il modello o l\'endpoint selezionato non è stato trovato. Aggiorna l\'elenco dei modelli in Profilo &amp; Impostazioni.</string>
+    <string name="vm_error_invalid_request" translatable="true">Il provider AI non è riuscito a elaborare la richiesta. %1$s</string>
+    <string name="vm_error_unsupported_capability" translatable="true">Il modello selezionato non supporta questa funzionalità. %1$s</string>
+    <string name="vm_error_network" translatable="true">Impossibile raggiungere il provider AI. Controlla la connessione e l\'URL dell\'endpoint.</string>
+    <string name="vm_error_timeout_provider" translatable="true">Il provider AI ha impiegato troppo tempo per rispondere. Riprova.</string>
+    <string name="vm_error_cancelled" translatable="true">La richiesta è stata annullata.</string>
+    <string name="vm_error_server" translatable="true">Il provider AI è temporaneamente non disponibile. Riprova.</string>
+    <string name="vm_error_parse" translatable="true">Il provider AI ha restituito una risposta che l\'app non è riuscita a leggere. Riprova.</string>
+    <string name="vm_ai_coach_timeout" translatable="true">La richiesta al coach AI ha superato il limite di due minuti. Nessun dato è stato modificato. Prova con una domanda più specifica.</string>
+
+    <!-- Exercise catalog validation and write failures. -->
+    <string name="vm_exercise_save_failed" translatable="true">Impossibile salvare l\'esercizio. Riprova.</string>
+    <string name="vm_exercise_library_modify_denied" translatable="true">Questo esercizio fa parte della libreria IronPulse e non può essere modificato.</string>
+    <string name="vm_exercise_library_delete_denied" translatable="true">Questo esercizio fa parte della libreria IronPulse e non può essere eliminato.</string>
+    <string name="vm_exercise_edit_failed" translatable="true">Impossibile salvare questo esercizio. Potrebbe essere stato rimosso.</string>
+
+    <!-- Cloud folder backup status, notices and errors. -->
+    <string name="vm_cloud_auto_on" translatable="true">I backup automatici sono attivi.</string>
+    <string name="vm_cloud_auto_off" translatable="true">I backup automatici sono disattivati. I backup manuali funzionano comunque.</string>
+    <string name="vm_cloud_folder_label" translatable="true">Cartella selezionata</string>
+    <string name="vm_cloud_found_archive" translatable="true">Trovato %1$s. Esaminalo per ripristinare i tuoi dati.</string>
+    <string name="vm_cloud_folder_connected_auto_on" translatable="true">Cartella connessa. I backup automatici sono attivi.</string>
+    <string name="vm_cloud_folder_connected_auto_off" translatable="true">Cartella connessa. Attiva i backup automatici quando sei pronto.</string>
+    <string name="vm_cloud_folder_rejected" translatable="true">Impossibile usare quella cartella. Scegline un\'altra.</string>
+    <string name="vm_cloud_disconnected" translatable="true">Backup cloud disconnesso.</string>
+    <string name="vm_cloud_choose_folder_for_auto" translatable="true">Scegli una cartella prima di attivare i backup automatici.</string>
+    <string name="vm_cloud_permission_lost" translatable="true">IronPulse non ha più l\'autorizzazione a scrivere in questa cartella. Selezionala di nuovo o scegline un\'altra.</string>
+    <string name="vm_cloud_choose_folder_first" translatable="true">Scegli prima una cartella per i backup.</string>
+    <string name="vm_cloud_preparing" translatable="true">Preparazione in corso</string>
+    <string name="vm_cloud_backup_saved" translatable="true">Backup salvato come %1$s.</string>
+
+    <!-- Workout / monthly summaries and weight timeline. -->
+    <string name="vm_post_workout_summaries_disabled" translatable="true">I riepiloghi AI post-allenamento sono disattivati nelle Impostazioni.</string>
+    <string name="vm_monthly_select_exercise" translatable="true">Seleziona prima un esercizio.</string>
+    <plurals name="vm_monthly_not_enough_sets" translatable="true">
+        <item quantity="one">"%1$s" ha solo %2$d serie registrata negli ultimi %3$d giorni. Registra più di %4$d serie di questo esercizio prima di generare un riepilogo.</item>
+        <item quantity="other">"%1$s" ha solo %2$d serie registrate negli ultimi %3$d giorni. Registra più di %4$d serie di questo esercizio prima di generare un riepilogo.</item>
+    </plurals>
+    <string name="vm_monthly_window_label" translatable="true">Ultimi %1$d giorni</string>
+    <string name="vm_chat_welcome" translatable="true">Ciao! Sono IronPulse AI, il tuo coach di calistenia &amp; forza. Chiedimi pure tutto sulla tecnica del muscle-up, sul sovraccarico progressivo, sulla prevenzione degli infortuni o sulla creazione di routine.</string>
+    <string name="vm_weigh_in_fallback" translatable="true">Pesatura</string>
+    <string name="vm_starting_weight_note" translatable="true">Peso iniziale</string>
+
+    <!-- Home widget photo errors. -->
+    <string name="vm_widget_image_unreadable" translatable="true">Impossibile leggere quell\'immagine. Scegli un\'altra foto.</string>
+    <string name="vm_widget_photo_save_failed" translatable="true">Impossibile salvare la foto. Riprova.</string>
+
+    <!-- Starter schedule copy failures. -->
+    <string name="vm_starter_schedule_no_schedule" translatable="true">Il piano iniziale non ha generato un piano.</string>
+    <string name="vm_starter_schedule_copy_failed" translatable="true">Impossibile copiare il piano iniziale. Riprova.</string>
+
+    <!-- Routine-proposal decisions: local fallbacks shown in chat when the AI does not answer. -->
+    <string name="vm_access_disabled" translatable="true">L\'accesso ai dati degli allenamenti da parte dell\'AI è disabilitato.</string>
+    <string name="vm_routine_gone" translatable="true">La routine non esiste più.</string>
+    <string name="vm_schedule_changed" translatable="true">Il piano attivo è cambiato.</string>
+    <string name="vm_proposal_applied_fallback" translatable="true">Approvata e applicata: **%1$s** è stato sostituito da **%2$s** il %3$s. Il resto della routine non è stato modificato.</string>
+    <string name="vm_proposal_apply_failed" translatable="true">Impossibile applicare quella proposta perché la routine è cambiata o non è più valida. Nessuna modifica è stata apportata. %1$s</string>
+    <string name="vm_proposal_rejected_with_details" translatable="true">Nessuna modifica è stata apportata. Avevo suggerito di sostituire **%1$s** con **%2$s** il %3$s. Puoi chiedermi di spiegare il motivo o di proporre un\'alternativa.</string>
+    <string name="vm_proposal_rejected_generic" translatable="true">Nessuna modifica è stata apportata. Chiedimi un\'altra opzione per la routine quando sei pronto.</string>
+    <string name="vm_new_exercises_created" translatable="true">" Nuovi esercizi creati: %1$s."</string>
+    <plurals name="vm_new_routine_saved_fallback" translatable="true">
+        <item quantity="one">Salvata **%1$s** con %2$d giorno di allenamento e %3$d esercizi.%4$s</item>
+        <item quantity="other">Salvata **%1$s** con %2$d giorni di allenamento e %3$d esercizi.%4$s</item>
+    </plurals>
+    <string name="vm_new_routine_save_failed" translatable="true">Impossibile salvare quella routine perché il catalogo è cambiato o la proposta non è più valida. Non è stato creato o modificato nulla. %1$s</string>
+    <string name="vm_new_routine_rejected_with_details" translatable="true">Nessuna routine è stata salvata. Puoi chiedermi di modificare **%1$s** o di creare un piano diverso.</string>
+    <string name="vm_new_routine_rejected_generic" translatable="true">Nessuna routine è stata salvata. Chiedimi un piano diverso quando sei pronto.</string>
+    <string name="vm_routine_no_usable_exercise" translatable="true">L\'AI non ha restituito alcun esercizio utilizzabile. Genera di nuovo la routine.</string>
+
+    <!-- Unstructured workout-program parser: validation, fallback content and errors. -->
+    <string name="vm_parser_empty_input" translatable="true">Inserisci o incolla il tuo programma di allenamento.</string>
+    <string name="vm_parser_no_readable_words" translatable="true">Il testo non contiene parole leggibili né nomi di esercizi. Inserisci un vero allenamento (ad es. \'Flessioni = 15 ripetizioni x 3 serie\').</string>
+    <string name="vm_parser_gibberish_fallback" translatable="true">Testo dell\'allenamento non riconosciuto. L\'input sembra illeggibile o non specifica esercizi riconoscibili.</string>
+    <string name="vm_imported_exercise_description" translatable="true">Esercizio personalizzato importato</string>
+    <string name="vm_parser_no_exercises" translatable="true">Impossibile estrarre esercizi dal testo fornito. Controlla gli esercizi e riprova.</string>
+    <string name="vm_imported_routine_title" translatable="true">Routine importata</string>
+    <string name="vm_custom_workout_goal" translatable="true">Allenamento personalizzato</string>
+    <plurals name="vm_parsed_program_description" translatable="true">
+        <item quantity="one">Programma analizzato dall\'AI: %1$d esercizi, %2$d giorno di allenamento</item>
+        <item quantity="other">Programma analizzato dall\'AI: %1$d esercizi, %2$d giorni di allenamento</item>
+    </plurals>
+    <string name="vm_parser_unreadable_answer" translatable="true">Impossibile leggere la risposta dell\'AI come programma di allenamento. Riprova.</string>
+
+    <!-- Custom prompt routine generator: validation, fallback content and errors. -->
+    <string name="vm_prompt_empty" translatable="true">Inserisci un prompt che descriva la routine di allenamento che desideri.</string>
+    <string name="vm_prompt_no_readable_words" translatable="true">Il prompt non contiene parole leggibili. Descrivi che tipo di routine di allenamento vuoi generare (ad es. \'split push/pull/legs di 4 giorni\').</string>
+    <string name="vm_prompt_gibberish" translatable="true">L\'input sembra una sequenza casuale di lettere o una battitura a caso. Inserisci una vera richiesta di routine di allenamento.</string>
+    <string name="vm_prompt_unrecognized" translatable="true">Il tuo prompt non specifica una richiesta di routine di allenamento riconoscibile. Fornisci più dettagli sui tuoi obiettivi fitness, sui gruppi muscolari target o sull\'attrezzatura.</string>
+    <string name="vm_prompt_no_exercises" translatable="true">Impossibile generare esercizi per il prompt fornito. Specifica più chiaramente i tuoi obiettivi di allenamento.</string>
+    <string name="vm_ai_custom_routine_title" translatable="true">Routine personalizzata AI</string>
+    <string name="vm_custom_workout_goal_prompt" translatable="true">Obiettivo allenamento personalizzato</string>
+    <plurals name="vm_prompt_routine_description" translatable="true">
+        <item quantity="one">Routine AI da prompt &#8226; %1$d esercizi &#8226; %2$d giorno di allenamento</item>
+        <item quantity="other">Routine AI da prompt &#8226; %1$d esercizi &#8226; %2$d giorni di allenamento</item>
+    </plurals>
+    <string name="vm_prompt_unreadable_answer" translatable="true">Impossibile leggere la risposta dell\'AI come routine. Riprova.</string>
+</resources>

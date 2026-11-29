@@ -11,5 +11,5 @@
     android:resizeMode="horizontal"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen"
-    android:description="@string/widget_profile_description" />
+    android:description="@string/widget_profile_picker_description" />
 

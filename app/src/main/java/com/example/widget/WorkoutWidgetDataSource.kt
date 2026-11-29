@@ -8,6 +8,7 @@ package com.example.widget
 
 import android.content.Context
 import androidx.room.withTransaction
+import com.example.R
 import com.example.data.db.AppDatabase
 import com.example.data.model.ActivityHeatmap
 import com.example.data.model.AndroidWidgetThemes
@@ -66,15 +67,18 @@ data class WidgetSnapshot(
 object WorkoutWidgetDataSource {
 
     suspend fun load(context: Context): WidgetSnapshot = load(
+        context = context,
         db = AppDatabase.getInstance(context),
         prefs = UserPreferencesRepository(context)
     )
 
     /**
      * Testable core. Production supplies the app singleton and preference repository; tests can
-     * supply an in-memory database without touching the process-wide app database.
+     * supply an in-memory database without touching the process-wide app database. [context] is
+     * used only to resolve localized widget strings, so a language change re-renders correct text.
      */
     internal suspend fun load(
+        context: Context,
         db: AppDatabase,
         prefs: UserPreferencesRepository,
         now: Long = System.currentTimeMillis()
@@ -189,13 +193,20 @@ object WorkoutWidgetDataSource {
         val heightCm = profile?.heightCm?.takeIf { it > 0.0 }
         val profileData = WidgetProfileData(
             name = profile?.name?.takeIf { it.isNotBlank() }
-                ?: if (profile != null) "Athlete" else "No profile yet",
+                ?: context.getString(
+                    if (profile != null) R.string.widget_profile_name_fallback
+                    else R.string.widget_profile_missing
+                ),
             weight = if (weightKg != null && weightKg > 0.0) {
                 WeightConversion.format(weightKg, unit)
             } else {
-                "—"
+                context.getString(R.string.widget_value_unavailable)
             },
-            height = if (heightCm != null && heightCm > 0.0) "${heightCm.roundToInt()} cm" else "—",
+            height = if (heightCm != null && heightCm > 0.0) {
+                context.getString(R.string.widget_profile_height_value, heightCm.roundToInt())
+            } else {
+                context.getString(R.string.widget_value_unavailable)
+            },
             bmi = ProfileMetrics.bmiText(weightKg ?: 0.0, heightCm ?: 0.0),
             hasProfile = profile != null
         )
@@ -217,8 +228,7 @@ object WorkoutWidgetDataSource {
     }
 
     private fun dayLabel(dayStart: Long): String =
-        java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault())
-            .format(java.util.Date(dayStart))
+        WidgetLocaleFormatting.localizedWeekday(Weekday.of(dayStart))
 
     private data class WidgetRoomData(
         val schedule: List<com.example.data.model.ScheduledWorkoutDay>,

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">Choisir une zone corporelle</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">La liste des exercices est filtrée selon les muscles choisis.</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">Rechercher un muscle (ex. fessiers)</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">Aucun muscle ne correspond à \"%1$s\".</string>
+    <string name="exercise_detail_clear" translatable="true">Effacer</string>
+    <string name="exercise_detail_done" translatable="true">Terminé</string>
+
+    <string name="exercise_detail_add_set" translatable="true">Ajouter une série</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">Modifier cet exercice</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">Poids ajouté</string>
+    <string name="exercise_detail_bodyweight" translatable="true">Poids du corps</string>
+    <string name="exercise_detail_cardio" translatable="true">Cardio</string>
+    <string name="exercise_detail_standard_weight" translatable="true">Poids standard</string>
+    <string name="exercise_detail_ai_generated" translatable="true">Généré par l\'AI</string>
+    <string name="exercise_detail_created_by_you" translatable="true">Créé par vous</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">CHAMPS DE SAISIE</string>
+    <string name="exercise_detail_instructions_title" translatable="true">INSTRUCTIONS</string>
+    <string name="exercise_detail_targets_title" translatable="true">CIBLES</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">ZONES CORPORELLES TRAVAILLÉES</string>
+    <string name="exercise_detail_default_rest" translatable="true">REPOS PAR DÉFAUT</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">Ajouter votre propre photo / vidéo</string>
+    <string name="exercise_detail_replace_media" translatable="true">Remplacer</string>
+    <string name="exercise_detail_remove_media" translatable="true">Retirer</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">%1$ds de repos après chaque série</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">Aucun repos automatique</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">Utilisé lorsque cet exercice démarre un entraînement rapide ou une nouvelle routine. Le repos défini dans la routine enregistrée reste prioritaire.</string>
+    <string name="exercise_detail_off" translatable="true">Désactivé</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$ds</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">Pas de 15 s</string>
+</resources>

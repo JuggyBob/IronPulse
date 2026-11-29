@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">Choose a body part</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">The exercise list is filtered to the muscles you pick.</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">Search a muscle (e.g. glutes)</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">No muscle matches \"%1$s\".</string>
+    <string name="exercise_detail_clear" translatable="true">Clear</string>
+    <string name="exercise_detail_done" translatable="true">Done</string>
+
+    <string name="exercise_detail_add_set" translatable="true">Add Set</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">Edit this exercise</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">Added weight</string>
+    <string name="exercise_detail_bodyweight" translatable="true">Bodyweight</string>
+    <string name="exercise_detail_cardio" translatable="true">Cardio</string>
+    <string name="exercise_detail_standard_weight" translatable="true">Standard weight</string>
+    <string name="exercise_detail_ai_generated" translatable="true">AI generated</string>
+    <string name="exercise_detail_created_by_you" translatable="true">Created by you</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">FIELDS YOU LOG</string>
+    <string name="exercise_detail_instructions_title" translatable="true">INSTRUCTIONS</string>
+    <string name="exercise_detail_targets_title" translatable="true">TARGETS</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">BODY PARTS TRAINED</string>
+    <string name="exercise_detail_default_rest" translatable="true">DEFAULT REST</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">Add your own photo / video</string>
+    <string name="exercise_detail_replace_media" translatable="true">Replace</string>
+    <string name="exercise_detail_remove_media" translatable="true">Remove</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">Rest %1$ds after each set</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">No automatic rest</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">Used when this exercise starts a quick workout or a new routine. A saved routine\'s own rest setting still wins.</string>
+    <string name="exercise_detail_off" translatable="true">Off</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$ds</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">15-second steps</string>
+</resources>

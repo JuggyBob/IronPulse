@@ -37,12 +37,17 @@ import org.robolectric.annotation.GraphicsMode
  * to the placeholder instead of collapsing the row.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], qualifiers = RobolectricDeviceQualifiers.Pixel7)
+@Config(sdk = [36], qualifiers = ScreenshotLocale.QUALIFIER_PREFIX + RobolectricDeviceQualifiers.Pixel7)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ExerciseMediaScreenshotTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
+
+    // Keeps the committed English goldens stable. Per-locale goldens are recorded explicitly in a
+    // later task under a pinned locale, never automatically by this suite.
+    @get:Rule
+    val enUsLocale = EnUsLocaleRule()
 
     private val withMedia = Exercise(
         name = "Barbell Bench Press",

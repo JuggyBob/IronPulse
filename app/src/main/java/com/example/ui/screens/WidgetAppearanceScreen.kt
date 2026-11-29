@@ -42,10 +42,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.ActivityHeatmap
 import com.example.data.model.AndroidWidgetKind
 import com.example.data.model.AndroidWidgetThemes
@@ -88,14 +91,18 @@ fun WidgetAppearanceScreen(
     val streak by viewModel.streakSummary.collectAsStateWithLifecycle()
     val activeDays by viewModel.activeRoutineDays.collectAsStateWithLifecycle()
     val workoutHistory by viewModel.workoutHistory.collectAsStateWithLifecycle()
-    val weeklyPreviewDays = remember(workoutHistory) {
+    val weekdayPattern = stringResource(R.string.widget_appearance_weekday_pattern)
+    val weeklyPreviewDays = remember(workoutHistory, weekdayPattern, Locale.getDefault()) {
         val today = HomeDashboard.startOfDay(System.currentTimeMillis())
         val trained = workoutHistory
             .map { HomeDashboard.startOfDay(it.session.startTime) }
             .toSet()
         (6 downTo 0).map { offset ->
             val day = ActivityHeatmap.addDays(today, -offset)
-            val label = SimpleDateFormat("EEE", Locale.getDefault())
+            val label = SimpleDateFormat(
+                weekdayPattern,
+                Locale.getDefault()
+            )
                 .format(Date(day))
                 .take(1)
             label to trained.contains(day)
@@ -127,18 +134,22 @@ fun WidgetAppearanceScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     androidx.compose.material3.IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = ElectricCyan)
+                        Icon(
+                            Icons.Default.ArrowBack,
+                            contentDescription = stringResource(R.string.widget_appearance_back_content_desc),
+                            tint = ElectricCyan
+                        )
                     }
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Android Widgets",
+                        stringResource(R.string.widget_appearance_title),
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        "Each launcher widget has its own appearance",
+                        stringResource(R.string.widget_appearance_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -154,13 +165,13 @@ fun WidgetAppearanceScreen(
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(
-                        "Add widgets from your launcher",
+                        stringResource(R.string.widget_appearance_add_title),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Long-press your home screen and open the widget picker, then choose Workout Streak, Weekly Workout Overview or Workout Profile. The theme selected below applies to every installed copy of that widget.",
+                        stringResource(R.string.widget_appearance_add_body),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -174,9 +185,14 @@ fun WidgetAppearanceScreen(
                     kind = kind,
                     selected = themes.forKind(kind),
                     themes = themes,
-                    profileName = profile.name.ifBlank { "Athlete" },
+                    profileName = profile.name.ifBlank {
+                        stringResource(R.string.widget_appearance_profile_fallback)
+                    },
                     weightText = WeightConversion.format(profile.currentWeightKg, unit),
-                    heightText = "${profile.heightCm.roundToInt()} cm",
+                    heightText = stringResource(
+                        R.string.widget_appearance_height_value,
+                        profile.heightCm.roundToInt()
+                    ),
                     bmiText = ProfileMetrics.bmiText(profile.currentWeightKg, profile.heightCm),
                     currentStreak = streak.currentStreak,
                     bestStreak = streak.bestStreak,
@@ -239,7 +255,11 @@ private fun WidgetAppearanceCard(
                 weeklyDays = weeklyDays
             )
             Spacer(Modifier.height(12.dp))
-            Text("Appearance", style = MaterialTheme.typography.labelMedium, color = TextMuted)
+            Text(
+                stringResource(R.string.widget_appearance_appearance_label),
+                style = MaterialTheme.typography.labelMedium,
+                color = TextMuted
+            )
             Spacer(Modifier.height(6.dp))
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -256,7 +276,11 @@ private fun WidgetAppearanceCard(
                         onClick = { onSelect(mode) },
                         label = {
                             Text(
-                                if (mode == ThemeMode.IRONPULSE) "IronPulse Theme" else mode.displayName,
+                                if (mode == ThemeMode.IRONPULSE) {
+                                    stringResource(R.string.widget_appearance_theme_ironpulse)
+                                } else {
+                                    mode.displayName
+                                },
                                 fontSize = 11.sp
                             )
                         },
@@ -274,9 +298,9 @@ private fun WidgetAppearanceCard(
             Spacer(Modifier.height(6.dp))
             Text(
                 if (selected == ThemeMode.AMOLED) {
-                    "AMOLED uses true black for the widget background."
+                    stringResource(R.string.widget_appearance_amoled_note)
                 } else {
-                    "This choice is independent of the app theme and the other two widgets."
+                    stringResource(R.string.widget_appearance_theme_note)
                 },
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted
@@ -317,7 +341,7 @@ private fun WidgetPreview(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "WORKOUT STREAK",
+                        stringResource(R.string.widget_appearance_streak_title),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.textSecondary
                     )
@@ -335,12 +359,20 @@ private fun WidgetPreview(
                         color = palette.textPrimary
                     )
                     Text(
-                        if (streakAlive) "workout days" else "streak broken",
+                        if (streakAlive) {
+                            stringResource(R.string.widget_appearance_workout_days)
+                        } else {
+                            stringResource(R.string.widget_appearance_streak_broken)
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
                     Text(
-                        "Best: $bestStreak workout days",
+                        pluralStringResource(
+                            R.plurals.widget_appearance_best,
+                            bestStreak,
+                            bestStreak
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
@@ -384,7 +416,11 @@ private fun WidgetPreview(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            if (weeklyWorkoutDay) "Today: $weeklyTitle" else "Today is a rest day",
+                            if (weeklyWorkoutDay) {
+                                stringResource(R.string.widget_appearance_today_workout, weeklyTitle)
+                            } else {
+                                stringResource(R.string.widget_appearance_today_rest)
+                            },
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
                             maxLines = 2,
@@ -396,7 +432,11 @@ private fun WidgetPreview(
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                if (weeklyWorkoutDay) "Start" else "Open",
+                                if (weeklyWorkoutDay) {
+                                    stringResource(R.string.widget_appearance_start)
+                                } else {
+                                    stringResource(R.string.widget_appearance_open)
+                                },
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.onAccent
                             )
@@ -441,16 +481,28 @@ private fun WidgetPreview(
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                         Text(
-                            "Profile",
+                            stringResource(R.string.widget_appearance_profile_label),
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
                             maxLines = 1,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                     }
-                    PreviewMetricCard("WEIGHT", weightText, palette)
-                    PreviewMetricCard("HEIGHT", heightText, palette)
-                    PreviewMetricCard("BMI", bmiText, palette)
+                    PreviewMetricCard(
+                        stringResource(R.string.widget_appearance_weight_label),
+                        weightText,
+                        palette
+                    )
+                    PreviewMetricCard(
+                        stringResource(R.string.widget_appearance_height_label),
+                        heightText,
+                        palette
+                    )
+                    PreviewMetricCard(
+                        stringResource(R.string.widget_appearance_bmi_label),
+                        bmiText,
+                        palette
+                    )
                 }
             }
         }

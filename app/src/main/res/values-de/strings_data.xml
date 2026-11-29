@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the backup/restore data layer (prefix data_).
+        Validation messages are thrown as BackupException.message and shown on the transfer card.
+        Machine tokens (JSON keys, schema field names, file names, MIME types, credential query
+        keys, date patterns and units) are deliberately not present here.
+    -->
+
+    <!-- Validation errors surfaced to the athlete. -->
+    <string name="data_err_saved_profile_no_name">Das gespeicherte Profil hat keinen Namen.</string>
+    <string name="data_err_profile_age_invalid">Das Profilalter ist ungültig.</string>
+    <string name="data_err_profile_unit_invalid">Die Gewichtseinheit des Profils ist ungültig.</string>
+    <string name="data_err_stored_profile_id_invalid">Das gespeicherte Profil hat eine ungültige Kennung.</string>
+    <string name="data_err_stored_profile_no_name">Das gespeicherte Profil hat keinen Namen.</string>
+    <string name="data_err_stored_profile_age_invalid">Das gespeicherte Profilalter ist ungültig.</string>
+    <string name="data_err_stored_profile_unit_invalid">Die gespeicherte Gewichtseinheit des Profils ist ungültig.</string>
+    <string name="data_err_weight_unit_invalid">Die Gewichtseinheit ist ungültig.</string>
+    <string name="data_err_unknown_theme">Die Sicherung enthält ein unbekanntes Thema.</string>
+    <string name="data_err_unknown_effort_display">Die Sicherung enthält eine unbekannte Einstellung für die Anstrengungsanzeige.</string>
+    <string name="data_err_autosave_range">Das Intervall der automatischen Speicherung liegt außerhalb des unterstützten Bereichs.</string>
+    <string name="data_err_active_routine_id_invalid">Die Kennung der aktiven Routine ist ungültig.</string>
+    <string name="data_err_active_schedule_id_invalid">Die Kennung des aktiven Zeitplans ist ungültig.</string>
+    <string name="data_err_workout_draft_empty">Der gespeicherte Trainingsentwurf ist leer.</string>
+    <string name="data_err_workout_draft_not_object">Der gespeicherte Trainingsentwurf ist kein JSON-Objekt.</string>
+    <string name="data_err_workout_draft_invalid_json">Der gespeicherte Trainingsentwurf enthält kein gültiges JSON.</string>
+    <string name="data_err_rest_timer_no_id">Ein gespeicherter Pausentimer hat keine Kennung.</string>
+    <string name="data_err_rest_timer_no_name">Ein gespeicherter Pausentimer hat keinen Namen.</string>
+    <string name="data_err_rest_timer_duration_invalid">Ein gespeicherter Pausentimer hat eine ungültige Dauer.</string>
+    <string name="data_err_rest_timer_duplicate_id">Zwei gespeicherte Pausentimer verwenden dieselbe Kennung.</string>
+    <string name="data_err_unknown_ai_provider">Die Sicherung enthält einen unbekannten KI-Anbieter.</string>
+    <string name="data_err_ai_model_unknown_provider">Die Sicherung enthält ein KI-Modell für einen unbekannten Anbieter.</string>
+    <string name="data_err_ai_model_empty_name">Die Sicherung enthält einen leeren KI-Modellnamen.</string>
+    <string name="data_err_ai_tool_mode_unknown_provider">Die Sicherung enthält einen KI-Werkzeugmodus für einen unbekannten Anbieter.</string>
+    <string name="data_err_unknown_ai_tool_mode">Die Sicherung enthält einen unbekannten KI-Werkzeugmodus.</string>
+    <string name="data_err_custom_endpoint_empty">Der benutzerdefinierte KI-Endpunkt ist leer.</string>
+    <string name="data_err_custom_endpoint_credentials">Der benutzerdefinierte KI-Endpunkt enthält eingebettete Zugangsdaten und kann nicht importiert werden.</string>
+    <string name="data_err_endpoint_ack_without_endpoint">Die Sicherung enthält eine Endpunkt-Bestätigung ohne Endpunkt.</string>
+    <string name="data_err_home_goal_range">Das Wochenziel auf der Startseite liegt außerhalb des unterstützten Bereichs.</string>
+    <string name="data_err_home_photo_missing">Das Foto der Startseite fehlt in der Sicherung.</string>
+    <string name="data_err_home_photo_empty">Das Foto der Startseite in der Sicherung ist leer.</string>
+    <string name="data_err_home_photo_type">Das Foto der Startseite hat einen nicht unterstützten Bildtyp.</string>
+    <string name="data_err_home_photo_signature">Das Foto der Startseite entspricht nicht seinem angegebenen Bildtyp.</string>
+    <string name="data_err_home_photo_undeclared">Die Sicherung enthält ein Foto der Startseite, das im Manifest nicht deklariert ist.</string>
+    <string name="data_err_exercise_id_invalid">Eine Übung hat eine ungültige Kennung.</string>
+    <string name="data_err_exercise_duplicate_id">Zwei Übungen verwenden dieselbe Kennung.</string>
+    <string name="data_err_exercise_no_name">Eine Übung hat keinen Namen.</string>
+    <string name="data_err_exercise_duplicate_name">Zwei Übungen haben denselben Namen.</string>
+    <string name="data_err_edited_exercise_id_invalid">Die Kennung einer bearbeiteten Bibliotheksübung ist ungültig.</string>
+    <string name="data_err_edited_exercise_not_included">Die Sicherung listet eine bearbeitete Bibliotheksübung auf, die nicht enthalten ist.</string>
+    <string name="data_err_edited_exercise_user_owned">Eine bearbeitete Bibliotheksübung ist als benutzereigen markiert.</string>
+    <string name="data_err_exercise_no_category">Eine Übung hat keine Kategorie.</string>
+    <string name="data_err_exercise_unknown_type">Eine Übung hat einen unbekannten Typ.</string>
+    <string name="data_err_exercise_empty_fields">Eine Übung hat eine leere Liste expliziter Felder.</string>
+    <string name="data_err_exercise_duplicate_field">Eine Übung führt ein Feld zweimal auf.</string>
+    <string name="data_err_exercise_unknown_field">Eine Übung hat eine unbekannte Feldkennung.</string>
+    <string name="data_err_exercise_weight_combo">Eine Übung kombiniert Gewicht und Zusatzgewicht.</string>
+    <string name="data_err_exercise_hold_time_combo">Eine Übung kombiniert Halten und Zeit.</string>
+    <string name="data_err_custom_exercise_media_ref">Eine benutzerdefinierte Übung verweist weiterhin auf eine ausgeschlossene Mediendatei.</string>
+    <string name="data_err_exercise_unsafe_media_path">Eine Übung enthält einen unsicheren Medienpfad.</string>
+    <string name="data_err_library_exercise_in_backup">Die Sicherung enthält eine Bibliotheksübung, die nicht zu den Daten des Benutzers gehört.</string>
+    <string name="data_err_session_id_invalid">Eine Trainingseinheit hat eine ungültige Kennung.</string>
+    <string name="data_err_session_duplicate_id">Zwei Trainingseinheiten verwenden dieselbe Kennung.</string>
+    <string name="data_err_session_no_title">Eine Trainingseinheit hat keinen Titel.</string>
+    <string name="data_err_session_timestamp_invalid">Eine Trainingseinheit hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_session_routine_ref_invalid">Eine Trainingseinheit hat eine ungültige Routinereferenz.</string>
+    <string name="data_err_session_weekday_invalid">Eine Trainingseinheit hat einen ungültigen Wochentag.</string>
+    <string name="data_err_session_planned_date_invalid">Eine Trainingseinheit hat ein ungültiges geplantes Datum.</string>
+    <string name="data_err_session_planned_date_key_invalid">Eine Trainingseinheit hat einen ungültigen Schlüssel für das geplante Datum.</string>
+    <string name="data_err_set_id_invalid">Ein protokollierter Satz hat eine ungültige Kennung.</string>
+    <string name="data_err_set_duplicate_id">Zwei protokollierte Sätze verwenden dieselbe Kennung.</string>
+    <string name="data_err_set_orphan">Ein protokollierter Satz gehört zu einem Training, das nicht in der Sicherung enthalten ist.</string>
+    <string name="data_err_set_exercise_ref_invalid">Ein protokollierter Satz hat eine ungültige Übungsreferenz.</string>
+    <string name="data_err_set_no_exercise_name">Ein protokollierter Satz hat keinen Übungsnamen.</string>
+    <string name="data_err_set_unknown_exercise_type">Ein protokollierter Satz hat einen unbekannten Übungstyp.</string>
+    <string name="data_err_set_number_invalid">Ein protokollierter Satz hat eine ungültige Satznummer.</string>
+    <string name="data_err_set_negative_measurement">Ein protokollierter Satz hat einen negativen Messwert.</string>
+    <string name="data_err_set_timestamp_invalid">Ein protokollierter Satz hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_set_effort_invalid">Ein protokollierter Satz hat eine ungültige Anstrengungsbewertung.</string>
+    <string name="data_err_set_superset_id_invalid">Ein protokollierter Satz hat eine ungültige Supersatz-Kennung.</string>
+    <string name="data_err_superset_pair">Ein Supersatz muss genau zwei Übungen in einem Training enthalten.</string>
+    <string name="data_err_routine_id_invalid">Eine gespeicherte Routine hat eine ungültige Kennung.</string>
+    <string name="data_err_routine_duplicate_id">Zwei gespeicherte Routinen verwenden dieselbe Kennung.</string>
+    <string name="data_err_routine_no_name">Eine gespeicherte Routine hat keinen Namen.</string>
+    <string name="data_err_routine_day_count_invalid">Eine gespeicherte Routine hat eine ungültige Tagesanzahl.</string>
+    <string name="data_err_routine_timestamp_invalid">Eine gespeicherte Routine hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_routine_exercises_shape">Die Übungsdaten einer gespeicherten Routine sind kein JSON-Objekt oder -Array.</string>
+    <string name="data_err_routine_exercises_invalid_json">Die Übungsdaten einer gespeicherten Routine enthalten kein gültiges JSON.</string>
+    <string name="data_err_scheduled_day_date_invalid">Ein geplanter Tag hat ein ungültiges Datum.</string>
+    <string name="data_err_scheduled_day_duplicate_date">Zwei geplante Tage haben dasselbe Datum.</string>
+    <string name="data_err_scheduled_day_routine_ref_invalid">Ein geplanter Tag hat eine ungültige Routinereferenz.</string>
+    <string name="data_err_scheduled_day_weekday_invalid">Ein geplanter Tag hat einen ungültigen Wochentag.</string>
+    <string name="data_err_scheduled_day_count_negative">Ein geplanter Tag hat eine negative Übungsanzahl.</string>
+    <string name="data_err_scheduled_day_timestamp_invalid">Ein geplanter Tag hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_schedule_id_invalid">Ein Zeitplan hat eine ungültige Kennung.</string>
+    <string name="data_err_schedule_duplicate_id">Zwei Zeitpläne verwenden dieselbe Kennung.</string>
+    <string name="data_err_schedule_no_name">Ein Zeitplan hat keinen Namen.</string>
+    <string name="data_err_schedule_timestamp_invalid">Ein Zeitplan hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_schedule_day_missing_schedule">Ein Zeitplantag verweist auf einen fehlenden Zeitplan.</string>
+    <string name="data_err_schedule_seven_slots">Jeder Zeitplan muss genau sieben verschiedene Wochentagsplätze enthalten.</string>
+    <string name="data_err_schedule_day_weekday_invalid">Ein Zeitplantag hat einen ungültigen Wochentag.</string>
+    <string name="data_err_schedule_day_routine_ref_invalid">Ein Zeitplantag hat eine ungültige Routinereferenz.</string>
+    <string name="data_err_schedule_day_routine_missing">Ein Zeitplantag verweist auf eine Routine, die nicht in der Sicherung enthalten ist.</string>
+    <string name="data_err_schedule_no_slots">Ein Zeitplan in der Sicherung hat keine Wochentagsplätze.</string>
+    <string name="data_err_weigh_in_id_invalid">Ein Wiegeeintrag hat eine ungültige Kennung.</string>
+    <string name="data_err_weigh_in_duplicate_id">Zwei Wiegeeinträge verwenden dieselbe Kennung.</string>
+    <string name="data_err_weigh_in_weight_invalid">Ein Wiegeeintrag hat ein ungültiges Gewicht.</string>
+    <string name="data_err_weigh_in_timestamp_invalid">Ein Wiegeeintrag hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_conversation_no_id">Ein Gespräch hat keine Kennung.</string>
+    <string name="data_err_conversation_duplicate_id">Zwei Gespräche verwenden dieselbe Kennung.</string>
+    <string name="data_err_conversation_timestamp_invalid">Ein Gespräch hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_ai_message_no_id">Eine KI-Nachricht hat keine Kennung.</string>
+    <string name="data_err_ai_message_duplicate_id">Zwei KI-Nachrichten verwenden dieselbe Kennung.</string>
+    <string name="data_err_ai_message_orphan">Eine KI-Nachricht gehört zu einem Gespräch, das nicht in der Sicherung enthalten ist.</string>
+    <string name="data_err_ai_message_unknown_sender">Eine KI-Nachricht hat einen unbekannten Absender.</string>
+    <string name="data_err_ai_message_timestamp_invalid">Eine KI-Nachricht hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_ai_message_unknown_kind">Eine KI-Nachricht hat einen unbekannten Typ.</string>
+    <string name="data_err_ai_message_unknown_status">Eine KI-Nachricht hat einen unbekannten Freigabestatus.</string>
+    <string name="data_err_routine_proposal_no_status">Ein Routinenvorschlag hat keinen Freigabestatus.</string>
+    <string name="data_err_ai_summary_id_invalid">Eine gespeicherte KI-Zusammenfassung hat eine ungültige Kennung.</string>
+    <string name="data_err_ai_summary_duplicate_id">Zwei gespeicherte KI-Zusammenfassungen verwenden dieselbe Kennung.</string>
+    <string name="data_err_ai_summary_no_exercise">Eine gespeicherte KI-Zusammenfassung hat keinen Übungsnamen.</string>
+    <string name="data_err_ai_summary_window_invalid">Eine gespeicherte KI-Zusammenfassung hat einen ungültigen Zeitraum.</string>
+    <string name="data_err_ai_summary_negative_counts">Eine gespeicherte KI-Zusammenfassung enthält negative Anzahlen.</string>
+    <string name="data_err_ai_summary_trend_invalid">Eine gespeicherte KI-Zusammenfassung hat einen ungültigen Trend.</string>
+    <string name="data_err_ai_summary_timestamp_invalid">Eine gespeicherte KI-Zusammenfassung hat einen ungültigen Zeitstempel.</string>
+    <string name="data_err_workout_summary_id_invalid">Eine Zusammenfassung nach dem Training hat eine ungültige Kennung.</string>
+    <string name="data_err_workout_summary_duplicate_id">Zwei Zusammenfassungen nach dem Training verwenden dieselbe Kennung.</string>
+    <string name="data_err_workout_summary_duplicate_workout">Zwei Zusammenfassungen nach dem Training gehören zu demselben Training.</string>
+    <string name="data_err_workout_summary_orphan">Eine Zusammenfassung nach dem Training gehört zu einem Training, das nicht in der Sicherung enthalten ist.</string>
+    <string name="data_err_workout_summary_no_text">Eine Zusammenfassung nach dem Training hat keinen Text.</string>
+    <string name="data_err_workout_summary_missing_comparison">Eine Zusammenfassung nach dem Training verweist auf ein fehlendes Vergleichstraining.</string>
+    <string name="data_err_workout_summary_timestamp_invalid">Eine Zusammenfassung nach dem Training hat einen ungültigen Zeitstempel.</string>
+
+    <!-- Validation errors with named format arguments. -->
+    <string name="data_err_named_value_negative">Der Wert für %1$s ist negativ.</string>
+    <string name="data_err_named_value_invalid">Der Wert für %1$s ist ungültig.</string>
+    <string name="data_err_unknown_widget_theme">Die Sicherung enthält ein unbekanntes Android-Widget-Thema für %1$s.</string>
+    <string name="data_err_section_count_mismatch">Der %1$s-Abschnitt der Sicherung stimmt nicht mit der Anzahl der Datensätze im Manifest überein.</string>
+    <string name="data_err_restore_mismatch">Die Wiederherstellung von %1$s entsprach nicht der Sicherung, daher wurde der Import zurückgerollt.</string>
+    <string name="data_err_import_rolled_back">Der Import ist fehlgeschlagen. Ihre vorherigen Daten wurden wiederhergestellt. %1$s</string>
+
+    <!-- Additional errors thrown by the mapper and the orchestration manager. -->
+    <string name="data_err_section_not_object">Ein Abschnitt der Sicherung ist kein JSON-Objekt und kann nicht migriert werden.</string>
+    <string name="data_err_malformed_data">Die Daten der Sicherung sind beschädigt oder enthalten Werte, die diese App nicht lesen kann. Es wurde nichts geändert.</string>
+    <string name="data_err_home_photo_restore_failed">Das Foto der Startseite konnte nicht wiederhergestellt werden.</string>
+    <string name="data_err_rollback_failed">Der Import ist fehlgeschlagen und die vorherigen Daten konnten nicht vollständig wiederhergestellt werden. Verwenden Sie die App nicht weiter, bis Sie eine Sicherung wiederhergestellt haben.</string>
+    <string name="data_err_exercise_id_collision">Die Sicherung enthält eine Übungskennung, die auf diesem Gerät zu einer anderen Übung gehört, daher wurde nichts geändert.</string>
+    <string name="data_err_home_photo_manifest_mismatch">Der Verweis auf das Foto der Startseite in der Sicherung stimmt nicht mit dem Manifest überein.</string>
+    <string name="data_err_widget_photo_missing">In der Sicherung fehlt das Widget-Foto.</string>
+
+    <!-- Localizable labels substituted into "%1$s" error slots. -->
+    <string name="data_label_bench_push_up_record">Liegestütz-Rekord</string>
+    <string name="data_label_bench_push_up_added_weight">Zusatzgewicht bei Liegestützen</string>
+    <string name="data_label_bench_pull_up_record">Klimmzug-Rekord</string>
+    <string name="data_label_bench_pull_up_added_weight">Zusatzgewicht bei Klimmzügen</string>
+    <string name="data_label_bench_split_squat_record">Ausfallschritt-Rekord</string>
+    <string name="data_label_bench_split_squat_added_weight">Zusatzgewicht bei Ausfallschritten</string>
+    <string name="data_label_widget_streak">Serie</string>
+    <string name="data_label_widget_weekly">Wochenansicht</string>
+    <string name="data_label_widget_profile">Profil</string>
+    <string name="data_label_profile_height">Körpergröße im Profil</string>
+    <string name="data_label_profile_weight">Gewicht im Profil</string>
+    <string name="data_label_profile_target_weight">Zielgewicht im Profil</string>
+    <string name="data_label_stored_profile_height">Gespeicherte Körpergröße im Profil</string>
+    <string name="data_label_stored_profile_weight">Gespeichertes Gewicht im Profil</string>
+    <string name="data_label_stored_profile_target_weight">Gespeichertes Zielgewicht im Profil</string>
+    <string name="data_label_set_weight">Satzgewicht</string>
+    <string name="data_label_set_added_weight">Zusatzgewicht im Satz</string>
+    <string name="data_label_set_distance">Distanz im Satz</string>
+    <string name="data_label_set_body_weight">Körpergewicht im Satz</string>
+    <string name="data_label_saved_ai_summary_estimate">Schätzung der gespeicherten KI-Zusammenfassung</string>
+    <string name="data_label_workout_history">Trainingsverlauf</string>
+    <string name="data_label_logged_sets">Protokollierte Sätze</string>
+    <string name="data_label_routines">Routinen</string>
+    <string name="data_label_schedule">Zeitplan</string>
+    <string name="data_label_schedules">Zeitpläne</string>
+    <string name="data_label_schedule_days">Zeitplan-Tage</string>
+    <string name="data_label_weigh_ins">Wiegeeinträge</string>
+    <string name="data_label_ai_conversations">KI-Gespräche</string>
+    <string name="data_label_ai_messages">KI-Nachrichten</string>
+    <string name="data_label_saved_ai_summaries">Gespeicherte KI-Zusammenfassungen</string>
+    <string name="data_label_post_workout_summaries">Zusammenfassungen nach dem Training</string>
+    <string name="data_label_profile">Profil</string>
+    <string name="data_label_custom_exercise_library">Bibliothek benutzerdefinierter Übungen</string>
+    <string name="data_label_profile_preferences">Profileinstellungen</string>
+    <string name="data_label_preferences">Einstellungen</string>
+    <string name="data_label_home_dashboard_configuration">Dashboard-Konfiguration der Startseite</string>
+    <string name="data_label_home_photo">Foto der Startseite</string>
+    <string name="data_label_home_photo_reference">Verweis auf das Foto der Startseite</string>
+
+    <!-- Progress statuses displayed while a backup is running. The English label property is
+         still used by current UI call sites; displayLabel() exposes the resource for integration. -->
+    <string name="data_phase_preparing">Vorbereiten</string>
+    <string name="data_phase_reading_user_data">Ihre Daten werden gelesen</string>
+    <string name="data_phase_serializing">Serialisieren</string>
+    <string name="data_phase_collecting_files">Dateien werden gesammelt</string>
+    <string name="data_phase_compressing">Archiv wird komprimiert</string>
+    <string name="data_phase_verifying">Archiv wird überprüft</string>
+    <string name="data_phase_validating">Sicherung wird geprüft</string>
+    <string name="data_phase_staging">Ersatz wird bereitgestellt</string>
+    <string name="data_phase_applying_database">Datenbank wird ersetzt</string>
+    <string name="data_phase_restoring_files">Dateien werden wiederhergestellt</string>
+    <string name="data_phase_applying_preferences">Einstellungen werden wiederhergestellt</string>
+    <string name="data_phase_cleaning_up">Aufräumen</string>
+    <string name="data_phase_completed">Abgeschlossen</string>
+    <string name="data_phase_failed">Fehlgeschlagen</string>
+</resources>

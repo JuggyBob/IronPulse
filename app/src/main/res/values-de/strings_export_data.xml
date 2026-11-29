@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the CSV/PDF/XLSX export data layer (prefix export_data_).
+        Column headers and headings are shown in the preview and in the exported document; they are
+        display labels, not re-imported machine keys. File-name fragments, OOXML/XML tokens,
+        sheet paths, date patterns, superset ids (A1/A2) and set tokens (D1) are not localized.
+    -->
+
+    <!-- Error copy displayed in the export sheet. -->
+    <string name="export_data_error_prepare_failed">Der Export konnte nicht vorbereitet werden.</string>
+    <string name="export_data_error_provider_open_failed">Der Dokumentanbieter hat die Datei nicht geöffnet.</string>
+    <string name="export_data_error_save_failed">Die Datei konnte nicht gespeichert werden.</string>
+    <string name="export_data_error_routine_missing">Die Routine existiert nicht mehr.</string>
+    <string name="export_data_error_schedule_missing">Der Zeitplan existiert nicht mehr.</string>
+    <string name="export_data_error_workout_missing">Das Training existiert nicht mehr.</string>
+
+    <!-- Headings, section names and cell labels. -->
+    <string name="export_data_table_routine">Routine</string>
+    <string name="export_data_table_schedule">Zeitplan</string>
+    <string name="export_data_table_workout">Training</string>
+    <string name="export_data_exercise_history">Übungsverlauf</string>
+    <string name="export_data_heading_exercises">Übungen</string>
+    <string name="export_data_rest_day">Ruhetag</string>
+    <string name="export_data_no_target">Kein Ziel</string>
+    <string name="export_data_type_warmup">Warm-up</string>
+    <string name="export_data_type_drop">Dropsatz</string>
+    <string name="export_data_type_main">Hauptsatz</string>
+    <string name="export_data_no_image">Kein Bild</string>
+    <string name="export_data_instructions_heading">ANLEITUNG</string>
+    <string name="export_data_sets_heading">SÄTZE</string>
+    <string name="export_data_column_value">Wert</string>
+    <string name="export_data_col_exercise">Übung</string>
+    <string name="export_data_col_set">Satz</string>
+    <string name="export_data_col_sets">Sätze</string>
+    <string name="export_data_col_reps">Wiederholungen</string>
+    <string name="export_data_col_load">Last</string>
+    <string name="export_data_col_rest">Pause</string>
+    <string name="export_data_col_target_effort">Zielanstrengung</string>
+    <string name="export_data_col_superset">Supersatz</string>
+    <string name="export_data_col_day">Tag</string>
+    <string name="export_data_col_routine">Routine</string>
+    <string name="export_data_col_date">Datum</string>
+    <string name="export_data_col_type">Typ</string>
+    <string name="export_data_col_actual_effort">Tatsächliche Anstrengung</string>
+    <string name="export_data_col_session">Einheit</string>
+    <string name="export_data_col_distance">Distanz</string>
+    <string name="export_data_weekday_monday">Montag</string>
+    <string name="export_data_weekday_tuesday">Dienstag</string>
+    <string name="export_data_weekday_wednesday">Mittwoch</string>
+    <string name="export_data_weekday_thursday">Donnerstag</string>
+    <string name="export_data_weekday_friday">Freitag</string>
+    <string name="export_data_weekday_saturday">Samstag</string>
+    <string name="export_data_weekday_sunday">Sonntag</string>
+
+    <!-- Brand token: identical in every language. -->
+    <string name="export_data_brand" translatable="false">IronPulse</string>
+
+    <!-- Formatted strings. %1$d / %2$s are positional arguments supplied by Kotlin. -->
+    <string name="export_data_goal">Ziel: %1$s</string>
+    <string name="export_data_subtitle_saved_routine">Gespeicherte Routine • %1$s</string>
+    <string name="export_data_subtitle_weekly_schedule">Wöchentlicher Zeitplan • %1$s</string>
+    <string name="export_data_subtitle_completed_workout">Abgeschlossenes Training • %1$s</string>
+    <string name="export_data_date_label">Datum: %1$s</string>
+    <string name="export_data_notes_label">Notizen: %1$s</string>
+    <string name="export_data_history_summary">%1$d protokollierte(r) Satz/Sätze in %2$d Einheit(en).</string>
+    <string name="export_data_superset_label">Supersatz %1$s</string>
+    <string name="export_data_superset_paired">" · gepaart mit %1$s"</string>
+    <string name="export_data_set_number">Satz %1$d</string>
+    <string name="export_data_drop_number">" Dropsatz %1$d"</string>
+    <string name="export_data_warmup_suffix">" (Warm-up)"</string>
+    <string name="export_data_set_bullet">Satz %1$d: </string>
+    <string name="export_data_drop_bullet">Dropsatz %1$d: </string>
+    <string name="export_data_default_sheet_name">Blatt %1$d</string>
+    <string name="export_data_seconds_suffix">%1$ds</string>
+    <string name="export_data_reps_count">%1$d Wiederholungen</string>
+    <string name="export_data_distance_km">%1$.2f km</string>
+    <string name="export_data_load_with_unit">%1$.1f %2$s</string>
+</resources>

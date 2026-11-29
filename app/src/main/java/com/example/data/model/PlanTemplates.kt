@@ -6,6 +6,9 @@
  */
 package com.example.data.model
 
+import android.content.Context
+import com.example.R
+
 /** Goals offered by the Schedule editor, matching the existing routine builder vocabulary. */
 object PlanGoals {
     val all = listOf(
@@ -29,6 +32,59 @@ object PlanGoals {
         else ->
             "Low-rep compound work with enough volume to add muscle."
     }
+
+    /**
+     * Display aliases the app actually stores outside the dropdown: AI prompt examples,
+     * the Entities default goal and the predefined routine goals. These are never added
+     * to [all] and never replace a stored value; they only resolve display resources.
+     */
+    private val aliasLabels = mapOf(
+        "Strength & Hypertrophy" to R.string.plan_goal_strength_hypertrophy_label,
+        "Hypertrophy & Strength" to R.string.plan_goal_hypertrophy_strength_label,
+        "Strength" to R.string.plan_goal_strength_label,
+        "Hypertrophy" to R.string.plan_goal_hypertrophy_label,
+        "Bodyweight Strength" to R.string.plan_goal_bodyweight_strength_label
+    )
+
+    /** Alias descriptions reuse the closest canonical objective; no new prose is invented. */
+    private val aliasDescriptions = mapOf(
+        "Strength & Hypertrophy" to R.string.plan_goal_hypertrophy_muscle_growth_description,
+        "Hypertrophy & Strength" to R.string.plan_goal_hypertrophy_muscle_growth_description,
+        "Strength" to R.string.plan_goal_strength_muscle_growth_description,
+        "Hypertrophy" to R.string.plan_goal_hypertrophy_muscle_growth_description,
+        "Bodyweight Strength" to R.string.plan_goal_calisthenics_mastery_description
+    )
+
+    /**
+     * Display-only resource ids for the canonical goals. The strings returned by [all] remain
+     * the stored values in the database; these ids are never persisted.
+     */
+    fun labelResId(goal: String): Int? = when (goal) {
+        "Strength & Muscle Growth" -> R.string.plan_goal_strength_muscle_growth_label
+        "Strength & Power" -> R.string.plan_goal_strength_power_label
+        "Hypertrophy & Muscle Growth" -> R.string.plan_goal_hypertrophy_muscle_growth_label
+        "Calisthenics Mastery" -> R.string.plan_goal_calisthenics_mastery_label
+        "Conditioning & Fat Loss" -> R.string.plan_goal_conditioning_fat_loss_label
+        else -> null
+    } ?: aliasLabels[goal]
+
+    /** Display-only description resource id for a goal, or null for unknown/custom goals. */
+    fun descriptionResId(goal: String): Int? = when (goal) {
+        "Strength & Muscle Growth" -> R.string.plan_goal_strength_muscle_growth_description
+        "Strength & Power" -> R.string.plan_goal_strength_power_description
+        "Hypertrophy & Muscle Growth" -> R.string.plan_goal_hypertrophy_muscle_growth_description
+        "Calisthenics Mastery" -> R.string.plan_goal_calisthenics_mastery_description
+        "Conditioning & Fat Loss" -> R.string.plan_goal_conditioning_fat_loss_description
+        else -> null
+    } ?: aliasDescriptions[goal]
+
+    /** Localized label for display, falling back to the raw canonical/custom value. */
+    fun label(context: Context, goal: String): String =
+        labelResId(goal)?.let { resId -> context.getString(resId) } ?: goal
+
+    /** Localized description for display, falling back to the raw canonical/custom value. */
+    fun description(context: Context, goal: String): String =
+        descriptionResId(goal)?.let { resId -> context.getString(resId) } ?: description(goal)
 }
 
 data class ScheduleTemplate(

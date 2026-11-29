@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the first-run onboarding pages. English is the
+        authoritative default. The fitness-level labels shown on the final form are display strings;
+        the values written into the profile remain the existing English tokens so saved data and the
+        existing unit/level logic are unaffected.
+    -->
+
+    <!-- Navigation -->
+    <string name="onboarding_skip" translatable="true">スキップ</string>
+    <string name="onboarding_previous" translatable="true">前へ</string>
+    <string name="onboarding_next" translatable="true">次へ</string>
+    <string name="onboarding_start_training" translatable="true">トレーニングを開始</string>
+    <string name="onboarding_dismiss" translatable="true">閉じる</string>
+
+    <!-- Welcome page -->
+    <string name="onboarding_welcome_title" translatable="true">IronPulseへようこそ</string>
+    <string name="onboarding_welcome_subtitle" translatable="true">数字を正確に記録できるワークアウトログ</string>
+    <string name="onboarding_welcome_bullet_exercises" translatable="true">1,300種目以上の組み込みエクササイズ。それぞれ動きのアニメーション付き。</string>
+    <string name="onboarding_welcome_bullet_library" translatable="true">筋肉群、器具、動きの種類で整理されたライブラリ。部位から探すと、実際に行った種目が見つかります。</string>
+    <string name="onboarding_welcome_bullet_routine" translatable="true">ワークアウトごとにルーチンを作り、週間スケジュールに好きな休養日を入れて組み立てましょう。</string>
+    <string name="onboarding_welcome_bullet_local" translatable="true">データはすべてスマートフォン内に保存されます。アカウント不要、AIのヘルプを呼ばない限りアップロードもされません。</string>
+
+    <!-- Log page -->
+    <string name="onboarding_log_title" translatable="true">ワークアウトを記録</string>
+    <string name="onboarding_log_subtitle" translatable="true">セッションに応じて3つの方法から選べます</string>
+    <string name="onboarding_log_bullet_quick" translatable="true">クイックワークアウト：開始して行ったエクササイズをタップし、セットをこなすごとにチェックします。</string>
+    <string name="onboarding_log_bullet_routine" translatable="true">保存したルーチン：一度作ったルーチンを実行し、曜日を選びます。</string>
+    <string name="onboarding_log_bullet_ready" translatable="true">すぐ使えるルーチンが3つあるので、自分で作る前に始められます。</string>
+    <string name="onboarding_log_bullet_timer" translatable="true">休憩タイマーとセットの番号振り直しは、トレーニング中に自動で処理されます。</string>
+    <string name="onboarding_log_bullet_preview" translatable="true">セット中にエクササイズ名をタップすると、ワークアウトを離れずに動きを確認できます。</string>
+
+    <!-- Progress page -->
+    <string name="onboarding_progress_title" translatable="true">進捗を確認</string>
+    <string name="onboarding_progress_subtitle" translatable="true">今月、実際に何が変わったか</string>
+    <string name="onboarding_progress_bullet_volume" translatable="true">ボリューム、推定1RM、トレーニングストリークを、すべて自分のセットから算出します。</string>
+    <string name="onboarding_progress_bullet_sets" translatable="true">すべてのセットがウエイトとレップを記憶し、カーディオでは走った距離も記録します。</string>
+    <string name="onboarding_progress_bullet_weigh_ins" translatable="true">プロフィールタブの体重記録を、時系列でグラフ化します。</string>
+    <string name="onboarding_progress_bullet_summary" translatable="true">月次サマリーは推測ではなく、記録した数字から作成されます。</string>
+    <string name="onboarding_progress_bullet_search" translatable="true">履歴は検索・エクササイズ別の絞り込みができ、ある種目の推移を確認できます。</string>
+
+    <!-- AI page -->
+    <string name="onboarding_ai_title" translatable="true">必要なときだけAI</string>
+    <string name="onboarding_ai_subtitle" translatable="true">完全に任意。データは最初はオフです</string>
+    <string name="onboarding_ai_bullet_import" translatable="true">どんな形式のワークアウトプログラムでも貼り付けると、構造化されたルーチンになります。</string>
+    <string name="onboarding_ai_bullet_goal" translatable="true">目標を伝えると、アプリにあるエクササイズからプランを作成します。</string>
+    <string name="onboarding_ai_bullet_chat" translatable="true">コーチチャットが、記録したばかりのセッションについて質問に答えます。</string>
+    <string name="onboarding_ai_bullet_privacy" translatable="true">設定で共有をオンにしない限り、個人情報は一切送信されません。初期状態はオフです。</string>
+    <string name="onboarding_ai_bullet_key" translatable="true">APIキーは自分で用意するので、AI機能は必要なときだけ動きます。</string>
+
+    <!-- Media page -->
+    <string name="onboarding_media_title" translatable="true">動きを確認</string>
+    <string name="onboarding_media_subtitle" translatable="true">ほぼすべてのエクササイズにアニメーション</string>
+    <string name="onboarding_media_bullet_tap" translatable="true">記録する前にエクササイズをタップすると、動きを確認できます。</string>
+    <string name="onboarding_media_bullet_own" translatable="true">自作のエクササイズには、自分のバリエーションの写真や動画を添付できます。</string>
+    <string name="onboarding_media_bullet_stream" translatable="true">アニメーションは必要時に配信されるので、アプリは小さく保たれます。</string>
+    <string name="onboarding_media_bullet_list" translatable="true">エクササイズ一覧は静止したままで、開くとアニメーションが表示されます。</string>
+    <string name="onboarding_media_bullet_autoplay" translatable="true">先にタップしたい場合は、設定で自動再生をオフにしてください。</string>
+
+    <!-- Data page -->
+    <string name="onboarding_data_title" translatable="true">データを移行</string>
+    <string name="onboarding_data_subtitle" translatable="true">任意。後からすべて変更できます</string>
+    <string name="onboarding_data_intro" translatable="true">すでにIronPulseのバックアップがあれば、設定を終えて探し回る代わりに、今すぐ復元できます。クラウドフォルダを接続して自動バックアップすることもできます。</string>
+    <string name="onboarding_data_import_title" translatable="true">バックアップを読み込む</string>
+    <string name="onboarding_data_import_description" translatable="true">.ironpulseファイルを選び、何が含まれているか確認してから置き換えてください。</string>
+    <string name="onboarding_data_choose_backup" translatable="true">バックアップを選択</string>
+    <string name="onboarding_data_later_note" translatable="true">今は不要ですか？次のページへ進んでください。同じ項目は設定の「データ管理」にあります。</string>
+    <string name="onboarding_transfer_restoring" translatable="true">バックアップを復元中</string>
+    <string name="onboarding_transfer_saving" translatable="true">バックアップを保存中</string>
+
+    <!-- "About you" profile form. %1$s = the selected weight-unit suffix. -->
+    <string name="onboarding_profile_title" translatable="true">あなたについて</string>
+    <string name="onboarding_profile_subtitle" translatable="true">進捗と段階的な向上を表示するために必要です</string>
+    <string name="onboarding_field_name" translatable="true">名前</string>
+    <string name="onboarding_field_age" translatable="true">年齢</string>
+    <string name="onboarding_field_height" translatable="true">身長（cm）</string>
+    <string name="onboarding_field_current_weight" translatable="true">現在の体重（%1$s）</string>
+    <string name="onboarding_field_target_weight" translatable="true">目標体重（%1$s）</string>
+    <string name="onboarding_fitness_level_label" translatable="true">フィットネスレベル</string>
+    <string name="onboarding_level_beginner" translatable="true">初級者</string>
+    <string name="onboarding_level_intermediate" translatable="true">中級者</string>
+    <string name="onboarding_level_advanced" translatable="true">上級者</string>
+    <string name="onboarding_profile_note" translatable="true">現在の体重は最初の体重記録にもなるので、進捗タブの起点になります。後からプロフィールタブで変更できます。</string>
+</resources>

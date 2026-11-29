@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">Exporter %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">une routine</string>
+    <string name="export_ui_target_schedule" translatable="true">un planning</string>
+    <string name="export_ui_target_workout" translatable="true">un entraînement</string>
+
+    <string name="export_ui_choose_format" translatable="true">Choisissez un format. L\'aperçu utilise les mêmes données que le fichier enregistré.</string>
+    <string name="export_ui_preparing" translatable="true">Préparation de %1$s…</string>
+    <string name="export_ui_format_preview" translatable="true">Aperçu %1$s</string>
+    <string name="export_ui_pdf_page" translatable="true">Page PDF %1$d</string>
+    <string name="export_ui_export" translatable="true">Exporter</string>
+    <string name="export_ui_cancel" translatable="true">Annuler</string>
+    <string name="export_ui_failed" translatable="true">Échec de l\'export</string>
+    <string name="export_ui_close" translatable="true">Fermer</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">Document à pages fixes</string>
+    <string name="export_ui_format_csv_desc" translatable="true">Valeurs séparées par des virgules</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Classeur Excel</string>
+    <string name="export_ui_no_rows" translatable="true">Aucune ligne à prévisualiser.</string>
+</resources>

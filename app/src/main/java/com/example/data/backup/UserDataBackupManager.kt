@@ -9,6 +9,8 @@ package com.example.data.backup
 import android.content.Context
 import androidx.room.withTransaction
 import com.example.BuildConfig
+import com.example.R
+import com.example.data.DisplayText
 import com.example.data.db.AppDatabase
 import com.example.data.db.RoutineModelMigration
 import com.example.data.model.BodyWeightLog
@@ -54,6 +56,7 @@ class UserDataBackupManager(
 ) {
 
     private val operationMutex = Mutex()
+    private val display: DisplayText = DisplayText.from(context)
 
     suspend fun exportToFile(
         destination: File,
@@ -66,7 +69,7 @@ class UserDataBackupManager(
             coroutineContext.ensureActive()
             onProgress(BackupProgress(BackupPhase.READING_USER_DATA, 2, 8))
 
-            BackupValidator.validate(snapshot)
+            BackupValidator.validate(snapshot, display)
             onProgress(BackupProgress(BackupPhase.SERIALIZING, 3, 8))
             val sections = BackupMapper.toSections(snapshot)
             val counts = snapshot.sectionCounts
@@ -147,7 +150,7 @@ class UserDataBackupManager(
                 val node = JsonNode.parse(bytes)
                 if (node !is JsonNode.Obj) {
                     throw BackupException(
-                        "A backup section is not a JSON object and cannot be migrated.",
+                        display(R.string.data_err_section_not_object),
                         BackupErrorCode.INVALID_DATA
                     )
                 }
@@ -170,17 +173,17 @@ class UserDataBackupManager(
         }
 
         val snapshot = try {
-            BackupMapper.fromPayload(migrated)
+            BackupMapper.fromPayload(migrated, display)
         } catch (e: BackupException) {
             throw e
         } catch (e: Exception) {
             throw BackupException(
-                "The backup's data is malformed or contains values this app cannot read. Nothing was changed.",
+                display(R.string.data_err_malformed_data),
                 BackupErrorCode.INVALID_DATA,
                 e
             )
         }
-        BackupValidator.validate(snapshot)
+        BackupValidator.validate(snapshot, display)
         onProgress(BackupProgress(BackupPhase.VALIDATING, 4, 5))
 
         for ((name, section) in migrated.manifest.sections) {
@@ -190,7 +193,7 @@ class UserDataBackupManager(
             val expected = snapshot.sectionCounts[name] ?: 0
             if (section.recordCount != expected) {
                 throw BackupException(
-                    "The backup's $name section does not match the record count in its manifest.",
+                    display(R.string.data_err_section_count_mismatch, name),
                     BackupErrorCode.INVALID_DATA
                 )
             }
@@ -243,7 +246,7 @@ class UserDataBackupManager(
                 stagedWidgetPhoto = imported.widgetPhoto?.let { photo ->
                     preferences.stageWidgetPhoto(photo)
                         ?: throw BackupException(
-                            "The Home photo could not be restored.",
+                            display(R.string.data_err_home_photo_restore_failed),
                             BackupErrorCode.IO_ERROR
                         )
                 }
@@ -326,13 +329,13 @@ class UserDataBackupManager(
                 if (e is BackupException && e.code == BackupErrorCode.ROLLBACK_FAILED) throw e
                 if (!rolledBack) {
                     throw BackupException(
-                        "The import failed and the previous data could not be fully restored. Do not continue using the app until you restore a backup.",
+                        display(R.string.data_err_rollback_failed),
                         BackupErrorCode.ROLLBACK_FAILED,
                         e
                     )
                 }
                 throw BackupException(
-                    "The import failed. Your previous data was restored. ${e.message.orEmpty()}".trim(),
+                    display(R.string.data_err_import_rolled_back, e.message.orEmpty()).trim(),
                     if (e is BackupException) e.code else BackupErrorCode.IO_ERROR,
                     e,
                     dataPreserved = true
@@ -438,7 +441,7 @@ class UserDataBackupManager(
             val existingIsUserOwned = existing.isCustom || existing.isAiGenerated
             if (!existingIsUserOwned && !existing.name.equals(row.name, ignoreCase = true)) {
                 throw BackupException(
-                    "The backup contains an exercise identifier that belongs to a different exercise on this device, so nothing was changed.",
+                    display(R.string.data_err_exercise_id_collision),
                     BackupErrorCode.RELATIONSHIP_ERROR
                 )
             }
@@ -533,43 +536,43 @@ class UserDataBackupManager(
             )
         }
 
-        fun mismatch(label: String): Nothing = throw BackupException(
-            "The restored $label did not match the backup, so the import was rolled back.",
+        fun mismatch(labelResId: Int): Nothing = throw BackupException(
+            display(R.string.data_err_restore_mismatch, display(labelResId)),
             BackupErrorCode.INVALID_DATA
         )
 
         val expectedSessions = imported.sessions.map(BackupMapper::sessionFromDto).sortedBy { it.id }
-        if (room.sessions.sortedBy { it.id } != expectedSessions) mismatch("workout history")
+        if (room.sessions.sortedBy { it.id } != expectedSessions) mismatch(R.string.data_label_workout_history)
         val expectedSets = imported.sets.map(BackupMapper::setFromDto).sortedBy { it.id }
-        if (room.sets.sortedBy { it.id } != expectedSets) mismatch("logged sets")
+        if (room.sets.sortedBy { it.id } != expectedSets) mismatch(R.string.data_label_logged_sets)
         if (!skipPlanComparison) {
             val expectedRoutines = imported.routines.map(BackupMapper::routineFromDto).sortedBy { it.id }
-            if (room.routines.sortedBy { it.id } != expectedRoutines) mismatch("routines")
+            if (room.routines.sortedBy { it.id } != expectedRoutines) mismatch(R.string.data_label_routines)
             val expectedSchedule = imported.scheduleDays.map(BackupMapper::scheduleDayFromDto).sortedBy { it.dateStart }
-            if (room.scheduleDays.sortedBy { it.dateStart } != expectedSchedule) mismatch("schedule")
+            if (room.scheduleDays.sortedBy { it.dateStart } != expectedSchedule) mismatch(R.string.data_label_schedule)
             val expectedSchedules = imported.schedules.map(BackupMapper::scheduleFromDto).sortedBy { it.id }
-            if (room.schedules.sortedBy { it.id } != expectedSchedules) mismatch("Schedules")
+            if (room.schedules.sortedBy { it.id } != expectedSchedules) mismatch(R.string.data_label_schedules)
             val expectedSlots = imported.scheduleSlots.map(BackupMapper::scheduleSlotFromDto)
                 .sortedWith(compareBy({ it.scheduleId }, { it.weekday }))
             if (room.scheduleSlots.sortedWith(compareBy({ it.scheduleId }, { it.weekday })) != expectedSlots) {
-                mismatch("Schedule days")
+                mismatch(R.string.data_label_schedule_days)
             }
         }
         val expectedWeights = imported.bodyWeightLogs.map(BackupMapper::weightLogFromDto).sortedBy { it.id }
-        if (room.bodyWeightLogs.sortedBy { it.id } != expectedWeights) mismatch("weigh-ins")
+        if (room.bodyWeightLogs.sortedBy { it.id } != expectedWeights) mismatch(R.string.data_label_weigh_ins)
         val expectedChats = imported.chatSessions.map(BackupMapper::chatSessionFromDto).sortedBy { it.id }
-        if (room.chatSessions.sortedBy { it.id } != expectedChats) mismatch("AI conversations")
+        if (room.chatSessions.sortedBy { it.id } != expectedChats) mismatch(R.string.data_label_ai_conversations)
         val expectedMessages = imported.chatMessages
             .map(BackupMapper::chatMessageFromDto)
             .sortedWith(compareBy({ it.sessionId }, { it.timestamp }, { it.id }))
-        if (room.chatMessages != expectedMessages) mismatch("AI messages")
+        if (room.chatMessages != expectedMessages) mismatch(R.string.data_label_ai_messages)
         val expectedSummaries = imported.geminiSummaries.map(BackupMapper::geminiSummaryFromDto).sortedBy { it.id }
-        if (room.geminiSummaries.sortedBy { it.id } != expectedSummaries) mismatch("saved AI summaries")
+        if (room.geminiSummaries.sortedBy { it.id } != expectedSummaries) mismatch(R.string.data_label_saved_ai_summaries)
         val expectedWorkoutSummaries = imported.workoutSummaries
             .map(BackupMapper::workoutSummaryFromDto)
             .sortedBy { it.id }
         if (room.workoutSummaries.sortedBy { it.id } != expectedWorkoutSummaries) {
-            mismatch("post-workout summaries")
+            mismatch(R.string.data_label_post_workout_summaries)
         }
 
         val expectedProfile = imported.roomProfile?.let {
@@ -585,7 +588,7 @@ class UserDataBackupManager(
                 customApiKey = destinationProfileKey
             )
         }
-        if (room.profile != expectedProfile) mismatch("profile")
+        if (room.profile != expectedProfile) mismatch(R.string.data_label_profile)
 
         val expectedExercises = imported.exercises.map(BackupMapper::exerciseFromDto).sortedBy { it.id }
         val actualExercises = room.exercises
@@ -593,11 +596,11 @@ class UserDataBackupManager(
             .filter { it.isCustom || it.isAiGenerated || it.id in imported.editedLibraryExerciseIds }
             .sortedBy { it.id }
             .toList()
-        if (actualExercises != expectedExercises) mismatch("custom exercise library")
+        if (actualExercises != expectedExercises) mismatch(R.string.data_label_custom_exercise_library)
 
         val prefs = preferences.readSnapshot()
-        if (prefs.dataStoreProfile != imported.dataStoreProfile) mismatch("profile preferences")
-        if (prefs.preferences != imported.preferences) mismatch("preferences")
+        if (prefs.dataStoreProfile != imported.dataStoreProfile) mismatch(R.string.data_label_profile_preferences)
+        if (prefs.preferences != imported.preferences) mismatch(R.string.data_label_preferences)
         val expectedPhotoPresent = imported.widgetPhoto != null
         // Hidden widget ids are a set; an older archive may store a different iteration order.
         if (prefs.dashboard.widgetOrder != imported.dashboard.widgetOrder ||
@@ -605,13 +608,13 @@ class UserDataBackupManager(
             prefs.dashboard.weeklyGoal != imported.dashboard.weeklyGoal ||
             prefs.dashboard.photoPresent != expectedPhotoPresent
         ) {
-            mismatch("Home dashboard configuration")
+            mismatch(R.string.data_label_home_dashboard_configuration)
         }
         if (!widgetPhotoPath.isNullOrBlank() && !WidgetPhotoStore.isUsable(widgetPhotoPath)) {
-            mismatch("Home photo")
+            mismatch(R.string.data_label_home_photo)
         }
         if (widgetPhotoPath.isNullOrBlank() && prefs.widgetPhotoPath.isNotBlank()) {
-            mismatch("Home photo reference")
+            mismatch(R.string.data_label_home_photo_reference)
         }
     }
 

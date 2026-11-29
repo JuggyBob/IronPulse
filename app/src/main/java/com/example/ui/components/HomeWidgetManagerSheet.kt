@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,6 +79,7 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
+import com.example.R
 import com.example.ui.components.LocalLiquidGlassEnabled
 import com.example.ui.components.liquidGlass
 import com.example.util.WidgetPhotoStore
@@ -216,12 +218,12 @@ internal fun HomeWidgetManagerContent(
         Row(verticalAlignment = Alignment.Top) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Customize Home",
+                    text = stringResource(R.string.home_customize_title),
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Text(
-                    text = "Add, remove, reorder and personalize the cards on your Home tab.",
+                    text = stringResource(R.string.home_customize_message),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -234,7 +236,7 @@ internal fun HomeWidgetManagerContent(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Close widget customization",
+                    contentDescription = stringResource(R.string.home_close_customize_a11y),
                     tint = TextMuted,
                     modifier = Modifier.size(20.dp)
                 )
@@ -244,7 +246,7 @@ internal fun HomeWidgetManagerContent(
         Spacer(modifier = Modifier.height(18.dp))
 
         WidgetSectionHeader(
-            title = "ON YOUR HOME",
+            title = stringResource(R.string.home_on_your_home_header),
             count = enabled.size,
             accent = ElectricCyan
         )
@@ -261,7 +263,7 @@ internal fun HomeWidgetManagerContent(
                 border = BorderStroke(1.dp, DarkBorder)
             ) {
                 Text(
-                    text = "No widgets on your Home. Add one from the list below.",
+                    text = stringResource(R.string.home_manager_no_widgets),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                     modifier = Modifier.padding(16.dp)
@@ -291,7 +293,7 @@ internal fun HomeWidgetManagerContent(
         Spacer(modifier = Modifier.height(22.dp))
 
         WidgetSectionHeader(
-            title = "AVAILABLE",
+            title = stringResource(R.string.home_available_header),
             count = available.size,
             accent = MintGreen
         )
@@ -300,7 +302,7 @@ internal fun HomeWidgetManagerContent(
 
         if (available.isEmpty()) {
             Text(
-                text = "Every widget is already on your Home.",
+                text = stringResource(R.string.home_manager_all_available),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
@@ -318,8 +320,7 @@ internal fun HomeWidgetManagerContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Tip: you can also long-press any card on Home to drag it into place. " +
-                "Removing a card never deletes the data it shows.",
+            text = stringResource(R.string.home_manager_tip),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted
         )
@@ -378,12 +379,12 @@ private fun EnabledWidgetCard(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = widget.title,
+                        text = stringResource(widget.titleRes),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
                     Text(
-                        text = widget.description,
+                        text = stringResource(widget.descriptionRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         maxLines = 2,
@@ -391,25 +392,27 @@ private fun EnabledWidgetCard(
                     )
                     if (widget == HomeWidget.WEEK && !hasWeekRoutine) {
                         Text(
-                            text = "Appears once you activate a Schedule.",
+                            text = stringResource(R.string.home_week_requires_schedule),
                             style = MaterialTheme.typography.labelSmall,
                             color = GoldenAmber
                         )
                     }
                     if (widget == HomeWidget.PHOTO) {
                         Text(
-                            text = if (WidgetPhotoStore.isUsable(photoPath)) {
-                                "Photo selected"
-                            } else {
-                                "No photo selected"
-                            },
+                            text = stringResource(
+                                if (WidgetPhotoStore.isUsable(photoPath)) {
+                                    R.string.home_photo_selected
+                                } else {
+                                    R.string.home_no_photo_selected
+                                }
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (WidgetPhotoStore.isUsable(photoPath)) MintGreen else TextMuted
                         )
                     }
                     if (widget == HomeWidget.GOAL) {
                         Text(
-                            text = "Target: ${weeklyGoal.coerceIn(1, 7)} workouts per week",
+                            text = stringResource(R.string.home_goal_target, weeklyGoal.coerceIn(1, 7)),
                             style = MaterialTheme.typography.labelSmall,
                             color = MintGreen
                         )
@@ -423,7 +426,10 @@ private fun EnabledWidgetCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Remove ${widget.title}",
+                        contentDescription = stringResource(
+                            R.string.home_remove_widget_a11y,
+                            stringResource(widget.titleRes)
+                        ),
                         tint = FireRed.copy(alpha = 0.9f),
                         modifier = Modifier.size(18.dp)
                     )
@@ -445,14 +451,14 @@ private fun EnabledWidgetCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(2.dp))
-                    Text("Up", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.home_move_up), style = MaterialTheme.typography.labelMedium)
                 }
                 TextButton(
                     onClick = { onMove(1) },
                     enabled = position < lastPosition,
                     modifier = Modifier.testTag("widget_move_down_${widget.id}")
                 ) {
-                    Text("Down", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.home_move_down), style = MaterialTheme.typography.labelMedium)
                     Spacer(modifier = Modifier.width(2.dp))
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowDown,
@@ -475,13 +481,13 @@ private fun EnabledWidgetCard(
             if (widget == HomeWidget.GOAL) {
                 HorizontalDivider(color = DarkBorder)
                 Text(
-                    text = "WEEKLY TARGET",
+                    text = stringResource(R.string.home_weekly_target_header),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = MintGreen
                 )
                 WeeklyGoalStepper(goal = weeklyGoal, onGoalChange = onGoalChange)
                 Text(
-                    text = "Your Home card counts finished workouts this week against this target.",
+                    text = stringResource(R.string.home_goal_target_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted
                 )
@@ -499,14 +505,14 @@ private fun PhotoWidgetControls(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "PHOTO",
+            text = stringResource(R.string.home_photo_header),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = ElectricCyan
         )
         if (WidgetPhotoStore.isUsable(photoPath)) {
             SubcomposeAsyncImage(
                 model = File(photoPath),
-                contentDescription = "Selected motivation photo",
+                contentDescription = stringResource(R.string.home_selected_photo_a11y),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -520,7 +526,11 @@ private fun PhotoWidgetControls(
                             .background(DarkSurfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Loading photo", style = MaterialTheme.typography.labelSmall, color = TextMuted)
+                        Text(
+                            stringResource(R.string.home_loading_photo),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = TextMuted
+                        )
                     }
                 },
                 error = {
@@ -531,7 +541,7 @@ private fun PhotoWidgetControls(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Photo unavailable",
+                            text = stringResource(R.string.home_photo_unavailable),
                             style = MaterialTheme.typography.labelSmall,
                             color = FireRed
                         )
@@ -552,14 +562,14 @@ private fun PhotoWidgetControls(
                         .weight(1f)
                         .testTag("widget_photo_replace")
                 ) {
-                    Text("Replace photo", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.home_replace_photo), style = MaterialTheme.typography.labelMedium)
                 }
                 TextButton(
                     onClick = onRemovePhoto,
                     modifier = Modifier.testTag("widget_photo_remove")
                 ) {
                     Text(
-                        text = "Remove",
+                        text = stringResource(R.string.home_remove),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = FireRed
                     )
@@ -567,8 +577,7 @@ private fun PhotoWidgetControls(
             }
         } else {
             Text(
-                text = "Choose a picture from your gallery. IronPulse keeps its own copy, so " +
-                    "deleting the original later does not remove it from Home.",
+                text = stringResource(R.string.home_photo_gallery_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
@@ -588,7 +597,7 @@ private fun PhotoWidgetControls(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Choose photo",
+                    text = stringResource(R.string.home_choose_photo),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = OnAccent
                 )
@@ -623,12 +632,12 @@ private fun AvailableWidgetCard(widget: HomeWidget, onAdd: () -> Unit) {
             Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = widget.title,
+                    text = stringResource(widget.titleRes),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
                 Text(
-                    text = widget.description,
+                    text = stringResource(widget.descriptionRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                     maxLines = 3,
@@ -654,7 +663,7 @@ private fun AvailableWidgetCard(widget: HomeWidget, onAdd: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Add",
+                    text = stringResource(R.string.home_add),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan
                 )

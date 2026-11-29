@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -64,14 +65,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
+import com.example.data.localization.localized
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseSchema
 import com.example.data.model.ExerciseSearch
 import com.example.ui.components.ExerciseDetailDialog
 import com.example.ui.theme.CoralOrange
@@ -106,14 +114,18 @@ fun PlanExerciseSearchDialog(
     var visible by remember { mutableStateOf(false) }
     var detailExercise by remember { mutableStateOf<Exercise?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val allCategoryLabel = stringResource(R.string.plan_search_all_category)
 
     LaunchedEffect(Unit) { visible = true }
 
-    val categories = remember(allExercises) {
-        listOf(ALL_CATEGORIES) + allExercises
+    // Canonical values drive selection and filtering; labels are display-only.
+    val categories = remember(allExercises, context, allCategoryLabel) {
+        listOf(ALL_CATEGORIES to allCategoryLabel) + allExercises
             .mapNotNull { it.category.trim().takeIf(String::isNotEmpty) }
             .distinct()
             .sorted()
+            .map { it to ExerciseSchema.muscleCategoryLabel(context, it) }
     }
 
     val resultListState = rememberLazyListState()
@@ -191,14 +203,14 @@ fun PlanExerciseSearchDialog(
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    "Add Exercises",
+                                    stringResource(R.string.plan_search_title),
                                     style = MaterialTheme.typography.titleLarge.copy(
                                         fontWeight = FontWeight.Bold
                                     ),
                                     color = TextWhite
                                 )
                                 Text(
-                                    "Search the full IronPulse catalog",
+                                    stringResource(R.string.plan_search_subtitle),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextMuted
                                 )
@@ -209,7 +221,7 @@ fun PlanExerciseSearchDialog(
                             ) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = "Close exercise search",
+                                    contentDescription = stringResource(R.string.plan_search_close_a11y),
                                     tint = TextMuted
                                 )
                             }
@@ -220,7 +232,7 @@ fun PlanExerciseSearchDialog(
                         OutlinedTextField(
                             value = query,
                             onValueChange = { query = it },
-                            placeholder = { Text("Search exercises") },
+                            placeholder = { Text(stringResource(R.string.plan_search_placeholder)) },
                             leadingIcon = {
                                 Icon(
                                     Icons.Default.Search,
@@ -233,7 +245,7 @@ fun PlanExerciseSearchDialog(
                                     IconButton(onClick = { query = "" }) {
                                         Icon(
                                             Icons.Default.Close,
-                                            contentDescription = "Clear search",
+                                            contentDescription = stringResource(R.string.plan_search_clear_a11y),
                                             tint = TextMuted
                                         )
                                     }
@@ -253,14 +265,14 @@ fun PlanExerciseSearchDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             contentPadding = PaddingValues(horizontal = 1.dp)
                         ) {
-                            items(categories, key = { it }) { category ->
+                            items(categories, key = { it.first }) { (category, label) ->
                                 val selected = category == selectedCategory
                                 FilterChip(
                                     selected = selected,
                                     onClick = { selectedCategory = category },
                                     label = {
                                         Text(
-                                            text = category,
+                                            text = label,
                                             maxLines = 1,
                                             style = MaterialTheme.typography.labelMedium.copy(
                                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
@@ -289,29 +301,44 @@ fun PlanExerciseSearchDialog(
 
                         Spacer(Modifier.height(6.dp))
 
-                        Row(
+                        // Keep the count on its own full-width line: the tap note must never
+                        // steal horizontal space from it, whatever font or locale is active.
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(horizontal = 2.dp)
                         ) {
                             Text(
                                 text = when {
                                     query.isBlank() && selectedCategory == ALL_CATEGORIES ->
-                                        "All exercises (${results.size})"
-                                    query.isBlank() -> "$selectedCategory (${results.size})"
-                                    else -> "${results.size} result${if (results.size == 1) "" else "s"}"
+                                        stringResource(R.string.plan_search_all_count, results.size)
+                                    query.isBlank() -> stringResource(
+                                        R.string.plan_search_category_count,
+                                        selectedCategory,
+                                        results.size
+                                    )
+                                    else -> pluralStringResource(
+                                        R.plurals.plan_search_result_count,
+                                        results.size,
+                                        results.size
+                                    )
                                 },
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.SemiBold
                                 ),
                                 color = TextMuted,
-                                modifier = Modifier.weight(1f)
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth()
                             )
+                            Spacer(Modifier.height(2.dp))
                             Text(
-                                "Tap Add to keep searching",
+                                stringResource(R.string.plan_search_tap_add_note),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted.copy(alpha = 0.8f)
+                                color = TextMuted.copy(alpha = 0.8f),
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
 
@@ -333,14 +360,14 @@ fun PlanExerciseSearchDialog(
                                 )
                                 Spacer(Modifier.height(10.dp))
                                 Text(
-                                    "No matching exercises",
+                                    stringResource(R.string.plan_search_empty_title),
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.Bold
                                     ),
                                     color = TextWhite
                                 )
                                 Text(
-                                    "Try a different name, muscle group or equipment.",
+                                    stringResource(R.string.plan_search_empty_body),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     textAlign = TextAlign.Center
@@ -380,7 +407,7 @@ fun PlanExerciseSearchDialog(
                             ),
                             contentPadding = PaddingValues(vertical = 12.dp)
                         ) {
-                            Text("Done", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.plan_search_done), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -396,7 +423,9 @@ fun PlanExerciseSearchDialog(
                 if (!alreadyAdded) onAdd(exercise)
                 detailExercise = null
             },
-            addLabel = if (alreadyAdded) "Added to Routine" else "Add to Routine",
+            addLabel = stringResource(
+                if (alreadyAdded) R.string.plan_search_added_to_routine else R.string.plan_search_add_to_routine
+            ),
             onDismiss = { detailExercise = null }
         )
     }
@@ -409,6 +438,9 @@ private fun ExerciseSearchResultRow(
     onShowDetails: () -> Unit,
     onAdd: () -> Unit
 ) {
+    // Ranking and storage use the canonical row; the result text is display-only.
+    val display = exercise.localized()
+    val fontScale = LocalDensity.current.fontScale
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -420,76 +452,149 @@ private fun ExerciseSearchResultRow(
             if (added) MintGreen.copy(alpha = 0.35f) else DarkBorder
         )
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
+        BoxWithConstraints(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(38.dp)
-                    .background(
-                        if (added) MintGreen.copy(alpha = 0.12f) else ElectricCyan.copy(alpha = 0.10f),
-                        RoundedCornerShape(11.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.Default.FitnessCenter,
-                    contentDescription = null,
-                    tint = if (added) MintGreen else ElectricCyan,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
-            Spacer(Modifier.width(10.dp))
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable { onShowDetails() }
-                    .testTag("plan_exercise_name_${exercise.id}")
-            ) {
-                Text(
-                    text = exercise.name,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = TextWhite,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = listOf(exercise.equipment, exercise.category)
-                        .filter { it.isNotBlank() }
-                        .joinToString(" • "),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Spacer(Modifier.width(8.dp))
-            Button(
-                onClick = onAdd,
-                enabled = !added,
-                shape = RoundedCornerShape(9.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = ElectricCyan,
-                    contentColor = OnAccent,
-                    disabledContainerColor = DarkSurfaceVariant,
-                    disabledContentColor = MintGreen
-                ),
-                contentPadding = PaddingValues(horizontal = 11.dp, vertical = 6.dp),
-                modifier = Modifier.testTag("plan_exercise_add_${exercise.id}")
-            ) {
-                Icon(
-                    imageVector = if (added) Icons.Default.Check else Icons.Default.Add,
-                    contentDescription = null,
-                    modifier = Modifier.size(15.dp)
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = if (added) "Added" else "Add",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
-                )
+            // The add-button label grows with the font scale, so the width at which it
+            // starts starving the name grows too. Below that width, move the button to
+            // its own line so it stays fully visible and the name gets the full row.
+            val stackButton = maxWidth < 236.dp * fontScale
+            if (stackButton) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        ExerciseSearchResultIcon(added = added)
+                        Spacer(Modifier.width(10.dp))
+                        ExerciseSearchResultText(
+                            exerciseId = exercise.id,
+                            name = display.name,
+                            subtitle = display.subtitle,
+                            onShowDetails = onShowDetails,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.CenterEnd
+                    ) {
+                        ExerciseSearchAddButton(
+                            exerciseId = exercise.id,
+                            added = added,
+                            onAdd = onAdd
+                        )
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ExerciseSearchResultIcon(added = added)
+                    Spacer(Modifier.width(10.dp))
+                    ExerciseSearchResultText(
+                        exerciseId = exercise.id,
+                        name = display.name,
+                        subtitle = display.subtitle,
+                        onShowDetails = onShowDetails,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    ExerciseSearchAddButton(
+                        exerciseId = exercise.id,
+                        added = added,
+                        onAdd = onAdd
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun ExerciseSearchResultIcon(added: Boolean) {
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .background(
+                if (added) MintGreen.copy(alpha = 0.12f) else ElectricCyan.copy(alpha = 0.10f),
+                RoundedCornerShape(11.dp)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            Icons.Default.FitnessCenter,
+            contentDescription = null,
+            tint = if (added) MintGreen else ElectricCyan,
+            modifier = Modifier.size(18.dp)
+        )
+    }
+}
+
+@Composable
+private fun ExerciseSearchResultText(
+    exerciseId: Long,
+    name: String,
+    subtitle: String,
+    onShowDetails: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clickable { onShowDetails() }
+            .testTag("plan_exercise_name_$exerciseId")
+    ) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = TextWhite,
+            // At 1.5x+ a long catalog name needs four lines; two still ellipsized it at 2x
+            // even after the add button had stacked and the name owned the whole row.
+            maxLines = if (LocalDensity.current.fontScale >= 1.5f) 4 else 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.labelSmall,
+            color = TextMuted,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun ExerciseSearchAddButton(
+    exerciseId: Long,
+    added: Boolean,
+    onAdd: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onAdd,
+        enabled = !added,
+        shape = RoundedCornerShape(9.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = ElectricCyan,
+            contentColor = OnAccent,
+            disabledContainerColor = DarkSurfaceVariant,
+            disabledContentColor = MintGreen
+        ),
+        contentPadding = PaddingValues(horizontal = 11.dp, vertical = 6.dp),
+        modifier = modifier.testTag("plan_exercise_add_$exerciseId")
+    ) {
+        Icon(
+            imageVector = if (added) Icons.Default.Check else Icons.Default.Add,
+            contentDescription = null,
+            modifier = Modifier.size(15.dp)
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = stringResource(
+                if (added) R.string.plan_search_added else R.string.plan_search_add
+            ),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            maxLines = 1
+        )
     }
 }
 

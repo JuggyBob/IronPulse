@@ -20,6 +20,15 @@ import kotlinx.coroutines.launch
  * schedules the following one after it has updated the widgets.
  */
 class WidgetUpdateReceiver : BroadcastReceiver() {
+    companion object {
+        /**
+         * Send this broadcast after the app language changes. The receiver re-renders all three
+         * widgets for every action it receives, so one refresh call covers RemoteViews text and
+         * re-schedules the midnight alarm without touching any other app behaviour.
+         */
+        const val ACTION_LOCALE_CHANGED = "com.example.widget.LOCALE_CHANGED"
+    }
+
     override fun onReceive(context: Context, intent: Intent?) {
         val pending = goAsync()
         val appContext = context.applicationContext

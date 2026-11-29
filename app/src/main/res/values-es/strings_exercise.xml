@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the exercise taxonomy, muscle-map labels, effort
+        display and the load/effort text assembled by the workout metrics models.
+
+        These are DISPLAY labels only. The stored identifiers they describe (field ids,
+        body-part/target vocabularies, search aliases, enum names, serialization tokens and
+        effort abbreviations used by exports/AI) stay canonical English in Kotlin and are
+        deliberately not translated. Each stored value that is also shown to the athlete gets
+        its own resource path in the model layer, so translating a label can never rewrite a key.
+    -->
+
+    <!-- Exercise field labels: metadata panels and the workout/editor inputs. -->
+    <string name="exercise_field_reps" translatable="true">Repeticiones</string>
+    <string name="exercise_field_weight" translatable="true">Peso</string>
+    <string name="exercise_field_weight_unit" translatable="true">Peso (%1$s)</string>
+    <string name="exercise_field_added_weight" translatable="true">Peso adicional</string>
+    <string name="exercise_field_added_unit" translatable="true">Adicional (%1$s)</string>
+    <string name="exercise_field_hold_seconds" translatable="true">Sostener (segundos)</string>
+    <string name="exercise_field_hold_short" translatable="true">Sostener (s)</string>
+    <string name="exercise_field_time_seconds" translatable="true">Tiempo (minutos)</string>
+    <string name="exercise_field_time_short" translatable="true">Tiempo (min)</string>
+    <string name="exercise_field_distance" translatable="true">Distancia</string>
+    <string name="exercise_field_distance_unit" translatable="true">Distancia (%1$s)</string>
+    <string name="exercise_tracked_sets" translatable="true">Series</string>
+
+    <!-- Body-part display labels. Keys map from the stored canonical Title Case value. -->
+    <string name="exercise_body_part_chest" translatable="true">Pecho</string>
+    <string name="exercise_body_part_back" translatable="true">Espalda</string>
+    <string name="exercise_body_part_shoulders" translatable="true">Hombros</string>
+    <string name="exercise_body_part_upper_arms" translatable="true">Brazos superiores</string>
+    <string name="exercise_body_part_lower_arms" translatable="true">Brazos inferiores</string>
+    <string name="exercise_body_part_waist" translatable="true">Cintura</string>
+    <string name="exercise_body_part_upper_legs" translatable="true">Piernas superiores</string>
+    <string name="exercise_body_part_lower_legs" translatable="true">Piernas inferiores</string>
+    <string name="exercise_body_part_cardio" translatable="true">Cardio</string>
+    <string name="exercise_body_part_neck" translatable="true">Cuello</string>
+
+    <!-- Target-muscle display labels for the exercise editor dropdown. -->
+    <string name="exercise_target_pectorals" translatable="true">Pectorales</string>
+    <string name="exercise_target_lats" translatable="true">Dorsales</string>
+    <string name="exercise_target_upper_back" translatable="true">Espalda alta</string>
+    <string name="exercise_target_lower_back" translatable="true">Espalda baja</string>
+    <string name="exercise_target_trapezius" translatable="true">Trapecio</string>
+    <string name="exercise_target_deltoids" translatable="true">Deltoides</string>
+    <string name="exercise_target_rotator_cuff" translatable="true">Manguito rotador</string>
+    <string name="exercise_target_biceps" translatable="true">Bíceps</string>
+    <string name="exercise_target_triceps" translatable="true">Tríceps</string>
+    <string name="exercise_target_forearms" translatable="true">Antebrazos</string>
+    <string name="exercise_target_abdominals" translatable="true">Abdominales</string>
+    <string name="exercise_target_obliques" translatable="true">Oblicuos</string>
+    <string name="exercise_target_serratus_anterior" translatable="true">Serrato anterior</string>
+    <string name="exercise_target_hip_flexors" translatable="true">Flexores de cadera</string>
+    <string name="exercise_target_adductors" translatable="true">Aductores</string>
+    <string name="exercise_target_abductors" translatable="true">Abductores</string>
+    <string name="exercise_target_glutes" translatable="true">Glúteos</string>
+    <string name="exercise_target_hamstrings" translatable="true">Isquiotibiales</string>
+    <string name="exercise_target_quadriceps" translatable="true">Cuádriceps</string>
+    <string name="exercise_target_calves" translatable="true">Gemelos</string>
+    <string name="exercise_target_soleus" translatable="true">Soleo</string>
+    <string name="exercise_target_tibialis" translatable="true">Tibial</string>
+    <string name="exercise_target_ankles" translatable="true">Tobillos</string>
+    <string name="exercise_target_neck" translatable="true">Cuello</string>
+    <string name="exercise_target_cardiovascular_system" translatable="true">Sistema cardiovascular</string>
+    <string name="exercise_target_full_body" translatable="true">Cuerpo completo</string>
+
+    <!-- Muscle-group filter chips and muscle-map region labels. -->
+    <string name="exercise_category_chest" translatable="true">Pecho</string>
+    <string name="exercise_category_back" translatable="true">Espalda</string>
+    <string name="exercise_category_legs" translatable="true">Piernas</string>
+    <string name="exercise_category_shoulders" translatable="true">Hombros</string>
+    <string name="exercise_category_arms" translatable="true">Brazos</string>
+    <string name="exercise_category_core" translatable="true">Core</string>
+    <string name="exercise_category_calisthenics" translatable="true">Calistenia</string>
+
+    <string name="exercise_muscle_chest" translatable="true">Pecho</string>
+    <string name="exercise_muscle_back" translatable="true">Espalda</string>
+    <string name="exercise_muscle_shoulders" translatable="true">Hombros</string>
+    <string name="exercise_muscle_arms" translatable="true">Brazos</string>
+    <string name="exercise_muscle_core" translatable="true">Core</string>
+    <string name="exercise_muscle_legs" translatable="true">Piernas</string>
+    <string name="exercise_muscle_glutes" translatable="true">Glúteos</string>
+    <string name="exercise_muscle_traps" translatable="true">Trapecio</string>
+    <string name="exercise_muscle_forearms" translatable="true">Antebrazos</string>
+    <string name="exercise_muscle_full_body" translatable="true">Cuerpo completo</string>
+
+    <!-- Effort display. RPE/RIR are domain abbreviations kept stable across languages; only
+         the descriptive words are translated. -->
+    <string name="exercise_effort_not_logged" translatable="true">Sin registrar</string>
+    <string name="exercise_effort_none" translatable="true">Ninguno</string>
+    <string name="exercise_effort_rpe_value" translatable="false">RPE %1$s</string>
+    <string name="exercise_effort_rir_value" translatable="false">RIR %1$s</string>
+    <string name="exercise_effort_rir_max" translatable="false">RIR 4+</string>
+
+    <!-- Placeholder used when no BMI can be computed. Not a word. -->
+    <string name="exercise_bmi_unavailable" translatable="false">—</string>
+
+    <!-- Load text assembled by WorkoutMetrics. -->
+    <string name="exercise_load_value" translatable="false">%1$s %2$s</string>
+    <string name="exercise_load_added" translatable="false">+%1$s %2$s</string>
+    <!-- Quoted to preserve the leading space before the parenthetical body-weight note. -->
+    <string name="exercise_load_body_weight_note" translatable="false">" (+%1$s %2$s BW)"</string>
+    <string name="exercise_load_body_weight_only" translatable="false">%1$s %2$s BW</string>
+    <string name="exercise_load_own_body_weight" translatable="true">Peso del atleta</string>
+
+    <!-- Recorded-effort text assembled by WorkoutMetrics. -->
+    <string name="exercise_effort_reps" translatable="true">%1$s repeticiones</string>
+    <string name="exercise_effort_hold" translatable="true">%1$ss de sostén</string>
+    <string name="exercise_effort_seconds" translatable="false">%1$ss</string>
+    <string name="exercise_effort_minutes" translatable="false">%1$s min</string>
+    <string name="exercise_effort_minutes_seconds" translatable="false">%1$s:%2$s min</string>
+    <string name="exercise_effort_empty" translatable="false">-</string>
+</resources>

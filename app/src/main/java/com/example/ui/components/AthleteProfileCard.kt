@@ -55,7 +55,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.SubcomposeAsyncImage
+import com.example.R
 import com.example.data.model.ProfileMetrics
 import com.example.data.model.WeightConversion
 import com.example.ui.components.AvatarCropper
@@ -101,6 +104,7 @@ fun AthleteProfileCard(
     var avatarImportFailed by remember { mutableStateOf(false) }
     var pendingAvatarCrop by remember { mutableStateOf<Bitmap?>(null) }
     val context = LocalContext.current
+    val largeText = LocalDensity.current.fontScale >= 1.5f
 
     val avatarPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -126,6 +130,12 @@ fun AthleteProfileCard(
         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
+            val metricsLine = stringResource(
+                R.string.profile_metrics_line,
+                ProfileMetrics.fitnessLevelDisplay(context, userProfile.fitnessLevel),
+                userProfile.age,
+                userProfile.heightCm.toInt()
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -153,7 +163,7 @@ fun AthleteProfileCard(
                     if (avatarPath.isNotBlank()) {
                         SubcomposeAsyncImage(
                             model = File(avatarPath),
-                            contentDescription = "Profile picture",
+                            contentDescription = stringResource(R.string.profile_picture),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize().clip(CircleShape)
                         )
@@ -169,20 +179,23 @@ fun AthleteProfileCard(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = userProfile.name.ifBlank { "Athlete" },
+                        text = userProfile.name.ifBlank {
+                            stringResource(R.string.profile_name_fallback)
+                        },
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold
                         ),
                         color = TextWhite,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = if (largeText) 2 else 1,
+                        overflow = if (largeText) TextOverflow.Clip else TextOverflow.Ellipsis
                     )
-                    Text(
-                        text = "${userProfile.fitnessLevel} • ${userProfile.age} yrs • " +
-                            "${userProfile.heightCm.toInt()} cm",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted
-                    )
+                    if (!largeText) {
+                        Text(
+                            text = metricsLine,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextMuted
+                        )
+                    }
                 }
                 IconButton(
                     onClick = { showEditProfileDialog = true },
@@ -190,40 +203,80 @@ fun AthleteProfileCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Edit Profile",
+                        contentDescription = stringResource(R.string.profile_edit_content_desc),
                         tint = ElectricCyan,
                         modifier = Modifier.size(20.dp)
                     )
                 }
             }
+            if (largeText) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = metricsLine,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                ProfileMetricBox(
-                    label = "CURRENT WEIGHT",
-                    value = WeightConversion.format(userProfile.currentWeightKg, weightUnit),
-                    color = ElectricCyan,
-                    modifier = Modifier.weight(1f).fillMaxHeight()
-                )
-                ProfileMetricBox(
-                    label = "TARGET WEIGHT",
-                    value = WeightConversion.format(userProfile.targetWeightKg, weightUnit),
-                    color = MintGreen,
-                    modifier = Modifier.weight(1f).fillMaxHeight()
-                )
-                ProfileMetricBox(
-                    label = "BMI",
-                    value = ProfileMetrics.bmiText(
-                        userProfile.currentWeightKg,
-                        userProfile.heightCm
-                    ),
-                    color = GoldenAmber,
-                    modifier = Modifier.weight(1f).fillMaxHeight()
-                )
+            if (largeText) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_current_weight),
+                        value = WeightConversion.format(userProfile.currentWeightKg, weightUnit),
+                        color = ElectricCyan,
+                        modifier = Modifier.fillMaxWidth(),
+                        allowFullLabel = true
+                    )
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_target_weight),
+                        value = WeightConversion.format(userProfile.targetWeightKg, weightUnit),
+                        color = MintGreen,
+                        modifier = Modifier.fillMaxWidth(),
+                        allowFullLabel = true
+                    )
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_bmi),
+                        value = ProfileMetrics.bmiText(
+                            userProfile.currentWeightKg,
+                            userProfile.heightCm
+                        ),
+                        color = GoldenAmber,
+                        modifier = Modifier.fillMaxWidth(),
+                        allowFullLabel = true
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_current_weight),
+                        value = WeightConversion.format(userProfile.currentWeightKg, weightUnit),
+                        color = ElectricCyan,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
+                    )
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_target_weight),
+                        value = WeightConversion.format(userProfile.targetWeightKg, weightUnit),
+                        color = MintGreen,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
+                    )
+                    ProfileMetricBox(
+                        label = stringResource(R.string.profile_metric_bmi),
+                        value = ProfileMetrics.bmiText(
+                            userProfile.currentWeightKg,
+                            userProfile.heightCm
+                        ),
+                        color = GoldenAmber,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -231,12 +284,20 @@ fun AthleteProfileCard(
             val diff = userProfile.targetWeightKg - userProfile.currentWeightKg
             val diffText = WeightConversion.format(diff, weightUnit, withUnit = false)
             val deltaText = when {
-                diff > 0 -> "+$diffText ${weightUnit.suffix} to target (Bulking / Strength Surplus)"
-                diff < 0 -> "$diffText ${weightUnit.suffix} to target (Cutting / Lean Deficit)"
-                else -> "Target reached! Maintenance phase."
+                diff > 0 -> stringResource(
+                    R.string.profile_goal_surplus,
+                    diffText,
+                    weightUnit.suffix
+                )
+                diff < 0 -> stringResource(
+                    R.string.profile_goal_deficit,
+                    diffText,
+                    weightUnit.suffix
+                )
+                else -> stringResource(R.string.profile_goal_maintenance)
             }
             Text(
-                text = "Goal Strategy: $deltaText",
+                text = stringResource(R.string.profile_goal_strategy, deltaText),
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                 color = if (diff >= 0) MintGreen else GoldenAmber
             )
@@ -247,11 +308,16 @@ fun AthleteProfileCard(
         AlertDialog(
             onDismissRequest = { showAvatarActionsDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Profile picture", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_picture),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Text(
-                    "You can pick a different picture, or take this one away. The copy in this app " +
-                        "is deleted when you remove it; the original in your gallery is not touched.",
+                    stringResource(R.string.profile_avatar_dialog_body),
                     color = TextMuted,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -271,7 +337,13 @@ fun AthleteProfileCard(
                         contentColor = OnAccent
                     ),
                     shape = RoundedCornerShape(8.dp)
-                ) { Text("Change picture", color = OnAccent, fontWeight = FontWeight.Bold) }
+                ) {
+                    Text(
+                        stringResource(R.string.profile_change_picture),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             },
             dismissButton = {
                 Row {
@@ -280,9 +352,9 @@ fun AthleteProfileCard(
                             showAvatarActionsDialog = false
                             viewModel.clearProfileAvatar()
                         }
-                    ) { Text("Remove", color = FireRed) }
+                    ) { Text(stringResource(R.string.profile_remove), color = FireRed) }
                     TextButton(onClick = { showAvatarActionsDialog = false }) {
-                        Text("Cancel", color = TextMuted)
+                        Text(stringResource(R.string.profile_cancel), color = TextMuted)
                     }
                 }
             }
@@ -301,17 +373,23 @@ fun AthleteProfileCard(
         AlertDialog(
             onDismissRequest = { avatarImportFailed = false },
             containerColor = DarkSurface,
-            title = { Text("Could not use that picture", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_avatar_import_failed_title),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Text(
-                    "The file could not be copied into the app. Pick another one.",
+                    stringResource(R.string.profile_avatar_import_failed_body),
                     color = TextMuted,
                     style = MaterialTheme.typography.bodyMedium
                 )
             },
             confirmButton = {
                 TextButton(onClick = { avatarImportFailed = false }) {
-                    Text("OK", color = ElectricCyan)
+                    Text(stringResource(R.string.profile_ok), color = ElectricCyan)
                 }
             }
         )
@@ -337,7 +415,13 @@ fun AthleteProfileCard(
         AlertDialog(
             onDismissRequest = { showEditProfileDialog = false },
             containerColor = DarkSurface,
-            title = { Text("Edit Athlete Profile", color = TextWhite, fontWeight = FontWeight.Bold) },
+            title = {
+                Text(
+                    stringResource(R.string.profile_edit_title),
+                    color = TextWhite,
+                    fontWeight = FontWeight.Bold
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
@@ -345,7 +429,14 @@ fun AthleteProfileCard(
                         onValueChange = { input ->
                             if (input.length <= MainViewModel.MAX_NAME_LENGTH) nameInput = input
                         },
-                        label = { Text("Name (max ${MainViewModel.MAX_NAME_LENGTH} characters)") },
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.profile_name_label,
+                                    MainViewModel.MAX_NAME_LENGTH
+                                )
+                            )
+                        },
                         supportingText = {
                             Text(
                                 text = "${nameInput.length}/${MainViewModel.MAX_NAME_LENGTH}",
@@ -360,7 +451,7 @@ fun AthleteProfileCard(
                         OutlinedTextField(
                             value = heightInput,
                             onValueChange = { heightInput = it },
-                            label = { Text("Height (cm)") },
+                            label = { Text(stringResource(R.string.profile_height_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             colors = athleteFieldColors(),
                             singleLine = true,
@@ -369,7 +460,7 @@ fun AthleteProfileCard(
                         OutlinedTextField(
                             value = ageInput,
                             onValueChange = { ageInput = it },
-                            label = { Text("Age") },
+                            label = { Text(stringResource(R.string.profile_age_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             colors = athleteFieldColors(),
                             singleLine = true,
@@ -380,7 +471,7 @@ fun AthleteProfileCard(
                         OutlinedTextField(
                             value = currentWeightInput,
                             onValueChange = { currentWeightInput = it },
-                            label = { Text("Current Wt") },
+                            label = { Text(stringResource(R.string.profile_current_wt_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             colors = athleteFieldColors(),
                             singleLine = true,
@@ -389,7 +480,7 @@ fun AthleteProfileCard(
                         OutlinedTextField(
                             value = targetWeightInput,
                             onValueChange = { targetWeightInput = it },
-                            label = { Text("Target Wt") },
+                            label = { Text(stringResource(R.string.profile_target_wt_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             colors = athleteFieldColors(),
                             singleLine = true,
@@ -397,16 +488,24 @@ fun AthleteProfileCard(
                         )
                     }
                     Text(
-                        "Fitness Level:",
+                        stringResource(R.string.profile_fitness_level_label),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("Beginner", "Intermediate", "Advanced").forEach { level ->
+                        // Stored values stay in English so saved profiles keep matching; only the
+                        // labels the athlete reads are localized.
+                        val storedLevels = listOf("Beginner", "Intermediate", "Advanced")
+                        val displayedLevels = listOf(
+                            stringResource(R.string.profile_fitness_beginner),
+                            stringResource(R.string.profile_fitness_intermediate),
+                            stringResource(R.string.profile_fitness_advanced)
+                        )
+                        storedLevels.forEachIndexed { index, level ->
                             FilterChip(
                                 selected = levelInput == level,
                                 onClick = { levelInput = level },
-                                label = { Text(level, fontSize = 11.sp) },
+                                label = { Text(displayedLevels[index], fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = ElectricCyan,
                                     selectedLabelColor = OnAccent,
@@ -445,11 +544,17 @@ fun AthleteProfileCard(
                         contentColor = OnAccent
                     ),
                     shape = RoundedCornerShape(10.dp)
-                ) { Text("Save Changes", color = OnAccent, fontWeight = FontWeight.Bold) }
+                ) {
+                    Text(
+                        stringResource(R.string.profile_save_changes),
+                        color = OnAccent,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             },
             dismissButton = {
                 TextButton(onClick = { showEditProfileDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.profile_cancel), color = TextMuted)
                 }
             }
         )
@@ -461,7 +566,8 @@ private fun ProfileMetricBox(
     label: String,
     value: String,
     color: androidx.compose.ui.graphics.Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    allowFullLabel: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -472,7 +578,7 @@ private fun ProfileMetricBox(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
-            maxLines = 1
+            maxLines = if (allowFullLabel) Int.MAX_VALUE else 1
         )
         Spacer(modifier = Modifier.height(3.dp))
         Text(

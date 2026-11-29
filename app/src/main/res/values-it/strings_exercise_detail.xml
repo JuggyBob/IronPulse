@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the muscle picker and the exercise detail sheet. -->
+
+    <string name="exercise_detail_choose_body_part" translatable="true">Scegli una parte del corpo</string>
+    <string name="exercise_detail_muscle_filter_hint" translatable="true">L\'elenco degli esercizi viene filtrato in base ai muscoli selezionati.</string>
+    <string name="exercise_detail_search_muscle_hint" translatable="true">Cerca un muscolo (es. gluteo)</string>
+    <string name="exercise_detail_no_muscle_match" translatable="true">Nessun muscolo corrisponde a \"%1$s\".</string>
+    <string name="exercise_detail_clear" translatable="true">Cancella</string>
+    <string name="exercise_detail_done" translatable="true">Fatto</string>
+
+    <string name="exercise_detail_add_set" translatable="true">Aggiungi serie</string>
+    <string name="exercise_detail_equipment_category" translatable="true">%1$s • %2$s</string>
+    <string name="exercise_detail_edit_exercise_a11y" translatable="true">Modifica questo esercizio</string>
+
+    <!-- Exercise type tags. -->
+    <string name="exercise_detail_added_weight" translatable="true">Peso aggiunto</string>
+    <string name="exercise_detail_bodyweight" translatable="true">Peso corporeo</string>
+    <string name="exercise_detail_cardio" translatable="true">Cardio</string>
+    <string name="exercise_detail_standard_weight" translatable="true">Peso standard</string>
+    <string name="exercise_detail_ai_generated" translatable="true">Generato dall\'AI</string>
+    <string name="exercise_detail_created_by_you" translatable="true">Creato da te</string>
+
+    <!-- Section titles. -->
+    <string name="exercise_detail_fields_you_log" translatable="true">CAMPI REGISTRATI</string>
+    <string name="exercise_detail_instructions_title" translatable="true">ISTRUZIONI</string>
+    <string name="exercise_detail_targets_title" translatable="true">TARGET</string>
+    <string name="exercise_detail_body_parts_trained" translatable="true">PARTI DEL CORPO ALLENATE</string>
+    <string name="exercise_detail_default_rest" translatable="true">RIPOSO PREDEFINITO</string>
+
+    <!-- Own media actions. -->
+    <string name="exercise_detail_add_own_media" translatable="true">Aggiungi foto / video</string>
+    <string name="exercise_detail_replace_media" translatable="true">Sostituisci</string>
+    <string name="exercise_detail_remove_media" translatable="true">Rimuovi</string>
+
+    <!-- Per-exercise default rest. -->
+    <string name="exercise_detail_rest_seconds_after_each_set" translatable="true">Riposo %1$ds dopo ogni serie</string>
+    <string name="exercise_detail_no_automatic_rest" translatable="true">Nessun riposo automatico</string>
+    <string name="exercise_detail_rest_explanation" translatable="true">Usato quando questo esercizio avvia un allenamento rapido o una nuova routine. L\'impostazione di riposo della routine salvata ha comunque la precedenza.</string>
+    <string name="exercise_detail_off" translatable="true">Disattivato</string>
+    <string name="exercise_detail_seconds_short" translatable="true">%1$ds</string>
+    <string name="exercise_detail_rest_step_hint" translatable="true">Passi di 15 secondi</string>
+</resources>

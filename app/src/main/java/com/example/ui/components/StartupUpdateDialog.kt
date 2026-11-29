@@ -38,8 +38,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.GithubRelease
 import com.example.data.model.UpdateState
 import com.example.ui.theme.DarkBg
@@ -95,7 +97,7 @@ fun StartupUpdateDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Update available",
+                    text = stringResource(R.string.update_available_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -104,7 +106,11 @@ fun StartupUpdateDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "IronPulse ${release.versionText} is available. You are running $installedVersion.",
+                    text = stringResource(
+                        R.string.update_startup_available,
+                        release.versionText,
+                        installedVersion
+                    ),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = TextWhite
                 )
@@ -112,7 +118,7 @@ fun StartupUpdateDialog(
                 if (release.body.isNotBlank()) {
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "WHAT'S NEW",
+                        text = stringResource(R.string.update_whats_new),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )
@@ -152,12 +158,12 @@ fun StartupUpdateDialog(
                     Spacer(modifier = Modifier.width(6.dp))
                     Column {
                         Text(
-                            text = "Do not show this again",
+                            text = stringResource(R.string.update_dont_show_again),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextWhite
                         )
                         Text(
-                            text = "Comes back after you install a new version.",
+                            text = stringResource(R.string.update_dont_show_detail),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -182,7 +188,7 @@ fun StartupUpdateDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Downloading the update... $percent%",
+                                text = stringResource(R.string.update_startup_downloading, percent),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextWhite
                             )
@@ -201,7 +207,7 @@ fun StartupUpdateDialog(
                     is UpdateState.ReadyToInstall -> {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "The download is checked and ready. Android will ask you to confirm the installation.",
+                            text = stringResource(R.string.update_download_ready),
                             style = MaterialTheme.typography.bodySmall,
                             color = MintGreen
                         )
@@ -247,7 +253,7 @@ fun StartupUpdateDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Download",
+                                text = stringResource(R.string.update_download),
                                 color = OnAccent,
                                 fontWeight = FontWeight.Bold
                             )
@@ -263,7 +269,7 @@ fun StartupUpdateDialog(
                         modifier = Modifier.testTag("startup_update_install_button")
                     ) {
                         Text(
-                            text = "Install",
+                            text = stringResource(R.string.update_install),
                             color = OnAccent,
                             fontWeight = FontWeight.Bold
                         )
@@ -278,7 +284,7 @@ fun StartupUpdateDialog(
                         modifier = Modifier.testTag("startup_update_retry_button")
                     ) {
                         Text(
-                            text = "Try again",
+                            text = stringResource(R.string.update_try_again),
                             color = OnAccent,
                             fontWeight = FontWeight.Bold
                         )
@@ -293,7 +299,7 @@ fun StartupUpdateDialog(
                 onClick = close,
                 modifier = Modifier.testTag("startup_update_close_button")
             ) {
-                Text("Close", color = ElectricCyan)
+                Text(stringResource(R.string.update_close), color = ElectricCyan)
             }
         }
     )

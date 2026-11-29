@@ -45,9 +45,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.backup.cloud.CloudBackupUiState
 import com.example.data.backup.cloud.CloudBackupWorkState
 import com.example.ui.theme.DarkBg
@@ -109,7 +111,7 @@ fun CloudBackupPanel(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Cloud backup",
+                    text = stringResource(R.string.backup_ui_cloud_backup),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -117,9 +119,7 @@ fun CloudBackupPanel(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Save the same .ironpulse backup you can export manually into a folder you choose, " +
-                    "such as Google Drive or OneDrive. Automatic backups run after a workout, after a " +
-                    "restore, and once a day as a safety net.",
+                text = stringResource(R.string.backup_ui_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
                 lineHeight = 18.sp
@@ -140,12 +140,11 @@ fun CloudBackupPanel(
                 ) {
                     Icon(Icons.Default.Folder, contentDescription = null, modifier = Modifier.size(17.dp))
                     Spacer(modifier = Modifier.width(7.dp))
-                    Text("Choose folder", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.backup_ui_choose_folder), fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Google Drive, OneDrive and other document providers appear in the " +
-                        "system picker when they are installed. Choose any folder you can write to.",
+                    text = stringResource(R.string.backup_ui_provider_hint),
                     style = MaterialTheme.typography.labelSmall,
                     color = TextDim,
                     lineHeight = 15.sp
@@ -171,7 +170,7 @@ fun CloudBackupPanel(
                         Spacer(modifier = Modifier.width(9.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = config.folderName ?: "Selected folder",
+                                text = config.folderName ?: stringResource(R.string.backup_ui_selected_folder),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextWhite,
                                 maxLines = 1
@@ -195,14 +194,14 @@ fun CloudBackupPanel(
                         onClick = onChangeFolder,
                         modifier = Modifier.testTag("cloud_change_folder_button")
                     ) {
-                        Text("Change folder", color = ElectricCyan, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.backup_ui_change_folder), color = ElectricCyan, fontWeight = FontWeight.SemiBold)
                     }
                     TextButton(
                         onClick = onDisconnect,
                         enabled = !state.isBusy,
                         modifier = Modifier.testTag("cloud_disconnect_button")
                     ) {
-                        Text("Disconnect", color = FireRed)
+                        Text(stringResource(R.string.backup_ui_disconnect), color = FireRed)
                     }
                 }
 
@@ -217,8 +216,7 @@ fun CloudBackupPanel(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "IronPulse no longer has permission to write to this folder. " +
-                                "Choose it again or pick another folder.",
+                            text = stringResource(R.string.backup_ui_permission_error),
                             style = MaterialTheme.typography.labelSmall,
                             color = FireRed,
                             lineHeight = 16.sp,
@@ -233,17 +231,17 @@ fun CloudBackupPanel(
 
                 val autoActive = config.autoBackupEnabled && state.permissionValid
                 val autoTitle = when {
-                    !config.autoBackupEnabled -> "Automatic backups disabled"
-                    !state.permissionValid -> "Automatic backups paused"
-                    else -> "Automatic backups enabled"
+                    !config.autoBackupEnabled -> stringResource(R.string.backup_ui_auto_disabled)
+                    !state.permissionValid -> stringResource(R.string.backup_ui_auto_paused)
+                    else -> stringResource(R.string.backup_ui_auto_enabled)
                 }
                 val autoDetail = when {
                     !config.autoBackupEnabled ->
-                        "Turn on to save after workouts and once a day. Manual backups still work."
+                        stringResource(R.string.backup_ui_auto_detail_disabled)
                     !state.permissionValid ->
-                        "Choose a working folder to resume automatic backups."
+                        stringResource(R.string.backup_ui_auto_detail_paused)
                     else ->
-                        "Saving after workouts, after a restore and once a day."
+                        stringResource(R.string.backup_ui_auto_detail_enabled)
                 }
                 Surface(
                     modifier = Modifier
@@ -311,7 +309,7 @@ fun CloudBackupPanel(
                 if (displayedMessage != null) {
                     Spacer(modifier = Modifier.height(9.dp))
                     OperationStatusCard(
-                        label = "Cloud backup",
+                        label = stringResource(R.string.backup_ui_cloud_backup),
                         title = cloudBackupStatusTitle(displayedMessage, messageIsError),
                         detail = displayedMessage,
                         isError = messageIsError,
@@ -335,7 +333,7 @@ fun CloudBackupPanel(
                         Spacer(modifier = Modifier.width(6.dp))
                         Column {
                             Text(
-                                text = "Last cloud backup",
+                                text = stringResource(R.string.backup_ui_last_backup),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -357,9 +355,9 @@ fun CloudBackupPanel(
                 } else {
                     Text(
                         text = if (config.autoBackupEnabled) {
-                            "No cloud backup has completed yet. The first one will start shortly."
+                            stringResource(R.string.backup_ui_no_backup_pending)
                         } else {
-                            "No cloud backup yet. Turn on automatic backups, or use Back up now."
+                            stringResource(R.string.backup_ui_no_backup)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = TextDim,
@@ -378,7 +376,7 @@ fun CloudBackupPanel(
                         trackColor = DarkSurfaceVariant
                     )
                     Text(
-                        text = "Automatic backup in progress",
+                        text = stringResource(R.string.backup_ui_auto_in_progress),
                         style = MaterialTheme.typography.labelSmall,
                         color = ElectricCyan,
                         modifier = Modifier.padding(top = 4.dp)
@@ -388,7 +386,7 @@ fun CloudBackupPanel(
                 if (state.runtime.isRunning) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Backing up now",
+                        text = stringResource(R.string.backup_ui_backing_up),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                         color = TextWhite
                     )
@@ -443,13 +441,13 @@ fun CloudBackupPanel(
                 ) {
                     Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(7.dp))
-                    Text("Back up now", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.backup_ui_back_up_now), fontWeight = FontWeight.Bold)
                 }
 
                 if (state.autoWorkState == CloudBackupWorkState.FAILED && displayedMessage == null) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "The last automatic backup failed. Try Back up now, or check the folder.",
+                        text = stringResource(R.string.backup_ui_auto_failed),
                         style = MaterialTheme.typography.labelSmall,
                         color = FireRed,
                         lineHeight = 15.sp
@@ -460,10 +458,7 @@ fun CloudBackupPanel(
 
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Cloud backups contain personal data and are not encrypted. Choose a private " +
-                    "folder. API keys, your profile picture and exercise images/GIFs are never included. " +
-                    "IronPulse keeps the five most recent cloud backups and never overwrites an older one " +
-                    "with a failed attempt.",
+                text = stringResource(R.string.backup_ui_privacy_note),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextDim,
                 lineHeight = 16.sp
@@ -472,15 +467,19 @@ fun CloudBackupPanel(
     }
 }
 
+@Composable
 private fun cloudBackupStatusTitle(message: String, isError: Boolean): String = when {
-    message.contains("Backup saved", ignoreCase = true) -> "Cloud backup saved"
+    // The matched tokens are internal runtime messages, not text shown to the athlete.
+    message.contains("Backup saved", ignoreCase = true) ->
+        stringResource(R.string.backup_ui_status_saved)
     message.contains("Automatic backups are on", ignoreCase = true) ->
-        "Automatic backups enabled"
+        stringResource(R.string.backup_ui_auto_enabled)
     message.contains("Automatic backups are off", ignoreCase = true) ->
-        "Automatic backups off"
-    message.contains("disconnected", ignoreCase = true) -> "Cloud backup disconnected"
-    isError -> "Cloud backup needs attention"
-    else -> "Cloud backup"
+        stringResource(R.string.backup_ui_auto_off)
+    message.contains("disconnected", ignoreCase = true) ->
+        stringResource(R.string.backup_ui_status_disconnected)
+    isError -> stringResource(R.string.backup_ui_status_needs_attention)
+    else -> stringResource(R.string.backup_ui_cloud_backup)
 }
 
 private fun formatCloudBackupDate(epochMillis: Long): String =

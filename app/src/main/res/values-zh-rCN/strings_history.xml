@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI workout summary dialog. -->
+    <string name="summary_title" translatable="true">训练总结</string>
+    <string name="summary_title_subtitle" translatable="true">%1$s · %2$s</string>
+    <string name="summary_close_a11y" translatable="true">关闭</string>
+    <string name="summary_comparing" translatable="true">正在将本次训练与最接近的上次训练进行比较...</string>
+    <string name="summary_generation_failed" translatable="true">无法生成总结</string>
+    <string name="summary_saved_without_ai" translatable="true">训练本身已保存成功，但未存储总结。</string>
+    <string name="summary_unavailable" translatable="true">此训练暂无总结。</string>
+    <string name="summary_try_again" translatable="true">重试</string>
+    <string name="summary_close" translatable="true">关闭</string>
+
+    <!-- Workout history list, filters and session detail. -->
+    <string name="history_filter_all_dates" translatable="true">所有日期</string>
+    <string name="history_filter_on_date" translatable="true">当天</string>
+    <string name="history_filter_before_date" translatable="true">之前</string>
+    <string name="history_filter_after_date" translatable="true">之后</string>
+    <string name="history_all_dates" translatable="true">所有日期</string>
+    <string name="history_date_filter_with_date" translatable="true">%1$s: %2$s</string>
+
+    <plurals name="history_workouts_count" translatable="true">
+        <item quantity="one">%1$d / %2$d 次训练</item>
+        <item quantity="other">%1$d / %2$d 次训练</item>
+    </plurals>
+
+    <string name="history_back_a11y" translatable="true">返回</string>
+    <string name="history_title" translatable="true">训练历史</string>
+    <string name="history_search_hint" translatable="true">按名称或笔记搜索训练...</string>
+    <string name="history_clear_search_a11y" translatable="true">清除搜索</string>
+    <string name="history_clear_date_filter_a11y" translatable="true">清除日期筛选</string>
+    <string name="history_all_exercises" translatable="true">所有动作</string>
+    <string name="history_clear_exercise_filter_a11y" translatable="true">清除动作筛选</string>
+    <string name="history_empty_no_workouts" translatable="true">尚无已记录的历史训练。</string>
+    <string name="history_empty_no_match" translatable="true">没有符合你的搜索、日期或动作筛选的训练。</string>
+    <string name="history_clear_filters" translatable="true">清除筛选</string>
+    <string name="history_open_ai_summary_a11y" translatable="true">打开 AI 训练总结</string>
+    <string name="history_no_ai_summary_a11y" translatable="true">此训练暂无 AI 总结</string>
+    <string name="history_delete_session_a11y" translatable="true">删除本次训练</string>
+    <string name="history_tap_to_view_sets" translatable="true">点按查看动作 &amp; 组</string>
+
+    <!-- Delete confirmation. -->
+    <string name="history_delete_workout_session" translatable="true">删除训练记录</string>
+    <string name="history_delete_confirm" translatable="true">确定要删除 \'%1$s\' 以及此次训练记录的所有组吗？</string>
+    <string name="history_delete" translatable="true">删除</string>
+    <string name="history_cancel" translatable="true">取消</string>
+
+    <!-- Exercise filter dialog. -->
+    <string name="history_filter_by_exercise" translatable="true">按动作筛选</string>
+    <string name="history_search_exercise_hint" translatable="true">搜索动作...</string>
+    <string name="history_clear_exercise_search_a11y" translatable="true">清除动作搜索</string>
+    <string name="history_no_logged_exercise_match" translatable="true">没有已记录的动作与 \"%1$s\" 匹配。</string>
+
+    <!-- Calendar dialog. -->
+    <string name="history_select_date" translatable="true">选择日期</string>
+    <string name="history_max_today" translatable="true">最晚：今天</string>
+    <string name="history_previous_month_a11y" translatable="true">上个月</string>
+    <string name="history_month_year" translatable="true">%1$s %2$d</string>
+    <string name="history_next_month_a11y" translatable="true">下个月</string>
+
+    <!-- Session detail. -->
+    <string name="history_back_to_history_a11y" translatable="true">返回历史</string>
+    <string name="history_session_unavailable" translatable="true">此训练记录已不可用。</string>
+    <string name="history_diary_notes" translatable="true">训练日记突破 &amp; 笔记</string>
+    <string name="history_stat_exercises" translatable="true">动作</string>
+    <string name="history_stat_total_sets" translatable="true">总组数</string>
+    <string name="history_stat_volume" translatable="true">训练量</string>
+    <string name="history_volume_unit" translatable="true">%1$s-次</string>
+    <string name="history_exercises_sets_title" translatable="true">已完成的动作 &amp; 组</string>
+    <string name="history_no_sets_logged" translatable="true">此训练记录中未记录任何单独的组或动作。</string>
+
+    <plurals name="history_set_count" translatable="true">
+        <item quantity="one">%1$d 组</item>
+        <item quantity="other">%1$d 组</item>
+    </plurals>
+    <plurals name="history_drop_count" translatable="true">
+        <item quantity="one">%1$d 个递减组</item>
+        <item quantity="other">%1$d 个递减组</item>
+    </plurals>
+    <string name="history_set_drop_summary" translatable="true">%1$s + %2$s</string>
+
+    <string name="history_table_set_header" translatable="true">组</string>
+    <string name="history_table_reps_duration_load" translatable="true">次数 / 时长 · 负重</string>
+    <string name="history_table_done_header" translatable="true">完成</string>
+    <string name="history_drop_set_label" translatable="true">D%1$d</string>
+    <string name="history_superset_label" translatable="true">A%1$d</string>
+    <string name="history_superset_a11y" translatable="true">超级组 %1$s</string>
+    <string name="history_completed_a11y" translatable="true">已完成</string>
+
+    <!-- Body weight timeline and weigh-in logs (moved from Profile to Progress). -->
+    <string name="history_body_weight_timeline" translatable="true">体重时间线</string>
+    <string name="history_target_reference_hint" translatable="true">绿色线条为目标参考线</string>
+    <string name="history_log_today" translatable="true">记录今天</string>
+    <string name="history_target_reference_label" translatable="true">目标 %1$s</string>
+    <string name="history_no_weigh_ins_hint" translatable="true">尚无称重记录。点按上方 \'记录今天\' 开始记录。</string>
+    <string name="history_weigh_in_logs_header" translatable="true">称重记录 (%1$d)</string>
+    <string name="history_hide_all" translatable="true">全部隐藏</string>
+
+    <!-- Log weigh-in dialog. -->
+    <string name="history_log_body_weight" translatable="true">记录体重</string>
+    <string name="history_enter_morning_weigh_in" translatable="true">输入晨起体重：</string>
+    <string name="history_weight_example" translatable="true">例如：77.5</string>
+    <string name="history_note_hint" translatable="true">备注（例如：空腹、训练后）</string>
+    <string name="history_save_weigh_in" translatable="true">保存称重记录</string>
+</resources>

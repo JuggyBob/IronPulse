@@ -80,12 +80,14 @@ private fun AppPalette.toColorScheme(): ColorScheme {
  * The legacy colour names are dynamic getters backed by [ThemeRuntime], and the palette is written
  * before the content composes. That makes every existing `DarkBg`/`TextWhite` call site switch in
  * the same frame as the theme selection, without rewriting two thousand references by hand. The
- * [LocalAppPalette] provider is the explicit path for new code.
+ * [LocalAppPalette] provider is the explicit path for new code. The [font] selection is applied
+ * through [appTypography] to every Material text style and defaults to the platform font.
  */
 @Composable
 fun MyApplicationTheme(
     themeMode: ThemeMode = ThemeMode.IRONPULSE,
     accentColorHex: String? = null,
+    font: AppFont = AppFont.DEFAULT,
     content: @Composable () -> Unit
 ) {
     val accentColor = remember(accentColorHex) { AccentColors.parseHex(accentColorHex) }
@@ -110,7 +112,7 @@ fun MyApplicationTheme(
     CompositionLocalProvider(LocalAppPalette provides palette) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = appTypography(font),
             content = content
         )
     }

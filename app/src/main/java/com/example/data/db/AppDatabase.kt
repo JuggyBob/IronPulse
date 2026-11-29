@@ -9,6 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.dao.BodyWeightDao
 import com.example.data.dao.ChatDao
 import com.example.data.dao.ExerciseDao
+import com.example.data.dao.ExerciseTranslationDao
 import com.example.data.dao.GeminiSummaryDao
 import com.example.data.dao.SavedRoutineDao
 import com.example.data.dao.ScheduleDao
@@ -20,6 +21,7 @@ import com.example.data.model.BodyWeightLog
 import com.example.data.model.ChatMessageEntity
 import com.example.data.model.ChatSession
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseTranslation
 import com.example.data.model.ExerciseType
 import com.example.data.model.GeminiSummary
 import com.example.data.model.LoggedSet
@@ -42,6 +44,7 @@ import kotlinx.coroutines.sync.withLock
 @Database(
     entities = [
         Exercise::class,
+        ExerciseTranslation::class,
         WorkoutSession::class,
         LoggedSet::class,
         UserProfile::class,
@@ -55,12 +58,13 @@ import kotlinx.coroutines.sync.withLock
         SchedulePlan::class,
         ScheduleDaySlot::class
     ],
-    version = 20,
+    version = 21,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun exerciseDao(): ExerciseDao
+    abstract fun exerciseTranslationDao(): ExerciseTranslationDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun savedRoutineDao(): SavedRoutineDao
@@ -583,6 +587,44 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Adds the optional per-locale display text for the built-in exercise catalog.
+         *
+         * The migration is deliberately purely additive: a new table and one index,
+         * nothing is rebuilt, altered or rewritten. `exercises` keeps every row id and
+         * every canonical value, so logged sets, routine snapshots, backups and the AI
+         * matching vocabularies stay byte-identical. The translations start empty and
+         * are imported per locale by the separate translation importer.
+         *
+         * Column order, types and the index name match what Room generates from
+         * [ExerciseTranslation] on a fresh install. No @ColumnInfo defaults are used on
+         * the entity, so no DEFAULT clauses belong here either.
+         */
+        val MIGRATION_20_21 = object : Migration(20, 21) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `exercise_translations` (
+                        `sourceId` TEXT NOT NULL,
+                        `locale` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `category` TEXT NOT NULL,
+                        `equipment` TEXT NOT NULL,
+                        `target` TEXT NOT NULL,
+                        `secondaryMuscles` TEXT NOT NULL,
+                        `instructions` TEXT NOT NULL,
+                        `translationVersion` INTEGER NOT NULL,
+                        PRIMARY KEY(`sourceId`, `locale`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_exercise_translations_locale` " +
+                        "ON `exercise_translations` (`locale`)"
+                )
+            }
+        }
+
         val MIGRATION_18_19 = object : Migration(18, 19) {
             private fun hasColumn(db: SupportSQLiteDatabase, table: String, column: String): Boolean {
                 db.query("PRAGMA table_info(`$table`)").use { cursor ->
@@ -700,7 +742,8 @@ abstract class AppDatabase : RoomDatabase() {
                         MIGRATION_16_17,
                         MIGRATION_17_18,
                         MIGRATION_18_19,
-                        MIGRATION_19_20
+                        MIGRATION_19_20,
+                        MIGRATION_20_21
                     )
                     .fallbackToDestructiveMigrationOnDowngrade()
                     .addCallback(DatabasePrepopulationCallback(context))

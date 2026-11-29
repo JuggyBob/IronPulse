@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the app shell: bottom-dock navigation labels (also used
+        as the tab icons' accessibility descriptions), the app-wide dialogs, and the reference
+        greeting. English is the authoritative default. Navigation routes and test tags stay in
+        code; only displayed text lives here.
+    -->
+
+    <!-- Bottom-dock destinations. Titles are shown under the icon and read aloud by TalkBack. -->
+    <string name="main_nav_exercises" translatable="true">Übungen</string>
+    <string name="main_nav_progress" translatable="true">Fortschritt</string>
+    <string name="main_nav_home" translatable="true">Startseite</string>
+    <string name="main_nav_plan" translatable="true">Plan</string>
+    <string name="main_nav_ai_coach" translatable="true">KI-Coach</string>
+    <string name="main_nav_settings" translatable="true">Einstellungen</string>
+    <string name="main_nav_widget_appearance" translatable="true">Android-Widgets</string>
+    <string name="main_nav_workout_history" translatable="true">Trainingsverlauf</string>
+    <string name="main_nav_workout_detail" translatable="true">Training</string>
+
+    <!-- Unfinished-workout resume prompt. -->
+    <string name="main_unfinished_workout_title" translatable="true">Unvollständiges Training</string>
+    <string name="main_unfinished_workout_body" translatable="true">Beim Schließen der App lief ein Training.</string>
+    <!-- %1$s = draft title, %2$s = saved sets phrase, %3$s = exercises phrase. -->
+    <string name="main_draft_routine_message" translatable="true">%1$s: %2$s und %3$s. Fortfahren?</string>
+    <string name="main_draft_quick_message" translatable="true">%1$s: %2$s und %3$s. Fortfahren?</string>
+    <plurals name="main_draft_routine_sets_saved" translatable="true">
+        <item quantity="one">%1$d Satz wurde gespeichert</item>
+        <item quantity="other">%1$d Sätze wurden gespeichert</item>
+    </plurals>
+    <plurals name="main_draft_routine_exercises_on_plan" translatable="true">
+        <item quantity="one">%1$d Übung war auf dem Plan</item>
+        <item quantity="other">%1$d Übungen waren auf dem Plan</item>
+    </plurals>
+    <plurals name="main_draft_quick_sets" translatable="true">
+        <item quantity="one">%1$d Satz</item>
+        <item quantity="other">%1$d Sätze</item>
+    </plurals>
+    <plurals name="main_draft_quick_exercises_saved" translatable="true">
+        <item quantity="one">%1$d Übung wurde gespeichert</item>
+        <item quantity="other">%1$d Übungen wurden gespeichert</item>
+    </plurals>
+    <string name="main_continue" translatable="true">Fortfahren</string>
+    <string name="main_discard" translatable="true">Verwerfen</string>
+
+    <!-- Install-permission explanation shown before opening the system settings. -->
+    <string name="main_install_permission_title" translatable="true">Installation erlauben</string>
+    <string name="main_install_permission_body" translatable="true">Android benötigt deine Berechtigung, bevor IronPulse das Installationsprogramm für das heruntergeladene Update öffnen kann.</string>
+    <string name="main_open_settings" translatable="true">Einstellungen öffnen</string>
+    <string name="main_cancel" translatable="true">Abbrechen</string>
+
+    <!-- Fallback AI-summary title when the workout has no title of its own. -->
+    <string name="main_workout_summary_default_title" translatable="true">Training</string>
+
+    <!-- Reference greeting retained for test compatibility. %1$s = the name to greet. -->
+    <string name="main_greeting" translatable="true">Hallo %1$s!</string>
+</resources>

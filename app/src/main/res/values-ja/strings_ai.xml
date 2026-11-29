@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AIコーチのチャット、ルーチン生成、生成・保存済みルーチン画面、共有のAI利用不可ダイアログ用の
+         機能専用文字列。英語が正規のデフォルト。 -->
+
+    <!-- サブタブ -->
+    <string name="ai_tab_chat" translatable="true">AIコーチのチャット</string>
+    <string name="ai_tab_routine_generator" translatable="true">ルーチン生成</string>
+
+    <!-- チャット履歴ドロワー -->
+    <string name="ai_chat_history_title" translatable="true">チャット履歴</string>
+    <string name="ai_close_menu_content_desc" translatable="true">メニューを閉じる</string>
+    <string name="ai_new_chat" translatable="true">新しいチャット</string>
+    <string name="ai_previous_conversations" translatable="true">過去の会話</string>
+    <string name="ai_no_saved_chats" translatable="true">保存されたチャットはまだありません</string>
+    <string name="ai_delete_chat_content_desc" translatable="true">チャットを削除</string>
+    <string name="ai_open_chat_menu_content_desc" translatable="true">チャットメニューを開く</string>
+
+    <!-- チャットヘッダー、読み込み状態、入力欄 -->
+    <string name="ai_coach_session_title" translatable="true">IronPulseコーチ</string>
+    <string name="ai_analyzing_loading" translatable="true">IronPulse AIが生体力学を解析中...</string>
+    <string name="ai_composer_placeholder" translatable="true">IronPulse AIに質問...</string>
+    <string name="ai_send_content_desc" translatable="true">送信</string>
+    <string name="ai_coach_badge_content_desc" translatable="true">IronPulseコーチ</string>
+    <string name="ai_copy_message_content_desc" translatable="true">メッセージをコピー</string>
+
+    <!-- ルーチン変更承認カード -->
+    <string name="ai_modification_title" translatable="true">ルーチンの変更提案</string>
+    <string name="ai_modification_unreadable" translatable="true">この提案を読み取れませんでした。変更は行われていません。</string>
+    <string name="ai_proposal_day" translatable="true">日：%1$s</string>
+    <!-- 日付タイトルの括弧の前にある半角スペースを保持するため引用符で囲む。 -->
+    <string name="ai_proposal_day_title_suffix" translatable="true">" (%1$s)"</string>
+    <string name="ai_proposal_remove_replace" translatable="true">削除：%1$s\n置き換え：%2$s</string>
+    <string name="ai_proposal_new_exercise_suffix" translatable="true">" (AIが生成した新しいエクササイズ)"</string>
+    <string name="ai_proposal_reason" translatable="true">理由：%1$s</string>
+    <string name="ai_grant_permission" translatable="true">許可する</string>
+    <string name="ai_reject" translatable="true">拒否</string>
+    <string name="ai_modification_access_disabled" translatable="true">AIのワークアウトデータへのアクセスが無効です。この提案を処理する前に設定で有効にしてください。変更は行われていません。</string>
+    <string name="ai_modification_approved" translatable="true">承認して適用しました。</string>
+    <string name="ai_modification_rejected" translatable="true">拒否しました。変更は行われていません。</string>
+    <string name="ai_modification_expired" translatable="true">期限切れまたは無効になりました。変更は行われていません。</string>
+    <string name="ai_proposal_not_actionable" translatable="true">この提案は実行できません。</string>
+
+    <!-- 新規ルーチン承認カード -->
+    <string name="ai_new_routine_title" translatable="true">新しいルーチンの提案</string>
+    <string name="ai_new_routine_unreadable" translatable="true">このルーチン提案を読み取れませんでした。保存されたものはありません。</string>
+    <string name="ai_routine_goal" translatable="true">目標：%1$s</string>
+    <plurals name="ai_routine_training_days" translatable="true">
+        <item quantity="one">%1$dトレーニング日</item>
+        <item quantity="other">%1$dトレーニング日</item>
+    </plurals>
+    <!-- 箇条書きの前に半角スペースを保持するため引用符で囲む。 -->
+    <string name="ai_routine_exercise_count" translatable="true">" • %1$dエクササイズ"</string>
+    <!-- ダッシュの前に半角スペースを保持するため引用符で囲む。 -->
+    <string name="ai_routine_day_focus_suffix" translatable="true">" — %1$s"</string>
+    <string name="ai_routine_exercise_row" translatable="true">• %1$s — %2$s</string>
+    <string name="ai_save_routine" translatable="true">ルーチンを保存</string>
+    <string name="ai_new_routine_access_disabled" translatable="true">AIのワークアウトデータへのアクセスが無効です。このプランを保存する前に設定で有効にしてください。何も作成されていません。</string>
+    <string name="ai_new_routine_saved" translatable="true">ルーチンに保存しました。</string>
+    <string name="ai_new_routine_rejected" translatable="true">拒否しました。保存されたものはありません。</string>
+    <string name="ai_new_routine_expired" translatable="true">期限切れまたは無効になりました。保存されたものはありません。</string>
+
+    <!-- ルーチン生成フォームとプリセットチップ -->
+    <string name="ai_goal_strength_power" translatable="true">筋力 &amp; パワー</string>
+    <string name="ai_goal_hypertrophy" translatable="true">筋肥大 &amp; 筋量増加</string>
+    <string name="ai_goal_calisthenics" translatable="true">マッスルアップ &amp; カリステニクス習得</string>
+    <string name="ai_goal_fat_loss" translatable="true">減量 &amp; コンディショニング</string>
+    <string name="ai_equipment_pullup_dips_dumbbells" translatable="true">懸垂バー、ディップバー &amp; ダンベル</string>
+    <string name="ai_equipment_full_gym" translatable="true">フルジム &amp; 高重量のフリーウエイト</string>
+    <string name="ai_equipment_bodyweight" translatable="true">自重のみ / 器具なし</string>
+    <string name="ai_equipment_rings_vest" translatable="true">体操リング &amp; ウエイトベスト</string>
+    <string name="ai_routine_generator_title" translatable="true">AIルーチン生成</string>
+    <string name="ai_prompt_workout_content_desc" translatable="true">ワークアウトルーチンのプロンプト</string>
+    <string name="ai_prompt_routine" translatable="true">ルーチンのプロンプト</string>
+    <string name="ai_fitness_goal" translatable="true">フィットネス目標</string>
+    <string name="ai_training_days_per_week" translatable="true">1週間のトレーニング日数</string>
+    <string name="ai_days_unit" translatable="true">日</string>
+    <string name="ai_available_equipment" translatable="true">使用できる器具</string>
+    <string name="ai_formulating_program" translatable="true">プログラムを作成中...</string>
+    <string name="ai_generate_routine" translatable="true">構造化されたルーチンを生成</string>
+    <string name="ai_parser" translatable="true">AIパーサー</string>
+
+    <!-- 生成されたプログラム -->
+    <string name="ai_generated_program_header" translatable="true">生成されたプログラム</string>
+    <string name="ai_generated_name_template" translatable="true">AI %1$s</string>
+    <string name="ai_generated_description_template" translatable="true">%1$s向けに%2$sでAIが生成</string>
+    <string name="ai_save" translatable="true">保存</string>
+    <string name="ai_preview_routine_name" translatable="true">AI %1$s（%2$d日間）</string>
+    <string name="ai_session_name_template" translatable="true">AI %1$sセッション</string>
+    <string name="ai_program_protocol" translatable="true">AIプログラムプロトコル</string>
+    <string name="ai_start_workout" translatable="true">ワークアウトを開始</string>
+
+    <!-- ワークアウト進行中の確認ダイアログ -->
+    <string name="ai_workout_in_progress_title" translatable="true">ワークアウト進行中</string>
+    <string name="ai_exit_workout_dialog_body" translatable="true">現在クイックワークアウトを進行中です。このルーチンを開始するために、現在のワークアウトを終了しますか？</string>
+    <string name="ai_exit_start_routine" translatable="true">終了 &amp; ルーチン開始</string>
+    <string name="ai_keep_current_workout" translatable="true">現在のワークアウトを続ける</string>
+
+    <!-- 保存済みルーチン一覧 -->
+    <string name="ai_saved_routines_count" translatable="true">保存したルーチン（%1$d）</string>
+    <string name="ai_saved_routines_subtitle" translatable="true">指定されたエクササイズを正確な順序で直接ワークアウトを開始します</string>
+    <string name="ai_create_routine_content_desc" translatable="true">ルーチンを作成</string>
+    <string name="ai_no_saved_routines" translatable="true">保存されたルーチンはまだありません</string>
+    <string name="ai_saved_routines_empty_help" translatable="true">下のボタンで独自のルーチンを作成するか、AIコーチに生成してもらいましょう！</string>
+    <string name="ai_create_new_routine" translatable="true">新しいルーチンを作成</string>
+    <string name="ai_browse_starter_routines_content_desc" translatable="true">スタータールーチンを閲覧</string>
+
+    <!-- ルーチン削除ダイアログと保存済みルーチンカード -->
+    <string name="ai_delete_routine_title" translatable="true">ルーチンを削除しますか？</string>
+    <string name="ai_delete_routine_body" translatable="true">\"%1$s\"を保存したルーチンから完全に削除します。</string>
+    <string name="ai_delete_routine_irreversible" translatable="true">この操作は取り消せません。</string>
+    <string name="ai_delete" translatable="true">削除</string>
+    <string name="ai_cancel" translatable="true">キャンセル</string>
+    <string name="ai_routine_days_per_week" translatable="true">%1$d日/週 • %2$s</string>
+    <string name="ai_scheduled_this_week" translatable="true">今週に予定済み</string>
+    <string name="ai_schedule_this_week" translatable="true">今週に予定する</string>
+    <string name="ai_duplicate_routine_content_desc" translatable="true">ルーチンを複製</string>
+    <string name="ai_edit_routine_content_desc" translatable="true">ルーチンを編集</string>
+
+    <!-- 共有のAI利用不可ダイアログ -->
+    <string name="ai_error_dialog_confirm" translatable="true">わかりました</string>
+</resources>

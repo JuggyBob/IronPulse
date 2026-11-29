@@ -59,12 +59,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.model.CustomRoutinePromptState
 import com.example.data.model.RoutineParser
 import com.example.data.model.SavedRoutine
@@ -104,16 +107,16 @@ fun PromptWorkoutRoutineDialog(
 
     val examplePrompts = listOf(
         PromptRoutineExample(
-            title = "4-Day Upper/Lower Split",
-            prompt = "4-day Upper/Lower split with weighted dips & pull-ups"
+            title = stringResource(R.string.plan_example_upper_lower_title),
+            prompt = stringResource(R.string.plan_example_upper_lower_prompt)
         ),
         PromptRoutineExample(
-            title = "3-Day Full Body Hypertrophy",
-            prompt = "3-day full body hypertrophy with dumbbells & cables"
+            title = stringResource(R.string.plan_example_full_body_title),
+            prompt = stringResource(R.string.plan_example_full_body_prompt)
         ),
         PromptRoutineExample(
-            title = "Calisthenics Strength Mastery",
-            prompt = "Calisthenics strength routine for muscle-up & front lever"
+            title = stringResource(R.string.plan_example_calisthenics_title),
+            prompt = stringResource(R.string.plan_example_calisthenics_prompt)
         )
     )
 
@@ -168,12 +171,12 @@ fun PromptWorkoutRoutineDialog(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "Prompt for a Workout Routine",
+                                    text = stringResource(R.string.plan_prompt_routine_title),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite
                                 )
                                 Text(
-                                    text = "Generate a custom routine with your AI provider",
+                                    text = stringResource(R.string.plan_prompt_routine_subtitle),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     fontSize = 11.sp
@@ -187,7 +190,7 @@ fun PromptWorkoutRoutineDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
+                                contentDescription = stringResource(R.string.plan_action_close),
                                 tint = TextMuted
                             )
                         }
@@ -211,13 +214,13 @@ fun PromptWorkoutRoutineDialog(
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
-                                    text = "💡 Tell the AI coach what you need:",
+                                    text = stringResource(R.string.plan_prompt_coach_hint),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = ElectricCyan
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Describe your training goals, preferred schedule (e.g. 3 or 4-day split), target muscle groups, or available equipment. The AI coach will craft a structured routine using your local exercise catalog (and dynamically add any missing exercises)!",
+                                    text = stringResource(R.string.plan_prompt_coach_description),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     lineHeight = 18.sp
@@ -228,7 +231,7 @@ fun PromptWorkoutRoutineDialog(
                         // Quick Example Chips
                         Column {
                             Text(
-                                text = "TAP TO TRY EXAMPLES",
+                                text = stringResource(R.string.plan_tap_to_try_examples),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextMuted
                             )
@@ -264,8 +267,8 @@ fun PromptWorkoutRoutineDialog(
                         OutlinedTextField(
                             value = routineNameInput,
                             onValueChange = { routineNameInput = it },
-                            label = { Text("Routine Name (Optional)") },
-                            placeholder = { Text("e.g. 4-Day Power Hypertrophy") },
+                            label = { Text(stringResource(R.string.plan_routine_name_optional)) },
+                            placeholder = { Text(stringResource(R.string.plan_prompt_name_hint)) },
                             singleLine = true,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = ElectricCyan,
@@ -286,7 +289,7 @@ fun PromptWorkoutRoutineDialog(
                         // User Prompt Text Field
                         Column {
                             Text(
-                                text = "YOUR WORKOUT REQUEST",
+                                text = stringResource(R.string.plan_prompt_request_label),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextMuted
                             )
@@ -301,7 +304,7 @@ fun PromptWorkoutRoutineDialog(
                                 },
                                 placeholder = {
                                     Text(
-                                        "e.g. I want a 4-day upper/lower split focusing on weighted dips, pull-ups, and squat strength with gymnastic rings accessories...",
+                                        stringResource(R.string.plan_prompt_request_hint),
                                         color = TextMuted.copy(alpha = 0.6f),
                                         fontSize = 13.sp
                                     )
@@ -344,27 +347,28 @@ fun PromptWorkoutRoutineDialog(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.ErrorOutline,
-                                        contentDescription = "Error",
+                                        contentDescription = stringResource(R.string.plan_error_a11y),
                                         tint = FireRed,
                                         modifier = Modifier.size(22.dp)
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
                                         Text(
-                                            text = "Cannot Generate Routine",
+                                            text = stringResource(R.string.plan_prompt_error_title),
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                             color = FireRed
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = errorState?.reason ?: "Please enter a specific workout request.",
+                                            text = errorState?.reason
+                                                ?: stringResource(R.string.plan_prompt_error_default),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = TextWhite,
                                             lineHeight = 18.sp
                                         )
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
-                                            text = "Tip: Specify your goals, target muscle groups, days per week, or preferred exercises.",
+                                            text = stringResource(R.string.plan_prompt_error_tip),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = TextMuted
                                         )
@@ -407,7 +411,7 @@ fun PromptWorkoutRoutineDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(6.dp))
                                                 Text(
-                                                    text = "Routine Generated!",
+                                                    text = stringResource(R.string.plan_prompt_success_title),
                                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                                     color = MintGreen,
                                                     maxLines = 1,
@@ -440,7 +444,9 @@ fun PromptWorkoutRoutineDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
-                                                    text = if (successState.isSaved) "Saved" else "Save",
+                                                    text = stringResource(
+                                                        if (successState.isSaved) R.string.plan_action_saved else R.string.plan_action_save
+                                                    ),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 12.sp,
                                                     maxLines = 1,
@@ -451,7 +457,13 @@ fun PromptWorkoutRoutineDialog(
 
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Text(
-                                            text = "'${successState.routine.name}' • ${successState.exerciseCount} exercises • ${successState.routine.daysPerWeek} training day${if (successState.routine.daysPerWeek > 1) "s" else ""}",
+                                            text = pluralStringResource(
+                                                R.plurals.plan_prompt_success_summary,
+                                                successState.routine.daysPerWeek,
+                                                successState.routine.name,
+                                                successState.exerciseCount,
+                                                successState.routine.daysPerWeek
+                                            ),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = TextWhite
                                         )
@@ -474,7 +486,7 @@ fun PromptWorkoutRoutineDialog(
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
                                                     Text(
-                                                        text = "Routine saved to 'Saved Routines' tab! You can 1-click launch it at any time.",
+                                                        text = stringResource(R.string.plan_prompt_saved_note),
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = MintGreen
                                                     )
@@ -502,7 +514,11 @@ fun PromptWorkoutRoutineDialog(
                                                         )
                                                         Spacer(modifier = Modifier.width(6.dp))
                                                         Text(
-                                                            text = "Added ${successState.newExercisesCreated.size} New Exercise(s) to Local Database:",
+                                                            text = pluralStringResource(
+                                                                R.plurals.plan_added_new_exercises,
+                                                                successState.newExercisesCreated.size,
+                                                                successState.newExercisesCreated.size
+                                                            ),
                                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                             color = ElectricCyan
                                                         )
@@ -510,7 +526,12 @@ fun PromptWorkoutRoutineDialog(
                                                     Spacer(modifier = Modifier.height(4.dp))
                                                     successState.newExercisesCreated.forEach { ex ->
                                                         Text(
-                                                            text = "• ${ex.name} (${ex.category} • ${ex.equipment})",
+                                                            text = stringResource(
+                                                                R.string.plan_new_exercise_bullet,
+                                                                ex.name,
+                                                                ex.category,
+                                                                ex.equipment
+                                                            ),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = TextWhite
                                                         )
@@ -571,7 +592,7 @@ fun PromptWorkoutRoutineDialog(
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
-                                                text = "Start Workout Now",
+                                                text = stringResource(R.string.plan_start_workout_now),
                                                 color = OnAccent,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -590,7 +611,7 @@ fun PromptWorkoutRoutineDialog(
                                                     .testTag("view_saved_routines_from_prompt_button")
                                             ) {
                                                 Text(
-                                                    text = "Go to Saved Routines Tab",
+                                                    text = stringResource(R.string.plan_go_to_saved_routines),
                                                     color = ElectricCyan,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
@@ -622,7 +643,7 @@ fun PromptWorkoutRoutineDialog(
                                 .weight(1f)
                                 .height(46.dp)
                         ) {
-                            Text("Cancel", color = TextMuted)
+                            Text(stringResource(R.string.plan_action_cancel), color = TextMuted)
                         }
 
                         Button(
@@ -647,7 +668,11 @@ fun PromptWorkoutRoutineDialog(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Generating Routine...", color = OnAccent, fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_generating_routine),
+                                    color = OnAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.AutoAwesome,
@@ -656,7 +681,11 @@ fun PromptWorkoutRoutineDialog(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Generate Routine", color = OnAccent, fontWeight = FontWeight.Bold)
+                                Text(
+                                    stringResource(R.string.plan_generate_routine),
+                                    color = OnAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }

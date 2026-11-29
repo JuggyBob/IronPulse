@@ -22,8 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.FireRed
 import com.example.ui.theme.TextMuted
@@ -90,7 +92,7 @@ fun AiUnavailableDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("close_ai_unavailable_button")
             ) {
-                Text("Got it", color = com.example.ui.theme.ElectricCyan, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.ai_error_dialog_confirm), color = com.example.ui.theme.ElectricCyan, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = null

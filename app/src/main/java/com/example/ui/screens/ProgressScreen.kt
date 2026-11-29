@@ -93,11 +93,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import com.example.R
+import com.example.data.localization.localized
+import com.example.data.model.Exercise
 import com.example.ui.components.AppVersionFooter
 import com.example.ui.components.DropSetBranchConnector
 import com.example.ui.components.orderedSetRows
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
@@ -156,10 +161,23 @@ import java.util.Locale
  * One-rep-max and total volume are kilogram values, so they follow the athlete's unit. Max reps is a
  * count and has no mass unit at all, so it says "reps".
  */
-private fun progressUnitLabel(metric: ProgressMetric, unit: String): String = when (metric) {
-    ProgressMetric.MAX_REPS -> "reps"
-    ProgressMetric.TOTAL_VOLUME -> "$unit-reps"
-    else -> unit
+/** Display-only name for a logged exercise identifier, which stays canonical in history. */
+@Composable
+private fun localizedExerciseName(name: String, allExercises: List<Exercise>): String {
+    val exercise = remember(name, allExercises) {
+        allExercises.firstOrNull { it.name.equals(name, ignoreCase = true) }
+    }
+    return if (exercise != null) exercise.localized().name else name
+}
+
+@Composable
+private fun progressUnitLabel(metric: ProgressMetric, unit: String): String {
+    val repsLabel = stringResource(R.string.progress_unit_reps)
+    return when (metric) {
+        ProgressMetric.MAX_REPS -> repsLabel
+        ProgressMetric.TOTAL_VOLUME -> stringResource(R.string.progress_unit_total_volume, unit)
+        else -> unit
+    }
 }
 
 
@@ -236,6 +254,12 @@ fun ProgressScreen(
     val selectedExerciseEntity = remember(allExercises, selectedExercise) {
         allExercises.firstOrNull { it.name.equals(selectedExercise, ignoreCase = true) }
     }
+    // Display-only: the selection key and every history query still use the canonical name.
+    val selectedExerciseDisplayName = if (selectedExerciseEntity != null) {
+        selectedExerciseEntity.localized().name
+    } else {
+        selectedExercise
+    }
     val primaryMuscle = remember(selectedExerciseEntity) {
         selectedExerciseEntity?.let { MusclePartResolver.resolve(it) }
     }
@@ -262,7 +286,10 @@ fun ProgressScreen(
         exerciseHistorySets.any { it.addedWeight > 0.0 }
     }
 
-    val historyDateFormat = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
+    // Keyed on the current default locale so an app language change rebuilds the formatter.
+    val historyDateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+    }
     val pagedHistorySets = remember(historySets, selectedAddedWeightFilter, userProfile.currentWeightKg) {
         selectedAddedWeightFilter?.let { tag ->
             historySets.filter { set ->
@@ -329,7 +356,7 @@ fun ProgressScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ArrowBack,
-                                contentDescription = "Back to Progress",
+                                contentDescription = stringResource(R.string.progress_cd_back_to_progress),
                                 tint = ElectricCyan
                             )
                         }
@@ -338,9 +365,9 @@ fun ProgressScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (showExerciseProgression) {
-                                "Exercise Progression"
+                                stringResource(R.string.progress_title_exercise_progression)
                             } else {
-                                "Analytics & Progress"
+                                stringResource(R.string.progress_title_analytics_progress)
                             },
                             style = if (showExerciseProgression) {
                                 MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
@@ -354,9 +381,9 @@ fun ProgressScreen(
                         )
                         Text(
                             text = if (showExerciseProgression) {
-                                "Selected exercise analytics, history and AI summary"
+                                stringResource(R.string.progress_subtitle_exercise_progression)
                             } else {
-                                "Training, body weight and exercise progression"
+                                stringResource(R.string.progress_subtitle_analytics_progress)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
@@ -380,7 +407,7 @@ fun ProgressScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Share,
-                                contentDescription = "Export exercise history",
+                                contentDescription = stringResource(R.string.progress_cd_export_exercise_history),
                                 tint = ElectricCyan
                             )
                         }
@@ -394,7 +421,7 @@ fun ProgressScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.History,
-                            contentDescription = "Workout History",
+                            contentDescription = stringResource(R.string.progress_cd_workout_history),
                             tint = ElectricCyan
                         )
                     }
@@ -430,7 +457,7 @@ fun ProgressScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        "Exercise Progression",
+                        stringResource(R.string.progress_title_exercise_progression),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
                     )
                 }
@@ -455,13 +482,13 @@ fun ProgressScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "SELECT EXERCISE",
+                            text = stringResource(R.string.progress_select_exercise_header),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextMuted
                         )
                         if (distinctExercises.isNotEmpty()) {
                             Text(
-                                text = "${distinctExercises.size} completed",
+                                text = stringResource(R.string.progress_completed_count, distinctExercises.size),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MintGreen
                             )
@@ -500,9 +527,9 @@ fun ProgressScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = when {
-                                    distinctExercises.isEmpty() -> "No exercises logged"
-                                    selectedExercise.isNotBlank() -> selectedExercise
-                                    else -> "Select a completed exercise"
+                                    distinctExercises.isEmpty() -> stringResource(R.string.progress_no_exercises_logged)
+                                    selectedExercise.isNotBlank() -> selectedExerciseDisplayName
+                                    else -> stringResource(R.string.progress_select_completed_exercise)
                                 },
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite,
@@ -512,7 +539,11 @@ fun ProgressScreen(
                         }
                         Icon(
                             imageVector = if (isExerciseSelectorExpanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
-                            contentDescription = if (isExerciseSelectorExpanded) "Close Menu" else "Open Menu",
+                            contentDescription = if (isExerciseSelectorExpanded) {
+                                stringResource(R.string.progress_cd_close_menu)
+                            } else {
+                                stringResource(R.string.progress_cd_open_menu)
+                            },
                             tint = if (isExerciseSelectorExpanded) ElectricCyan else TextMuted
                         )
                     }
@@ -537,7 +568,10 @@ fun ProgressScreen(
                                 onValueChange = { exerciseSearchQuery = it },
                                 placeholder = {
                                     Text(
-                                        text = "Search ${distinctExercises.size} completed exercises...",
+                                        text = stringResource(
+                                            R.string.progress_search_placeholder,
+                                            distinctExercises.size
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = TextMuted
                                     )
@@ -545,7 +579,7 @@ fun ProgressScreen(
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = stringResource(R.string.progress_cd_search),
                                         tint = ElectricCyan,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -555,7 +589,7 @@ fun ProgressScreen(
                                         IconButton(onClick = { exerciseSearchQuery = "" }) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
-                                                contentDescription = "Clear search",
+                                                contentDescription = stringResource(R.string.progress_cd_clear_search),
                                                 tint = TextMuted,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -584,7 +618,7 @@ fun ProgressScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "No completed exercises logged yet",
+                                        text = stringResource(R.string.progress_no_completed_exercises_yet),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = TextMuted
                                     )
@@ -597,7 +631,10 @@ fun ProgressScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "No completed exercise matching \"$exerciseSearchQuery\"",
+                                        text = stringResource(
+                                            R.string.progress_no_matching_exercise,
+                                            exerciseSearchQuery
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = TextMuted
                                     )
@@ -612,6 +649,7 @@ fun ProgressScreen(
                                 ) {
                                     matchingCompletedExercises.forEach { exName ->
                                         val isSelected = exName == selectedExercise
+                                        val displayName = localizedExerciseName(exName, allExercises)
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
@@ -637,7 +675,7 @@ fun ProgressScreen(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = exName,
+                                                text = displayName,
                                                 style = MaterialTheme.typography.bodyMedium.copy(
                                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                                 ),
@@ -649,7 +687,7 @@ fun ProgressScreen(
                                             if (isSelected) {
                                                 Icon(
                                                     imageVector = Icons.Default.Check,
-                                                    contentDescription = "Selected",
+                                                    contentDescription = stringResource(R.string.progress_cd_selected),
                                                     tint = ElectricCyan,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -676,14 +714,14 @@ fun ProgressScreen(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "MUSCLES TRAINED",
+                        text = stringResource(R.string.progress_muscles_trained_header),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     if (selectedExerciseEntity == null) {
                         Text(
-                            text = "Select an exercise to see its anatomy.",
+                            text = stringResource(R.string.progress_select_exercise_anatomy),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -725,13 +763,16 @@ fun ProgressScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "AI MONTHLY SUMMARY",
+                                text = stringResource(R.string.progress_ai_monthly_summary_header),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = ElectricCyan
                             )
                         }
                         Text(
-                            text = "Last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days",
+                            text = stringResource(
+                                R.string.progress_last_n_days,
+                                MonthlyExerciseAnalyzer.WINDOW_DAYS
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
                         )
@@ -741,9 +782,13 @@ fun ProgressScreen(
 
                     Text(
                         text = if (hasSelection) {
-                            "Send the last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days of \"$selectedExercise\" to your AI provider and get a strength trend analysis for it."
+                            stringResource(
+                                R.string.progress_summary_cta_with_selection,
+                                MonthlyExerciseAnalyzer.WINDOW_DAYS,
+                                selectedExercise
+                            )
                         } else {
-                            "Select an exercise above to analyse its strength trend with AI."
+                            stringResource(R.string.progress_summary_cta_no_selection)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
@@ -779,7 +824,7 @@ fun ProgressScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "AI Monthly Summary",
+                                text = stringResource(R.string.progress_ai_monthly_summary),
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                                 color = if (hasSelection) OnAccent else TextMuted,
                                 maxLines = 1,
@@ -799,7 +844,7 @@ fun ProgressScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.History,
-                                contentDescription = "Saved monthly summaries",
+                                contentDescription = stringResource(R.string.progress_cd_saved_monthly_summaries),
                                 tint = ElectricCyan,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -835,13 +880,21 @@ fun ProgressScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = if (hasAddedWeight) "ISOLATED ADDED WEIGHT TAG" else "ISOLATED WEIGHT TAG",
+                                    text = if (hasAddedWeight) {
+                                        stringResource(R.string.progress_isolated_added_weight_header)
+                                    } else {
+                                        stringResource(R.string.progress_isolated_weight_header)
+                                    },
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = activeAccent
                                 )
                             }
                             Text(
-                                text = if (hasAddedWeight) "Isolates weighted curve" else "Isolates by logged weight",
+                                text = if (hasAddedWeight) {
+                                    stringResource(R.string.progress_isolates_weighted_curve)
+                                } else {
+                                    stringResource(R.string.progress_isolates_logged_weight)
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
@@ -863,7 +916,12 @@ fun ProgressScreen(
                                 FilterChip(
                                     selected = isAllSelected,
                                     onClick = { viewModel.selectedAddedWeightFilter.value = null },
-                                    label = { Text("All Weights", fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Normal) },
+                                    label = {
+                                        Text(
+                                            stringResource(R.string.progress_all_weights),
+                                            fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = activeAccent,
                                         selectedLabelColor = OnAccent,
@@ -897,17 +955,29 @@ fun ProgressScreen(
                                         exerciseHistorySets.any {
                                             WeightConversion.fromKg(it.addedWeight, weightUnit) == weightVal
                                         } -> {
-                                        "+$formattedNum $unit"
+                                        stringResource(
+                                            R.string.progress_weight_filter_added,
+                                            formattedNum,
+                                            unit
+                                        )
                                     }
                                     weightVal > 0.0 &&
                                         exerciseHistorySets.any {
                                             WeightConversion.fromKg(it.weight, weightUnit) == weightVal
                                         } -> {
-                                        "$formattedNum $unit"
+                                        stringResource(
+                                            R.string.progress_weight_filter_logged,
+                                            formattedNum,
+                                            unit
+                                        )
                                     }
                                     // Otherwise it is the body weight the athlete had that day
                                     else -> {
-                                        "BW: $formattedNum $unit"
+                                        stringResource(
+                                            R.string.progress_weight_filter_bodyweight,
+                                            formattedNum,
+                                            unit
+                                        )
                                     }
                                 }
 
@@ -1005,33 +1075,41 @@ fun ProgressScreen(
                     val totalSets = exerciseHistorySets.size
 
                     val peakStr = if (selectedMetric == ProgressMetric.MAX_REPS) {
-                        "${peakValue.toInt()} reps"
+                        stringResource(R.string.progress_reps_value, peakValue.toInt())
                     } else {
-                        "${formatWeightDisplay(peakValue)} ${progressUnitLabel(selectedMetric, unit)}"
+                        stringResource(
+                            R.string.progress_value_with_unit,
+                            formatWeightDisplay(peakValue),
+                            progressUnitLabel(selectedMetric, unit)
+                        )
                     }
 
                     val latestStr = if (selectedMetric == ProgressMetric.MAX_REPS) {
-                        "${latestValue.toInt()} reps"
+                        stringResource(R.string.progress_reps_value, latestValue.toInt())
                     } else {
-                        "${formatWeightDisplay(latestValue)} ${progressUnitLabel(selectedMetric, unit)}"
+                        stringResource(
+                            R.string.progress_value_with_unit,
+                            formatWeightDisplay(latestValue),
+                            progressUnitLabel(selectedMetric, unit)
+                        )
                     }
 
                     StatBox(
-                        title = "All-Time Best",
+                        title = stringResource(R.string.progress_stat_all_time_best),
                         value = peakStr,
                         icon = Icons.Default.TrendingUp,
                         color = GoldenAmber,
                         modifier = Modifier.weight(1f)
                     )
                     StatBox(
-                        title = "Latest",
+                        title = stringResource(R.string.progress_stat_latest),
                         value = latestStr,
                         icon = Icons.Default.Speed,
                         color = MintGreen,
                         modifier = Modifier.weight(1f)
                     )
                     StatBox(
-                        title = "Sets Logged",
+                        title = stringResource(R.string.progress_stat_sets_logged),
                         value = "$totalSets",
                         icon = Icons.Default.Layers,
                         color = ElectricCyan,
@@ -1063,15 +1141,19 @@ fun ProgressScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "SESSION HISTORY",
+                            text = stringResource(R.string.progress_session_history_header),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = TextWhite
                         )
                         Text(
                             text = when {
-                                historyLoading -> "Loading history..."
-                                historyLoaded -> "${totalHistoryDays} logged day${if (totalHistoryDays == 1) "" else "s"}"
-                                else -> "Tap to expand"
+                                historyLoading -> stringResource(R.string.progress_loading_history)
+                                historyLoaded -> pluralStringResource(
+                                    R.plurals.progress_logged_days,
+                                    totalHistoryDays,
+                                    totalHistoryDays
+                                )
+                                else -> stringResource(R.string.progress_tap_to_expand)
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
@@ -1079,7 +1161,11 @@ fun ProgressScreen(
                     }
                     Icon(
                         imageVector = Icons.Default.ArrowDropDown,
-                        contentDescription = if (historyExpanded) "Collapse" else "Expand",
+                        contentDescription = if (historyExpanded) {
+                            stringResource(R.string.progress_cd_collapse)
+                        } else {
+                            stringResource(R.string.progress_cd_expand)
+                        },
                         tint = ElectricCyan,
                         modifier = Modifier.rotate(arrowRotation)
                     )
@@ -1102,7 +1188,7 @@ fun ProgressScreen(
                                 shape = RoundedCornerShape(12.dp)
                             ) {
                                 Text(
-                                    "No exercises logged. Log a workout and tick the sets you completed to see them here.",
+                                    stringResource(R.string.progress_no_exercises_history_hint),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextMuted,
                                     modifier = Modifier.padding(16.dp)
@@ -1125,9 +1211,9 @@ fun ProgressScreen(
                             ) {
                                 Text(
                                     text = if (distinctExercises.isEmpty()) {
-                                        "No exercises logged. Log a workout and tick the sets you completed to see them here."
+                                        stringResource(R.string.progress_no_exercises_history_hint)
                                     } else {
-                                        "No history sets found for this exercise."
+                                        stringResource(R.string.progress_no_history_sets)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextMuted,
@@ -1137,7 +1223,7 @@ fun ProgressScreen(
                         }
                         historyLoaded && groupedDates.isEmpty() -> {
                             Text(
-                                "No loaded sets match the selected weight filter.",
+                                stringResource(R.string.progress_no_sets_match_filter),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
                                 modifier = Modifier.padding(12.dp)
@@ -1206,7 +1292,11 @@ fun ProgressScreen(
                                         Spacer(modifier = Modifier.width(8.dp))
                                     }
                                     Text(
-                                        if (historyLoading) "Loading..." else "Load More",
+                                        if (historyLoading) {
+                                            stringResource(R.string.progress_loading)
+                                        } else {
+                                            stringResource(R.string.progress_load_more)
+                                        },
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
@@ -1240,7 +1330,7 @@ fun ProgressScreen(
         )
 
         is MainViewModel.MonthlySummaryState.Error -> AiUnavailableDialog(
-            title = "Summary Unavailable",
+            title = stringResource(R.string.progress_summary_unavailable),
             message = summaryState.message,
             onDismiss = { viewModel.dismissMonthlySummary() }
         )
@@ -1261,7 +1351,11 @@ fun ProgressScreen(
     openedSavedSummary?.let { summary ->
         GeminiSummaryDialog(
             exerciseName = summary.exerciseName,
-            windowLabel = "Generated ${summaryDateFormat.format(Date(summary.createdAt))} • last ${summary.windowDays} days",
+            windowLabel = stringResource(
+                R.string.progress_generated_window,
+                formatSummaryDate(summary.createdAt),
+                summary.windowDays
+            ),
             markdown = summary.report,
             onDismiss = { viewModel.closeOpenedSavedSummary() }
         )
@@ -1277,7 +1371,13 @@ fun ProgressScreen(
     }
 }
 
-private val summaryDateFormat = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+/**
+ * Formats a saved-summary timestamp for display. A function rather than a top-level
+ * [SimpleDateFormat] constant so the current default locale is read every time; a cached instance
+ * would keep the locale that was active when the class was first loaded after a language change.
+ */
+private fun formatSummaryDate(epochMillis: Long): String =
+    SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(epochMillis))
 
 /**
  * Shown while Gemini is analysing the monthly data of the selected exercise.
@@ -1308,7 +1408,7 @@ private fun GeminiSummaryLoadingDialog(
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "AI Monthly Summary",
+                    text = stringResource(R.string.progress_ai_monthly_summary),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -1326,7 +1426,11 @@ private fun GeminiSummaryLoadingDialog(
                 )
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
-                    text = "Analysing the last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days of \"$exerciseName\"...",
+                    text = stringResource(
+                        R.string.progress_analysing_summary,
+                        MonthlyExerciseAnalyzer.WINDOW_DAYS,
+                        exerciseName
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
@@ -1337,7 +1441,7 @@ private fun GeminiSummaryLoadingDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("cancel_monthly_summary_button")
             ) {
-                Text("Cancel", color = TextMuted)
+                Text(stringResource(R.string.progress_cancel), color = TextMuted)
             }
         },
         dismissButton = null
@@ -1392,7 +1496,7 @@ private fun GeminiSummaryDialog(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "AI analysis • $windowLabel",
+                            text = stringResource(R.string.progress_ai_analysis, windowLabel),
                             style = MaterialTheme.typography.labelSmall,
                             color = ElectricCyan
                         )
@@ -1406,7 +1510,7 @@ private fun GeminiSummaryDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Close summary",
+                        contentDescription = stringResource(R.string.progress_cd_close_summary),
                         tint = TextMuted,
                         modifier = Modifier.size(18.dp)
                     )
@@ -1429,7 +1533,7 @@ private fun GeminiSummaryDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("done_monthly_summary_button")
             ) {
-                Text("Done", color = ElectricCyan, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.progress_done), color = ElectricCyan, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = null
@@ -1502,14 +1606,18 @@ private fun SavedSummariesDialog(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f, fill = false)) {
                                 Text(
-                                    text = "Saved Monthly Summaries",
+                                    text = stringResource(R.string.progress_saved_monthly_summaries),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = TextWhite,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "${summaries.size} Coach Report${if (summaries.size == 1) "" else "s"} Stored On This Device",
+                                    text = pluralStringResource(
+                                        R.plurals.progress_coach_reports_stored,
+                                        summaries.size,
+                                        summaries.size
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     fontSize = 11.sp,
@@ -1525,7 +1633,7 @@ private fun SavedSummariesDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close summaries",
+                                contentDescription = stringResource(R.string.progress_cd_close_summaries),
                                 tint = TextMuted
                             )
                         }
@@ -1549,13 +1657,16 @@ private fun SavedSummariesDialog(
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
-                                    text = "💡 What Is A Monthly Summary?",
+                                    text = stringResource(R.string.progress_what_is_monthly_summary),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = ElectricCyan
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "The IronPulse coach reads your last ${MonthlyExerciseAnalyzer.WINDOW_DAYS} days of logged sets for one exercise and writes a coach-style report: Total volume, best estimated 1RM, progression trend, consistency and what to change next. Every report is stored offline on this device, so you can re-read it any time (they are removed with \"Delete App Data\").",
+                                    text = stringResource(
+                                        R.string.progress_what_is_summary_body,
+                                        MonthlyExerciseAnalyzer.WINDOW_DAYS
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
                                     lineHeight = 18.sp
@@ -1579,13 +1690,13 @@ private fun SavedSummariesDialog(
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = "No saved summaries yet",
+                                        text = stringResource(R.string.progress_no_saved_summaries),
                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                         color = TextWhite
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = "Pick an exercise above and tap \"AI Summary\" to generate one.",
+                                        text = stringResource(R.string.progress_pick_exercise_hint),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = TextMuted,
                                         textAlign = TextAlign.Center
@@ -1594,7 +1705,7 @@ private fun SavedSummariesDialog(
                             }
                         } else {
                             Text(
-                                text = "TAP A REPORT TO READ IT",
+                                text = stringResource(R.string.progress_tap_report_header),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = TextMuted
                             )
@@ -1625,15 +1736,27 @@ private fun SavedSummariesDialog(
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = "${summaryDateFormat.format(Date(summary.createdAt))} • " +
-                                                    "${summary.setCount} sets • ${summary.daysLogged} day${if (summary.daysLogged == 1) "" else "s"}",
+                                            text = pluralStringResource(
+                                                R.plurals.progress_summary_meta,
+                                                summary.daysLogged,
+                                                formatSummaryDate(summary.createdAt),
+                                                summary.setCount,
+                                                summary.daysLogged
+                                            ),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = TextMuted
                                         )
                                         Spacer(modifier = Modifier.height(3.dp))
                                         Text(
-                                            text = "Est. 1RM ${formatWeightDisplay(WeightConversion.fromKg(summary.bestOneRm, savedSummariesUnit))} ${savedSummariesUnit.suffix}  " +
-                                                    "trend ${if (summary.trendPercent >= 0) "+" else ""}${formatWeightDisplay(summary.trendPercent)}%",
+                                            text = stringResource(
+                                                R.string.progress_summary_trend,
+                                                formatWeightDisplay(
+                                                    WeightConversion.fromKg(summary.bestOneRm, savedSummariesUnit)
+                                                ),
+                                                savedSummariesUnit.suffix,
+                                                (if (summary.trendPercent >= 0) "+" else "") +
+                                                    formatWeightDisplay(summary.trendPercent)
+                                            ),
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                             color = trendColor
                                         )
@@ -1646,7 +1769,7 @@ private fun SavedSummariesDialog(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Delete,
-                                            contentDescription = "Delete summary",
+                                            contentDescription = stringResource(R.string.progress_cd_delete_summary),
                                             tint = FireRed.copy(alpha = 0.85f),
                                             modifier = Modifier.size(17.dp)
                                         )
@@ -1678,7 +1801,7 @@ private fun SavedSummariesDialog(
                                 .testTag("done_saved_summaries_button")
                         ) {
                             Text(
-                                text = "Done",
+                                text = stringResource(R.string.progress_done),
                                 color = ElectricCyan,
                                 fontWeight = FontWeight.Bold
                             )
@@ -1725,7 +1848,7 @@ private fun SessionHistoryDayCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "• ${setsOnDate.size} sets",
+                        text = stringResource(R.string.progress_sets_count, setsOnDate.size),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted
                     )
@@ -1742,7 +1865,7 @@ private fun SessionHistoryDayCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "Session options",
+                            contentDescription = stringResource(R.string.progress_cd_session_options),
                             tint = TextMuted,
                             modifier = Modifier.size(18.dp)
                         )
@@ -1757,7 +1880,7 @@ private fun SessionHistoryDayCard(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        "Export workout",
+                                        stringResource(R.string.progress_export_workout),
                                         color = ElectricCyan,
                                         fontSize = 13.sp
                                     )
@@ -1769,7 +1892,13 @@ private fun SessionHistoryDayCard(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("Delete All ${setsOnDate.size} Sets for This Date", color = FireRed, fontSize = 13.sp) },
+                            text = {
+                                Text(
+                                    stringResource(R.string.progress_delete_all_sets, setsOnDate.size),
+                                    color = FireRed,
+                                    fontSize = 13.sp
+                                )
+                            },
                             onClick = {
                                 showDateMenu = false
                                 onDeleteSets(setsOnDate)
@@ -1800,9 +1929,12 @@ private fun SessionHistoryDayCard(
                     ProgressRecordedSetRow(
                         set = ordered.set,
                         label = if (ordered.isDrop) {
-                            "D${ordered.set.dropIndex}"
+                            stringResource(R.string.progress_drop_label, ordered.set.dropIndex)
                         } else {
-                            "Set ${setPositionById[ordered.set.id] ?: ordered.set.setNumber}"
+                            stringResource(
+                                R.string.progress_set_label,
+                                setPositionById[ordered.set.id] ?: ordered.set.setNumber
+                            )
                         },
                         isDrop = ordered.isDrop,
                         userProfile = userProfile,
@@ -1858,7 +1990,7 @@ private fun ProgressRecordedSetRow(
         ) {
             if (!isDrop && !set.supersetGroupId.isNullOrBlank()) {
                 Text(
-                    text = "A1·A2",
+                    text = stringResource(R.string.progress_superset_label),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = ElectricCyan,
                     modifier = Modifier.padding(end = 4.dp)
@@ -1881,7 +2013,10 @@ private fun ProgressRecordedSetRow(
             val bodyweightAtSet =
                 BodyWeightTimeline.bodyWeightForSet(set, userProfile.currentWeightKg)
             val effortSuffix = set.effortRpe?.let { rpe ->
-                " · " + EffortScale.display(rpe, effortDisplay, set.reps > 0)
+                stringResource(
+                    R.string.progress_effort_suffix,
+                    EffortScale.display(rpe, effortDisplay, set.reps > 0)
+                )
             }.orEmpty()
             val descriptor = WorkoutMetrics.historyLine(set, bodyweightAtSet, weightUnit) + effortSuffix
             Text(
@@ -1900,7 +2035,11 @@ private fun ProgressRecordedSetRow(
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = if (isDrop) "Delete Drop Set" else "Delete Set",
+                contentDescription = if (isDrop) {
+                    stringResource(R.string.progress_cd_delete_drop_set)
+                } else {
+                    stringResource(R.string.progress_cd_delete_set)
+                },
                 tint = TextMuted.copy(alpha = 0.7f),
                 modifier = Modifier.size(15.dp)
             )

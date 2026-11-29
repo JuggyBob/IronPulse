@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the backup/restore data layer (prefix data_).
+        Validation messages are thrown as BackupException.message and shown on the transfer card.
+        Machine tokens (JSON keys, schema field names, file names, MIME types, credential query
+        keys, date patterns and units) are deliberately not present here.
+    -->
+
+    <!-- Validation errors surfaced to the athlete. -->
+    <string name="data_err_saved_profile_no_name">保存的个人资料没有名称。</string>
+    <string name="data_err_profile_age_invalid">个人资料年龄无效。</string>
+    <string name="data_err_profile_unit_invalid">个人资料体重单位无效。</string>
+    <string name="data_err_stored_profile_id_invalid">已存储的个人资料包含无效的标识符。</string>
+    <string name="data_err_stored_profile_no_name">已存储的个人资料没有名称。</string>
+    <string name="data_err_stored_profile_age_invalid">已存储的个人资料年龄无效。</string>
+    <string name="data_err_stored_profile_unit_invalid">已存储的个人资料体重单位无效。</string>
+    <string name="data_err_weight_unit_invalid">体重单位无效。</string>
+    <string name="data_err_unknown_theme">备份包含未知的主题。</string>
+    <string name="data_err_unknown_effort_display">备份包含未知的用力程度显示偏好。</string>
+    <string name="data_err_autosave_range">自动保存间隔超出支持的范围。</string>
+    <string name="data_err_active_routine_id_invalid">当前训练方案的标识符无效。</string>
+    <string name="data_err_active_schedule_id_invalid">当前日程的标识符无效。</string>
+    <string name="data_err_workout_draft_empty">保存的训练草稿为空。</string>
+    <string name="data_err_workout_draft_not_object">保存的训练草稿不是 JSON 对象。</string>
+    <string name="data_err_workout_draft_invalid_json">保存的训练草稿不是有效的 JSON。</string>
+    <string name="data_err_rest_timer_no_id">保存的休息计时器没有标识符。</string>
+    <string name="data_err_rest_timer_no_name">保存的休息计时器没有名称。</string>
+    <string name="data_err_rest_timer_duration_invalid">保存的休息计时器时长无效。</string>
+    <string name="data_err_rest_timer_duplicate_id">两个保存的休息计时器使用了相同的标识符。</string>
+    <string name="data_err_unknown_ai_provider">备份包含未知的 AI 提供商。</string>
+    <string name="data_err_ai_model_unknown_provider">备份包含属于未知提供商的 AI 模型。</string>
+    <string name="data_err_ai_model_empty_name">备份包含空的 AI 模型名称。</string>
+    <string name="data_err_ai_tool_mode_unknown_provider">备份包含属于未知提供商的 AI 工具模式。</string>
+    <string name="data_err_unknown_ai_tool_mode">备份包含未知的 AI 工具模式。</string>
+    <string name="data_err_custom_endpoint_empty">自定义 AI 接口为空。</string>
+    <string name="data_err_custom_endpoint_credentials">自定义 AI 接口包含内嵌的凭据，无法导入。</string>
+    <string name="data_err_endpoint_ack_without_endpoint">备份包含接口确认信息，但没有对应的接口。</string>
+    <string name="data_err_home_goal_range">首页每周目标超出支持的范围。</string>
+    <string name="data_err_home_photo_missing">备份中缺少首页照片。</string>
+    <string name="data_err_home_photo_empty">备份中的首页照片为空。</string>
+    <string name="data_err_home_photo_type">首页照片的图片类型不受支持。</string>
+    <string name="data_err_home_photo_signature">首页照片与其声明的图片类型不匹配。</string>
+    <string name="data_err_home_photo_undeclared">备份包含一份清单未声明的首页照片。</string>
+    <string name="data_err_exercise_id_invalid">某个动作包含无效的标识符。</string>
+    <string name="data_err_exercise_duplicate_id">两个动作使用了相同的标识符。</string>
+    <string name="data_err_exercise_no_name">某个动作没有名称。</string>
+    <string name="data_err_exercise_duplicate_name">两个动作名称相同。</string>
+    <string name="data_err_edited_exercise_id_invalid">编辑过的动作库动作标识符无效。</string>
+    <string name="data_err_edited_exercise_not_included">备份列出了一个未包含在内的已编辑动作库动作。</string>
+    <string name="data_err_edited_exercise_user_owned">一个已编辑的动作库动作被标记为用户所有。</string>
+    <string name="data_err_exercise_no_category">某个动作没有分类。</string>
+    <string name="data_err_exercise_unknown_type">某个动作的类型未知。</string>
+    <string name="data_err_exercise_empty_fields">某个动作的记录项目列表为空。</string>
+    <string name="data_err_exercise_duplicate_field">某个动作重复列出了同一记录项目。</string>
+    <string name="data_err_exercise_unknown_field">某个动作包含未知的记录项目标识符。</string>
+    <string name="data_err_exercise_weight_combo">某个动作同时使用了重量和额外负重。</string>
+    <string name="data_err_exercise_hold_time_combo">某个动作同时使用了保持和时长。</string>
+    <string name="data_err_custom_exercise_media_ref">某个自定义动作仍引用了已排除的媒体文件。</string>
+    <string name="data_err_exercise_unsafe_media_path">某个动作包含不安全的媒体路径。</string>
+    <string name="data_err_library_exercise_in_backup">备份包含一个不属于用户数据的动作库动作。</string>
+    <string name="data_err_session_id_invalid">某次训练包含无效的标识符。</string>
+    <string name="data_err_session_duplicate_id">两次训练使用了相同的标识符。</string>
+    <string name="data_err_session_no_title">某次训练没有标题。</string>
+    <string name="data_err_session_timestamp_invalid">某次训练的时间戳无效。</string>
+    <string name="data_err_session_routine_ref_invalid">某次训练包含无效的训练方案引用。</string>
+    <string name="data_err_session_weekday_invalid">某次训练的星期无效。</string>
+    <string name="data_err_session_planned_date_invalid">某次训练的计划日期无效。</string>
+    <string name="data_err_session_planned_date_key_invalid">某次训练的计划日期键无效。</string>
+    <string name="data_err_set_id_invalid">记录的组包含无效的标识符。</string>
+    <string name="data_err_set_duplicate_id">两个记录的组使用了相同的标识符。</string>
+    <string name="data_err_set_orphan">某个记录的组属于备份中不存在的训练。</string>
+    <string name="data_err_set_exercise_ref_invalid">某个记录的组包含无效的动作引用。</string>
+    <string name="data_err_set_no_exercise_name">某个记录的组没有动作名称。</string>
+    <string name="data_err_set_unknown_exercise_type">某个记录组的动作类型未知。</string>
+    <string name="data_err_set_number_invalid">某个记录的组编号无效。</string>
+    <string name="data_err_set_negative_measurement">某个记录的组包含负值。</string>
+    <string name="data_err_set_timestamp_invalid">某个记录的组时间戳无效。</string>
+    <string name="data_err_set_effort_invalid">某个记录的组用力程度无效。</string>
+    <string name="data_err_set_superset_id_invalid">某个记录的组包含无效的超级组标识符。</string>
+    <string name="data_err_superset_pair">超级组必须在一次训练中恰好包含两个动作。</string>
+    <string name="data_err_routine_id_invalid">保存的训练方案包含无效的标识符。</string>
+    <string name="data_err_routine_duplicate_id">两个保存的训练方案使用了相同的标识符。</string>
+    <string name="data_err_routine_no_name">保存的训练方案没有名称。</string>
+    <string name="data_err_routine_day_count_invalid">保存的训练方案天数无效。</string>
+    <string name="data_err_routine_timestamp_invalid">保存的训练方案时间戳无效。</string>
+    <string name="data_err_routine_exercises_shape">保存的训练方案的动作数据不是 JSON 对象或数组。</string>
+    <string name="data_err_routine_exercises_invalid_json">保存的训练方案的动作数据不是有效的 JSON。</string>
+    <string name="data_err_scheduled_day_date_invalid">计划中的某一天日期无效。</string>
+    <string name="data_err_scheduled_day_duplicate_date">计划中的两天使用了相同的日期。</string>
+    <string name="data_err_scheduled_day_routine_ref_invalid">计划中的某一天包含无效的训练方案引用。</string>
+    <string name="data_err_scheduled_day_weekday_invalid">计划中的某一天星期无效。</string>
+    <string name="data_err_scheduled_day_count_negative">计划中的某一天动作数量为负值。</string>
+    <string name="data_err_scheduled_day_timestamp_invalid">计划中的某一天时间戳无效。</string>
+    <string name="data_err_schedule_id_invalid">日程包含无效的标识符。</string>
+    <string name="data_err_schedule_duplicate_id">两个日程使用了相同的标识符。</string>
+    <string name="data_err_schedule_no_name">日程没有名称。</string>
+    <string name="data_err_schedule_timestamp_invalid">日程的时间戳无效。</string>
+    <string name="data_err_schedule_day_missing_schedule">日程中的某一天引用了不存在的日程。</string>
+    <string name="data_err_schedule_seven_slots">每个日程必须恰好包含七个不同的星期时段。</string>
+    <string name="data_err_schedule_day_weekday_invalid">日程中的某一天星期无效。</string>
+    <string name="data_err_schedule_day_routine_ref_invalid">日程中的某一天包含无效的训练方案引用。</string>
+    <string name="data_err_schedule_day_routine_missing">日程中的某一天引用了备份中不存在的训练方案。</string>
+    <string name="data_err_schedule_no_slots">备份中的某个日程没有星期时段。</string>
+    <string name="data_err_weigh_in_id_invalid">一次体重记录包含无效的标识符。</string>
+    <string name="data_err_weigh_in_duplicate_id">两次体重记录使用了相同的标识符。</string>
+    <string name="data_err_weigh_in_weight_invalid">一次体重记录包含无效的体重值。</string>
+    <string name="data_err_weigh_in_timestamp_invalid">一次体重记录的时间戳无效。</string>
+    <string name="data_err_conversation_no_id">一段对话没有标识符。</string>
+    <string name="data_err_conversation_duplicate_id">两段对话使用了相同的标识符。</string>
+    <string name="data_err_conversation_timestamp_invalid">一段对话的时间戳无效。</string>
+    <string name="data_err_ai_message_no_id">一条 AI 消息没有标识符。</string>
+    <string name="data_err_ai_message_duplicate_id">两条 AI 消息使用了相同的标识符。</string>
+    <string name="data_err_ai_message_orphan">一条 AI 消息属于备份中不存在的对话。</string>
+    <string name="data_err_ai_message_unknown_sender">一条 AI 消息的发送者未知。</string>
+    <string name="data_err_ai_message_timestamp_invalid">一条 AI 消息的时间戳无效。</string>
+    <string name="data_err_ai_message_unknown_kind">一条 AI 消息的类型未知。</string>
+    <string name="data_err_ai_message_unknown_status">一条 AI 消息的审批状态未知。</string>
+    <string name="data_err_routine_proposal_no_status">一份训练方案建议没有审批状态。</string>
+    <string name="data_err_ai_summary_id_invalid">保存的 AI 摘要包含无效的标识符。</string>
+    <string name="data_err_ai_summary_duplicate_id">两个保存的 AI 摘要使用了相同的标识符。</string>
+    <string name="data_err_ai_summary_no_exercise">保存的 AI 摘要没有动作名称。</string>
+    <string name="data_err_ai_summary_window_invalid">保存的 AI 摘要时间范围无效。</string>
+    <string name="data_err_ai_summary_negative_counts">保存的 AI 摘要包含负的计数。</string>
+    <string name="data_err_ai_summary_trend_invalid">保存的 AI 摘要趋势无效。</string>
+    <string name="data_err_ai_summary_timestamp_invalid">保存的 AI 摘要时间戳无效。</string>
+    <string name="data_err_workout_summary_id_invalid">训练后总结包含无效的标识符。</string>
+    <string name="data_err_workout_summary_duplicate_id">两份训练后总结使用了相同的标识符。</string>
+    <string name="data_err_workout_summary_duplicate_workout">两份训练后总结关联到同一场训练。</string>
+    <string name="data_err_workout_summary_orphan">一份训练后总结属于备份中不存在的训练。</string>
+    <string name="data_err_workout_summary_no_text">一份训练后总结没有文本内容。</string>
+    <string name="data_err_workout_summary_missing_comparison">一份训练后总结引用了不存在的对比训练。</string>
+    <string name="data_err_workout_summary_timestamp_invalid">一份训练后总结的时间戳无效。</string>
+
+    <!-- Validation errors with named format arguments. -->
+    <string name="data_err_named_value_negative">%1$s 为负值。</string>
+    <string name="data_err_named_value_invalid">%1$s 无效。</string>
+    <string name="data_err_unknown_widget_theme">备份包含 %1$s 的未知 Android 小组件主题。</string>
+    <string name="data_err_section_count_mismatch">备份中 %1$s 部分与清单中的记录数量不匹配。</string>
+    <string name="data_err_restore_mismatch">恢复的 %1$s 与备份不匹配，因此已回滚导入。</string>
+    <string name="data_err_import_rolled_back">导入失败。已恢复你之前的数据。%1$s</string>
+
+    <!-- Additional errors thrown by the mapper and the orchestration manager. -->
+    <string name="data_err_section_not_object">备份中的某个部分不是 JSON 对象，无法迁移。</string>
+    <string name="data_err_malformed_data">备份数据格式错误或包含此应用无法读取的值。未做任何更改。</string>
+    <string name="data_err_home_photo_restore_failed">无法恢复首页照片。</string>
+    <string name="data_err_rollback_failed">导入失败，之前的数据未能完全恢复。在恢复备份之前，请勿继续使用本应用。</string>
+    <string name="data_err_exercise_id_collision">备份中的某个动作标识符属于本设备上的另一个动作，因此未做任何更改。</string>
+    <string name="data_err_home_photo_manifest_mismatch">备份中的首页照片引用与其清单不匹配。</string>
+    <string name="data_err_widget_photo_missing">备份中缺少小组件照片。</string>
+
+    <!-- Localizable labels substituted into "%1$s" error slots. -->
+    <string name="data_label_bench_push_up_record">俯卧撑记录</string>
+    <string name="data_label_bench_push_up_added_weight">俯卧撑额外负重</string>
+    <string name="data_label_bench_pull_up_record">引体向上记录</string>
+    <string name="data_label_bench_pull_up_added_weight">引体向上额外负重</string>
+    <string name="data_label_bench_split_squat_record">分腿蹲记录</string>
+    <string name="data_label_bench_split_squat_added_weight">分腿蹲额外负重</string>
+    <string name="data_label_widget_streak">连续天数</string>
+    <string name="data_label_widget_weekly">每周</string>
+    <string name="data_label_widget_profile">个人资料</string>
+    <string name="data_label_profile_height">个人资料身高</string>
+    <string name="data_label_profile_weight">个人资料体重</string>
+    <string name="data_label_profile_target_weight">个人资料目标体重</string>
+    <string name="data_label_stored_profile_height">已存储的个人资料身高</string>
+    <string name="data_label_stored_profile_weight">已存储的个人资料体重</string>
+    <string name="data_label_stored_profile_target_weight">已存储的个人资料目标体重</string>
+    <string name="data_label_set_weight">组的重量</string>
+    <string name="data_label_set_added_weight">组的额外负重</string>
+    <string name="data_label_set_distance">组的距离</string>
+    <string name="data_label_set_body_weight">组的体重</string>
+    <string name="data_label_saved_ai_summary_estimate">保存的 AI 摘要估算值</string>
+    <string name="data_label_workout_history">训练历史</string>
+    <string name="data_label_logged_sets">记录的组</string>
+    <string name="data_label_routines">训练方案</string>
+    <string name="data_label_schedule">日程</string>
+    <string name="data_label_schedules">日程</string>
+    <string name="data_label_schedule_days">日程天数</string>
+    <string name="data_label_weigh_ins">体重记录</string>
+    <string name="data_label_ai_conversations">AI 对话</string>
+    <string name="data_label_ai_messages">AI 消息</string>
+    <string name="data_label_saved_ai_summaries">保存的 AI 摘要</string>
+    <string name="data_label_post_workout_summaries">训练后总结</string>
+    <string name="data_label_profile">个人资料</string>
+    <string name="data_label_custom_exercise_library">自定义动作库</string>
+    <string name="data_label_profile_preferences">个人资料偏好设置</string>
+    <string name="data_label_preferences">偏好设置</string>
+    <string name="data_label_home_dashboard_configuration">首页仪表盘配置</string>
+    <string name="data_label_home_photo">首页照片</string>
+    <string name="data_label_home_photo_reference">首页照片引用</string>
+
+    <!-- Progress statuses displayed while a backup is running. The English label property is
+         still used by current UI call sites; displayLabel() exposes the resource for integration. -->
+    <string name="data_phase_preparing">准备中</string>
+    <string name="data_phase_reading_user_data">正在读取你的数据</string>
+    <string name="data_phase_serializing">正在序列化</string>
+    <string name="data_phase_collecting_files">正在收集文件</string>
+    <string name="data_phase_compressing">正在压缩归档</string>
+    <string name="data_phase_verifying">正在校验归档</string>
+    <string name="data_phase_validating">正在验证备份</string>
+    <string name="data_phase_staging">正在暂存替换内容</string>
+    <string name="data_phase_applying_database">正在替换数据库</string>
+    <string name="data_phase_restoring_files">正在恢复文件</string>
+    <string name="data_phase_applying_preferences">正在恢复偏好设置</string>
+    <string name="data_phase_cleaning_up">正在清理</string>
+    <string name="data_phase_completed">已完成</string>
+    <string name="data_phase_failed">失败</string>
+</resources>

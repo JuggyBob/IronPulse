@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the rest-timer notification.
+
+        Android channel name and description are immutable once a channel exists, so the channel id
+        is qualified by locale (see RestTimerReceiver). Each locale therefore gets a channel whose
+        name/description match the language in which it was first created.
+    -->
+
+    <string name="notification_rest_channel_name">Timer di riposo</string>
+    <string name="notification_rest_channel_description">Avvisa quando il timer di riposo termina</string>
+    <string name="notification_rest_title">Riposo terminato! 📳</string>
+    <string name="notification_rest_body">%1$s completato. Pronto per la tua prossima serie!</string>
+    <string name="notification_rest_timer_default_name">Timer di riposo</string>
+
+    <!-- Identifier fragment, not display text. Kept stable and never translated. -->
+    <string name="notification_rest_channel_id_base" translatable="false">fitpulse_rest_timer_channel</string>
+</resources>

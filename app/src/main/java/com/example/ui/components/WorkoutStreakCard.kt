@@ -46,7 +46,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.StreakDay
 import com.example.data.model.StreakDayStatus
 import com.example.data.model.StreakSummary
+import com.example.R
 import com.example.ui.theme.CoralOrange
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -88,42 +92,67 @@ fun WorkoutStreakCard(
     summary: StreakSummary,
     modifier: Modifier = Modifier
 ) {
-    val statusLabel = when {
-        summary.isAlive -> "ALIVE"
-        summary.isBroken -> "BROKEN"
-        summary.pendingToday -> "PENDING"
-        !summary.hasSchedule -> "NO PLAN"
-        else -> "READY"
-    }
+    val statusLabel = stringResource(
+        when {
+            summary.isAlive -> R.string.home_streak_status_alive
+            summary.isBroken -> R.string.home_streak_status_broken
+            summary.pendingToday -> R.string.home_streak_status_pending
+            !summary.hasSchedule -> R.string.home_streak_status_no_plan
+            else -> R.string.home_streak_status_ready
+        }
+    )
     val statusColor = when {
         summary.isAlive -> MintGreen
         summary.isBroken -> FireRed
         summary.pendingToday -> GoldenAmber
         else -> TextMuted
     }
+    // At large font scales the unweighted title consumes the row and squeezes the badge until
+    // "BROKEN" wraps letter-by-letter into a vertical column. Stack them at that scale so the
+    // badge keeps its own horizontal line.
+    val stackStatus = LocalDensity.current.fontScale >= 1.5f
     val currentColor = when {
         summary.isAlive -> MintGreen
         summary.isBroken -> FireRed
         else -> TextWhite
     }
-    val dateFormat = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFormat = remember(Locale.getDefault()) {
+        SimpleDateFormat("EEE d MMM", Locale.getDefault())
+    }
     val contextText = when {
         !summary.hasSchedule ->
-            "Schedule a routine to start tracking your streak."
+            stringResource(R.string.home_streak_context_no_schedule)
         summary.todayCompleted ->
-            "Today's scheduled workout is complete."
+            stringResource(R.string.home_streak_context_complete)
         summary.pendingToday && summary.isAlive ->
-            "Today's scheduled workout is pending. Complete it to keep the streak alive."
+            stringResource(R.string.home_streak_context_pending_alive)
         summary.pendingToday ->
-            "Today is scheduled. Finish it to start a new streak."
+            stringResource(R.string.home_streak_context_pending)
         summary.isBroken ->
-            "A scheduled workout was missed. Your next completed scheduled day starts a new streak."
+            stringResource(R.string.home_streak_context_broken)
         summary.isAlive ->
-            "Today is a rest day. The streak stays alive."
+            stringResource(R.string.home_streak_context_rest)
         summary.nextPlannedDay != null ->
-            "Next scheduled: ${dateFormat.format(Date(summary.nextPlannedDay))}"
+            stringResource(
+                R.string.home_streak_next_scheduled,
+                dateFormat.format(Date(summary.nextPlannedDay))
+            )
         else ->
-            "No scheduled workout today."
+            stringResource(R.string.home_streak_context_none)
+    }
+    val streakContentDescription = when {
+        !summary.hasSchedule -> stringResource(R.string.home_streak_no_schedule_a11y)
+        summary.isAlive -> stringResource(
+            R.string.home_streak_alive_a11y,
+            summary.currentStreak,
+            pluralStringResource(R.plurals.home_workout_days_word, summary.currentStreak),
+            summary.bestStreak
+        )
+        summary.pendingToday -> stringResource(
+            R.string.home_streak_pending_a11y,
+            summary.bestStreak
+        )
+        else -> stringResource(R.string.home_streak_broken_a11y, summary.bestStreak)
     }
 
     Card(
@@ -131,14 +160,7 @@ fun WorkoutStreakCard(
             .fillMaxWidth()
             .testTag("home_streak_widget")
             .semantics {
-                contentDescription = when {
-                    !summary.hasSchedule -> "No workout schedule yet."
-                    summary.isAlive -> "Workout streak alive: ${summary.currentStreak} scheduled " +
-                        "workout days. Best streak: ${summary.bestStreak}."
-                    summary.pendingToday -> "Workout streak pending: today's scheduled workout " +
-                        "has not been completed yet. Best streak: ${summary.bestStreak}."
-                    else -> "Workout streak broken. Best streak: ${summary.bestStreak}."
-                }
+                contentDescription = streakContentDescription
             },
         colors = CardDefaults.cardColors(containerColor = DarkSurface),
         shape = RoundedCornerShape(16.dp),
@@ -154,27 +176,28 @@ fun WorkoutStreakCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (stackStatus) {
+                        // Large fonts: the badge gets its own line and stays horizontal.
                         Text(
-                            text = "CURRENT STREAK",
+                            text = stringResource(R.string.home_current_streak),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextMuted
+                            color = TextMuted,
+                            modifier = Modifier.fillMaxWidth()
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Box(
-                            modifier = Modifier
-                                .background(statusColor.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
-                                .border(1.dp, statusColor.copy(alpha = 0.45f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        StreakStatusBadge(label = statusLabel, color = statusColor)
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = statusLabel,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 9.sp
-                                ),
-                                color = statusColor
+                                text = stringResource(R.string.home_current_streak),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = TextMuted,
+                                // Yield the remaining width: the badge is measured first and
+                                // keeps a single horizontal line even when the title wraps.
+                                modifier = Modifier.weight(1f)
                             )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            StreakStatusBadge(label = statusLabel, color = statusColor)
                         }
                     }
                     Row(verticalAlignment = Alignment.Bottom) {
@@ -186,15 +209,21 @@ fun WorkoutStreakCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (summary.currentStreak == 1) "workout day" else "workout days",
+                            text = pluralStringResource(
+                                R.plurals.home_workout_days_word,
+                                summary.currentStreak
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,
                             modifier = Modifier.padding(bottom = 6.dp)
                         )
                     }
                     Text(
-                        text = "Best streak: ${summary.bestStreak} " +
-                            if (summary.bestStreak == 1) "workout day" else "workout days",
+                        text = stringResource(
+                            R.string.home_best_streak,
+                            summary.bestStreak,
+                            pluralStringResource(R.plurals.home_workout_days_word, summary.bestStreak)
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
                         modifier = Modifier.testTag("streak_best")
@@ -205,7 +234,7 @@ fun WorkoutStreakCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "SCHEDULE ADHERENCE",
+                text = stringResource(R.string.home_schedule_adherence),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextMuted
             )
@@ -229,7 +258,7 @@ fun WorkoutStreakCard(
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Text(
-                        text = "AT A GLANCE",
+                        text = stringResource(R.string.home_at_a_glance),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 9.sp
@@ -237,17 +266,17 @@ fun WorkoutStreakCard(
                         color = TextMuted
                     )
                     StreakMiniStat(
-                        label = "Done",
+                        label = stringResource(R.string.home_done),
                         value = summary.completedDays.toString(),
                         color = MintGreen
                     )
                     StreakMiniStat(
-                        label = "Missed",
+                        label = stringResource(R.string.home_missed),
                         value = summary.missedDays.toString(),
                         color = if (summary.missedDays > 0) FireRed else TextMuted
                     )
                     StreakMiniStat(
-                        label = "Best",
+                        label = stringResource(R.string.home_best),
                         value = summary.bestStreak.toString(),
                         color = GoldenAmber
                     )
@@ -256,7 +285,7 @@ fun WorkoutStreakCard(
                         modifier = Modifier.padding(vertical = 2.dp)
                     )
                     Text(
-                        text = "NEXT",
+                        text = stringResource(R.string.home_next),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 9.sp
@@ -281,10 +310,14 @@ fun WorkoutStreakCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                StreakLegendDot(MintGreen, "Done")
-                StreakLegendDot(FireRed, "Missed")
-                StreakLegendDot(DarkSurfaceVariant, "Rest", border = DarkBorder)
-                StreakLegendDot(GoldenAmber, "Pending")
+                StreakLegendDot(MintGreen, stringResource(R.string.home_done))
+                StreakLegendDot(FireRed, stringResource(R.string.home_missed))
+                StreakLegendDot(
+                    DarkSurfaceVariant,
+                    stringResource(R.string.home_rest),
+                    border = DarkBorder
+                )
+                StreakLegendDot(GoldenAmber, stringResource(R.string.home_pending))
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -298,15 +331,41 @@ fun WorkoutStreakCard(
     }
 }
 
+@Composable
 private fun nextScheduledText(
     summary: StreakSummary,
     dateFormat: SimpleDateFormat
 ): String = when {
-    !summary.hasSchedule -> "No plan"
-    summary.pendingToday -> "Today"
+    !summary.hasSchedule -> stringResource(R.string.home_no_plan)
+    summary.pendingToday -> stringResource(R.string.home_today)
     summary.nextPlannedDay != null -> dateFormat.format(Date(summary.nextPlannedDay))
-    summary.todayCompleted -> "Rest of today"
-    else -> "No upcoming day"
+    summary.todayCompleted -> stringResource(R.string.home_rest_of_today)
+    else -> stringResource(R.string.home_no_upcoming_day)
+}
+
+/**
+ * The small status pill beside (or below) the streak title. Its text is always one unwrapped
+ * line, so a large font scale can never turn "BROKEN" into a vertical column of letters.
+ */
+@Composable
+private fun StreakStatusBadge(label: String, color: Color) {
+    Box(
+        modifier = Modifier
+            .background(color.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
+            .border(1.dp, color.copy(alpha = 0.45f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 9.sp
+            ),
+            color = color,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
 }
 
 @Composable
@@ -443,12 +502,13 @@ private fun StreakCell(day: StreakDay, isToday: Boolean, size: Dp) {
     )
 }
 
+@Composable
 private fun weekdayLabel(row: Int, weekStartsOnMonday: Boolean): String {
     val mondayIndex = if (weekStartsOnMonday) row else (row + 6) % 7
     return when (mondayIndex) {
-        0 -> "Mon"
-        2 -> "Wed"
-        4 -> "Fri"
+        0 -> stringResource(R.string.home_weekday_mon)
+        2 -> stringResource(R.string.home_weekday_wed)
+        4 -> stringResource(R.string.home_weekday_fri)
         else -> ""
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the About sheet and the app version footer. -->
+
+    <!-- The product name is a brand token and stays identical in every language. -->
+    <string name="about_app_name" translatable="false">IronPulse</string>
+    <string name="about_installed_version" translatable="true">已安装版本 %1$s</string>
+    <string name="about_latest_release_label" translatable="true">最新版本</string>
+    <string name="about_latest_version_unavailable" translatable="true">无法读取</string>
+    <string name="about_published_on" translatable="true">发布于 %1$s</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words; month names come from Locale. -->
+    <string name="about_release_date_pattern" translatable="false">d MMMM yyyy</string>
+    <string name="about_cached_release_notice" translatable="true">因无法连接 GitHub，显示已保存的副本</string>
+    <string name="about_update_available" translatable="true">有可用更新</string>
+    <string name="about_try_again" translatable="true">重试</string>
+    <string name="about_whats_new" translatable="true">新功能</string>
+    <string name="about_release_notes_missing" translatable="true">找不到更新说明。官方发布页包含所有变更内容。</string>
+    <string name="about_open_release_page" translatable="true">打开发布页面</string>
+    <string name="about_close" translatable="true">关闭</string>
+
+    <string name="app_version_footer_label" translatable="true">IronPulse %1$s</string>
+</resources>

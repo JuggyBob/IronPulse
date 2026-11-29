@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the routine builder, routine workout, routine cards,
+         exercise editor, custom-exercise dialogs and supported-field selector.
+         English is the authoritative default. All keys use the routine_ prefix so this file
+         never collides with a sibling feature file. -->
+
+    <!-- Shared routine actions -->
+    <string name="routine_cancel_button" translatable="true">キャンセル</string>
+    <string name="routine_ok_button" translatable="true">OK</string>
+    <string name="routine_save_button" translatable="true">保存</string>
+    <string name="routine_update_button" translatable="true">更新</string>
+    <string name="routine_add_button" translatable="true">追加</string>
+    <string name="routine_add_more_button" translatable="true">さらに追加</string>
+    <string name="routine_clear_button" translatable="true">クリア</string>
+    <string name="routine_close_button" translatable="true">閉じる</string>
+    <string name="routine_media_add_button" translatable="true">追加</string>
+    <string name="routine_media_remove_button" translatable="true">取り除く</string>
+    <string name="routine_media_replace_button" translatable="true">置き換える</string>
+
+    <!-- CreateRoutineScreen - goals -->
+    <string name="routine_goal_strength_muscle_growth" translatable="true">筋力 &amp; 筋肥大</string>
+    <string name="routine_goal_strength_power" translatable="true">筋力 &amp; パワー</string>
+    <string name="routine_goal_hypertrophy_muscle_growth" translatable="true">筋肥大 &amp; 筋量増加</string>
+    <string name="routine_goal_calisthenics_mastery" translatable="true">カリステニクス習得</string>
+    <string name="routine_goal_conditioning_fat_loss" translatable="true">コンディショニング &amp; 減量</string>
+
+    <!-- CreateRoutineScreen - header, details and week planner -->
+    <string name="routine_media_import_failed_title" translatable="true">メディアを追加できませんでした</string>
+    <string name="routine_media_import_failed_message" translatable="true">ギャラリーからファイルを読み取れなかったため、メディアは添付されませんでした。もう一度選んでください。</string>
+    <string name="routine_ai_created_banner_title" translatable="true">エクササイズが完成しました</string>
+    <string name="routine_edit_routine_title" translatable="true">ルーチンを編集</string>
+    <string name="routine_create_routine_title" translatable="true">新しいルーチンを作成</string>
+    <plurals name="routine_exercises_added" translatable="true">
+        <item quantity="one">エクササイズを%1$d件追加しました</item>
+        <item quantity="other">エクササイズを%1$d件追加しました</item>
+    </plurals>
+    <string name="routine_details_section" translatable="true">ルーチンの詳細</string>
+    <string name="routine_name_label" translatable="true">ルーチン名 *</string>
+    <string name="routine_name_placeholder" translatable="true">例：上半身の筋力 &amp; 懸垂</string>
+    <string name="routine_goal_label" translatable="true">目標戦略 *</string>
+    <string name="routine_week_schedule_section" translatable="true">週間スケジュール</string>
+    <string name="routine_rest_day_label" translatable="true">休養日</string>
+    <string name="routine_week_schedule_hint" translatable="true">エクササイズがない日は休養日です。日付をタップして開くと、新しいエクササイズはタップした日に追加されます。</string>
+    <string name="routine_description_label" translatable="true">説明 / コーチングメモ（任意）</string>
+    <string name="routine_description_placeholder" translatable="true">例：爆発的な懸垂とストリクトなフォームのディップに集中する...</string>
+
+    <!-- CreateRoutineScreen - exercise search and list -->
+    <string name="routine_add_exercises_section" translatable="true">ローカルデータベースからエクササイズを追加</string>
+    <string name="routine_assign_to_label" translatable="true">追加したエクササイズの割り当て先：</string>
+    <string name="routine_search_placeholder" translatable="true">800種類以上のエクササイズを検索</string>
+    <string name="routine_search_content_desc" translatable="true">検索</string>
+    <string name="routine_clear_content_desc" translatable="true">クリア</string>
+    <string name="routine_search_suggestions_label" translatable="true">検索の候補（%1$d）：</string>
+    <string name="routine_exercise_meta" translatable="true">%1$s • %2$s</string>
+    <string name="routine_exercises_section" translatable="true">ルーチンのエクササイズ（%1$d）</string>
+    <string name="routine_reorder_hint" translatable="true">矢印で並べ替えできます</string>
+    <string name="routine_no_exercises_title" translatable="true">エクササイズはまだ追加されていません</string>
+    <string name="routine_no_exercises_message" translatable="true">上の検索バーに入力すると、800種類以上のデータベース、AIが登録したエクササイズ、自分で作成したカスタムエクササイズから、希望する順序でエクササイズを探して追加できます。</string>
+    <string name="routine_rest_day_hint" translatable="true">%1$sはこのルーチンでは休養日です。上のエクササイズを追加するとここに配置されます。</string>
+    <string name="routine_update_workout_routine_button" translatable="true">ワークアウトルーチンを更新</string>
+    <string name="routine_save_workout_routine_button" translatable="true">ワークアウトルーチンを保存</string>
+    <string name="routine_no_exercise_found_title" translatable="true">エクササイズはまだ存在しません。</string>
+    <string name="routine_searched_name_missing" translatable="true">\"%1$s\"はまだデータベースにありません。</string>
+    <string name="routine_ask_ai_action" translatable="true">AIに依頼</string>
+    <string name="routine_create_it_action" translatable="true">作成する</string>
+    <string name="routine_ai_creating_message" translatable="true">AIプロバイダーがエクササイズの項目を入力しています...</string>
+    <string name="routine_ask_ai_hint" translatable="true">AIに生成を依頼するか、自分で作成できます。</string>
+
+    <!-- CreateRoutineScreen - selected exercise row and defaults -->
+    <string name="routine_added_weight_badge" translatable="true">+%1$s %2$s</string>
+    <string name="routine_weight_badge" translatable="true">%1$s %2$s</string>
+    <string name="routine_hide_defaults_content_desc" translatable="true">エクササイズのデフォルト設定を非表示にする</string>
+    <string name="routine_exercise_defaults_content_desc" translatable="true">エクササイズのデフォルト設定</string>
+    <string name="routine_rest_badge" translatable="true">休憩%1$d秒</string>
+    <string name="routine_move_up_content_desc" translatable="true">上に移動</string>
+    <string name="routine_move_down_content_desc" translatable="true">下に移動</string>
+    <string name="routine_manage_superset_content_desc" translatable="true">スーパーセットを管理</string>
+    <string name="routine_link_superset_content_desc" translatable="true">スーパーセットにリンク</string>
+    <string name="routine_remove_exercise_content_desc" translatable="true">エクササイズを取り除く</string>
+    <string name="routine_sets_label" translatable="true">セット</string>
+    <string name="routine_target_effort_label" translatable="true">目標強度</string>
+    <string name="routine_undo_effort_content_desc" translatable="true">目標強度の変更を元に戻す</string>
+    <string name="routine_default_added_weight_label" translatable="true">デフォルトの追加ウエイト</string>
+    <string name="routine_default_added_weight_hint" translatable="true">このスプリットを開始するときに入力されます。自重種目の場合は空のままにしてください。</string>
+    <string name="routine_added_weight_field_label" translatable="true">追加ウエイト（%1$s）</string>
+    <string name="routine_default_rest_label" translatable="true">各セット後のデフォルト休憩時間</string>
+    <string name="routine_rest_auto_hint" translatable="true">このルーチンでセットにチェックを入れると自動的に開始します。手動でタイマーを変更しても上書きされません。</string>
+    <string name="routine_rest_manual_hint" translatable="true">オフ：このエクササイズの休憩タイマーは手動のままです。</string>
+    <string name="routine_off_label" translatable="true">オフ</string>
+    <string name="routine_rest_seconds_value" translatable="true">%1$ds</string>
+
+    <!-- CreateRoutineScreen - drop sets and field values -->
+    <string name="routine_set_defaults_section" translatable="true">セットのデフォルト &amp; ドロップセット</string>
+    <string name="routine_main_sets_label" translatable="true">メインセット</string>
+    <plurals name="routine_drop_set_count" translatable="true">
+        <item quantity="one">%1$d件のドロップセット</item>
+        <item quantity="other">%1$d件のドロップセット</item>
+    </plurals>
+    <string name="routine_collapse_defaults_content_desc" translatable="true">セットのデフォルト設定を折りたたむ</string>
+    <string name="routine_expand_defaults_content_desc" translatable="true">セットのデフォルト設定を展開</string>
+    <string name="routine_main_set_label" translatable="true">メインセット%1$d</string>
+    <string name="routine_collapse_main_set_content_desc" translatable="true">メインセットを折りたたむ</string>
+    <string name="routine_edit_main_set_content_desc" translatable="true">メインセットを編集</string>
+    <string name="routine_add_drop_set_button" translatable="true">ドロップセットを追加</string>
+    <string name="routine_drop_set_label" translatable="true">ドロップセット%1$d</string>
+    <string name="routine_remove_drop_set_content_desc" translatable="true">ドロップセットを取り除く</string>
+    <string name="routine_collapse_drop_set_content_desc" translatable="true">ドロップセットを折りたたむ</string>
+    <string name="routine_expand_drop_set_content_desc" translatable="true">ドロップセットを展開</string>
+    <string name="routine_value_seconds" translatable="true">%1$d s</string>
+    <string name="routine_value_minutes" translatable="true">%1$d min</string>
+    <string name="routine_value_minutes_decimal" translatable="true">%1$.1f min</string>
+    <string name="routine_no_defaults" translatable="true">デフォルト設定なし</string>
+    <string name="routine_seconds_unit" translatable="true">s</string>
+
+    <!-- RoutineWorkoutScreen -->
+    <string name="routine_workout_none_active" translatable="true">進行中のルーチンのワークアウトはありません。</string>
+    <string name="routine_workout_exit_action" translatable="true">ワークアウトを終了</string>
+    <plurals name="routine_workout_exercises_in_progress" translatable="true">
+        <item quantity="one">エクササイズ%1$d件 • 進行中</item>
+        <item quantity="other">エクササイズ%1$d件 • 進行中</item>
+    </plurals>
+    <string name="routine_workout_sets_completed" translatable="true">%1$d / %2$dセット完了</string>
+    <string name="routine_workout_elapsed" translatable="true">経過時間：%1$s</string>
+    <string name="routine_workout_exit_button" translatable="true">終了</string>
+    <string name="routine_workout_finish_button" translatable="true">終了</string>
+    <string name="routine_workout_exit_dialog_title" translatable="true">ワークアウトを終了しますか？</string>
+    <string name="routine_workout_exit_dialog_message" translatable="true">このルーチンのワークアウトを停止してもよろしいですか？このセッションで途中のセットは破棄されます。</string>
+    <string name="routine_workout_continue_button" translatable="true">ワークアウトを続ける</string>
+    <string name="routine_workout_complete_dialog_title" translatable="true">ワークアウトを完了</string>
+    <string name="routine_workout_finish_message" translatable="true">%3$sで%2$dセットのうち%1$dセットにチェックを入れました。チェックしたセットのみがプロフィールに保存され、進捗ページに表示されます。</string>
+    <string name="routine_workout_no_sets_ticked" translatable="true">チェックされたセットがないため、終了してもワークアウトは保存されません。</string>
+    <string name="routine_workout_notes_label" translatable="true">ワークアウトのメモ（任意）</string>
+    <string name="routine_workout_notes_placeholder" translatable="true">調子が良かった、目標レップを達成した...</string>
+    <string name="routine_workout_save_complete_button" translatable="true">保存 &amp; 完了</string>
+
+    <!-- RoutineComponents - day picker and saved-routine cards -->
+    <string name="routine_select_training_day_title" translatable="true">トレーニング日を選択</string>
+    <plurals name="routine_select_training_day_message" translatable="true">
+        <item quantity="one">このルーチンは週%1$d日トレーニングします。今日行うワークアウトを選択してください：</item>
+        <item quantity="other">このルーチンは週%1$d日トレーニングします。今日行うワークアウトを選択してください：</item>
+    </plurals>
+    <plurals name="routine_prescribed_exercises" translatable="true">
+        <item quantity="one">指定されたエクササイズ%1$d件</item>
+        <item quantity="other">指定されたエクササイズ%1$d件</item>
+    </plurals>
+    <string name="routine_start_button" translatable="true">開始</string>
+    <string name="routine_day_exercise_count_short" translatable="true">%1$s（%2$d件）</string>
+    <string name="routine_day_preview" translatable="true">%1$sのプレビュー：%2$s</string>
+    <plurals name="routine_prescribed_exercises_preview" translatable="true">
+        <item quantity="one">指定されたエクササイズ%1$d件：%2$s</item>
+        <item quantity="other">指定されたエクササイズ%1$d件：%2$s</item>
+    </plurals>
+    <string name="routine_day_exercise_count_compact" translatable="true">• %1$d件</string>
+    <string name="routine_tap_to_collapse" translatable="true">タップして折りたたむ ▲</string>
+    <string name="routine_tap_to_expand" translatable="true">タップしてルーチンの詳細を展開 ▼</string>
+    <string name="routine_rest_label" translatable="true">休憩%1$s</string>
+
+    <!-- ExerciseFieldSelector -->
+    <string name="routine_supported_set_fields_label" translatable="true">対応するセット項目</string>
+    <string name="routine_use_defaults_button" translatable="true">デフォルト設定を使用</string>
+    <string name="routine_field_selector_help" translatable="true">最初の2つはセット中にそのまま表示され、残りはセットの詳細に表示されます。種類を変更しても選択した項目は削除されません。</string>
+    <string name="routine_fields_inline_label" translatable="true">インライン：%1$s</string>
+    <string name="routine_fields_details_label" translatable="true">"  ·  詳細：%1$s"</string>
+    <string name="routine_fields_incompatible_warning" translatable="true">ウエイトと追加ウエイトは同時に設定できません。保持と時間は同じ継続時間の値を共有するため、どちらか一方を選択してください。</string>
+    <string name="routine_field_reps_label" translatable="true">レップ</string>
+    <string name="routine_field_weight_label" translatable="true">ウエイト</string>
+    <string name="routine_field_added_weight_label" translatable="true">追加ウエイト</string>
+    <string name="routine_field_hold_seconds_label" translatable="true">保持（s）</string>
+    <string name="routine_field_time_minutes_label" translatable="true">時間（min）</string>
+    <string name="routine_field_distance_label" translatable="true">距離</string>
+
+    <!-- ExerciseEditorDialog -->
+    <string name="routine_editor_title" translatable="true">エクササイズを編集</string>
+    <string name="routine_editor_library_subtitle" translatable="true">IronPulseライブラリのエクササイズ</string>
+    <string name="routine_editor_saved_subtitle" translatable="true">ローカルデータベースに保存済み</string>
+    <string name="routine_editor_name_label" translatable="true">名前</string>
+    <string name="routine_editor_muscle_group_label" translatable="true">筋肉群タグ *</string>
+    <string name="routine_editor_exercise_type_section" translatable="true">エクササイズの種類</string>
+    <string name="routine_editor_exercise_type_hint" translatable="true">分類とバッジです。対応する入力項目は下で個別に設定します。</string>
+    <string name="routine_editor_type_added_weight" translatable="true">追加ウエイト</string>
+    <string name="routine_editor_type_bodyweight" translatable="true">自重</string>
+    <string name="routine_editor_type_cardio" translatable="true">カーディオ</string>
+    <string name="routine_editor_type_standard_weight" translatable="true">標準ウエイト</string>
+    <string name="routine_editor_type_defaults_added_weight" translatable="true">デフォルト：追加ウエイト + レップ</string>
+    <string name="routine_editor_type_defaults_reps_hold" translatable="true">デフォルト：レップ + 保持</string>
+    <string name="routine_editor_type_defaults_time_distance" translatable="true">デフォルト：時間 + 距離</string>
+    <string name="routine_editor_type_defaults_weight_reps" translatable="true">デフォルト：ウエイト + レップ</string>
+    <string name="routine_editor_equipment_label" translatable="true">器具 *</string>
+    <string name="routine_editor_body_part_label" translatable="true">部位 *</string>
+    <string name="routine_editor_target_label" translatable="true">主に鍛える筋肉 *</string>
+    <string name="routine_editor_secondary_section" translatable="true">副筋群</string>
+    <string name="routine_editor_secondary_label" translatable="true">カンマ区切り</string>
+    <string name="routine_editor_secondary_placeholder" translatable="true">例：上腕三頭筋、三角筋</string>
+    <string name="routine_editor_instructions_section" translatable="true">手順</string>
+    <string name="routine_editor_instructions_label" translatable="true">実行方法</string>
+    <string name="routine_editor_instructions_placeholder" translatable="true">AIコーチが読み上げるように、手順を順を追って記述します</string>
+    <string name="routine_editor_media_section" translatable="true">あなたのメディア</string>
+    <string name="routine_editor_media_empty" translatable="true">写真や動画は添付されていません</string>
+    <string name="routine_editor_media_attached" translatable="true">内蔵アニメーションの代わりに、あなたの写真や動画が表示されます</string>
+    <string name="routine_editor_dataset_keys_section" translatable="true">データセットのキー（編集不可）</string>
+    <string name="routine_editor_dataset_record_label" translatable="true">データセットのレコード</string>
+    <string name="routine_editor_animation_file_label" translatable="true">アニメーションファイル</string>
+    <string name="routine_editor_none_value" translatable="true">なし</string>
+    <string name="routine_editor_saved_label" translatable="true">保存済み</string>
+    <string name="routine_library_edit_title" translatable="true">同梱のライブラリを編集しますか？</string>
+    <string name="routine_library_edit_message" translatable="true">\"%1$s\"はIronPulseのエクササイズライブラリに含まれており、あなたが作成したエクササイズではありません。</string>
+    <string name="routine_library_edit_bullet_overwrite" translatable="true">変更するとアプリに同梱された内容が上書きされます。</string>
+    <string name="routine_library_edit_bullet_logging" translatable="true">今後の記録では新しい項目が使用されます。</string>
+    <string name="routine_library_edit_bullet_history" translatable="true">すでに記録したセットは記録時の項目のまま保持されるため、履歴は変更されません。</string>
+    <string name="routine_library_edit_bullet_revert" translatable="true">元のデータベースに戻したい場合は、設定の\"元のデータベースに戻す\"を使用してください。</string>
+    <string name="routine_library_edit_warning" translatable="true">ライブラリが本当に間違っている場合のみ編集してください。</string>
+    <string name="routine_library_edit_confirm" translatable="true">それでも編集する</string>
+    <string name="routine_library_edit_dismiss" translatable="true">元のままにする</string>
+
+    <!-- CustomExerciseComponents and AnimatedDropdownField -->
+    <string name="routine_custom_type_standard_weight" translatable="true">標準ウエイト</string>
+    <string name="routine_custom_type_added_weight" translatable="true">追加ウエイト</string>
+    <string name="routine_custom_type_bodyweight" translatable="true">自重</string>
+    <string name="routine_custom_type_cardio" translatable="true">カーディオ</string>
+    <string name="routine_custom_add_title" translatable="true">カスタムエクササイズを追加</string>
+    <string name="routine_custom_edit_ai_title" translatable="true">AIエクササイズを編集</string>
+    <string name="routine_custom_edit_own_title" translatable="true">自分のエクササイズを編集</string>
+    <string name="routine_custom_ai_subtitle" translatable="true">AI生成 • ローカルデータベースに保存</string>
+    <string name="routine_custom_name_label" translatable="true">エクササイズ名 *</string>
+    <string name="routine_custom_name_placeholder" translatable="true">例：Zバーカール</string>
+    <string name="routine_custom_reserved_name_content_desc" translatable="true">予約済みの名前</string>
+    <string name="routine_custom_duplicate_content_desc" translatable="true">重複するエクササイズ</string>
+    <string name="routine_custom_duplicate_message" translatable="true">データベースにはすでに\"%1$s\"という名前のエクササイズがあります</string>
+    <string name="routine_custom_no_description" translatable="true">説明なし</string>
+    <string name="routine_custom_duplicate_hint" translatable="true">既存のものを使用するか、別の名前を選んでください。</string>
+    <string name="routine_custom_type_section_label" translatable="true">エクササイズの種類 *</string>
+    <string name="routine_custom_description_label" translatable="true">簡単な説明 *</string>
+    <string name="routine_custom_description_placeholder" translatable="true">どのように行いますか？例：肩幅より狭くバーを握る...</string>
+    <string name="routine_custom_description_tip" translatable="true">ヒント：明確な説明はAIコーチがより良いヒントを出すのに役立ちます。</string>
+    <string name="routine_custom_media_section" translatable="true">あなたのメディア</string>
+    <string name="routine_custom_media_attached" translatable="true">写真または動画を添付済み</string>
+    <string name="routine_custom_media_empty" translatable="true">写真や動画はまだありません</string>
+    <string name="routine_custom_media_hint" translatable="true">内蔵アニメーションの代わりに表示されるため、自分の動作を確認できます。</string>
+    <string name="routine_custom_add_button" translatable="true">エクササイズを追加</string>
+    <string name="routine_custom_save_button" translatable="true">変更を保存</string>
+    <string name="routine_select_placeholder" translatable="true">選択...</string>
+    <string name="routine_dropdown_close_content_desc" translatable="true">閉じる</string>
+    <string name="routine_dropdown_open_content_desc" translatable="true">開く</string>
+    <string name="routine_delete_ai_title" translatable="true">AIエクササイズを削除しますか？</string>
+    <string name="routine_delete_own_title" translatable="true">自分のエクササイズを削除しますか？</string>
+    <string name="routine_delete_message" translatable="true">\"%1$s\"をローカルデータベースから削除します。記録したワークアウトの履歴は変更されません。</string>
+    <string name="routine_delete_ai_note" translatable="true">このエクササイズはAIが生成したもので、あなたが作成したものではありません。</string>
+    <string name="routine_delete_button" translatable="true">削除</string>
+</resources>

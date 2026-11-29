@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        休憩タイマー通知用の機能専用英語文字列の日本語訳。
+
+        Androidのチャンネル名と説明はチャンネル作成後に変更できないため、チャンネルIDにロケールを付与する
+        （RestTimerReceiverを参照）。各ロケールは、最初に作成された言語に合わせた名前と説明を持つ
+        チャンネルを得る。
+    -->
+
+    <string name="notification_rest_channel_name">ワークアウトの休憩タイマー</string>
+    <string name="notification_rest_channel_description">休憩タイマーが終了すると通知します</string>
+    <string name="notification_rest_title">休憩終了！📳</string>
+    <string name="notification_rest_body">%1$sが完了しました。次のセットの準備ができています！</string>
+    <string name="notification_rest_timer_default_name">休憩タイマー</string>
+
+    <!-- 識別子の一部であり表示テキストではない。変更せず翻訳もしない。 -->
+    <string name="notification_rest_channel_id_base" translatable="false">fitpulse_rest_timer_channel</string>
+</resources>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress / analytics screen: header -->
+    <string name="progress_title_analytics_progress">Analytics &amp; Progress</string>
+    <string name="progress_subtitle_analytics_progress">Training, body weight and exercise progression</string>
+    <string name="progress_title_exercise_progression">Exercise Progression</string>
+    <string name="progress_subtitle_exercise_progression">Selected exercise analytics, history and AI summary</string>
+    <string name="progress_cd_back_to_progress">Back to Progress</string>
+    <string name="progress_cd_export_exercise_history">Export exercise history</string>
+    <string name="progress_cd_workout_history">Workout History</string>
+
+    <!-- Searchable exercise selector -->
+    <string name="progress_select_exercise_header">SELECT EXERCISE</string>
+    <string name="progress_completed_count">%1$d completed</string>
+    <string name="progress_no_exercises_logged">No exercises logged</string>
+    <string name="progress_select_completed_exercise">Select a completed exercise</string>
+    <string name="progress_cd_open_menu">Open Menu</string>
+    <string name="progress_cd_close_menu">Close Menu</string>
+    <string name="progress_search_placeholder">Search %1$d completed exercises...</string>
+    <string name="progress_cd_search">Search</string>
+    <string name="progress_cd_clear_search">Clear search</string>
+    <string name="progress_no_completed_exercises_yet">No completed exercises logged yet</string>
+    <string name="progress_no_matching_exercise">No completed exercise matching \"%1$s\"</string>
+    <string name="progress_cd_selected">Selected</string>
+
+    <!-- Selected-exercise muscle map card -->
+    <string name="progress_muscles_trained_header">MUSCLES TRAINED</string>
+    <string name="progress_select_exercise_anatomy">Select an exercise to see its anatomy.</string>
+
+    <!-- Gemini monthly summary card -->
+    <string name="progress_ai_monthly_summary_header">AI MONTHLY SUMMARY</string>
+    <string name="progress_last_n_days">Last %1$d days</string>
+    <string name="progress_summary_cta_with_selection">Send the last %1$d days of \"%2$s\" to your AI provider and get a strength trend analysis for it.</string>
+    <string name="progress_summary_cta_no_selection">Select an exercise above to analyse its strength trend with AI.</string>
+    <string name="progress_ai_monthly_summary">AI Monthly Summary</string>
+    <string name="progress_cd_saved_monthly_summaries">Saved monthly summaries</string>
+
+    <!-- Isolated added-weight filter -->
+    <string name="progress_isolated_added_weight_header">ISOLATED ADDED WEIGHT TAG</string>
+    <string name="progress_isolated_weight_header">ISOLATED WEIGHT TAG</string>
+    <string name="progress_isolates_weighted_curve">Isolates weighted curve</string>
+    <string name="progress_isolates_logged_weight">Isolates by logged weight</string>
+    <string name="progress_all_weights">All Weights</string>
+    <string name="progress_weight_filter_added">+%1$s %2$s</string>
+    <string name="progress_weight_filter_logged">%1$s %2$s</string>
+    <string name="progress_weight_filter_bodyweight">BW: %1$s %2$s</string>
+
+    <!-- Chart units and summary statistic boxes -->
+    <string name="progress_unit_reps">reps</string>
+    <string name="progress_unit_total_volume">%1$s-reps</string>
+    <string name="progress_reps_value">%1$d reps</string>
+    <string name="progress_value_with_unit">%1$s %2$s</string>
+    <string name="progress_stat_all_time_best">All-Time Best</string>
+    <string name="progress_stat_latest">Latest</string>
+    <string name="progress_stat_sets_logged">Sets Logged</string>
+
+    <!-- Session history -->
+    <string name="progress_session_history_header">SESSION HISTORY</string>
+    <string name="progress_loading_history">Loading history...</string>
+    <plurals name="progress_logged_days">
+        <item quantity="one">%1$d logged day</item>
+        <item quantity="other">%1$d logged days</item>
+    </plurals>
+    <string name="progress_tap_to_expand">Tap to expand</string>
+    <string name="progress_cd_collapse">Collapse</string>
+    <string name="progress_cd_expand">Expand</string>
+    <string name="progress_no_exercises_history_hint">No exercises logged. Log a workout and tick the sets you completed to see them here.</string>
+    <string name="progress_no_history_sets">No history sets found for this exercise.</string>
+    <string name="progress_no_sets_match_filter">No loaded sets match the selected weight filter.</string>
+    <string name="progress_loading">Loading...</string>
+    <string name="progress_load_more">Load More</string>
+
+    <!-- Monthly-summary dialogs (loading / report / saved list) -->
+    <string name="progress_summary_unavailable">Summary Unavailable</string>
+    <string name="progress_generated_window">Generated %1$s • last %2$d days</string>
+    <string name="progress_analysing_summary">Analysing the last %1$d days of \"%2$s\"...</string>
+    <string name="progress_cancel">Cancel</string>
+    <string name="progress_ai_analysis">AI analysis • %1$s</string>
+    <string name="progress_cd_close_summary">Close summary</string>
+    <string name="progress_done">Done</string>
+    <string name="progress_saved_monthly_summaries">Saved Monthly Summaries</string>
+    <plurals name="progress_coach_reports_stored">
+        <item quantity="one">%1$d Coach Report Stored On This Device</item>
+        <item quantity="other">%1$d Coach Reports Stored On This Device</item>
+    </plurals>
+    <string name="progress_cd_close_summaries">Close summaries</string>
+    <string name="progress_what_is_monthly_summary">💡 What Is A Monthly Summary?</string>
+    <string name="progress_what_is_summary_body">The IronPulse coach reads your last %1$d days of logged sets for one exercise and writes a coach-style report: Total volume, best estimated 1RM, progression trend, consistency and what to change next. Every report is stored offline on this device, so you can re-read it any time (they are removed with \"Delete App Data\").</string>
+    <string name="progress_no_saved_summaries">No saved summaries yet</string>
+    <string name="progress_pick_exercise_hint">Pick an exercise above and tap \"AI Summary\" to generate one.</string>
+    <string name="progress_tap_report_header">TAP A REPORT TO READ IT</string>
+    <plurals name="progress_summary_meta">
+        <item quantity="one">%1$s • %2$d sets • %3$d day</item>
+        <item quantity="other">%1$s • %2$d sets • %3$d days</item>
+    </plurals>
+    <!-- Quoted to keep the double space before "trend"; %% renders the literal percent sign. -->
+    <string name="progress_summary_trend">"Est. 1RM %1$s %2$s  trend %3$s%%"</string>
+    <string name="progress_cd_delete_summary">Delete summary</string>
+
+    <!-- Per-day session history rows -->
+    <string name="progress_sets_count">• %1$d sets</string>
+    <string name="progress_cd_session_options">Session options</string>
+    <string name="progress_export_workout">Export workout</string>
+    <string name="progress_delete_all_sets">Delete All %1$d Sets for This Date</string>
+    <string name="progress_drop_label">D%1$d</string>
+    <string name="progress_set_label">Set %1$d</string>
+    <string name="progress_superset_label">A1·A2</string>
+    <!-- Quoted to keep the leading space of the separator. -->
+    <string name="progress_effort_suffix">" · %1$s"</string>
+    <string name="progress_cd_delete_drop_set">Delete Drop Set</string>
+    <string name="progress_cd_delete_set">Delete Set</string>
+
+    <!-- Progression line chart -->
+    <string name="progress_chart_no_data">No progression data for selected filter</string>
+    <string name="progress_chart_no_data_hint">Log workout sets or adjust your added-weight tag to see chart curves.</string>
+    <string name="progress_chart_value_unit">%1$s %2$s</string>
+    <string name="progress_chart_delta">%1$s%2$s %3$s</string>
+    <string name="progress_chart_date_detail">%1$s • %2$s</string>
+    <string name="progress_chart_latest_hint">Latest: %1$s • Tap graph nodes to inspect</string>
+
+    <!-- Muscle body map illustration -->
+    <string name="progress_body_parts_in_progress">%1$d body parts in progress</string>
+    <string name="progress_muscles_trained_label">Muscles trained: %1$s</string>
+    <string name="progress_muscles_trained">Muscles trained</string>
+    <string name="progress_tap_muscle_filter">Tap a muscle to filter the exercises</string>
+    <string name="progress_front_label">FRONT</string>
+    <string name="progress_back_label">BACK</string>
+</resources>

@@ -31,8 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.Weekday
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -82,7 +85,7 @@ fun DayDropdown(
             )
             Icon(
                 imageVector = Icons.Default.ExpandMore,
-                contentDescription = "Choose the training day",
+                contentDescription = stringResource(R.string.plan_day_choose_a11y),
                 tint = MintGreen,
                 modifier = Modifier.size(16.dp)
             )
@@ -112,7 +115,11 @@ fun DayDropdown(
                     },
                     trailingIcon = {
                         Text(
-                            text = if (count > 0) "$count ex" else "Rest",
+                            text = if (count > 0) {
+                                pluralStringResource(R.plurals.plan_ex_count, count, count)
+                            } else {
+                                stringResource(R.string.plan_day_rest)
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = if (count > 0) MintGreen else TextMuted
                         )

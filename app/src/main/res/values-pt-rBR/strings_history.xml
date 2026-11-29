@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the AI workout summary dialog. -->
+    <string name="summary_title" translatable="true">Resumo do treino</string>
+    <string name="summary_title_subtitle" translatable="true">%1$s · %2$s</string>
+    <string name="summary_close_a11y" translatable="true">Fechar</string>
+    <string name="summary_comparing" translatable="true">Comparando este treino com a sessão anterior mais próxima...</string>
+    <string name="summary_generation_failed" translatable="true">Não foi possível gerar o resumo</string>
+    <string name="summary_saved_without_ai" translatable="true">O treino em si foi salvo com sucesso. Nenhum resumo foi armazenado.</string>
+    <string name="summary_unavailable" translatable="true">Não há resumo disponível para este treino.</string>
+    <string name="summary_try_again" translatable="true">Tentar novamente</string>
+    <string name="summary_close" translatable="true">Fechar</string>
+
+    <!-- Workout history list, filters and session detail. -->
+    <string name="history_filter_all_dates" translatable="true">Todas as datas</string>
+    <string name="history_filter_on_date" translatable="true">Em uma data</string>
+    <string name="history_filter_before_date" translatable="true">Antes de uma data</string>
+    <string name="history_filter_after_date" translatable="true">Depois de uma data</string>
+    <string name="history_all_dates" translatable="true">Todas as datas</string>
+    <string name="history_date_filter_with_date" translatable="true">%1$s: %2$s</string>
+
+    <plurals name="history_workouts_count" translatable="true">
+        <item quantity="one">%1$d de %2$d treino</item>
+        <item quantity="other">%1$d de %2$d treinos</item>
+    </plurals>
+
+    <string name="history_back_a11y" translatable="true">Voltar</string>
+    <string name="history_title" translatable="true">Histórico de treinos</string>
+    <string name="history_search_hint" translatable="true">Buscar treino por nome ou anotações...</string>
+    <string name="history_clear_search_a11y" translatable="true">Limpar busca</string>
+    <string name="history_clear_date_filter_a11y" translatable="true">Limpar filtro de data</string>
+    <string name="history_all_exercises" translatable="true">Todos os exercícios</string>
+    <string name="history_clear_exercise_filter_a11y" translatable="true">Limpar filtro de exercício</string>
+    <string name="history_empty_no_workouts" translatable="true">Nenhum treino anterior registrado ainda.</string>
+    <string name="history_empty_no_match" translatable="true">Nenhum treino corresponde à sua busca, data ou filtro de exercício.</string>
+    <string name="history_clear_filters" translatable="true">Limpar filtros</string>
+    <string name="history_open_ai_summary_a11y" translatable="true">Abrir resumo de treino da IA</string>
+    <string name="history_no_ai_summary_a11y" translatable="true">Nenhum resumo da IA para este treino</string>
+    <string name="history_delete_session_a11y" translatable="true">Excluir sessão</string>
+    <string name="history_tap_to_view_sets" translatable="true">Toque para ver exercícios &amp; séries</string>
+
+    <!-- Delete confirmation. -->
+    <string name="history_delete_workout_session" translatable="true">Excluir sessão de treino</string>
+    <string name="history_delete_confirm" translatable="true">Tem certeza de que deseja excluir \'%1$s\' e todas as séries registradas neste treino?</string>
+    <string name="history_delete" translatable="true">Excluir</string>
+    <string name="history_cancel" translatable="true">Cancelar</string>
+
+    <!-- Exercise filter dialog. -->
+    <string name="history_filter_by_exercise" translatable="true">Filtrar por exercício</string>
+    <string name="history_search_exercise_hint" translatable="true">Buscar exercício...</string>
+    <string name="history_clear_exercise_search_a11y" translatable="true">Limpar busca de exercício</string>
+    <string name="history_no_logged_exercise_match" translatable="true">Nenhum exercício registrado corresponde a \"%1$s\".</string>
+
+    <!-- Calendar dialog. -->
+    <string name="history_select_date" translatable="true">Selecionar data</string>
+    <string name="history_max_today" translatable="true">Máx.: hoje</string>
+    <string name="history_previous_month_a11y" translatable="true">Mês anterior</string>
+    <string name="history_month_year" translatable="true">%1$s %2$d</string>
+    <string name="history_next_month_a11y" translatable="true">Próximo mês</string>
+
+    <!-- Session detail. -->
+    <string name="history_back_to_history_a11y" translatable="true">Voltar ao histórico</string>
+    <string name="history_session_unavailable" translatable="true">Este treino não está mais disponível.</string>
+    <string name="history_diary_notes" translatable="true">Avanços &amp; anotações do diário</string>
+    <string name="history_stat_exercises" translatable="true">EXERCÍCIOS</string>
+    <string name="history_stat_total_sets" translatable="true">TOTAL DE SÉRIES</string>
+    <string name="history_stat_volume" translatable="true">VOLUME</string>
+    <string name="history_volume_unit" translatable="true">%1$s-repetições</string>
+    <string name="history_exercises_sets_title" translatable="true">Exercícios &amp; séries realizados</string>
+    <string name="history_no_sets_logged" translatable="true">Nenhuma série ou exercício individual foi registrado nesta sessão de treino.</string>
+
+    <plurals name="history_set_count" translatable="true">
+        <item quantity="one">%1$d série</item>
+        <item quantity="other">%1$d séries</item>
+    </plurals>
+    <plurals name="history_drop_count" translatable="true">
+        <item quantity="one">%1$d série drop</item>
+        <item quantity="other">%1$d séries drop</item>
+    </plurals>
+    <string name="history_set_drop_summary" translatable="true">%1$s + %2$s</string>
+
+    <string name="history_table_set_header" translatable="true">SÉRIE</string>
+    <string name="history_table_reps_duration_load" translatable="true">REPETIÇÕES / DURAÇÃO · CARGA</string>
+    <string name="history_table_done_header" translatable="true">CONCLUÍDO</string>
+    <string name="history_drop_set_label" translatable="true">D%1$d</string>
+    <string name="history_superset_label" translatable="true">A%1$d</string>
+    <string name="history_superset_a11y" translatable="true">Supersérie %1$s</string>
+    <string name="history_completed_a11y" translatable="true">Concluído</string>
+
+    <!-- Body weight timeline and weigh-in logs (moved from Profile to Progress). -->
+    <string name="history_body_weight_timeline" translatable="true">LINHA DO TEMPO DO PESO DO ATLETA</string>
+    <string name="history_target_reference_hint" translatable="true">Linha de referência da meta em verde</string>
+    <string name="history_log_today" translatable="true">Registrar hoje</string>
+    <string name="history_target_reference_label" translatable="true">Meta %1$s</string>
+    <string name="history_no_weigh_ins_hint" translatable="true">Nenhuma pesagem registrada ainda. Toque em \'Registrar hoje\' acima para começar a acompanhar.</string>
+    <string name="history_weigh_in_logs_header" translatable="true">REGISTROS DE PESAGEM (%1$d)</string>
+    <string name="history_hide_all" translatable="true">Ocultar todos</string>
+
+    <!-- Log weigh-in dialog. -->
+    <string name="history_log_body_weight" translatable="true">Registrar peso do atleta</string>
+    <string name="history_enter_morning_weigh_in" translatable="true">Pesagem da manhã:</string>
+    <string name="history_weight_example" translatable="true">ex.: 77.5</string>
+    <string name="history_note_hint" translatable="true">Observação (ex.: em jejum, pós-treino)</string>
+    <string name="history_save_weigh_in" translatable="true">Salvar pesagem</string>
+</resources>

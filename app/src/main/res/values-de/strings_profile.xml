@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned German strings for the athlete profile surfaces: ProfileScreen,
+        AthleteProfileCard (hosted in Settings), the avatar cropper and the accent colour picker.
+        Keys are shared by the four files so identical copy is translated once. Technical tokens
+        that must not change across languages keep translatable="false" and are copied verbatim.
+    -->
+
+    <!-- Profile header -->
+    <string name="profile_header_title">Sportlerprofil &amp; Werte</string>
+    <string name="profile_header_subtitle">Dein Profil und deine Körperwerte</string>
+    <string name="profile_picture">Profilbild</string>
+    <string name="profile_name_fallback">Sportler</string>
+    <!-- %1$s = fitness level (stored value), %2$d = age, %3$d = height in cm. -->
+    <string name="profile_metrics_line">%1$s • %2$d Jahre • %3$d cm</string>
+    <string name="profile_edit_content_desc">Profil bearbeiten</string>
+
+    <!-- Summary card metrics and goal strategy -->
+    <string name="profile_metric_current_weight">AKTUELLES GEWICHT</string>
+    <string name="profile_metric_target_weight">ZIELGEWICHT</string>
+    <string name="profile_metric_bmi">BMI</string>
+    <!-- %1$s = formatted weight difference (already signed where needed), %2$s = weight unit suffix. -->
+    <string name="profile_goal_surplus">+%1$s %2$s bis zum Ziel (Aufbau / Kraftüberschuss)</string>
+    <string name="profile_goal_deficit">%1$s %2$s bis zum Ziel (Cutting / Kaloriendefizit)</string>
+    <string name="profile_goal_maintenance">Ziel erreicht! Erhaltungsphase.</string>
+    <string name="profile_goal_strategy">Zielstrategie: %1$s</string>
+
+    <!-- Avatar actions dialog -->
+    <string name="profile_avatar_dialog_body">Du kannst ein anderes Bild wählen oder dieses entfernen. Die Kopie in dieser App wird gelöscht, wenn du sie entfernst; das Original in deiner Galerie bleibt unberührt.</string>
+    <string name="profile_change_picture">Bild ändern</string>
+    <string name="profile_remove">Entfernen</string>
+    <string name="profile_cancel">Abbrechen</string>
+    <string name="profile_avatar_import_failed_title">Dieses Bild konnte nicht verwendet werden</string>
+    <string name="profile_avatar_import_failed_body">Die Datei konnte nicht in die App kopiert werden. Wähle eine andere.</string>
+    <string name="profile_ok">OK</string>
+
+    <!-- Log weigh-in dialog -->
+    <string name="profile_log_weight_title">Körpergewicht erfassen</string>
+    <string name="profile_enter_weigh_in">Morgentliche Messung eingeben:</string>
+    <string name="profile_weight_example">z. B. 77.5</string>
+    <string name="profile_weight_note_example">Notiz (z. B. nüchtern, nach dem Training)</string>
+    <string name="profile_save_weigh_in">Messung speichern</string>
+
+    <!-- Edit profile dialog -->
+    <string name="profile_edit_title">Sportlerprofil bearbeiten</string>
+    <!-- %1$d = MainViewModel.MAX_NAME_LENGTH. -->
+    <string name="profile_name_label">Name (max. %1$d Zeichen)</string>
+    <string name="profile_height_label">Größe (cm)</string>
+    <string name="profile_age_label">Alter</string>
+    <string name="profile_current_wt_label">Aktuelles Gew.</string>
+    <string name="profile_target_wt_label">Zielgew.</string>
+    <string name="profile_fitness_level_label">Fitnesslevel:</string>
+    <!-- Display labels. The stored fitness level values stay in English so saved profiles and
+         existing data are unchanged; only what the athlete reads is localized. -->
+    <string name="profile_fitness_beginner">Anfänger</string>
+    <string name="profile_fitness_intermediate">Fortgeschritten</string>
+    <string name="profile_fitness_advanced">Experte</string>
+    <string name="profile_save_changes">Änderungen speichern</string>
+    <!-- SimpleDateFormat pattern: the letters are pattern codes, not words. -->
+    <string name="profile_weight_date_pattern" translatable="false">MMM d, yyyy • h:mm a</string>
+
+    <!-- Weigh-in history -->
+    <plurals name="profile_weigh_in_count">
+        <item quantity="one">%1$d Wiegeeintrag erfasst</item>
+        <item quantity="other">%1$d Wiegeeinträge erfasst</item>
+    </plurals>
+    <string name="profile_weigh_in_hint">Tippe auf „Alle ansehen“, um alle Messungen zu sehen.</string>
+    <string name="profile_view_all">Alle ansehen</string>
+    <string name="profile_entry_type_update">Profilaktualisierung</string>
+    <string name="profile_entry_type_weigh_in">Wiegeeintrag</string>
+    <string name="profile_delete_weigh_in_content_desc">Wiegeeintrag löschen</string>
+
+    <!-- Avatar cropper -->
+    <string name="profile_cropper_title">Bild zuschneiden</string>
+    <string name="profile_cropper_instructions">Ziehen zum Verschieben, Zusammenziehen zum Zoomen. Der Ausschnitt ist quadratisch.</string>
+    <string name="profile_cropper_use">Dieses Bild verwenden</string>
+
+    <!-- Accent colour picker -->
+    <string name="profile_accent_title">Eigene Akzentfarbe</string>
+    <string name="profile_accent_subtitle">Wähle einen Farbton und passe Sättigung und Helligkeit an.</string>
+    <string name="profile_accent_close_content_desc">Schließen</string>
+    <string name="profile_accent_live_preview">Live-Vorschau</string>
+    <string name="profile_accent_hex_label" translatable="false">HEX</string>
+    <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
+    <string name="profile_accent_hex_error">Gib eine sechsstellige HEX-Farbe ein, zum Beispiel #3985E8.</string>
+    <string name="profile_accent_channel_r" translatable="false">R</string>
+    <string name="profile_accent_channel_g" translatable="false">G</string>
+    <string name="profile_accent_channel_b" translatable="false">B</string>
+    <string name="profile_accent_rgb_error">R, G und B müssen jeweils zwischen 0 und 255 liegen.</string>
+    <string name="profile_accent_apply">Anwenden</string>
+    <string name="profile_accent_wheel_content_desc">Farbton-, Sättigungs- und Helligkeitsauswahl</string>
+</resources>

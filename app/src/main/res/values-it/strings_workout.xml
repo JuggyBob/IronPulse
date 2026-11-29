@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the workout screens and workout UI components. -->
+    <!-- English is authoritative. All user-visible copy lives here; test tags and internal keys stay in code. -->
+
+    <!-- Exercise type badges (WorkoutBadges.kt and the exercise cards in LogWorkoutScreen.kt). -->
+    <string name="workout_type_added_weight">Peso aggiunto / Calistenia</string>
+    <string name="workout_type_bodyweight">Peso corporeo</string>
+    <string name="workout_type_cardio">Cardio</string>
+    <string name="workout_type_standard_weight">Peso standard</string>
+    <string name="workout_badge_added_wt_cali">Peso agg / Calist.</string>
+    <string name="workout_badge_bodyweight">Peso corporeo</string>
+    <string name="workout_badge_cardio">Cardio</string>
+    <string name="workout_badge_standard_wt">Peso std</string>
+    <string name="workout_warmup_badge_compact">RISC</string>
+    <string name="workout_warmup_badge_full">RISCALDAMENTO</string>
+
+    <!-- Rest timer: docked button and dialog (RestTimerComponents.kt). -->
+    <string name="workout_timer_done">Fatto! 📳</string>
+    <string name="workout_rest_timer_default_name">Timer di riposo</string>
+    <string name="workout_hide_timer_a11y">Nascondi il timer nel bordo</string>
+    <string name="workout_expand_timer_a11y">Espandi il timer</string>
+    <string name="workout_rest_timer_dialog_title">Timer di riposo allenamento</string>
+    <string name="workout_close_a11y">Chiudi</string>
+    <string name="workout_set_timer_tab">Imposta timer</string>
+    <string name="workout_saved_tab">Salvati (%1$d)</string>
+    <string name="workout_rest_duration">Durata riposo</string>
+    <string name="workout_minutes">Minuti</string>
+    <string name="workout_minutes_value">%1$d min</string>
+    <string name="workout_seconds">Secondi</string>
+    <string name="workout_seconds_value">%1$d s</string>
+    <string name="workout_preset_30s">30s</string>
+    <string name="workout_preset_60s">60s</string>
+    <string name="workout_preset_90s">90s</string>
+    <string name="workout_preset_2m">2m</string>
+    <string name="workout_preset_3m">3m</string>
+    <string name="workout_timer_name_hint">Nome timer (facoltativo, es. Composto)</string>
+    <string name="workout_custom_timer_default_name">%1$dm %2$ds di riposo</string>
+    <string name="workout_save">Salva</string>
+    <string name="workout_start_timer">Avvia timer</string>
+    <string name="workout_no_saved_timers">Nessun timer salvato.\nPersonalizza e salva qui sopra i tuoi tempi di riposo preferiti!</string>
+    <string name="workout_start">Avvia</string>
+    <string name="workout_delete_a11y">Elimina</string>
+    <string name="workout_resting_default_name">In riposo</string>
+    <string name="workout_rest_finished">Riposo terminato! 📳</string>
+    <string name="workout_paused">In pausa</string>
+    <string name="workout_resting_status">In riposo...</string>
+    <string name="workout_resume">Riprendi</string>
+    <string name="workout_pause">Pausa</string>
+    <string name="workout_add_30s">+30s</string>
+
+    <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
+    <string name="workout_removed_from_workout">%1$s rimosso da questo allenamento</string>
+    <string name="workout_undo">Annulla</string>
+    <string name="workout_no_exercises_yet">Nessun esercizio in questo allenamento.</string>
+    <string name="workout_superset_title">Superserie</string>
+    <string name="workout_superset_description">Collega questo esercizio a uno adiacente. Ognuno mantiene le proprie serie.</string>
+    <string name="workout_close_superset_a11y">Chiudi la finestra superserie</string>
+    <string name="workout_link_previous">Collega al precedente</string>
+    <string name="workout_link_following">Collega al successivo</string>
+    <string name="workout_unlink_superset">Scollega superserie</string>
+    <string name="workout_manage_superset_a11y">Gestisci superserie</string>
+    <string name="workout_link_superset_a11y">Collega superserie</string>
+    <string name="workout_add_exercise_a11y">Aggiungi un esercizio a questo allenamento</string>
+    <string name="workout_superset_exercise_number_a11y">Esercizio superserie %1$d</string>
+    <string name="workout_exercise_number_a11y">Esercizio %1$d</string>
+    <string name="workout_completed_state">Completato</string>
+    <string name="workout_selected_state">Selezionato</string>
+    <string name="workout_not_selected_state">Non selezionato</string>
+    <string name="workout_body_parts_a11y">Parti del corpo allenate</string>
+    <string name="workout_target_prescription">Target: %1$s</string>
+    <string name="workout_add_set">Aggiungi serie</string>
+    <string name="workout_remove_exercise">Rimuovi esercizio</string>
+    <string name="workout_add_drop_set">Aggiungi drop set</string>
+    <string name="workout_drop_set_options_a11y">Opzioni del drop set %1$d della serie %2$d</string>
+    <string name="workout_set_options_a11y">Opzioni della serie %1$d</string>
+    <string name="workout_expanded_state">Espanso</string>
+    <string name="workout_collapsed_state">Compresso</string>
+    <string name="workout_drop_set_number">D%1$d</string>
+    <string name="workout_uncomplete_set_a11y">Segna serie come non completata</string>
+    <string name="workout_complete_set_a11y">Completa serie</string>
+    <string name="workout_delete_set_a11y">Elimina serie</string>
+    <string name="workout_more_fields_header">ALTRI CAMPI PER QUESTO ESERCIZIO</string>
+    <string name="workout_effort_for_set">Sforzo per questa serie</string>
+    <string name="workout_clear_effort">Cancella sforzo</string>
+    <string name="workout_rest_for_set">Riposo per questa serie</string>
+    <string name="workout_use_inherited_rest_a11y">Usa il riposo ereditato</string>
+    <string name="workout_rest_seconds_suffix">s</string>
+    <string name="workout_set_only_rest">Imposta solo per questa serie</string>
+    <string name="workout_inherited_rest">Ereditato: %1$ds</string>
+    <string name="workout_manual_rest">Manuale — nessun timer se non impostato</string>
+    <string name="workout_set_type">Tipo di serie</string>
+    <string name="workout_warmup_set_a11y">Serie di riscaldamento</string>
+    <string name="workout_warmup_state">Riscaldamento</string>
+    <string name="workout_normal_set_a11y">Serie normale</string>
+    <string name="workout_warmup_set_label">Serie di riscaldamento</string>
+    <string name="workout_normal_set_label">Serie normale</string>
+    <string name="workout_volume_not_a_pr">Volume, non un PR</string>
+    <string name="workout_decrease_value_a11y">Diminuisci valore</string>
+    <string name="workout_increase_value_a11y">Aumenta valore</string>
+    <string name="workout_no_sets_yet">Nessuna serie</string>
+    <string name="workout_add_set_hint">Aggiungi una serie per iniziare a registrare questo esercizio.</string>
+    <string name="workout_set_column_header">SERIE</string>
+    <string name="workout_body_parts_title">Parti del corpo allenate</string>
+    <string name="workout_body_parts_subtitle">Serie completate in questo allenamento</string>
+    <string name="workout_no_muscle_data">Nessun dato muscolare per questo allenamento. Aggiungi esercizi con una parte del corpo associata per vedere i progressi.</string>
+    <string name="workout_body_part_sets_completed">%1$d / %2$d serie completate</string>
+
+    <!-- Exercise catalog and quick-workout tray (LogWorkoutScreen.kt). -->
+    <string name="workout_quick_workout_name">Allenamento rapido</string>
+    <string name="workout_all_category">Tutti</string>
+    <string name="workout_exercises_title">Esercizi</string>
+    <string name="workout_exercise_count">%1$d esercizi</string>
+    <string name="workout_choose_body_part_a11y">Scegli la parte del corpo da allenare</string>
+    <string name="workout_add_custom_exercise_a11y">Aggiungi esercizio personalizzato</string>
+    <string name="workout_search_exercise_hint">Cerca esercizio</string>
+    <string name="workout_search_a11y">Cerca</string>
+    <string name="workout_clear_a11y">Cancella</string>
+    <string name="workout_exercise_missing_prefix">Il tuo esercizio non esiste,</string>
+    <string name="workout_create_it">creiamolo!</string>
+    <string name="workout_no_custom_exercises">Non hai ancora creato nessun esercizio. Tocca + per aggiungerne uno.</string>
+    <!-- Kept as plurals: the source appended an "s" only for the singular case. -->
+    <plurals name="workout_custom_exercise_banner">
+        <item quantity="one">Mostro %1$d esercizio personalizzato - puoi modificarlo o eliminarlo</item>
+        <item quantity="other">Mostro %1$d esercizi personalizzati - puoi modificarli o eliminarli</item>
+    </plurals>
+    <string name="workout_clear_user_filter_a11y">Cancella il filtro user_generated</string>
+    <string name="workout_no_ai_exercises">Nessun esercizio generato da AI. Compaiono qui quando l\'AI ne aggiunge uno a una routine.</string>
+    <plurals name="workout_ai_exercise_banner">
+        <item quantity="one">Mostro %1$d esercizio generato da AI - non creato da te, ma puoi modificarlo o eliminarlo</item>
+        <item quantity="other">Mostro %1$d esercizi generati da AI - non creati da te, ma puoi modificarli o eliminarli</item>
+    </plurals>
+    <string name="workout_clear_ai_filter_a11y">Cancella il filtro ai_generated</string>
+    <string name="workout_training_muscle">Allena %1$s</string>
+    <string name="workout_clear">Cancella</string>
+    <string name="workout_loading_more">Caricamento di altri esercizi...</string>
+    <string name="workout_sets_done_minimized">%1$d / %2$d serie completate</string>
+    <string name="workout_expand_workout_a11y">Espandi allenamento</string>
+    <string name="workout_exit_workout_a11y">Esci dall\'allenamento</string>
+    <string name="workout_hide_workout_a11y">Nascondi allenamento</string>
+    <string name="workout_half_screen_a11y">Mezza schermata</string>
+    <string name="workout_full_screen_a11y">Schermata intera</string>
+    <string name="workout_sets_completed">%1$d / %2$d serie completate</string>
+    <string name="workout_elapsed">Trascorso: %1$s</string>
+    <string name="workout_exit">Esci</string>
+    <string name="workout_finish">Termina</string>
+    <string name="workout_added_to_workout">Aggiunto all\'allenamento</string>
+    <string name="workout_name_this_workout">Dai un nome a questo allenamento</string>
+    <string name="workout_workout_name">Nome allenamento</string>
+    <string name="workout_cancel">Annulla</string>
+    <string name="workout_exit_workout_question">Uscire dall\'allenamento?</string>
+    <string name="workout_exit_confirmation">Vuoi davvero interrompere questo allenamento? Le serie non completate di questa seduta verranno scartate.</string>
+    <string name="workout_exit_workout_confirm">Esci dall\'allenamento</string>
+    <string name="workout_continue_workout">Continua allenamento</string>
+    <string name="workout_routine_in_progress">Routine in corso</string>
+    <string name="workout_routine_exit_message">Hai un allenamento con routine attualmente in corso. Vuoi uscire per avviare un allenamento rapido?</string>
+    <string name="workout_exit_start_quick">Esci &amp; avvia allenamento rapido</string>
+    <string name="workout_keep_routine_workout">Mantieni allenamento con routine</string>
+    <string name="workout_complete_workout">Completa allenamento</string>
+    <string name="workout_finish_confirmation">Hai spuntato %1$d serie su %2$d. Solo le serie spuntate vengono salvate nello storico e nella pagina Progressi.</string>
+    <string name="workout_no_sets_ticked">Nessuna serie è spuntata: terminando ora non verrà salvato alcun allenamento.</string>
+    <string name="workout_finish_notes_hint">Ti sei sentito forte, hai fatto un PR nelle trazioni...</string>
+    <string name="workout_save_to_history">Salva nello storico</string>
+    <string name="workout_media_import_failed_title">Impossibile aggiungere quel file multimediale</string>
+    <string name="workout_media_import_failed_message">Il file non è stato letto dalla galleria, quindi nessun file multimediale è stato allegato. Prova a selezionarlo di nuovo.</string>
+    <string name="workout_ok">OK</string>
+    <string name="workout_fields_sets_prefix">Campi: serie</string>
+    <string name="workout_equipment_category">%1$s • %2$s</string>
+    <string name="workout_created_by_you">Creato da te</string>
+    <string name="workout_ai_generated">Generato dall\'AI</string>
+    <string name="workout_edit_exercise_a11y">Modifica il tuo esercizio</string>
+    <string name="workout_delete_exercise_a11y">Elimina il tuo esercizio</string>
+</resources>

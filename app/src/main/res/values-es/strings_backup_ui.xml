@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the cloud backup panel on Settings and onboarding. English is authoritative. -->
+
+    <string name="backup_ui_cloud_backup" translatable="true">Copia en la nube</string>
+    <string name="backup_ui_description" translatable="true">Guarda la misma copia .ironpulse que puedes exportar manualmente en una carpeta elegida, como Google Drive u OneDrive. Las copias automáticas se hacen después de cada entrenamiento, tras una restauración y una vez al día como medida de seguridad.</string>
+    <string name="backup_ui_choose_folder" translatable="true">Elegir carpeta</string>
+    <string name="backup_ui_provider_hint" translatable="true">Google Drive, OneDrive y otros proveedores de documentos aparecen en el selector del sistema cuando están instalados. Elige una carpeta en la que puedas escribir.</string>
+    <string name="backup_ui_selected_folder" translatable="true">Carpeta seleccionada</string>
+    <string name="backup_ui_change_folder" translatable="true">Cambiar carpeta</string>
+    <string name="backup_ui_disconnect" translatable="true">Desconectar</string>
+    <string name="backup_ui_permission_error" translatable="true">IronPulse ya no tiene permiso para escribir en esta carpeta. Elígela de nuevo o elige otra.</string>
+
+    <!-- Automatic-backup switch: title/detail pairs for disabled, paused and enabled. -->
+    <string name="backup_ui_auto_disabled" translatable="true">Copias automáticas desactivadas</string>
+    <string name="backup_ui_auto_paused" translatable="true">Copias automáticas en pausa</string>
+    <string name="backup_ui_auto_enabled" translatable="true">Copias automáticas activadas</string>
+    <string name="backup_ui_auto_detail_disabled" translatable="true">Actívalas para guardar después de los entrenamientos y una vez al día. Las copias manuales siguen funcionando.</string>
+    <string name="backup_ui_auto_detail_paused" translatable="true">Elige una carpeta válida para reanudar las copias automáticas.</string>
+    <string name="backup_ui_auto_detail_enabled" translatable="true">Se guarda después de los entrenamientos, tras una restauración y una vez al día.</string>
+
+    <string name="backup_ui_last_backup" translatable="true">Última copia en la nube</string>
+    <string name="backup_ui_no_backup_pending" translatable="true">Aún no se ha completado ninguna copia en la nube. La primera comenzará pronto.</string>
+    <string name="backup_ui_no_backup" translatable="true">Aún no hay copias en la nube. Activa las copias automáticas o usa «Hacer copia ahora».</string>
+    <string name="backup_ui_auto_in_progress" translatable="true">Copia automática en curso</string>
+    <string name="backup_ui_backing_up" translatable="true">Haciendo la copia ahora</string>
+    <string name="backup_ui_back_up_now" translatable="true">Hacer copia ahora</string>
+    <string name="backup_ui_auto_failed" translatable="true">La última copia automática falló. Prueba «Hacer copia ahora» o revisa la carpeta.</string>
+    <string name="backup_ui_privacy_note" translatable="true">Las copias en la nube contienen datos personales y no están cifradas. Elige una carpeta privada. Nunca se incluyen claves API, tu foto de perfil ni imágenes/GIF de ejercicios. IronPulse conserva las cinco copias más recientes y nunca sobrescribe una antigua con un intento fallido.</string>
+
+    <!-- Titles for the shared OperationStatusCard, resolved from the runtime message. -->
+    <string name="backup_ui_status_saved" translatable="true">Copia en la nube guardada</string>
+    <string name="backup_ui_auto_off" translatable="true">Copias automáticas desactivadas</string>
+    <string name="backup_ui_status_disconnected" translatable="true">Copia en la nube desconectada</string>
+    <string name="backup_ui_status_needs_attention" translatable="true">La copia en la nube necesita atención</string>
+</resources>

@@ -37,8 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.MintGreen
@@ -110,9 +112,9 @@ fun AutoSaveCloudIcon(
                 Icons.Filled.CloudDone
             },
             contentDescription = when {
-                lastAutoSaveAt == null -> "Workout not saved yet"
-                flashing -> "Workout saved"
-                else -> "Workout saved automatically"
+                lastAutoSaveAt == null -> stringResource(R.string.common_autosave_not_saved)
+                flashing -> stringResource(R.string.common_autosave_saved)
+                else -> stringResource(R.string.common_autosave_saved_automatically)
             },
             tint = tint,
             modifier = Modifier

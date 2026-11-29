@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -7,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import com.example.R
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
@@ -22,31 +24,31 @@ import kotlin.math.roundToInt
 enum class ThemeMode(
     val storageKey: String,
     val displayName: String,
-    val description: String,
+    @StringRes val descriptionRes: Int,
     val isDark: Boolean
 ) {
     IRONPULSE(
         storageKey = "ironpulse",
         displayName = "IronPulse",
-        description = "The original dark blue IronPulse identity.",
+        descriptionRes = R.string.settings_theme_ironpulse_description,
         isDark = true
     ),
     DARK(
         storageKey = "dark",
         displayName = "Dark",
-        description = "Neutral charcoal surfaces with the IronPulse accents.",
+        descriptionRes = R.string.settings_theme_dark_description,
         isDark = true
     ),
     LIGHT(
         storageKey = "light",
         displayName = "Light",
-        description = "A clean light interface with dark, readable text.",
+        descriptionRes = R.string.settings_theme_light_description,
         isDark = false
     ),
     AMOLED(
         storageKey = "amoled",
         displayName = "AMOLED Dark",
-        description = "True black backgrounds made for OLED displays.",
+        descriptionRes = R.string.settings_theme_amoled_description,
         isDark = true
     );
 

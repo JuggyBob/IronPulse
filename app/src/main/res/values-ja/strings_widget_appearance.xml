@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Japanese translation of the feature-owned English strings for the launcher-widget
+        appearance screen. Key names are deliberately distinct from the widget_* keys in
+        strings.xml / strings_widgets.xml, which belong to the widget providers.
+    -->
+
+    <!-- Screen header and instructions -->
+    <string name="widget_appearance_back_content_desc" translatable="true">戻る</string>
+    <string name="widget_appearance_title" translatable="true">Androidウィジェット</string>
+    <string name="widget_appearance_subtitle" translatable="true">各ランチャーウィジェットの外観は個別に設定できます</string>
+    <string name="widget_appearance_add_title" translatable="true">ランチャーからウィジェットを追加</string>
+    <string name="widget_appearance_add_body" translatable="true">ホーム画面を長押ししてウィジェット選択画面を開き、「ワークアウトストリーク」「週間ワークアウト概要」「ワークアウトプロフィール」から選んでください。以下で選択したテーマは、そのウィジェットのすべてのインスタンスに適用されます。</string>
+    <string name="widget_appearance_profile_fallback" translatable="true">選手</string>
+    <!-- %1$d = height rounded to whole centimetres. -->
+    <string name="widget_appearance_height_value" translatable="true">%1$d cm</string>
+    <!-- SimpleDateFormat pattern for the one-letter weekday labels: the letters are pattern codes. -->
+    <string name="widget_appearance_weekday_pattern" translatable="false">EEE</string>
+
+    <!-- Theme chips -->
+    <string name="widget_appearance_appearance_label" translatable="true">外観</string>
+    <string name="widget_appearance_theme_ironpulse" translatable="true">IronPulseテーマ</string>
+    <string name="widget_appearance_amoled_note" translatable="true">AMOLEDではウィジェットの背景に純黒を使用します。</string>
+    <string name="widget_appearance_theme_note" translatable="true">この選択はアプリのテーマや他の2つのウィジェットには影響しません。</string>
+
+    <!-- Streak preview -->
+    <string name="widget_appearance_streak_title" translatable="true">ワークアウトストリーク</string>
+    <string name="widget_appearance_workout_days" translatable="true">ワークアウト日</string>
+    <string name="widget_appearance_streak_broken" translatable="true">ストリーク途切れ</string>
+    <plurals name="widget_appearance_best" translatable="true">
+        <item quantity="one">最高：%1$dワークアウト日</item>
+        <item quantity="other">最高：%1$dワークアウト日</item>
+    </plurals>
+
+    <!-- Weekly preview. %1$s = the title of today's workout. -->
+    <string name="widget_appearance_today_workout" translatable="true">今日：%1$s</string>
+    <string name="widget_appearance_today_rest" translatable="true">今日は休養日です</string>
+    <string name="widget_appearance_start" translatable="true">開始</string>
+    <string name="widget_appearance_open" translatable="true">開く</string>
+
+    <!-- Profile preview -->
+    <string name="widget_appearance_profile_label" translatable="true">プロフィール</string>
+    <string name="widget_appearance_weight_label" translatable="true">体重</string>
+    <string name="widget_appearance_height_label" translatable="true">身長</string>
+    <string name="widget_appearance_bmi_label" translatable="true">BMI</string>
+</resources>

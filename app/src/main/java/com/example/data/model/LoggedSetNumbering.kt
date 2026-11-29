@@ -14,11 +14,13 @@ import java.util.Locale
 object LoggedSetNumbering {
 
     private val DAY_KEY_FORMAT = object : ThreadLocal<SimpleDateFormat>() {
-        override fun initialValue() = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        // A day key is a machine identifier, not display text. It must stay ASCII/Gregorian
+        // even when the app language changes the process default locale.
+        override fun initialValue() = SimpleDateFormat("yyyy-MM-dd", Locale.US)
     }
 
     fun dayKey(timestamp: Long): String {
-        val format = DAY_KEY_FORMAT.get() ?: SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val format = DAY_KEY_FORMAT.get() ?: SimpleDateFormat("yyyy-MM-dd", Locale.US)
         return format.format(Date(timestamp))
     }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">Export %1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">Routine</string>
+    <string name="export_ui_target_schedule" translatable="true">Zeitplan</string>
+    <string name="export_ui_target_workout" translatable="true">Training</string>
+
+    <string name="export_ui_choose_format" translatable="true">Wählen Sie ein Format. Die Vorschau verwendet dieselben Daten wie die gespeicherte Datei.</string>
+    <string name="export_ui_preparing" translatable="true">%1$s wird vorbereitet…</string>
+    <string name="export_ui_format_preview" translatable="true">%1$s-Vorschau</string>
+    <string name="export_ui_pdf_page" translatable="true">PDF-Seite %1$d</string>
+    <string name="export_ui_export" translatable="true">Export</string>
+    <string name="export_ui_cancel" translatable="true">Abbrechen</string>
+    <string name="export_ui_failed" translatable="true">Export fehlgeschlagen</string>
+    <string name="export_ui_close" translatable="true">Schließen</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">Dokument mit festen Seiten</string>
+    <string name="export_ui_format_csv_desc" translatable="true">Komma-getrennte Werte</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Excel-Arbeitsmappe</string>
+    <string name="export_ui_no_rows" translatable="true">Keine Zeilen für die Vorschau vorhanden.</string>
+</resources>

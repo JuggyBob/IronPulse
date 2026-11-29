@@ -6,6 +6,8 @@
  */
 package com.example.data.backup
 
+import com.example.R
+import com.example.data.DisplayText
 import com.squareup.moshi.JsonClass
 
 /**
@@ -135,6 +137,8 @@ data class RoomProfileV1(
 
 @JsonClass(generateAdapter = true)
 data class PreferencesSectionV1(
+    /** App language as a canonical BCP-47 tag. Null in older archives and in a fresh install. */
+    val languageTag: String? = null,
     val unit: String? = null,
     val restTimerVibrationEnabled: Boolean? = null,
     val restTimerSoundEnabled: Boolean? = null,
@@ -567,21 +571,24 @@ data class ArchivePayload(
     val files: Map<String, ByteArray>
 )
 
-enum class BackupPhase(val label: String) {
-    PREPARING("Preparing"),
-    READING_USER_DATA("Reading your data"),
-    SERIALIZING("Serializing"),
-    COLLECTING_FILES("Collecting files"),
-    COMPRESSING("Compressing archive"),
-    VERIFYING("Verifying archive"),
-    VALIDATING("Validating backup"),
-    STAGING("Staging replacement"),
-    APPLYING_DATABASE("Replacing database"),
-    RESTORING_FILES("Restoring files"),
-    APPLYING_PREFERENCES("Restoring preferences"),
-    CLEANING_UP("Cleaning up"),
-    COMPLETED("Completed"),
-    FAILED("Failed")
+enum class BackupPhase(val label: String, private val labelResId: Int) {
+    PREPARING("Preparing", R.string.data_phase_preparing),
+    READING_USER_DATA("Reading your data", R.string.data_phase_reading_user_data),
+    SERIALIZING("Serializing", R.string.data_phase_serializing),
+    COLLECTING_FILES("Collecting files", R.string.data_phase_collecting_files),
+    COMPRESSING("Compressing archive", R.string.data_phase_compressing),
+    VERIFYING("Verifying archive", R.string.data_phase_verifying),
+    VALIDATING("Validating backup", R.string.data_phase_validating),
+    STAGING("Staging replacement", R.string.data_phase_staging),
+    APPLYING_DATABASE("Replacing database", R.string.data_phase_applying_database),
+    RESTORING_FILES("Restoring files", R.string.data_phase_restoring_files),
+    APPLYING_PREFERENCES("Restoring preferences", R.string.data_phase_applying_preferences),
+    CLEANING_UP("Cleaning up", R.string.data_phase_cleaning_up),
+    COMPLETED("Completed", R.string.data_phase_completed),
+    FAILED("Failed", R.string.data_phase_failed);
+
+    /** Localized copy for the transfer card; call sites still using [label] can migrate here. */
+    fun displayLabel(display: DisplayText): String = display(labelResId)
 }
 
 data class BackupProgress(

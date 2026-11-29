@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Feature-owned English strings for the three home-screen widgets.
+
+        These keys are deliberately distinct from the legacy widget_* keys in strings.xml so this
+        file can land without a shared-file edit. The manifest keeps resolving the legacy receiver
+        labels/descriptions; every RemoteViews text and every widget picker description resolves
+        here. Counts use plurals so translators can choose the right form for their language.
+    -->
+
+    <!-- Streak widget -->
+    <string name="widget_streak_title">连续训练</string>
+    <string name="widget_streak_broken">连续训练中断</string>
+    <!-- Preview-only values. The updater replaces them with plural/localized text on first render. -->
+    <string name="widget_streak_count_placeholder" translatable="false">0</string>
+    <string name="widget_streak_days_preview">训练天数</string>
+    <string name="widget_streak_best_preview">最高：0 个训练日</string>
+    <string name="widget_streak_flame_description">连续训练火焰图标</string>
+
+    <plurals name="widget_streak_days">
+        <item quantity="one">训练日</item>
+        <item quantity="other">训练日</item>
+    </plurals>
+    <!-- The leading number is the best streak, already shown as the large count above the label. -->
+    <plurals name="widget_streak_best">
+        <item quantity="one">最高：%1$d 个训练日</item>
+        <item quantity="other">最高：%1$d 个训练日</item>
+    </plurals>
+
+    <!-- Weekly widget -->
+    <string name="widget_today_workout">今天：%1$s</string>
+    <string name="widget_today_rest">今天是休息日</string>
+    <string name="widget_action_start">开始</string>
+    <string name="widget_action_open">打开</string>
+    <!-- Used only when a localized weekday name is unexpectedly empty. -->
+    <string name="widget_weekly_day_initial_fallback" translatable="false">?</string>
+
+    <!-- Profile widget -->
+    <string name="widget_profile_title">训练资料</string>
+    <string name="widget_profile_subtitle_label">个人资料</string>
+    <string name="widget_profile_weight_label">体重</string>
+    <string name="widget_profile_height_label">身高</string>
+    <string name="widget_profile_bmi_label">BMI</string>
+    <string name="widget_profile_initial_placeholder" translatable="false">IP</string>
+    <string name="widget_profile_name_fallback">运动员</string>
+    <string name="widget_profile_missing">暂无个人资料</string>
+    <string name="widget_value_unavailable" translatable="false">—</string>
+    <string name="widget_profile_height_value">%1$d cm</string>
+
+    <!-- Widget picker (AppWidgetProviderInfo) descriptions. Receiver labels stay in strings.xml
+         because the AndroidManifest.xml resolves them and the manifest is outside this file's
+         ownership; those labels are already resource-backed, not hardcoded. -->
+    <string name="widget_streak_picker_description">当前与最高连续天数，以火焰状态显示</string>
+    <string name="widget_weekly_picker_description">七天训练安排与今天的训练</string>
+    <string name="widget_profile_picker_description">姓名、体重、身高和 BMI</string>
+</resources>

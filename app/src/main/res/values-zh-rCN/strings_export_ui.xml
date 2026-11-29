@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Feature-owned strings for the export bottom sheet. English is authoritative. -->
+
+    <string name="export_ui_title" translatable="true">导出%1$s</string>
+    <!-- The target words are lower case because they are embedded in the title above. -->
+    <string name="export_ui_target_routine" translatable="true">训练方案</string>
+    <string name="export_ui_target_schedule" translatable="true">日程</string>
+    <string name="export_ui_target_workout" translatable="true">训练</string>
+
+    <string name="export_ui_choose_format" translatable="true">选择格式。预览与保存的文件使用相同数据。</string>
+    <string name="export_ui_preparing" translatable="true">正在准备 %1$s…</string>
+    <string name="export_ui_format_preview" translatable="true">%1$s 预览</string>
+    <string name="export_ui_pdf_page" translatable="true">PDF 第 %1$d 页</string>
+    <string name="export_ui_export" translatable="true">导出</string>
+    <string name="export_ui_cancel" translatable="true">取消</string>
+    <string name="export_ui_failed" translatable="true">导出失败</string>
+    <string name="export_ui_close" translatable="true">关闭</string>
+
+    <string name="export_ui_format_pdf_desc" translatable="true">固定分页文档</string>
+    <string name="export_ui_format_csv_desc" translatable="true">逗号分隔值</string>
+    <string name="export_ui_format_xlsx_desc" translatable="true">Excel 工作簿</string>
+    <string name="export_ui_no_rows" translatable="true">没有可预览的数据行。</string>
+</resources>
