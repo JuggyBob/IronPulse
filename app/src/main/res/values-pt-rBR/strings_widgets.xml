@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!--
         Feature-owned English strings for the three home-screen widgets.
 
@@ -18,7 +18,7 @@
     <string name="widget_streak_best_preview">Melhor: 0 dias de treino</string>
     <string name="widget_streak_flame_description">Chama da sequência de treinos</string>
 
-    <plurals name="widget_streak_days">
+    <plurals name="widget_streak_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">dia de treino</item>
         <item quantity="other">dias de treino</item>
     </plurals>

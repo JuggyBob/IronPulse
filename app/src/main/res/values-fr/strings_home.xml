@@ -5,7 +5,7 @@
   collide with the feature files owned by other agents. Do not translate in this directory;
   translations belong in values-<locale>/strings_home.xml.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- HomeWidget enum: card titles and manager descriptions.
          The enum's lowercase `label` property is deliberately NOT here: it is a stable,
@@ -228,11 +228,11 @@
     <string name="home_hours_minutes">%1$dh %2$02dm</string>
 
     <!-- Quantity-sensitive text -->
-    <plurals name="home_workouts_word">
+    <plurals name="home_workouts_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">séance</item>
         <item quantity="other">séances</item>
     </plurals>
-    <plurals name="home_workout_days_word">
+    <plurals name="home_workout_days_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour d\'entraînement</item>
         <item quantity="other">jours d\'entraînement</item>
     </plurals>

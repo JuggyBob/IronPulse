@@ -3,7 +3,7 @@
   Home dashboard UI strings (Brazilian Portuguese).
   Keys mirror values/strings_home.xml exactly; the enum `label` property is deliberately absent.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- HomeWidget enum: card titles and manager descriptions. -->
     <string name="home_widget_today_title">Treino de hoje</string>
@@ -224,11 +224,11 @@
     <string name="home_hours_minutes">%1$dh %2$02dm</string>
 
     <!-- Quantity-sensitive text -->
-    <plurals name="home_workouts_word">
+    <plurals name="home_workouts_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">treino</item>
         <item quantity="other">treinos</item>
     </plurals>
-    <plurals name="home_workout_days_word">
+    <plurals name="home_workout_days_word" tools:ignore="ImpliedQuantity">
         <item quantity="one">dia de treino</item>
         <item quantity="other">dias de treino</item>
     </plurals>
