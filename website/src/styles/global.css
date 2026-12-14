@@ -66,7 +66,7 @@ code, .mono { font-family: var(--mono); }
 
 /* phones */
 .hero-phones { position: relative; perspective: 1200px; min-height: 560px; }
-.phone-tilt { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.7s var(--ease-out); will-change: transform; }
+.phone-tilt { position: relative; height: 100%; transform-style: preserve-3d; will-change: transform; }
 .phone { position: absolute; width: 258px; aspect-ratio: 1080 / 2460; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #1d2f47, #0a141f 55%, #16283f); border: 1px solid rgba(147,197,253,0.28); box-shadow: 0 40px 80px -24px rgba(0,0,0,0.85), 0 0 70px -18px rgba(56,189,248,0.35), inset 0 1px 0 rgba(255,255,255,0.14); }
 .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #050a14; }
 .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }

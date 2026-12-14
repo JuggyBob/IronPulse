@@ -21,26 +21,47 @@ export default function HeroPhones({ base }: Props) {
     const el = tiltRef.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Tilt only while the pointer is over the phones themselves, with clamped angles and
+    // frame-lerped motion. Listening on the whole window with unclamped ratios made the
+    // cluster swing to extremes (reading as flips) whenever the pointer moved elsewhere.
     let raf = 0;
+    let active = false;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    const loop = () => {
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      el.style.transform = "rotateY(" + curX.toFixed(2) + "deg) rotateX(" + curY.toFixed(2) + "deg)";
+      if (active || Math.abs(targetX - curX) > 0.01 || Math.abs(targetY - curY) > 0.01) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        el.style.transform = "";
+        raf = 0;
+      }
+    };
     const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
-        const y = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
-        el.style.transition = "transform 0.08s linear";
-        el.style.transform = "rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
-      });
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const r = el.getBoundingClientRect();
+      const x = clamp((e.clientX - r.left) / Math.max(r.width, 1) - 0.5, -0.5, 0.5);
+      const y = clamp((e.clientY - r.top) / Math.max(r.height, 1) - 0.5, -0.5, 0.5);
+      targetX = x * 7;
+      targetY = -y * 6;
+      active = true;
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     const onLeave = () => {
-      cancelAnimationFrame(raf);
-      el.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
-      el.style.transform = "rotateY(0deg) rotateX(0deg)";
+      active = false;
+      targetX = 0;
+      targetY = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
     };
-    window.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerleave", onLeave);
     return () => {
-      window.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(raf);
     };
