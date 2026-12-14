@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroPhones from "../components/HeroPhones";
+import Gallery from "../components/Gallery";
+import Counter from "../components/Counter";
+
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const repo = "https://github.com/JuggyBob/IronPulse";
+const releaseApk = repo + "/releases/download/v5.2.0/IronPulse-5.2.0.apk";
+
+const marquee = [
+  "1,334 exercises", "Routines & Schedules", "Drop sets", "Supersets", "Warm-up sets",
+  "RIR / RPE effort", "Rest timer", "Body-weight timeline", "12-month heat map",
+  "PDF · CSV · Excel export", "Cloud-folder backup", "8 languages", "Optional AI coach", "Fully offline",
+];
+
+const slides = [
+  { img: base + "screenshots/01-home.webp", alt: "IronPulse home screen with today’s workout, training numbers and streak", label: "Home", title: "Today, at a glance", text: "Your active Schedule surfaces today’s session, this week’s numbers, your streak and recent activity — before you even tap Start." },
+  { img: base + "screenshots/02-workout.webp", alt: "Active workout with exercise selector and set rows", label: "Workout", title: "One focused exercise", text: "A selector up top, unified set rows with steppers, warm-up marking and a tap to expand rest, type and effort for the set." },
+  { img: base + "screenshots/03-routine-editor.webp", alt: "Routine editor with exercises, targets and the Update button", label: "Routine editor", title: "Build the workout once", text: "Name on its own line, badges and controls in a row, quick targets inline — then set defaults and drop sets for every set below." },
+  { img: base + "screenshots/04-set-defaults.webp", alt: "Exercise defaults panel with added weight and rest steppers", label: "Set defaults", title: "Defaults for every set", text: "The tune button opens exercise-level defaults — weight, hold, rest and the rest of the fields — applied across all sets, with explicit per-set values always winning." },
+  { img: base + "screenshots/05-progress-chart.webp", alt: "Body weight timeline chart with target reference line", label: "Progress", title: "See the trend", text: "Body-weight timeline against your target, a 12-month activity heat map, and per-exercise progression with estimated 1RM." },
+  { img: base + "screenshots/06-history-detail.webp", alt: "Past workout detail with exercises, sets, reps and load", label: "History", title: "Every workout, kept", text: "Open any past session weeks later: exercises, sets, reps, load and completion exactly as logged — backed up, exportable, yours." },
+];
+
+const features = [
+  { title: "Routines & weekly Schedules", text: "Build one Routine per workout, then place them on the seven weekday slots of a Schedule. Home reads the active Schedule — planned session, or rest day, at a glance.", tag: "Plan" },
+  { title: "Fast, focused logging", text: "Stepper set rows, automatic numbering, warm-up sets, drop sets, supersets, per-set rest overrides and a rest timer with presets, pause and +30s.", tag: "Log" },
+  { title: "Fields for every exercise type", text: "Reps, weight, added weight, hold, time and distance — configured per exercise across the audited 1,334-movement catalogue, and for your own custom exercises.", tag: "Configure" },
+  { title: "Progress you can actually see", text: "Training numbers, a 12-month heat map, body-weight timeline against target, and Exercise Progression with estimated 1RM and max reps.", tag: "Progress" },
+  { title: "Export & backup", text: "PDF, CSV and real Excel workbooks for routines, schedules, workouts and histories — plus portable .ironpulse archives and automatic verified cloud-folder backups.", tag: "Your data" },
+  { title: "An optional AI coach", text: "Chat with permission-gated workout tools and a routine generator, using your own provider and key. Nothing changes without your approval — and the core app never needs it.", tag: "Optional" },
+];
+---
+<BaseLayout
+  title="IronPulse - Offline workout logging for Android"
+  description="IronPulse is a local-first strength and calisthenics trainer for Android: 1,334 exercises, Routines and weekly Schedules, fast set logging with drop sets and supersets, progress analytics, body-weight tracking and exportable backups. No account, no tracking, fully offline."
+  current="home"
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Android · Offline-first · v5.2.0 out now</span>
+        <h1>Every rep you log, <span class="grad">kept.</span></h1>
+        <p class="lede">IronPulse is a local-first strength and calisthenics trainer: a 1,334-exercise library, Routines arranged into a weekly Schedule, a focused workout interface, and honest progress analytics. No account, no tracking, no server copy of your training.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={releaseApk}>Download for Android</a>
+          <a class="btn btn-ghost" href={base + "docs/"}>Read the docs</a>
+        </div>
+        <p class="hero-note">Free · 29 MB · Android 7.1 and newer · No sign-up, no ads</p>
+        <div class="hero-stats">
+          <div class="stat"><Counter client:visible value={1334} /><span>Exercises</span></div>
+          <div class="stat"><Counter client:visible value={8} /><span>Languages</span></div>
+          <div class="stat"><b>100%</b><span>Offline core</span></div>
+        </div>
+      </div>
+      <HeroPhones client:visible base={base} />
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>{marquee.map((w) => <><span>{w}</span><i>✦</i></>)}</span>
+      <span>{marquee.map((w) => <><span>{w}</span><i>✦</i></>)}</span>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>One app for the whole <span class="grad">training loop</span></h2>
+        <p>Plan the week, log the session in seconds, and watch the numbers add up — with every set, drop set and warm-up stored as real data, not labels.</p>
+      </div>
+      <div class="features-grid">
+        {features.map((f) => (
+          <article class="card reveal">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <span class="tag">{f.tag}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2>Real screens, <span class="grad">real phone</span></h2>
+        <p>Captured from the current build on a POCO X4 GT. Swipe, drag, or use the arrows — every screen is one tap away from the real app.</p>
+      </div>
+      <Gallery client:visible slides={slides} />
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How it works, <span class="grad">in three beats</span></h2>
+        <p>The structure is deliberately boring — so the workout itself can be fast.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="card reveal">
+          <div class="step-num">01 — PLAN</div>
+          <h3 style="margin-top:10px">A Routine per workout, a Schedule per week</h3>
+          <p>Assign routines to seven weekday slots. Rest days are slots too — Home knows the difference.</p>
+          <div class="week-strip" aria-hidden="true">
+            <span>MON</span><span class="today">TUE</span><span>WED</span><span>THU</span><span>FRI</span><span class="rest">REST</span><span>SAT</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="step-num">02 — LOG</div>
+          <h3 style="margin-top:10px">Set rows built for thumbs</h3>
+          <p>Steppers for weight and reps, a check to complete, automatic numbering — and rest, warm-up and RIR/RPE one tap deeper when you want them.</p>
+          <div class="set-row-mock" aria-hidden="true">
+            <span class="num">1</span>
+            <span class="vals"><b>80 kg · 8 reps</b><small>Working set · rest 90s</small></span>
+            <span class="check">✓</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="step-num">03 — REVIEW</div>
+          <h3 style="margin-top:10px">Every number, still there</h3>
+          <p>Per-set defaults across all sets, with explicit values winning. History keeps everything exactly as logged — and exports it anywhere.</p>
+          <div class="field-chips" aria-hidden="true">
+            <span>reps</span><span>weight</span><span>added</span><span>hold</span><span>time</span><span>distance</span><span class="muted">per exercise</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap band-grid">
+      <div class="band-item reveal">
+        <h3>Offline by design</h3>
+        <p>Logging, planning, analytics and backups all work with no connection. Your training never waits for a network.</p>
+      </div>
+      <div class="band-item reveal">
+        <h3>Your data stays yours</h3>
+        <p>Everything lives on your phone. Portable .ironpulse archives and document-picker exports put copies only where you choose.</p>
+      </div>
+      <div class="band-item reveal">
+        <h3>AI only if you ask</h3>
+        <p>Bring your own provider and key for the optional coach. Tools are permission-gated and proposals need your approval.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cta-panel reveal">
+      <h2>Start keeping every rep.</h2>
+      <p>Free, offline-first and built for both barbell and bodyweight training — in eight languages, on Android 7.1 and newer.</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <a class="btn btn-primary" href={releaseApk}>Download IronPulse 5.2.0</a>
+        <a class="btn btn-ghost" href={repo} target="_blank" rel="noopener">View source on GitHub</a>
+      </div>
+      <p class="hero-note">29 MB APK · Android 7.1+ · No account, no ads, no tracking</p>
+    </div>
+  </div>
+</BaseLayout>

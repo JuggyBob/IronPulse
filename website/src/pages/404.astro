@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+---
+<BaseLayout title="Page not found - IronPulse" description="That page does not exist. Head back to the IronPulse home page or the quick-start docs." current="home">
+  <section class="docs-hero">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>404 · Rest day?</span>
+      <h1 style="margin-top:18px">This page skipped leg day.</h1>
+      <p style="margin-inline:auto">There is nothing here — but there is a full workout log waiting on the home page.</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <a class="btn btn-primary" href={base}>Back to IronPulse</a>
+        <a class="btn btn-ghost" href={base + "docs/"}>Read the docs</a>
+      </div>
+    </div>
+  </section>
+  <div style="height:90px"></div>
+</BaseLayout>

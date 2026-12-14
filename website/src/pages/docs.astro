@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const repo = "https://github.com/JuggyBob/IronPulse";
+const releaseApk = repo + "/releases/download/v5.2.0/IronPulse-5.2.0.apk";
+
+const destinations = [
+  { name: "Home", text: "Today’s planned workout, this week’s numbers, streak, recent activity and body weight." },
+  { name: "Exercises", text: "The 1,334-movement library with search and filters, exercise details, custom exercises and Quick Workout." },
+  { name: "Progress", text: "Activity heat map, body-weight timeline, weigh-ins and per-exercise progression." },
+  { name: "Plan", text: "Schedules and Routines — the full editor for both." },
+  { name: "AI Coach", text: "Optional chat and Routine Generator, powered by your own provider key." },
+];
+
+const fields = [
+  { name: "reps", text: "Counted repetitions — the inline quick field for most exercises." },
+  { name: "weight", text: "External load (barbell, dumbbells, machines), stored in kilograms, shown in kg or lb." },
+  { name: "addedWeight", text: "Extra load on bodyweight work — weighted pull-ups, dips, calf raises." },
+  { name: "holdSeconds", text: "Timed holds (planks, wall sits, dead hangs)." },
+  { name: "timeSeconds", text: "Duration for cardio work, entered in minutes." },
+  { name: "distanceKm", text: "Distance for runs, rows and carries." },
+];
+---
+<BaseLayout
+  title="IronPulse docs - install, routines, fields, backup and build"
+  description="Short essentials: install IronPulse 5.2.0, log your first workout, plan Routines and Schedules, understand exercise fields, backup and export, the optional AI coach, and building from source."
+  current="docs"
+>
+  <section class="docs-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Docs · The short version</span>
+      <h1 style="margin-top:18px">IronPulse essentials</h1>
+      <p>Everything you need to install the app, log a first workout and keep your data safe — plus how Routines, Schedules and exercise fields fit together. For the full manual, see the <a href={repo + "/blob/main/README.md"} target="_blank" rel="noopener">README</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap docs-layout">
+    <nav class="docs-nav" aria-label="Documentation sections">
+      <a href="#install">Install</a>
+      <a href="#first-workout">First workout</a>
+      <a href="#schedules">Routines &amp; Schedules</a>
+      <a href="#logging">Logging sets</a>
+      <a href="#fields">Exercise fields</a>
+      <a href="#progress">Progress</a>
+      <a href="#backup">Backup &amp; export</a>
+      <a href="#ai">AI Coach (optional)</a>
+      <a href="#building">Building from source</a>
+    </nav>
+
+    <div class="docs-main">
+      <article class="doc-card reveal" id="install">
+        <h2>Install</h2>
+        <p>Download the signed release APK and open it — Android will offer to install it (you may need to allow installs from your browser or files app once).</p>
+        <ul>
+          <li><strong>Android 7.1 (API 24)</strong> or newer, portrait phones.</li>
+          <li><strong>29 MB</strong>, no account, no ads, no tracking.</li>
+          <li>Updates arrive as new APKs from <a href={repo + "/releases"} target="_blank" rel="noopener">GitHub Releases</a>; your data carries over on upgrade.</li>
+        </ul>
+        <div class="hero-ctas" style="margin:18px 0 0">
+          <a class="btn btn-primary btn-sm" href={releaseApk}>Download IronPulse 5.2.0 APK</a>
+          <a class="btn btn-ghost btn-sm" href={repo + "/releases"} target="_blank" rel="noopener">All releases</a>
+        </div>
+      </article>
+
+      <article class="doc-card reveal" id="first-workout">
+        <h2>Your first workout</h2>
+        <ol>
+          <li>Open <strong>Home</strong> — if a Schedule is active, today’s planned workout is one tap away with <strong>Start Workout</strong>.</li>
+          <li>No plan yet? Open <strong>Exercises → Quick Workout</strong>, add movements and log sets immediately.</li>
+          <li>Tap a set’s check to complete it; the rest timer starts from your routine or timer settings.</li>
+          <li>Finish from the workout screen — the session lands in <strong>Progress → History</strong> and in your heat map.</li>
+        </ol>
+        <p style="margin-top:12px">The bottom dock has five destinations:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Destination</th><th>What it is</th></tr></thead>
+            <tbody>
+              {destinations.map((d) => <tr><td><strong>{d.name}</strong></td><td>{d.text}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-card reveal" id="schedules">
+        <h2>Routines &amp; Schedules</h2>
+        <p>A <strong>Routine</strong> is one workout: an ordered list of exercises with set targets. A <strong>Schedule</strong> is a week of seven weekday slots, each holding a Routine or a rest day. The active Schedule drives Home, your streak and the planned session.</p>
+        <div class="week-strip" aria-hidden="true">
+          <span>MON</span><span class="today">TUE</span><span>WED</span><span>THU</span><span>FRI</span><span class="rest">REST</span><span>SAT</span>
+        </div>
+        <ul>
+          <li>Build routines under <strong>Plan → Routines</strong> (tune button, set defaults and drop sets included).</li>
+          <li>Assign them to days under <strong>Plan → Schedules</strong>, then activate the schedule.</li>
+          <li>Edits to a routine apply everywhere it is scheduled — history keeps the snapshot it was logged with.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card reveal" id="logging">
+        <h2>Logging sets</h2>
+        <ul>
+          <li><strong>Warm-up sets</strong> are marked per set and never count as working sets.</li>
+          <li><strong>Drop sets</strong> branch off a main set (D1, D2…) with their own values and completion.</li>
+          <li><strong>Supersets</strong> link two adjacent exercises; each keeps its own sets, rest and state.</li>
+          <li><strong>Rest per set</strong> can override the routine default; the timer supports pause, +30s, restart and presets.</li>
+          <li><strong>Effort</strong> is one stored RPE value per set (6–10), displayed as RPE or RIR — switch freely without rewriting history.</li>
+          <li>Drafts autosave: close the app mid-workout and resume exactly where you stopped.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card reveal" id="fields">
+        <h2>Exercise fields</h2>
+        <p>Field identity is independent of exercise type. Each exercise declares which fields it records; the first meaningful field sits inline in the editor, and the rest live in the <strong>tune panel</strong> — exercise-level defaults applied across all sets, with explicit per-set values always winning.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+            <tbody>
+              {fields.map((f) => <tr><td><code>{f.name}</code></td><td>{f.text}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <div class="field-chips" aria-hidden="true">
+          <span>reps</span><span>weight</span><span>addedWeight</span><span>holdSeconds</span><span>timeSeconds</span><span>distanceKm</span><span class="muted">per exercise, not per type</span>
+        </div>
+        <p style="margin-top:14px">Custom exercises get the same treatment: pick their fields when you create them, and fix them later from the exercise editor.</p>
+      </article>
+
+      <article class="doc-card reveal" id="progress">
+        <h2>Progress</h2>
+        <ul>
+          <li><strong>Activity heat map</strong> — twelve months of training days at a glance.</li>
+          <li><strong>Body-weight timeline</strong> — weigh-ins averaged per day, plotted against your target line.</li>
+          <li><strong>Exercise Progression</strong> — estimated 1RM, max reps and volume trends per movement, with an optional AI monthly summary.</li>
+          <li><strong>Workout History</strong> — every past session, openable weeks later with sets exactly as logged.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card reveal" id="backup">
+        <h2>Backup &amp; export</h2>
+        <ul>
+          <li><strong>Portable backups</strong> (.ironpulse) bundle routines, schedules, history and settings into one archive you control.</li>
+          <li><strong>Cloud-folder backup</strong> — automatic verified copies in a folder you pick via Android’s document picker, with retention.</li>
+          <li><strong>Export anywhere</strong> — PDF, CSV and Excel for a routine, schedule, workout or exercise history, in your app language.</li>
+          <li>Nothing is uploaded anywhere by the app itself; copies go only to locations you choose.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card reveal" id="ai">
+        <h2>AI Coach (optional)</h2>
+        <p>The coach is an extra, never a requirement. Add your own provider and API key in Settings → AI Tools; the key is stored encrypted on-device and release builds never embed one.</p>
+        <ul>
+          <li>Chat with permission-gated tools that read — and only with approval, propose changes to — your data.</li>
+          <li>The Routine Generator drafts routines you review before anything is saved.</li>
+          <li>Turn it off (or never configure it) and every core feature keeps working fully offline.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card reveal" id="building">
+        <h2>Building from source</h2>
+        <p>IronPulse is Kotlin + Jetpack Compose (Room, DataStore). The public repository is the release mirror; debug builds need no secrets.</p>
+        <div class="code-block"><pre>git clone https://github.com/JuggyBob/IronPulse.git
+cd IronPulse
+./gradlew assembleDebug
+./gradlew testDebugUnitTest</pre></div>
+        <p style="margin-top:12px">On Windows use <code>gradlew.bat</code> instead of <code>./gradlew</code>. The debug APK lands at <code>app/build/outputs/apk/debug/app-debug.apk</code>. Signed releases are cut from the internal tree and published to <a href={repo + "/releases"} target="_blank" rel="noopener">GitHub Releases</a>.</p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
