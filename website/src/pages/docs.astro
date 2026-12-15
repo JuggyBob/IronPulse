@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { releaseApk, releaseVersion } from "../data/release";
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const repo = "https://github.com/JuggyBob/IronPulse";
-const releaseApk = repo + "/releases/download/v5.2.0/IronPulse-5.2.0.apk";
 
 const destinations = [
   { name: "Home", text: "Today’s planned workout, this week’s numbers, streak, recent activity and body weight." },
@@ -24,7 +24,7 @@ const fields = [
 ---
 <BaseLayout
   title="IronPulse docs - install, routines, fields, backup and build"
-  description="Short essentials: install IronPulse 5.2.0, log your first workout, plan Routines and Schedules, understand exercise fields, backup and export, the optional AI coach, and building from source."
+  description={`Short essentials: install IronPulse${releaseVersion ? ` ${releaseVersion}` : ""}, log your first workout, plan Routines and Schedules, understand exercise fields, backup and export, the optional AI coach, and building from source.`}
   current="docs"
 >
   <section class="docs-hero">
@@ -58,7 +58,7 @@ const fields = [
           <li>Updates arrive as new APKs from <a href={repo + "/releases"} target="_blank" rel="noopener">GitHub Releases</a>; your data carries over on upgrade.</li>
         </ul>
         <div class="hero-ctas" style="margin:18px 0 0">
-          <a class="btn btn-primary btn-sm" href={releaseApk}>Download IronPulse 5.2.0 APK</a>
+          <a class="btn btn-primary btn-sm" href={releaseApk}>{releaseVersion ? `Download IronPulse ${releaseVersion} APK` : "Download IronPulse APK"}</a>
           <a class="btn btn-ghost btn-sm" href={repo + "/releases"} target="_blank" rel="noopener">All releases</a>
         </div>
       </article>
