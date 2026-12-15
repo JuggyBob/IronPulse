@@ -8,6 +8,8 @@ on:
       - ".github/workflows/pages.yml"
   schedule:
     - cron: '23 5 * * *'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:

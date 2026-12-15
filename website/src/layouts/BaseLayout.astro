@@ -153,5 +153,26 @@ const repo = "https://github.com/JuggyBob/IronPulse";
     if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   })();
 </script>
+<script is:inline define:vars={{ REPO: "JuggyBob/IronPulse", BUILD_TAG: releaseTag, BUILD_VERSION: releaseVersion }}>
+(async()=>{ try{
+  const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{headers:{Accept:'application/vnd.github+json'}});
+  if(!res.ok) return; const rel = await res.json(); const tag = rel.tag_name; if(!tag) return;
+  const ver = tag.replace(/^v/,'');
+  const swapText=(t)=> BUILD_TAG && t.includes(BUILD_TAG) ? t.split(BUILD_TAG).join(tag) : BUILD_VERSION && t.includes(BUILD_VERSION) ? t.split(BUILD_VERSION).join(ver) : t;
+  const swap=(el)=>{ if(!el) return; const walk=(n)=>{ n.childNodes.forEach(c=>{ if(c.nodeType===3){ const nt=swapText(c.nodeValue); if(nt!==c.nodeValue) c.nodeValue=nt; } else walk(c); }); }; walk(el); };
+  const swapAttr=(el,attr)=>{ if(!el) return; const v=el.getAttribute(attr); if(v) el.setAttribute(attr, swapText(v)); };
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const h=a.getAttribute('href')||'';
+    if(h.includes('/releases/download/')){ const f=h.split('/').pop(); const m=(rel.assets||[]).find(x=>x.name===f.split(BUILD_VERSION||'__').join(ver))||(rel.assets||[]).find(x=>x.name===f)||(rel.assets||[]).find(x=>x.name?.toLowerCase().endsWith(".apk")); a.setAttribute('href', m?m.browser_download_url:(BUILD_TAG?h.split(BUILD_TAG).join(tag):h)); }
+    else if(h.includes('/releases/tag/') && BUILD_TAG) a.setAttribute('href', h.split(BUILD_TAG).join(tag));
+    else if(h.endsWith('/releases/latest')){ const m=(rel.assets||[]).find(x=>x.name.toLowerCase().endsWith(".apk")); if(m) a.setAttribute('href', m.browser_download_url); }
+    swap(a); swapAttr(a,'aria-label');
+  });
+  document.querySelectorAll('button, [class*="eyebrow"], [class*="pill"], [class*="badge"], [class*="chip"], [class*="hash"], code').forEach(swap);
+  document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(/^Get\b/.test(h.textContent.trim())) swap(h); });
+  document.querySelectorAll('dt').forEach(dt=>{ if(dt.textContent.trim()==='Version') swap(dt.nextElementSibling); });
+  swapAttr(document.querySelector('meta[name="description"]'),'content');
+}catch(e){} })();
+</script>
 </body>
 </html>
