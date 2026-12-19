@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">Escolha um formato. A prévia usa os mesmos dados do arquivo salvo.</string>
     <string name="export_ui_preparing" translatable="true">Preparando %1$s…</string>
     <string name="export_ui_format_preview" translatable="true">Prévia de %1$s</string>
+    <string name="export_ui_pdf_preview_limited">A pré-visualização mostra as primeiras %1$d de %2$d páginas.</string>
+    <string name="export_ui_pdf_preview_unavailable">Pré-visualização do PDF indisponível — o arquivo foi criado com sucesso.</string>
     <string name="export_ui_pdf_page" translatable="true">Página %1$d do PDF</string>
     <string name="export_ui_export" translatable="true">Exportar</string>
     <string name="export_ui_cancel" translatable="true">Cancelar</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">Valores separados por vírgula</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Planilha do Excel</string>
     <string name="export_ui_no_rows" translatable="true">Nenhuma linha para prévia.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d páginas a mais</string>
 </resources>

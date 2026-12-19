@@ -49,6 +49,10 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
+import com.example.ui.components.dialogs.IronDialogButtonView
 
 /**
  * The update dialog: check, download, install.
@@ -63,31 +67,25 @@ fun UpdateDialog(
     releasesPageUrl: String,
     onCheck: () -> Unit,
     onDownload: () -> Unit,
+    onCancelDownload: () -> Unit = {},
     onInstall: () -> Unit,
     onOpenReleasePage: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    expressive: Boolean = false
 ) {
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
+        IronPulseDialog(
+        title = stringResource(R.string.update_check_for_updates),
+        icon = Icons.Default.NewReleases,
+        iconTint = ElectricCyan,
+        onDismiss = onDismiss,
         modifier = Modifier.testTag("update_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.NewReleases,
-                    contentDescription = null,
-                    tint = ElectricCyan,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.update_check_for_updates),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
-        },
-        text = {
+        rightButton = IronDialogButton(
+            text = stringResource(R.string.update_close),
+            role = IronDialogButtonRole.ACCENT,
+            testTag = "update_close_button",
+            onClick = onDismiss
+        ),
+        content = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -190,13 +188,14 @@ fun UpdateDialog(
                         } else {
                             0
                         }
-                        LinearProgressIndicator(
-                            progress = { percent / 100f },
+                        ExpressiveProgressBar(
+                            progress = percent / 100f,
+                            expressive = expressive,
+                            color = ElectricCyan,
+                            trackColor = DarkSurfaceVariant,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("update_download_progress"),
-                            color = ElectricCyan,
-                            trackColor = DarkSurfaceVariant
+                                .testTag("update_download_progress")
                         )
                         Text(
                             text = stringResource(
@@ -206,6 +205,14 @@ fun UpdateDialog(
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextMuted
+                        )
+                        // 23-009: closing the dialog never cancels (SettingsScreen guards
+                        // dismissUpdate); this explicit button is the only cancel path.
+                        UpdateButton(
+                            text = stringResource(R.string.update_cancel_download),
+                            onClick = onCancelDownload,
+                            testTag = "update_cancel_download_button",
+                            outlined = true
                         )
                     }
 
@@ -283,11 +290,6 @@ fun UpdateDialog(
                 }
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag("update_close_button")) {
-                Text(stringResource(R.string.update_close), color = ElectricCyan)
-            }
-        }
     )
 }
 
@@ -301,50 +303,14 @@ private fun UpdateButton(
     testTag: String,
     outlined: Boolean = false
 ) {
-    if (outlined) {
-        OutlinedButton(
-            onClick = onClick,
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
-            border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan),
-            shape = RoundedCornerShape(10.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(testTag)
-        ) {
-            Icon(
-                imageVector = Icons.Default.OpenInNew,
-                contentDescription = null,
-                tint = ElectricCyan,
-                modifier = Modifier.size(16.dp)
-            )
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = ElectricCyan
-            )
-        }
-    } else {
-        Button(
-            onClick = onClick,
-            colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-            shape = RoundedCornerShape(10.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(testTag)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Download,
-                contentDescription = null,
-                tint = OnAccent,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = OnAccent
-            )
-        }
-    }
+    IronDialogButtonView(
+        button = IronDialogButton(
+            text = text,
+            role = if (outlined) IronDialogButtonRole.NEUTRAL else IronDialogButtonRole.CONFIRM,
+            icon = if (outlined) Icons.Default.OpenInNew else Icons.Default.Download,
+            testTag = testTag,
+            onClick = onClick
+        ),
+        modifier = Modifier.fillMaxWidth()
+    )
 }

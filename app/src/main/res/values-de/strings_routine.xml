@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Zielstrategie *</string>
     <string name="routine_week_schedule_section" translatable="true">WOCHENPLAN</string>
     <string name="routine_rest_day_label" translatable="true">Ruhetag</string>
+    <string name="routine_stepper_increase">%1$s erhöhen</string>
+    <string name="routine_stepper_decrease">%1$s verringern</string>
     <string name="routine_week_schedule_hint" translatable="true">Ein Tag ohne Übung ist ein Ruhetag. Tippe auf einen Tag, um ihn zu öffnen – neue Übungen werden dem Tag hinzugefügt, den du antippst.</string>
     <string name="routine_description_label" translatable="true">Beschreibung / Coaching-Notizen (optional)</string>
     <string name="routine_description_placeholder" translatable="true">z. B. Fokus auf explosive Klimmzüge und Dips mit sauberer Ausführung...</string>

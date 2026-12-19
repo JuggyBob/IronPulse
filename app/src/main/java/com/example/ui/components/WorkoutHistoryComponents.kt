@@ -115,6 +115,9 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.example.ui.components.dialogs.CalendarPickerDialog
+import com.example.ui.components.dialogs.DeleteWorkoutSessionDialog
+import com.example.ui.components.dialogs.ExerciseHistoryFilterDialog
 
 /**
  * Filter modes for workout history date searching.
@@ -142,6 +145,7 @@ private fun formatWeightDisplay(weight: Double): String =
 @Composable
 fun WorkoutHistoryScreen(
     viewModel: MainViewModel,
+    initialExerciseFilter: String? = null,
     onBack: () -> Unit,
     onOpenSession: (Long) -> Unit
 ) {
@@ -162,7 +166,7 @@ fun WorkoutHistoryScreen(
     var showCalendarPicker by remember { mutableStateOf(false) }
     var showDateMenu by remember { mutableStateOf(false) }
     var pendingDateMode by remember { mutableStateOf<HistoryDateFilterMode?>(null) }
-    var selectedExercise by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedExercise by rememberSaveable(initialExerciseFilter) { mutableStateOf(initialExerciseFilter) }
     var showExercisePicker by remember { mutableStateOf(false) }
 
 
@@ -257,19 +261,21 @@ fun WorkoutHistoryScreen(
     }
     val historyRows = remember(filteredSessions, dayLabelFormat) {
         val sorted = filteredSessions.sortedByDescending { it.startTime }
-        sorted.flatMap { session ->
-            val previous = sorted.indexOf(session).takeIf { it > 0 }?.let { sorted[it - 1] }
-            val startsNewDay = previous == null || dayKeyOf(previous.startTime) != dayKeyOf(session.startTime)
-            buildList {
-                if (startsNewDay) {
+        // Single pass with the previous day tracked alongside (28-011): no indexOf scan per row.
+        buildList {
+            var previousDayKey: Long? = null
+            for (session in sorted) {
+                val sessionDayKey = dayKeyOf(session.startTime)
+                if (previousDayKey == null || previousDayKey != sessionDayKey) {
                     add(
                         WorkoutHistoryRow.DayHeader(
                             label = dayLabelFormat.format(Date(session.startTime)).uppercase(),
-                            key = dayKeyOf(session.startTime)
+                            key = sessionDayKey
                         )
                     )
                 }
                 add(WorkoutHistoryRow.SessionCard(session))
+                previousDayKey = sessionDayKey
             }
         }
     }
@@ -724,38 +730,13 @@ fun WorkoutHistoryScreen(
 
     // Delete Confirmation Dialog
     if (sessionToDelete != null) {
-        AlertDialog(
-            onDismissRequest = { sessionToDelete = null },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.history_delete_workout_session),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
+        DeleteWorkoutSessionDialog(
+            sessionTitle = sessionToDelete!!.title,
+            onConfirm = {
+                viewModel.deleteSession(sessionToDelete!!)
+                sessionToDelete = null
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.history_delete_confirm, sessionToDelete!!.title),
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        viewModel.deleteSession(sessionToDelete!!)
-                        sessionToDelete = null
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger)
-                ) {
-                    Text(stringResource(R.string.history_delete), color = OnDanger, fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { sessionToDelete = null }) {
-                    Text(stringResource(R.string.history_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { sessionToDelete = null }
         )
     }
 }
@@ -764,393 +745,29 @@ fun WorkoutHistoryScreen(
  * Exercise picker for Workout History. It searches only the exercises that actually appear in
  * completed sets, so every result is guaranteed to produce at least one session.
  */
-@Composable
-private fun ExerciseHistoryFilterDialog(
-    exercises: List<String>,
-    selected: String?,
-    onSelect: (String?) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var query by remember { mutableStateOf("") }
-    val matches = remember(exercises, query) {
-        val needle = query.trim()
-        if (needle.isBlank()) exercises
-        else exercises.filter { it.contains(needle, ignoreCase = true) }
-    }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        title = {
-            Text(
-                stringResource(R.string.history_filter_by_exercise),
-                color = TextWhite,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("history_exercise_search_input"),
-                    placeholder = { Text(stringResource(R.string.history_search_exercise_hint), color = TextMuted, fontSize = 13.sp) },
-                    leadingIcon = {
-                        Icon(
-                            Icons.Default.Search,
-                            contentDescription = null,
-                            tint = TextMuted,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    },
-                    trailingIcon = {
-                        if (query.isNotBlank()) {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(
-                                    Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.history_clear_exercise_search_a11y),
-                                    tint = TextMuted,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(10.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = DarkBg,
-                        unfocusedContainerColor = DarkBg,
-                        focusedBorderColor = ElectricCyan,
-                        unfocusedBorderColor = DarkBorder,
-                        focusedTextColor = TextWhite,
-                        unfocusedTextColor = TextWhite
-                    )
-                )
-
-                Surface(
-                    color = if (selected == null) ElectricCyan.copy(alpha = 0.14f) else DarkBg,
-                    shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(
-                        1.dp,
-                        if (selected == null) ElectricCyan.copy(alpha = 0.55f) else DarkBorder
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onSelect(null) }
-                ) {
-                    Text(
-                        text = stringResource(R.string.history_all_exercises),
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (selected == null) ElectricCyan else TextWhite,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp)
-                    )
-                }
-
-                if (matches.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.history_no_logged_exercise_match, query.trim()),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted,
-                        modifier = Modifier.padding(vertical = 12.dp)
-                    )
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 320.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        items(matches, key = { it }) { exercise ->
-                            Surface(
-                                color = if (exercise == selected) {
-                                    ElectricCyan.copy(alpha = 0.14f)
-                                } else {
-                                    DarkBg
-                                },
-                                shape = RoundedCornerShape(8.dp),
-                                border = BorderStroke(
-                                    1.dp,
-                                    if (exercise == selected) {
-                                        ElectricCyan.copy(alpha = 0.55f)
-                                    } else {
-                                        DarkBorder
-                                    }
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onSelect(exercise) }
-                            ) {
-                                Text(
-                                    text = exercise,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (exercise == selected) ElectricCyan else TextWhite,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.history_cancel), color = TextMuted)
-            }
-        }
-    )
-}
 
 /**
  * Built-in Calendar Dialog that does not allow selecting dates past the current system date.
  */
-@Composable
-fun CalendarPickerDialog(
-    initialDateMillis: Long,
-    onDateSelected: (Long) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val systemToday = remember { Calendar.getInstance() }
-    val todayYear = systemToday.get(Calendar.YEAR)
-    val todayMonth = systemToday.get(Calendar.MONTH)
-    val todayDay = systemToday.get(Calendar.DAY_OF_MONTH)
 
-    // Current selected day, month, year
-    var selectedYear by remember(initialDateMillis) {
-        val cal = Calendar.getInstance().apply { timeInMillis = initialDateMillis }
-        mutableIntStateOf(cal.get(Calendar.YEAR))
-    }
-    var selectedMonth by remember(initialDateMillis) {
-        val cal = Calendar.getInstance().apply { timeInMillis = initialDateMillis }
-        mutableIntStateOf(cal.get(Calendar.MONTH))
-    }
-    var selectedDay by remember(initialDateMillis) {
-        val cal = Calendar.getInstance().apply { timeInMillis = initialDateMillis }
-        mutableIntStateOf(cal.get(Calendar.DAY_OF_MONTH))
-    }
 
-    // Current viewed month & year
-    var viewedYear by remember(initialDateMillis) {
-        mutableIntStateOf(selectedYear)
-    }
-    var viewedMonth by remember(initialDateMillis) {
-        mutableIntStateOf(selectedMonth)
-    }
+// Identity of one exercise's sets in a recorded session (28-010): the stable exercise id,
+// with the snapshot name only as the legacy fallback for rows stored with id 0.
+private data class HistoryExerciseGroupKey(val exerciseId: Long, val legacyName: String)
 
-    // Cannot advance past today's month/year
-    val canGoNextMonth = remember(viewedYear, viewedMonth, todayYear, todayMonth) {
-        if (viewedYear < todayYear) true
-        else viewedMonth < todayMonth
-    }
+private fun historyExerciseGroupKey(set: LoggedSet): HistoryExerciseGroupKey =
+    if (set.exerciseId > 0L) HistoryExerciseGroupKey(set.exerciseId, "")
+    else HistoryExerciseGroupKey(0L, set.exerciseName)
 
-    val monthName = remember(viewedMonth, Locale.getDefault()) {
-        val cal = Calendar.getInstance().apply { set(Calendar.MONTH, viewedMonth) }
-        SimpleDateFormat("MMMM", Locale.getDefault()).format(cal.time)
-    }
-
-    // Calculate calendar grid for the viewed month
-    val daysInMonth = remember(viewedYear, viewedMonth) {
-        val cal = Calendar.getInstance().apply {
-            set(Calendar.YEAR, viewedYear)
-            set(Calendar.MONTH, viewedMonth)
-            set(Calendar.DAY_OF_MONTH, 1)
-        }
-        cal.getActualMaximum(Calendar.DAY_OF_MONTH)
-    }
-
-    val firstDayOfWeek = remember(viewedYear, viewedMonth) {
-        val cal = Calendar.getInstance().apply {
-            set(Calendar.YEAR, viewedYear)
-            set(Calendar.MONTH, viewedMonth)
-            set(Calendar.DAY_OF_MONTH, 1)
-        }
-        cal.get(Calendar.DAY_OF_WEEK) - 1 // 0 = Sunday, 1 = Monday, etc.
-    }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        title = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.history_select_date),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-                Text(
-                    text = stringResource(R.string.history_max_today),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = ElectricCyan
-                )
-            }
-        },
-        text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                // Month & Year Selector with Navigation
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = {
-                            if (viewedMonth == 0) {
-                                viewedMonth = 11
-                                viewedYear -= 1
-                            } else {
-                                viewedMonth -= 1
-                            }
-                        }
-                    ) {
-                        Icon(Icons.Default.ChevronLeft, contentDescription = stringResource(R.string.history_previous_month_a11y), tint = TextWhite)
-                    }
-
-                    Text(
-                        text = stringResource(R.string.history_month_year, monthName, viewedYear),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-
-                    IconButton(
-                        onClick = {
-                            if (canGoNextMonth) {
-                                if (viewedMonth == 11) {
-                                    viewedMonth = 0
-                                    viewedYear += 1
-                                } else {
-                                    viewedMonth += 1
-                                }
-                            }
-                        },
-                        enabled = canGoNextMonth
-                    ) {
-                        Icon(
-                            Icons.Default.ChevronRight,
-                            contentDescription = stringResource(R.string.history_next_month_a11y),
-                            tint = if (canGoNextMonth) TextWhite else TextMuted.copy(alpha = 0.3f)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Day of Week Header
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
-                    listOf("S", "M", "T", "W", "T", "F", "S").forEach { dayHeader ->
-                        Text(
-                            text = dayHeader,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextMuted,
-                            modifier = Modifier.width(32.dp),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                // Days Grid (6 rows max x 7 columns)
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(7),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(210.dp),
-                    horizontalArrangement = Arrangement.SpaceAround,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    // Empty leading slots
-                    items(firstDayOfWeek) {
-                        Spacer(modifier = Modifier.size(32.dp))
-                    }
-
-                    // Days of month
-                    items(daysInMonth) { index ->
-                        val day = index + 1
-                        val isFuture = if (viewedYear > todayYear) {
-                            true
-                        } else if (viewedYear == todayYear && viewedMonth > todayMonth) {
-                            true
-                        } else if (viewedYear == todayYear && viewedMonth == todayMonth) {
-                            day > todayDay
-                        } else {
-                            false
-                        }
-
-                        val isSelected = (day == selectedDay && viewedMonth == selectedMonth && viewedYear == selectedYear)
-                        val isToday = (day == todayDay && viewedMonth == todayMonth && viewedYear == todayYear)
-
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    when {
-                                        isSelected -> ElectricCyan
-                                        isToday -> ElectricCyan.copy(alpha = 0.2f)
-                                        else -> Color.Transparent
-                                    }
-                                )
-                                .border(
-                                    width = if (isToday && !isSelected) 1.dp else 0.dp,
-                                    color = if (isToday && !isSelected) ElectricCyan else Color.Transparent,
-                                    shape = CircleShape
-                                )
-                                .clickable(enabled = !isFuture) {
-                                    selectedDay = day
-                                    selectedMonth = viewedMonth
-                                    selectedYear = viewedYear
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "$day",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontWeight = if (isSelected || isToday) FontWeight.Bold else FontWeight.Normal
-                                ),
-                                color = when {
-                                    isSelected -> OnAccent
-                                    isFuture -> TextMuted.copy(alpha = 0.25f)
-                                    isToday -> ElectricCyan
-                                    else -> TextWhite
-                                },
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val resultCal = Calendar.getInstance().apply {
-                        set(Calendar.YEAR, selectedYear)
-                        set(Calendar.MONTH, selectedMonth)
-                        set(Calendar.DAY_OF_MONTH, selectedDay.coerceIn(1, daysInMonth))
-                        set(Calendar.HOUR_OF_DAY, 12)
-                        set(Calendar.MINUTE, 0)
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }
-                    onDateSelected(resultCal.timeInMillis)
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent)
-            ) {
-                Text(stringResource(R.string.history_select_date), color = OnAccent, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.history_cancel), color = TextMuted)
-            }
-        }
-    )
-}
+/**
+ * Lazy item keys must be Bundle-storable types (String/Number/...): passing the data-class
+ * group key itself crashed the detail screen on Android the moment its LazyColumn composed
+ * (IllegalArgumentException from SaveableStateHolder). The string form keeps the same
+ * identity: stable exercise id first, snapshot name only for legacy id-0 rows.
+ */
+private fun HistoryExerciseGroupKey.toLazyItemKey(): String =
+    if (exerciseId > 0L) "exercise:$exerciseId" else "legacy:$legacyName"
 
 /**
  * Full-screen workout detail route. The session is resolved from the existing allSessions flow,
@@ -1224,11 +841,13 @@ private fun WorkoutDayDetailContent(
         SimpleDateFormat("EEEE, MMMM d, yyyy, h:mm a", Locale.getDefault())
     }
 
-    // Group sets by exercise name (preserving execution order)
+    // Group sets by exercise id (name only for legacy id-0 rows), preserving execution order, so
+    // distinct exercises sharing a name keep separate cards (28-010). The header still shows each
+    // set's snapshot name.
     val groupedExercises = remember(setsForSession) {
-        val map = LinkedHashMap<String, MutableList<LoggedSet>>()
+        val map = LinkedHashMap<HistoryExerciseGroupKey, MutableList<LoggedSet>>()
         for (set in setsForSession) {
-            map.getOrPut(set.exerciseName) { mutableListOf() }.add(set)
+            map.getOrPut(historyExerciseGroupKey(set)) { mutableListOf() }.add(set)
         }
         map
     }
@@ -1237,19 +856,23 @@ private fun WorkoutDayDetailContent(
     // with a paperclip badge in each exercise header instead of indenting one exercise under the
     // other, which used to consume a large part of the row on phones.
     val supersetGroups = remember(setsForSession) {
-        val groups = LinkedHashMap<String, LinkedHashSet<String>>()
+        val groups = LinkedHashMap<String, LinkedHashSet<HistoryExerciseGroupKey>>()
         setsForSession.forEach { set ->
             val groupId = set.supersetGroupId
             if (!set.isDropSet && !groupId.isNullOrBlank()) {
-                groups.getOrPut(groupId) { LinkedHashSet() }.add(set.exerciseName)
+                groups.getOrPut(groupId) { LinkedHashSet() }.add(historyExerciseGroupKey(set))
             }
         }
         groups.values.filter { it.size == 2 }
     }
     val supersetLabels = buildMap {
-        supersetGroups.forEach { names ->
-            names.forEachIndexed { index, name ->
-                put(name, stringResource(R.string.history_superset_label, index + 1))
+        supersetGroups.forEach { keys ->
+            keys.forEachIndexed { index, key ->
+                // First pairing wins: an exercise re-paired later in the session keeps one badge
+                // instead of the later pairing overwriting the earlier partner's label (28-010).
+                if (!containsKey(key)) {
+                    put(key, stringResource(R.string.history_superset_label, index + 1))
+                }
             }
         }
     }
@@ -1486,9 +1109,10 @@ private fun WorkoutDayDetailContent(
             } else {
                 itemsIndexed(
                     groupedExercises.entries.toList(),
-                    key = { _, entry -> entry.key }
-                ) { index, (exerciseName, sets) ->
-                    val supersetLabel = supersetLabels[exerciseName]
+                    key = { _, entry -> entry.key.toLazyItemKey() }
+                ) { index, (groupKey, sets) ->
+                    val exerciseName = sets.firstOrNull()?.exerciseName.orEmpty()
+                    val supersetLabel = supersetLabels[groupKey]
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = DarkSurfaceVariant),

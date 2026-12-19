@@ -1,0 +1,879 @@
+{
+  "schema": "ironpulse.exercise-translations/v1",
+  "locale": "it",
+  "batch_id": "batch-05-b",
+  "source_file": "docs/i18n/translations/exercise-batches/split/batch-05-b.json",
+  "source_sha256": "87cc8bd02b633c1a5447f14815ed5b8af77867acf7a194aa2033d6360bbd613c",
+  "translation_version": 1,
+  "record_count": 66,
+  "records": [
+    {
+      "id": "1743",
+      "name": "Panca con manubri con rotazione dei polsi",
+      "category": "Braccia",
+      "equipment": "Manubrio",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Pettorale",
+        "Deltoide"
+      ],
+      "instructions": "Sdraiati su un banco con i piedi piatti a terra e la schiena premuta contro il banco. Tieni un manubrio in ogni mano con presa prona, palmi rivolti verso l'esterno. Estendi le braccia dritte sopra il petto, mantenendo una leggera flessione dei gomiti. Abbassa i manubri verso il petto, tenendo i gomiti vicini al corpo. Mentre abbassi i manubri, ruota i polsi in modo che i palmi siano rivolti verso di te in basso. Pausa un momento in basso, poi inverti il movimento spingendo i manubri verso l'alto fino alla posizione di partenza. Mentre spingi i manubri verso l'alto, riporta i polsi nella posizione iniziale con i palmi rivolti verso l'esterno. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0154",
+      "name": "Aperture inverse al cavo incrociato",
+      "category": "Spalle",
+      "equipment": "Cavo",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Romboide",
+        "Trapezio"
+      ],
+      "instructions": "Fissa una maniglia a D a ciascun cavo della puleggia bassa e mettiti al centro della macchina per croci. Afferra le maniglie con presa prona (palmi rivolti verso il basso) e fai un passo avanti, con i piedi alla larghezza delle spalle. Piega leggermente le ginocchia e inclinati in avanti dalla vita, mantenendo la schiena dritta e il core attivo. Con le braccia estese verso l'esterno e leggermente piegate ai gomiti, espira e avvicina le scapole mentre tiri i cavi indietro e verso l'alto con un movimento di apertura inversa. Pausa un momento al picco della contrazione, poi inspira e torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0295",
+      "name": "Sollevamento con manubri (clean)",
+      "category": "Gambe",
+      "equipment": "Manubrio",
+      "target": "gluteo",
+      "secondaryMuscles": [
+        "Ischiocrurale",
+        "Quadricipite",
+        "Polpaccio"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo un manubrio in ogni mano con presa prona. Piega le ginocchia e abbassa i fianchi in posizione di piegamento, mantenendo la schiena dritta e il petto sollevato. Estendi i fianchi e le ginocchia in modo esplosivo, spingendo sui talloni per saltare da terra. Mentre salti, solleva le spalle e tira i manubri verso le spalle, tenendoli vicini al corpo. Afferra i manubri all'altezza delle spalle, con i gomiti rivolti in avanti e i palmi rivolti verso l'alto. Abbassa i manubri fino alla posizione di partenza invertendo il movimento. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0536",
+      "name": "Affondo con passaggio della kettlebell",
+      "category": "Gambe",
+      "equipment": "Kettlebell",
+      "target": "gluteo",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo una kettlebell davanti al petto con entrambe le mani. Fai un passo avanti con il piede destro, abbassando il corpo in posizione di affondo. Mentre scendi in avanti, passa la kettlebell sotto la coscia destra e trasferiscila alla mano sinistra. Spingi con il piede destro per tornare alla posizione di partenza, passando contemporaneamente la kettlebell di nuovo alla mano destra. Ripeti l'affondo dal lato opposto, passando la kettlebell sotto la coscia sinistra. Continua ad alternare gli affondi passando la kettlebell da una mano all'altra per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1757",
+      "name": "Stacchi da terra a gamba singola con manubrio",
+      "category": "Gambe",
+      "equipment": "Manubrio",
+      "target": "gluteo",
+      "secondaryMuscles": [
+        "Ischiocrurale",
+        "Dorso inferiore"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza dei fianchi, tenendo un manubrio nella mano destra. Sposta il peso sulla gamba sinistra e solleva leggermente il piede destro da terra. Mantenendo la schiena dritta, piega il busto in avanti dai fianchi e abbassa il manubrio verso terra. Allo stesso tempo, estendi la gamba destra dritta dietro di te, mantenendo una leggera flessione del ginocchio sinistro. Abbassa il manubrio finché il busto e la gamba destra non sono paralleli a terra. Pausa un momento, poi attiva glutei e ischiocrurali per tornare alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro lato.",
+      "untranslated": []
+    },
+    {
+      "id": "3327",
+      "name": "Piegamento in planca completa",
+      "category": "Petto",
+      "equipment": "Peso corporeo",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tricipite",
+        "Addominale"
+      ],
+      "instructions": "Parti in posizione di piegamento con le mani leggermente più larghe delle spalle. Attiva il core e abbassa il corpo verso terra, tenendo i gomiti vicini ai fianchi. Mentre scendi, inclina il corpo in avanti e solleva i piedi da terra, equilibrandoti sulle mani. Continua ad abbassarti finché il petto non e appena sopra terra. Spingi sulle mani ed estendi le braccia per riportare il corpo alla posizione di partenza. Mantieni una linea retta dalla testa ai talloni per tutto il movimento. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1630",
+      "name": "Curl del bicipite a presa stretta al cavo",
+      "category": "Braccia",
+      "equipment": "Cavo",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Collega una barra dritta a una macchina a cavo con puleggia bassa. Stai in piedi di fronte alla macchina con i piedi alla larghezza delle spalle e le ginocchia leggermente piegate. Afferra la barra con presa supina, mani alla larghezza delle spalle. Tieni i gomiti vicini ai fianchi e le braccia superiori ferme per tutto l'esercizio. Espira e piega la barra verso le spalle, contraendo i bicipiti. Pausa un momento in alto, contraendo i bicipiti. Inspira e abbassa lentamente la barra fino alla posizione di partenza, estendendo completamente le braccia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0558",
+      "name": "Muscle up con kipping",
+      "category": "Schiena",
+      "equipment": "Peso corporeo",
+      "target": "latissimo del dorso",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Tricipite",
+        "Deltoide",
+        "Addominale"
+      ],
+      "instructions": "Inizia appendendoti a una barra per trazioni con presa prona, mani leggermente più larghe delle spalle. Attiva il core e usa un movimento oscillatorio per generare slancio. Mentre ti sposti in avanti, tira il petto verso la barra, usando il latissimo del dorso e il bicipite per iniziare il movimento. Continua il movimento verso l'alto finché il petto raggiunge la barra, poi passa in posizione di dip spingendo sulla barra ed estendendo le braccia. Abbassati fino alla posizione di partenza piegando le braccia e controllando la discesa. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0410",
+      "name": "Piegamento split a gamba singola con manubri",
+      "category": "Gambe",
+      "equipment": "Manubrio",
+      "target": "quadricipite",
+      "secondaryMuscles": [
+        "Gluteo",
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo un manubrio in ogni mano. Fai un passo avanti con un piede e posiziona i piedi in modo che quello anteriore sia piatto a terra e quello posteriore sia sollevato su un banco o un gradino. Abbassa il corpo piegando il ginocchio e l'anca anteriori, mantenendo il ginocchio posteriore leggermente piegato e il tallone posteriore sollevato da terra. Continua ad abbassarti finché la coscia anteriore non e parallela a terra, poi spingi sul tallone anteriore per tornare alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altra gamba e ripeti.",
+      "untranslated": []
+    },
+    {
+      "id": "2141",
+      "name": "Camminata sull'ellittica",
+      "category": "Calistenia",
+      "equipment": "Ellittica",
+      "target": "sistema cardiovascolare",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Gluteo",
+        "Polpaccio"
+      ],
+      "instructions": "Regola il livello di resistenza e l'inclinazione dell'ellittica secondo le tue preferenze. Poni i piedi sui pedali e afferra le maniglie con presa leggera. Inizia spingendo verso il basso con i piedi e tirando le maniglie verso il corpo. Continua il movimento alternando spinta e trazione, simulando una camminata o una corsa. Mantieni un ritmo costante e il core attivo per tutto l'esercizio. Prosegui per la durata desiderata del tuo allenamento cardio. Riduci gradualmente l'intensità e la velocità della macchina prima di scendere.",
+      "untranslated": []
+    },
+    {
+      "id": "0097",
+      "name": "Piegamento split laterale con bilanciere V. 2",
+      "category": "Gambe",
+      "equipment": "Bilanciere",
+      "target": "quadricipite",
+      "secondaryMuscles": [
+        "Gluteo",
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Stai in piedi con i piedi più larghi delle spalle, punte leggermente rivolte verso l'esterno. Tieni un bilanciere appoggiato sulla parte superiore della schiena, sulle spalle. Fai un grande passo verso il lato destro con il piede destro, tenendo il piede sinistro fermo. Piega il ginocchio destro e abbassa il corpo in posizione di piegamento, mantenendo il petto sollevato e la schiena dritta. Spingi sul tallone destro per tornare alla posizione di partenza. Ripeti dall'altro lato, facendo un passo verso l'esterno con il piede sinistro. Continua ad alternare i lati per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "2187",
+      "name": "Panca con bilanciere a presa stretta inversa",
+      "category": "Braccia",
+      "equipment": "Bilanciere",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Pettorale",
+        "Deltoide"
+      ],
+      "instructions": "Sdraiati su un banco con i piedi piatti a terra e la schiena premuta contro il banco. Afferra il bilanciere con presa inversa, mani alla larghezza delle spalle. Solleva il bilanciere dal sostegno e tienilo direttamente sopra il petto con le braccia completamente estese. Abbassa lentamente il bilanciere verso il petto, tenendo i gomiti vicini al corpo. Pausa un momento quando il bilanciere e appena sopra il petto. Spingi il bilanciere verso l'alto fino alla posizione di partenza, estendendo completamente le braccia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1349",
+      "name": "Remata inversa a T alla macchina a leve",
+      "category": "Schiena",
+      "equipment": "Macchina a leve",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Avambraccio"
+      ],
+      "instructions": "Regola l'altezza del sedile e la posizione della pedana sulla macchina a leve. Siediti sulla macchina con il petto contro il supporto e i piedi piatti sulla pedana. Afferra le maniglie con presa prona, leggermente più larga delle spalle. Mantieni la schiena dritta e attiva il core. Tira le maniglie verso il petto, avvicinando le scapole. Pausa un momento in alto, poi rilascia lentamente ed estendi le braccia fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1312",
+      "name": "Spinta sul petto con palla medica e rincorsa",
+      "category": "Petto",
+      "equipment": "Palla medica",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Deltoide",
+        "Addominale"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo una palla medica all'altezza del petto. Fai un passo avanti con il piede destro e contemporaneamente spingi la palla medica in avanti, estendendo completamente le braccia. Mentre spingi la palla in avanti, rilasciala e lasciala rotolare. Corri rapidamente in avanti e afferra la palla prima che tocchi terra. Una volta afferrata, riportala al petto e ripeti il movimento con il piede sinistro avanti. Continua ad alternare le gambe e a ripetere l'esercizio per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1330",
+      "name": "Remata a braccio singolo con manubrio a presa inversa su banco inclinato",
+      "category": "Schiena",
+      "equipment": "Manubrio",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Deltoide"
+      ],
+      "instructions": "Imposta un banco inclinato a un angolo di 45 gradi. Poni un manubrio a terra accanto al banco. Stai in piedi di fronte al banco con i piedi alla larghezza delle spalle. Piegati dalla vita e appoggia il ginocchio sinistro e la mano sinistra sul banco come supporto. Afferra il manubrio con la mano destra usando una presa inversa (palmo rivolto verso il basso). Mantieni la schiena dritta e il core attivo. Tira il manubrio verso il petto, tenendo il gomito vicino al corpo. Contra i muscoli della schiena in alto. Abbassa il manubrio fino alla posizione di partenza in modo controllato. Ripeti per il numero di ripetizioni desiderato. Passa all'altro lato e ripeti l'esercizio con il braccio sinistro.",
+      "untranslated": []
+    },
+    {
+      "id": "0031",
+      "name": "Curl con bilanciere",
+      "category": "Braccia",
+      "equipment": "Bilanciere",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Stai dritto con i piedi alla larghezza delle spalle e tieni un bilanciere con presa supina, palmi rivolti verso l'alto. Tieni i gomiti vicini al torso ed espira mentre pieghi le braccia contraendo i bicipiti. Continua a sollevare la barra finché i bicipiti non sono completamente contratti e la barra e all'altezza delle spalle. Mantieni la posizione contratta per una breve pausa mentre contra i bicipiti. Inspira e inizia lentamente ad abbassare la barra fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0195",
+      "name": "Curl alla predella al cavo",
+      "category": "Braccia",
+      "equipment": "Cavo",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Regola la macchina a cavo in modo che il cuscinetto per il curl alla predella sia all'altezza del petto. Siediti sul banco per il curl alla predella e appoggia le braccia superiori sul cuscinetto, afferrando l'accessorio del cavo con presa supina. Mantieni la schiena dritta e i gomiti raccolti ai fianchi. Piega lentamente l'accessorio del cavo verso le spalle, contraendo i bicipiti in alto. Pausa un momento, poi abbassa lentamente l'accessorio del cavo fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3638",
+      "name": "Piegamento e corsa",
+      "category": "Calistenia",
+      "equipment": "Peso corporeo",
+      "target": "sistema cardiovascolare",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Parti in posizione di piegamento con le mani alla larghezza delle spalle e il corpo in linea retta. Abbassa il petto verso terra piegando i gomiti, mantenendo il corpo dritto. Spingi sulle mani per estendere le braccia e tornare alla posizione di partenza. Porta rapidamente un ginocchio verso il petto, poi cambia velocemente e porta l'altro ginocchio verso il petto. Continua ad alternare le ginocchia il più velocemente possibile mantenendo una buona esecuzione. Prosegui per la durata o il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1344",
+      "name": "Remata piegata in avanti con bilanciere EZ a presa inversa",
+      "category": "Schiena",
+      "equipment": "Bilanciere EZ",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Avambraccio"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e le ginocchia leggermente piegate. Tieni il bilanciere EZ con presa supina, palmi rivolti verso l'alto e mani alla larghezza delle spalle. Piegati in avanti dai fianchi, mantenendo la schiena dritta e il petto sollevato, finché il busto non e quasi parallelo al pavimento. Tira il bilanciere EZ verso la parte bassa del petto, avvicinando le scapole. Pausa un momento in alto, poi abbassa lentamente il bilanciere EZ fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0127",
+      "name": "Piegamento Zercher con bilanciere",
+      "category": "Gambe",
+      "equipment": "Bilanciere",
+      "target": "gluteo",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Polpaccio",
+        "Addominale"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e le punte leggermente rivolte verso l'esterno. Tieni il bilanciere nella piega dei gomiti, con le mani che afferrano la barra per stabilità. Attiva il core e mantieni il petto sollevato mentre abbassi i fianchi indietro e verso il basso in posizione di piegamento. Mantieni le ginocchia allineate con le punte dei piedi e il peso sui talloni. Pausa un momento in basso, poi spingi sui talloni per tornare alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0400",
+      "name": "Sollevamento del polpaccio a gamba singola da seduto con manubrio",
+      "category": "Gambe",
+      "equipment": "Manubrio",
+      "target": "polpaccio",
+      "secondaryMuscles": [
+        "Ischiocrurale",
+        "Gluteo"
+      ],
+      "instructions": "Siediti su un banco o una sedia con i piedi piatti a terra e un manubrio appoggiato sulla coscia destra. Estendi la gamba sinistra dritta davanti a te, con il piede flesso. Poni la punta del piede destro su una superficie rialzata, come un gradino o un disco. Usando i muscoli del polpaccio, solleva il tallone destro il più in alto possibile. Pausa un momento in alto, poi abbassa lentamente il tallone fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altra gamba.",
+      "untranslated": []
+    },
+    {
+      "id": "0237",
+      "name": "Tirata al cavo a braccia dritte (con corda)",
+      "category": "Schiena",
+      "equipment": "Cavo",
+      "target": "latissimo del dorso",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Avambraccio"
+      ],
+      "instructions": "Fissa una corda alla macchina a cavo all'impostazione più alta. Stai in piedi di fronte alla macchina con i piedi alla larghezza delle spalle. Afferra la corda con entrambe le mani, palmi rivolti verso il basso. Estendi completamente le braccia davanti a te, con i gomiti leggermente piegati. Attiva il latissimo del dorso e tira lentamente la corda verso le cosce, mantenendo le braccia dritte. Pausa un momento in basso, poi rilascia lentamente la tensione e torna alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0378",
+      "name": "Aperture posteriori con manubri",
+      "category": "Spalle",
+      "equipment": "Manubrio",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Trapezio",
+        "Romboide"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e tieni un manubrio in ogni mano. Piega leggermente le ginocchia e inclinati in avanti dai fianchi, mantenendo la schiena dritta. Estendi le braccia dritte verso terra, con i palmi rivolti l'uno verso l'altro. Mantenendo una leggera flessione dei gomiti, solleva le braccia verso l'esterno e avvicina le scapole. Pausa un momento in alto, poi abbassa lentamente le braccia fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3361",
+      "name": "Salti del pattinatore",
+      "category": "Calistenia",
+      "equipment": "Peso corporeo",
+      "target": "sistema cardiovascolare",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Gluteo",
+        "Polpaccio"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle. Piega leggermente le ginocchia e salta verso destra, atterrando sul piede destro. Mentre atterri, porta la gamba sinistra dietro la destra e tocca terra con le dita del piede sinistro. Salta subito verso sinistra, atterrando sul piede sinistro. Mentre atterri, porta la gamba destra dietro la sinistra e tocca terra con le dita del piede destro. Continua ad alternare i lati, saltando e toccando terra con ogni gamba. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0601",
+      "name": "Aperture inverse da seduto alla macchina a leve (presa parallela)",
+      "category": "Spalle",
+      "equipment": "Macchina a leve",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Trapezio",
+        "Romboide"
+      ],
+      "instructions": "Regola l'altezza del sedile e posizionati sulla macchina con il petto contro il cuscinetto e i piedi piatti a terra. Afferra le maniglie con presa parallela, palmi rivolti l'uno verso l'altro, e mantieni le braccia leggermente piegate. Espira e avvicina le scapole mentre tiri le maniglie indietro e verso l'esterno, allontanandole dal corpo. Pausa un momento al picco della contrazione, poi inspira e torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0609",
+      "name": "Ponte di Londra",
+      "category": "Schiena",
+      "equipment": "Corda",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Bicipite",
+        "Avambraccio"
+      ],
+      "instructions": "Fissa la corda a un punto di ancoraggio alto. Stai in piedi di spalle al punto di ancoraggio con i piedi alla larghezza delle spalle. Afferra la corda con presa prona, palmi rivolti verso il basso. Inclinati leggermente in avanti, mantenendo la schiena dritta e il core attivo. Tira la corda verso il corpo, avvicinando le scapole. Pausa un momento al picco del movimento, poi rilascia lentamente la tensione e torna alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0591",
+      "name": "Dip per tricipiti a presa prona alla macchina a leve",
+      "category": "Braccia",
+      "equipment": "Macchina a leve",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Pettorale",
+        "Deltoide"
+      ],
+      "instructions": "Regola la macchina all'altezza appropriata e blocca il corpo in posizione. Afferra le maniglie con presa prona e posiziona il corpo in modo che le braccia siano completamente estese. Abbassa il corpo piegando i gomiti, tenendo le braccia superiori vicine ai fianchi. Continua ad abbassarti finché le braccia superiori non sono parallele al pavimento. Pausa un momento, poi spingiti verso l'alto fino alla posizione di partenza estendendo i gomiti. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0180",
+      "name": "Remata bassa da seduto al cavo",
+      "category": "Schiena",
+      "equipment": "Cavo",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Avambraccio"
+      ],
+      "instructions": "Siediti sulla macchina con i piedi piatti sui poggiapiedi e le ginocchia leggermente piegate. Afferra le maniglie con presa prona, palmi rivolti verso il basso. Mantieni la schiena dritta e inclinati leggermente in avanti, con i gomiti leggermente piegati. Tira le maniglie verso il corpo, avvicinando le scapole. Pausa un momento al picco del movimento, poi rilascia lentamente le maniglie fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0437",
+      "name": "Remata verticale con manubri",
+      "category": "Spalle",
+      "equipment": "Manubrio",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Trapezio",
+        "Bicipite"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo un manubrio in ogni mano con presa prona. Lascia pendere i manubri davanti alle cosce, con le braccia completamente estese. Mantenendo la schiena dritta e il core attivo, espira e solleva i manubri dritti verso il mento, guidando con i gomiti. Pausa un momento in alto, poi inspira e abbassa lentamente i manubri fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1160",
+      "name": "Burpee a peso corporeo",
+      "category": "Calistenia",
+      "equipment": "Peso corporeo",
+      "target": "sistema cardiovascolare",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Polpaccio",
+        "Deltoide",
+        "Pettorale"
+      ],
+      "instructions": "Parti in piedi con i piedi alla larghezza delle spalle. Abbassa il corpo in posizione di piegamento piegando le ginocchia e appoggiando le mani a terra davanti a te. Porta i piedi indietro in posizione di piegamento. Esegui un piegamento mantenendo il corpo in linea retta. Salta i piedi indietro in posizione di piegamento. Salta verso l'alto in modo esplosivo, portando le braccia sopra la testa. Atterra delicatamente e abbassa subito il corpo in posizione di piegamento per iniziare la ripetizione successiva.",
+      "untranslated": []
+    },
+    {
+      "id": "1719",
+      "name": "Panca inclinata con bilanciere a presa stretta",
+      "category": "Braccia",
+      "equipment": "Bilanciere",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Pettorale",
+        "Deltoide"
+      ],
+      "instructions": "Imposta un banco inclinato a un angolo di 45 gradi. Sdraiati sul banco con i piedi piatti a terra. Afferra il bilanciere con presa stretta, leggermente più stretta delle spalle. Stacca il bilanciere dal sostegno e abbassalo lentamente verso il petto, tenendo i gomiti vicini al corpo. Pausa un momento quando il bilanciere tocca il petto. Spingi il bilanciere verso l'alto fino alla posizione di partenza, estendendo completamente le braccia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "2294",
+      "name": "Curl Zottman del bicipite alla predella con manubri",
+      "category": "Braccia",
+      "equipment": "Manubrio",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Siediti su un banco per la predella con un manubrio in ogni mano, palmi rivolti verso l'alto e gomiti appoggiati sul cuscinetto. Piega i manubri verso le spalle, mantenendo le braccia superiori ferme e i palmi rivolti verso l'alto. In alto, ruota i polsi in modo che i palmi siano rivolti verso il basso. Abbassa lentamente i manubri fino alla posizione di partenza, riportando i polsi nella posizione iniziale durante la discesa. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3305",
+      "name": "Thruster con bilanciere",
+      "category": "Spalle",
+      "equipment": "Bilanciere",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Gluteo",
+        "Ischiocrurale",
+        "Addominale"
+      ],
+      "instructions": "Inizia in piedi con i piedi alla larghezza delle spalle, tenendo un bilanciere all'altezza delle spalle con presa prona. Abbassati in posizione di piegamento piegando le ginocchia e spingendo i fianchi indietro. Quando raggiungi il fondo del piegamento, spingi in modo esplosivo sui talloni per alzarti, spingendo contemporaneamente il bilanciere sopra la testa. Abbassa il bilanciere all'altezza delle spalle mentre ti abbassi di nuovo in posizione di piegamento. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3123",
+      "name": "Curl del bicipite da seduto con banda elastica",
+      "category": "Braccia",
+      "equipment": "Banda elastica",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Siediti su una sedia o un banco con la schiena dritta e i piedi piatti a terra. Tieni la banda elastica con presa supina, palmi rivolti verso l'alto e braccia estese verso il basso lungo i fianchi. Mantenendo le braccia superiori ferme, espira e piega la banda elastica verso le spalle. Pausa un momento in alto, contraendo i bicipiti. Inspira e abbassa lentamente la banda elastica fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1391",
+      "name": "Pressa per polpacci sulla slitta della pressa per gambe",
+      "category": "Gambe",
+      "equipment": "Slitta",
+      "target": "polpaccio",
+      "secondaryMuscles": [
+        "Ischiocrurale",
+        "Quadricipite"
+      ],
+      "instructions": "Regola il sedile della pressa per gambe in modo che le ginocchia siano leggermente piegate quando i piedi sono sulla slitta. Poni i piedi alla larghezza delle spalle sulla slitta, con le punte rivolte in avanti. Rilascia le maniglie di sicurezza e spingi la slitta lontano da te estendendo ginocchia e caviglie. Pausa un momento in alto, poi abbassa lentamente la slitta piegando ginocchia e caviglie. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0346",
+      "name": "Estensione per tricipiti a braccio singolo supina da sdraiato con manubrio",
+      "category": "Braccia",
+      "equipment": "Manubrio",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Avambraccio"
+      ],
+      "instructions": "Sdraiati piatto su un banco con la schiena e la testa appoggiate e i piedi piatti a terra. Tieni un manubrio in una mano con presa supina ed estendi il braccio dritto sopra la spalla. Mantenendo il braccio superiore fermo, abbassa lentamente il manubrio dietro la testa piegando il gomito. Pausa un momento in basso, poi riporta il braccio alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio.",
+      "untranslated": []
+    },
+    {
+      "id": "0114",
+      "name": "Salita su gradino con bilanciere",
+      "category": "Gambe",
+      "equipment": "Bilanciere",
+      "target": "gluteo",
+      "secondaryMuscles": [
+        "Quadricipite",
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Stai davanti a un banco o un gradino con un bilanciere appoggiato sulla parte superiore della schiena. Poni un piede sul banco o sul gradino, assicurandoti che tutto il piede sia a contatto con la superficie. Spingi sul tallone e sali sul banco o sul gradino, estendendo completamente l'anca e il ginocchio. Pausa brevemente in alto, poi abbassati fino alla posizione di partenza. Ripeti con la gamba opposta. Continua ad alternare le gambe per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3541",
+      "name": "Sollevamento a Y su banco inclinato con manubri",
+      "category": "Schiena",
+      "equipment": "Manubrio",
+      "target": "dorso superiore",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Deltoide posteriore"
+      ],
+      "instructions": "Imposta un banco inclinato a un angolo di 45 gradi e siediti con un manubrio in ogni mano, palmi rivolti verso l'interno. Inclinati leggermente in avanti e lascia pendere le braccia dritte, con i gomiti leggermente piegati. Solleva le braccia verso l'esterno e verso l'alto a formare una Y, finché non sono parallele a terra. Pausa un momento in alto, poi abbassa lentamente le braccia fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0986",
+      "name": "Curl del bicipite sopra la testa a braccio singolo con banda",
+      "category": "Braccia",
+      "equipment": "Banda",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio",
+        "Deltoide"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e poni un'estremità della banda sotto un piede. Tieni l'altra estremità con il braccio completamente esteso sopra la testa, palmo rivolto in avanti. Mantenendo il braccio superiore fermo, piega l'avambraccio verso la spalla, contraendo il bicipite. Pausa un momento in alto, poi abbassa lentamente l'avambraccio fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio.",
+      "untranslated": []
+    },
+    {
+      "id": "0168",
+      "name": "Adduzione dell'anca al cavo",
+      "category": "Gambe",
+      "equipment": "Cavo",
+      "target": "adduttore",
+      "secondaryMuscles": [
+        "Gluteo",
+        "Quadricipite"
+      ],
+      "instructions": "Fissa il cinturino alla caviglia e stai in piedi di fronte alla macchina a cavo. Posizionati a sufficiente distanza dalla macchina in modo che il cavo sia in tensione. Poni le mani sulla macchina per sostegno. Mantenendo la gamba dritta, muovila lentamente verso il centro del corpo. Pausa un momento alla fine del movimento, poi torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0406",
+      "name": "Shrug con manubri",
+      "category": "Schiena",
+      "equipment": "Manubrio",
+      "target": "trapezio",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e tieni un manubrio in ogni mano con i palmi rivolti verso il corpo. Mantieni le braccia dritte e lascia pendere i manubri lungo i fianchi. Solleva le spalle il più in alto possibile, come se volessi toccare le orecchie con le spalle. Mantieni la contrazione per un secondo, poi abbassa lentamente le spalle fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0545",
+      "name": "Piegamento pliometrico con kettlebell",
+      "category": "Petto",
+      "equipment": "Kettlebell",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Deltoide",
+        "Addominale"
+      ],
+      "instructions": "Parti in posizione di plank alta con le mani sulle kettlebell, alla larghezza delle spalle. Abbassa il petto verso terra, tenendo i gomiti vicini al corpo. Spingi sulle mani in modo esplosivo, sollevando le mani dalle kettlebell ed estendendo completamente le braccia. Atterra delicatamente di nuovo sulle kettlebell e abbassa subito il petto per la ripetizione successiva. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1287",
+      "name": "Panca declinata a braccio singolo con manubrio",
+      "category": "Petto",
+      "equipment": "Manubrio",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Deltoide"
+      ],
+      "instructions": "Sdraiati su un banco declinato con un manubrio in una mano, appoggiato sul petto. Poni i piedi piatti a terra e mantieni la schiena premuta contro il banco. Estendi il braccio e spingi il manubrio verso l'alto, estendendo completamente il gomito. Pausa un momento in alto, poi abbassa lentamente il manubrio fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio.",
+      "untranslated": []
+    },
+    {
+      "id": "0662",
+      "name": "Piegamento",
+      "category": "Petto",
+      "equipment": "Peso corporeo",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Deltoide",
+        "Addominale"
+      ],
+      "instructions": "Parti in posizione di plank alta con le mani leggermente più larghe delle spalle e i piedi uniti. Attiva il core e abbassa il corpo verso terra piegando i gomiti, mantenendo il corpo in linea retta. Pausa un momento quando il petto e appena sopra terra, poi spingiti verso l'alto fino alla posizione di partenza estendendo le braccia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0640",
+      "name": "Battuta a braccio singolo (con palla medica)",
+      "category": "Core",
+      "equipment": "Palla medica",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Dorso superiore"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo la palla medica con una mano davanti alla vita. Piega leggermente le ginocchia e attiva il core. Solleva la palla medica sopra la testa, estendendo completamente il braccio. Sbatti con forza la palla medica a terra, usando core e spalle per generare potenza. Afferra la palla medica al rimbalzo e ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0856",
+      "name": "Pressa Svend zavorrata",
+      "category": "Petto",
+      "equipment": "Zavorrato",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tricipite"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e tieni un disco davanti al petto con entrambe le mani. Mantieni i gomiti leggermente piegati e i palmi rivolti l'uno verso l'altro. Spingi il disco dritto davanti a te, estendendo completamente le braccia. Pausa un momento alla fine del movimento, poi riporta lentamente il disco alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1439",
+      "name": "Shrug senza presa alla macchina a leve V. 2",
+      "category": "Schiena",
+      "equipment": "Macchina a leve",
+      "target": "trapezio",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Avambraccio"
+      ],
+      "instructions": "Regola l'altezza del sedile e posizionati sulla macchina con la schiena contro il cuscinetto. Afferra le maniglie o le barre con presa prona, mantenendo le braccia dritte. Mantenendo la schiena dritta, solleva le spalle verso le orecchie il più in alto possibile. Mantieni la contrazione per un momento, poi abbassa lentamente le spalle fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3124",
+      "name": "Pressa per il petto da seduto con banda elastica",
+      "category": "Petto",
+      "equipment": "Banda elastica",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tricipite"
+      ],
+      "instructions": "Siediti su una sedia o un banco con la schiena dritta e i piedi piatti a terra. Tieni le maniglie della banda elastica in ogni mano, con i palmi rivolti verso il basso e i gomiti piegati a 90 gradi. Estendi le braccia in avanti, spingendo la banda elastica lontano dal petto. Pausa un momento alla fine del movimento, poi torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0580",
+      "name": "Shrug senza presa alla macchina a leve",
+      "category": "Schiena",
+      "equipment": "Macchina a leve",
+      "target": "trapezio",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Avambraccio"
+      ],
+      "instructions": "Regola l'altezza del sedile e posizionati sulla macchina a leve. Afferra le maniglie con i palmi rivolti verso l'interno e le braccia completamente estese. Mantenendo la schiena dritta, espira e solleva le spalle il più in alto possibile. Mantieni la contrazione per un breve momento, poi inspira e abbassa lentamente le spalle fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1685",
+      "name": "Piegamento con estensione sopra la testa",
+      "category": "Gambe",
+      "equipment": "Peso corporeo",
+      "target": "quadricipite",
+      "secondaryMuscles": [
+        "Gluteo",
+        "Ischiocrurale",
+        "Addominale"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e le punte leggermente rivolte verso l'esterno. Abbassa il corpo in posizione di piegamento piegando le ginocchia e spingendo i fianchi indietro. Mentre ti alzi dal piegamento, estendi le braccia sopra la testa verso il soffitto. Torna alla posizione di partenza abbassando le braccia e piegando di nuovo le ginocchia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1716",
+      "name": "Allungamento assistito del grande pettorale da seduto con palla da stabilità",
+      "category": "Petto",
+      "equipment": "Assistito",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tricipite"
+      ],
+      "instructions": "Siediti su una palla da stabilità con i piedi piatti a terra e la schiena dritta. Tieni una palla da stabilità con entrambe le mani ed estendi le braccia dritte davanti a te. Abbassa lentamente la palla da stabilità verso il petto, sentendo un allungamento dei muscoli pettorali. Mantieni l'allungamento per qualche secondo, poi torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0850",
+      "name": "Piegamento laterale zavorrato (su palla da stabilità)",
+      "category": "Core",
+      "equipment": "Zavorrato",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Obliquo",
+        "Dorso inferiore"
+      ],
+      "instructions": "Siediti su una palla da stabilità con i piedi alla larghezza delle spalle e piatti a terra. Tieni un peso in una mano e poni l'altra mano sull'anca. Attiva il core e piegati lentamente verso il lato con il peso, mantenendo la schiena dritta. Pausa un momento in basso, poi torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro lato.",
+      "untranslated": []
+    },
+    {
+      "id": "0423",
+      "name": "Estensione per tricipiti in piedi a braccio singolo con manubrio",
+      "category": "Braccia",
+      "equipment": "Manubrio",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo un manubrio in una mano. Solleva il manubrio sopra la testa, estendendo completamente il braccio. Tieni il braccio superiore vicino alla testa e perpendicolare a terra. Abbassa lentamente il manubrio dietro la testa piegando il gomito. Pausa un momento, poi riporta il manubrio alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1722",
+      "name": "Estensione per tricipiti sopra la testa al cavo con puleggia alta",
+      "category": "Braccia",
+      "equipment": "Cavo",
+      "target": "tricipite",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fissa una corda a una puleggia alta e stai in piedi di spalle alla macchina. Afferra la corda con entrambe le mani ed estendi le braccia sopra la testa. Mantieni i gomiti vicini alla testa e le braccia superiori ferme. Abbassa lentamente la corda dietro la testa piegando i gomiti. Pausa un momento, poi riporta le braccia alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0221",
+      "name": "Crunch laterale al cavo (palla Bosu)",
+      "category": "Core",
+      "equipment": "Cavo",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Obliquo"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo una maniglia del cavo in una mano. Poni l'altra mano sull'anca. Attiva il core e piegati lentamente verso la mano che tiene il cavo, mantenendo la schiena dritta. Pausa un momento in basso, poi torna lentamente alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato, poi passa all'altro lato.",
+      "untranslated": []
+    },
+    {
+      "id": "0277",
+      "name": "Crunch su banco declinato",
+      "category": "Core",
+      "equipment": "Peso corporeo",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Flessore dell'anca"
+      ],
+      "instructions": "Sdraiati su un banco declinato con i piedi fissati e le ginocchia piegate a 90 gradi. Poni le mani dietro la testa o incrociate sul petto. Attiva gli addominali e solleva la parte superiore del corpo verso le ginocchia, arrotolando il busto. Pausa un momento in alto, poi abbassa lentamente la parte superiore del corpo fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "5201",
+      "name": "Curl del bicipite con manubrio da cameriere",
+      "category": "Braccia",
+      "equipment": "Manubrio",
+      "target": "bicipite",
+      "secondaryMuscles": [
+        "Avambraccio",
+        "Deltoide"
+      ],
+      "instructions": "Stai dritto con un manubrio in ogni mano, palmi rivolti verso l'alto. Mantieni le braccia superiori vicine al corpo e i gomiti raccolti. Piega lentamente i manubri verso le spalle, mantenendo i polsi dritti. Pausa un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0011",
+      "name": "Sollevamento delle ginocchia appeso con assistenza",
+      "category": "Core",
+      "equipment": "Assistito",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Flessore dell'anca"
+      ],
+      "instructions": "Appenditi a una barra per trazioni con le braccia completamente estese e i palmi rivolti verso l'esterno. Attiva i muscoli del core e solleva le ginocchia verso il petto, piegando fianchi e ginocchia. Pausa un momento in alto, contraendo gli addominali. Abbassa lentamente le gambe fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1377",
+      "name": "Allungamento dei polpacci con le mani contro il muro",
+      "category": "Gambe",
+      "equipment": "Peso corporeo",
+      "target": "polpaccio",
+      "secondaryMuscles": [
+        "Ischiocrurale"
+      ],
+      "instructions": "Stai in piedi di fronte a un muro con i piedi alla larghezza dei fianchi. Poni le mani contro il muro all'altezza delle spalle. Porta il piede destro indietro, tenendo il tallone a terra e la gamba dritta. Piega il ginocchio sinistro e inclinati in avanti, mantenendo la gamba posteriore dritta e il tallone a terra. Mantieni l'allungamento per 20-30 secondi. Passa all'altra gamba e ripeti l'allungamento.",
+      "untranslated": []
+    },
+    {
+      "id": "2364",
+      "name": "Dip per il petto a presa larga con assistenza (in ginocchio)",
+      "category": "Petto",
+      "equipment": "Macchina a leve",
+      "target": "pettorale",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Deltoide"
+      ],
+      "instructions": "Regola la macchina all'altezza desiderata e appoggia le ginocchia sul cuscinetto. Afferra le maniglie con presa larga e mantieni i gomiti leggermente piegati. Abbassa il corpo piegando i gomiti finché le braccia superiori non sono parallele al pavimento. Spingiti verso l'alto fino alla posizione di partenza estendendo le braccia. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1016",
+      "name": "Curl del polso con banda",
+      "category": "Braccia",
+      "equipment": "Banda",
+      "target": "avambraccio",
+      "secondaryMuscles": [
+        "Bicipite",
+        "Tricipite"
+      ],
+      "instructions": "Siediti su un banco o una sedia con i piedi piatti a terra. Tieni la banda con entrambe le mani, palmi rivolti verso l'alto, e appoggia gli avambracci sulle cosce. Piega lentamente i polsi verso l'alto, contraendo gli avambracci. Pausa un momento in alto, poi abbassa lentamente i polsi fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0807",
+      "name": "Crunch inverso sospeso",
+      "category": "Core",
+      "equipment": "Peso corporeo",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Flessore dell'anca"
+      ],
+      "instructions": "Appenditi a una barra per trazioni con le braccia completamente estese e i palmi rivolti verso l'esterno. Attiva il core e solleva le ginocchia verso il petto, portando il bacino verso la gabbia toracica. Pausa un momento in alto, poi abbassa lentamente le ginocchia fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "3679",
+      "name": "Addominali a terra con le braccia sul petto",
+      "category": "Core",
+      "equipment": "Peso corporeo",
+      "target": "addominale",
+      "secondaryMuscles": [
+        "Flessore dell'anca"
+      ],
+      "instructions": "Sdraiati piatto sulla schiena con le ginocchia piegate e i piedi piatti a terra. Incrocia le braccia sul petto. Attivando gli addominali, solleva la parte superiore del corpo da terra verso le ginocchia. Pausa un momento in alto, poi abbassa lentamente la parte superiore del corpo fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "0414",
+      "name": "Pressa sopra la testa in piedi con manubri alternata",
+      "category": "Spalle",
+      "equipment": "Manubrio",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Addominale"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle, tenendo un manubrio in ogni mano all'altezza delle spalle con i palmi rivolti verso l'alto. Spingi un manubrio sopra la testa, estendendo completamente il braccio. Abbassa il manubrio all'altezza delle spalle. Ripeti con l'altro braccio. Continua ad alternare le braccia per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    },
+    {
+      "id": "1548",
+      "name": "Allungamento della gamba estesa sulla sedia",
+      "category": "Gambe",
+      "equipment": "Peso corporeo",
+      "target": "quadricipite",
+      "secondaryMuscles": [
+        "Ischiocrurale",
+        "Polpaccio"
+      ],
+      "instructions": "Siediti sul bordo di una sedia con la schiena dritta e i piedi piatti a terra. Estendi una gamba dritta davanti a te, tenendo il tallone a terra. Inclinati leggermente in avanti, sentendo un allungamento dei quadricipiti. Mantieni la posizione per 20-30 secondi. Passa all'altra gamba e ripeti l'allungamento.",
+      "untranslated": []
+    },
+    {
+      "id": "0105",
+      "name": "Pressa Bradford in piedi con bilanciere",
+      "category": "Spalle",
+      "equipment": "Bilanciere",
+      "target": "deltoide",
+      "secondaryMuscles": [
+        "Tricipite",
+        "Dorso superiore"
+      ],
+      "instructions": "Stai in piedi con i piedi alla larghezza delle spalle e tieni il bilanciere davanti alle spalle con presa prona. Spingi il bilanciere sopra la testa, estendendo completamente le braccia. Abbassa il bilanciere fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato.",
+      "untranslated": []
+    }
+  ]
+}

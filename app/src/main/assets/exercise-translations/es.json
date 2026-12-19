@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "es",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "Párate derecho con una mancuerna en cada mano, con las palmas mirando hacia delante. Mantén los brazos superiores cerca del cuerpo y los codos recogidos. Eleva lentamente las mancuernas hacia los hombros, manteniendo las muñecas rectas. Haz una breve pausa arriba, luego baja lentamente las mancuernas a la posición inicial. Repite el número deseado de repeticiones."
     },
     {
-      "id": "5202",
-      "name": "Dominada con peso",
-      "category": "Espalda",
-      "equipment": "Cinturón de inmersión / Barra de dominadas",
-      "target": "dorsales",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "Dominada con peso",
       "category": "Espalda",
@@ -15853,15 +15844,6 @@
       "name": "Remo invertido con peso",
       "category": "Espalda",
       "equipment": "Barra & chaleco",
-      "target": "dorsales",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "Muscle-up con peso",
-      "category": "Espalda",
-      "equipment": "Cinturón de inmersión / Barra de dominadas",
       "target": "dorsales",
       "secondaryMuscles": [],
       "instructions": ""

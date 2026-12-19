@@ -1,0 +1,2771 @@
+{
+  "schema": "ironpulse.exercise-source-batch/v1",
+  "batch_id": "batch-02",
+  "source_file": "docs/i18n/audit/exercises.csv",
+  "record_count": 132,
+  "records": [
+    {
+      "id": "0002",
+      "name": "45° Side Bend",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Obliques"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and your arms extended straight down by your sides. Keeping your back straight and your core engaged, slowly bend your torso to one side, lowering your hand towards your knee. Pause for a moment at the bottom, then slowly return to the starting position. Repeat on the other side. Continue alternating sides for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/0002-Hy9D21L.gif"
+      }
+    },
+    {
+      "id": "0025",
+      "name": "Barbell Bench Press",
+      "category": "Chest",
+      "equipment": "Barbell",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "instructions": "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench. Grasp the barbell with an overhand grip slightly wider than shoulder-width apart. Lift the barbell off the rack and hold it directly above your chest with your arms fully extended. Lower the barbell slowly towards your chest, keeping your elbows tucked in. Pause for a moment when the barbell touches your chest. Push the barbell back up to the starting position by extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0025-EIeI8Vf.gif"
+      }
+    },
+    {
+      "id": "0026",
+      "name": "Barbell Bench Squat",
+      "category": "Legs",
+      "equipment": "Barbell",
+      "target": "quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Set up a barbell on a squat rack at chest height. Stand facing away from the rack, with your feet shoulder-width apart. Bend your knees and lower your body down into a squat position, keeping your back straight and chest up. Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart. Lift the barbell off the rack and step back, ensuring your feet are still shoulder-width apart. Lower your body down into a squat, keeping your knees in line with your toes. Pause for a moment at the bottom, then push through your heels to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0026-W9pFVv1.gif"
+      }
+    },
+    {
+      "id": "0038",
+      "name": "Barbell Drag Curl",
+      "category": "Arms",
+      "equipment": "Barbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing up. Let the barbell hang at arm's length in front of your thighs. Keeping your upper arms stationary, curl the barbell up towards your chest by contracting your biceps. Pause for a moment at the top, then slowly lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0038-IENzBdA.gif"
+      }
+    },
+    {
+      "id": "0041",
+      "name": "Barbell Front Raise",
+      "category": "Shoulders",
+      "equipment": "Barbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Biceps",
+        "Triceps"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a barbell in front of your thighs with an overhand grip. Keep your arms straight and lift the barbell forward and upward until it reaches shoulder level. Pause for a moment at the top, then slowly lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0041-b2Uoz54.gif"
+      }
+    },
+    {
+      "id": "0056",
+      "name": "Barbell Lying Close-Grip Triceps Extension",
+      "category": "Arms",
+      "equipment": "Barbell",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "instructions": "Lie flat on a bench with your feet flat on the ground and your head at the end of the bench. Grasp the barbell with a close grip, hands shoulder-width apart, palms facing up. Extend your arms fully, lifting the barbell above your chest. Keeping your upper arms stationary, slowly lower the barbell towards your forehead by bending your elbows. Pause for a moment at the bottom, then extend your arms back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0056-HJ63mSO.gif"
+      }
+    },
+    {
+      "id": "0059",
+      "name": "Barbell Lying Preacher Curl",
+      "category": "Arms",
+      "equipment": "Barbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Sit on a preacher bench with your chest against the pad and your arms extended over the edge, holding a barbell with an underhand grip. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the bar until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the barbell back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0059-SYJ4Bkt.gif"
+      }
+    },
+    {
+      "id": "0084",
+      "name": "Barbell Rollerout",
+      "category": "Core",
+      "equipment": "Barbell",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Lower back"
+      ],
+      "instructions": "Kneel on the floor and hold a barbell with both hands, shoulder-width apart. Roll the barbell forward, extending your arms and keeping your core engaged. Continue rolling forward until your body is fully extended and your arms are overhead. Pause for a moment, then slowly roll the barbell back towards your knees, maintaining control. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0084-7M66AVi.gif"
+      }
+    },
+    {
+      "id": "0086",
+      "name": "Barbell Seated Behind Head Military Press",
+      "category": "Shoulders",
+      "equipment": "Barbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Triceps",
+        "Upper back"
+      ],
+      "instructions": "Sit on a bench with your back straight and feet flat on the ground. Hold the barbell with an overhand grip, slightly wider than shoulder-width apart. Lift the barbell off the rack and bring it down to shoulder level, behind your head. Press the barbell upward until your arms are fully extended. Lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0086-ngPpyRS.gif"
+      }
+    },
+    {
+      "id": "0095",
+      "name": "Barbell Shrug",
+      "category": "Back",
+      "equipment": "Barbell",
+      "target": "traps",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a barbell in front of you with an overhand grip. Keep your arms straight and your back straight throughout the exercise. Lift your shoulders up towards your ears as high as possible, squeezing your traps at the top. Hold for a moment, then slowly lower your shoulders back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0095-dG7tG5y.gif"
+      }
+    },
+    {
+      "id": "0115",
+      "name": "Barbell Stiff Leg Good Morning",
+      "category": "Legs",
+      "equipment": "Barbell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Lower back"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and your knees slightly bent. Hold the barbell across your upper back, resting it on your traps. Keeping your back straight, hinge forward at the hips, pushing your glutes back. Lower your torso until it is parallel to the ground, feeling a stretch in your hamstrings. Engage your glutes and hamstrings to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0115-JrOHAZc.gif"
+      }
+    },
+    {
+      "id": "0137",
+      "name": "Body-Up",
+      "category": "Arms",
+      "equipment": "Bodyweight",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Chest",
+        "Shoulders"
+      ],
+      "instructions": "Start by placing your hands on a raised surface, such as a bench or parallel bars, with your palms facing down and fingers pointing forward. Extend your legs out in front of you, keeping your heels on the ground and your body straight. Lower your body by bending your elbows, keeping them close to your sides, until your upper arms are parallel to the ground. Pause for a moment, then push through your palms to straighten your arms and lift your body back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/0137-U6G2gk9.gif"
+      }
+    },
+    {
+      "id": "0175",
+      "name": "Cable Kneeling Crunch",
+      "category": "Core",
+      "equipment": "Cable",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Obliques"
+      ],
+      "instructions": "Attach a rope handle to a high pulley and kneel down facing away from the machine. Hold the rope handle with both hands and place it behind your head, keeping your elbows out to the sides. Keeping your hips stationary, flex your waist and crunch your torso down towards your thighs. Pause for a moment at the bottom, then slowly return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0175-WW95auq.gif"
+      }
+    },
+    {
+      "id": "0190",
+      "name": "Cable One Arm Curl",
+      "category": "Arms",
+      "equipment": "Cable",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand facing the cable machine with your feet shoulder-width apart. Grasp the cable handle with an underhand grip, palm facing up. Keep your elbow close to your side and slowly curl your forearm up towards your shoulder. Pause for a moment at the top, then slowly lower your forearm back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0190-YTur5nR.gif"
+      }
+    },
+    {
+      "id": "0203",
+      "name": "Cable Rear Delt Row (with Rope)",
+      "category": "Shoulders",
+      "equipment": "Cable",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Rhomboids",
+        "Biceps"
+      ],
+      "instructions": "Attach a rope handle to a low pulley cable machine. Stand facing the machine with your feet shoulder-width apart. Grasp the rope handle with an overhand grip, palms facing each other. Bend your knees slightly and hinge forward at the hips, keeping your back straight. Keep your elbows slightly bent and pull the rope towards your chest, squeezing your shoulder blades together. Pause for a moment at the top of the movement, then slowly release the tension and return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0203-wqNPGCg.gif"
+      }
+    },
+    {
+      "id": "0210",
+      "name": "Cable Reverse Wrist Curl",
+      "category": "Arms",
+      "equipment": "Cable",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Forearms",
+        "Wrists"
+      ],
+      "instructions": "Attach a cable to a low pulley and sit on a bench facing the cable machine. Grasp the cable handle with an overhand grip, palms facing down. Rest your forearms on your thighs, with your wrists hanging off the edge. Keeping your forearms stationary, exhale and curl your wrists upward as far as possible. Pause for a moment at the top, then inhale and slowly lower your wrists back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0210-eYmsEPR.gif"
+      }
+    },
+    {
+      "id": "0213",
+      "name": "Cable Seated High Row (V-Bar)",
+      "category": "Back",
+      "equipment": "Cable",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Rhomboids",
+        "Rear deltoids"
+      ],
+      "instructions": "Sit on the cable machine with your feet flat on the floor and your knees slightly bent. Grasp the v-bar attachment with an overhand grip, palms facing each other, and your hands shoulder-width apart. Keep your back straight and lean slightly forward from the hips. Pull the v-bar towards your torso by retracting your shoulder blades and squeezing your back muscles. Pause for a moment at the peak of the contraction, then slowly release the tension and return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0213-pwt0pnM.gif"
+      }
+    },
+    {
+      "id": "0226",
+      "name": "Cable Standing Crunch",
+      "category": "Core",
+      "equipment": "Cable",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Obliques"
+      ],
+      "instructions": "Attach a cable handle to a high pulley and stand facing away from the machine. Hold the handle with both hands and place it behind your head, keeping your elbows bent. Stand with your feet shoulder-width apart and your knees slightly bent. Keeping your abs engaged, exhale and crunch your torso down towards your knees, bringing your elbows towards your thighs. Pause for a moment at the bottom of the movement, then slowly return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0226-jpgqxiS.gif"
+      }
+    },
+    {
+      "id": "0245",
+      "name": "Cable Underhand Pulldown",
+      "category": "Back",
+      "equipment": "Cable",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Adjust the cable machine so that the pulldown bar is at a height above your head. Sit down on the seat and grab the pulldown bar with an underhand grip, hands slightly wider than shoulder-width apart. Keep your back straight and lean back slightly. Pull the bar down towards your chest, squeezing your shoulder blades together. Pause for a moment at the bottom of the movement, then slowly release the bar back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0245-xBYcQHj.gif"
+      }
+    },
+    {
+      "id": "0276",
+      "name": "Dead Bug",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors",
+        "Lower back"
+      ],
+      "instructions": "Lie flat on your back with your arms extended towards the ceiling. Bend your knees and lift your legs off the ground, creating a 90-degree angle at your hips and knees. Engage your core and lower back to press your lower back into the ground. Slowly lower your right arm and left leg towards the ground, keeping them straight and hovering just above the floor. Pause for a moment, then return to the starting position. Repeat the movement with your left arm and right leg. Continue alternating sides for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/0276-iny3m5y.gif"
+      }
+    },
+    {
+      "id": "0288",
+      "name": "Dumbbell Around Pullover",
+      "category": "Chest",
+      "equipment": "Dumbbell",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Latissimus dorsi"
+      ],
+      "instructions": "Lie flat on a bench with your head at one end and your feet firmly on the ground. Hold a dumbbell with both hands and extend your arms straight above your chest. Keeping your arms straight, slowly lower the dumbbell behind your head in an arc motion. Pause for a moment at the bottom, then raise the dumbbell back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0288-vi8EhoE.gif"
+      }
+    },
+    {
+      "id": "0289",
+      "name": "Dumbbell Bench Press",
+      "category": "Chest",
+      "equipment": "Dumbbell",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "instructions": "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench. Hold a dumbbell in each hand, with your palms facing forward and your arms extended above your chest. Lower the dumbbells slowly to the sides of your chest, keeping your elbows at a 90-degree angle. Pause for a moment, then push the dumbbells back up to the starting position, fully extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0289-SpYC0Kp.gif"
+      }
+    },
+    {
+      "id": "0293",
+      "name": "Dumbbell Bent Over Row",
+      "category": "Back",
+      "equipment": "Dumbbell",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, knees slightly bent, and hold a dumbbell in each hand with your palms facing your body. Bend forward at the hips, keeping your back straight and your core engaged. Let your arms hang straight down towards the floor, with your elbows slightly bent. Pull the dumbbells up towards your chest, squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0293-BJ0Hz5L.gif"
+      }
+    },
+    {
+      "id": "0315",
+      "name": "Dumbbell Incline Biceps Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Sit on an incline bench with a dumbbell in each hand, palms facing forward, and arms fully extended. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0315-F3xgbjF.gif"
+      }
+    },
+    {
+      "id": "0318",
+      "name": "Dumbbell Incline Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand, palms facing forward. Rest your upper arms on the incline bench and let your elbows hang down, fully extending your arms. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0318-ae9UoXQ.gif"
+      }
+    },
+    {
+      "id": "0350",
+      "name": "Dumbbell Lying Supine Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Lie flat on a bench with a dumbbell in each hand, palms facing up and arms fully extended. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0350-KUaZst7.gif"
+      }
+    },
+    {
+      "id": "0356",
+      "name": "Dumbbell One Arm Lateral Raise with Support",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Rotator cuff"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a dumbbell in one hand, with your palm facing your body. Place your other hand on a stable surface, such as a bench or wall, for support. Keep your back straight and engage your core. Raise the dumbbell out to the side, keeping your arm straight and your palm facing down. Continue lifting until your arm is parallel to the ground. Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch sides.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0356-Yg7MJAT.gif"
+      }
+    },
+    {
+      "id": "0360",
+      "name": "Dumbbell One Arm Shoulder Press V. 2",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Triceps",
+        "Upper back"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a dumbbell in one hand at shoulder level, palm facing forward. Engage your core and press the dumbbell straight up overhead, fully extending your arm. Pause for a moment at the top, then slowly lower the dumbbell back to shoulder level. Repeat for the desired number of repetitions, then switch to the other arm.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0360-1TkiAFK.gif"
+      }
+    },
+    {
+      "id": "0367",
+      "name": "Dumbbell Over Bench One Arm Wrist Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Biceps",
+        "Shoulders"
+      ],
+      "instructions": "Sit on a bench with your feet flat on the ground and hold a dumbbell in one hand, palm facing down. Rest your forearm on the bench with your wrist hanging off the edge. Slowly curl your wrist upwards, bringing the dumbbell towards your forearm. Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch to the other arm.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0367-KI1DjNN.gif"
+      }
+    },
+    {
+      "id": "0370",
+      "name": "Dumbbell Peacher Hammer Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand up straight with a dumbbell in each hand, palms facing your torso. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position. Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Then, inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the recommended amount of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0370-F1KxjBa.gif"
+      }
+    },
+    {
+      "id": "0381",
+      "name": "Dumbbell Rear Lunge",
+      "category": "Legs",
+      "equipment": "Dumbbell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand. Take a step backward with your right foot, lowering your body into a lunge position. Bend your left knee and lower your body until your left thigh is parallel to the ground. Pause for a moment, then push through your left heel to return to the starting position. Repeat on the other side, stepping back with your left foot.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0381-SSsBDwB.gif"
+      }
+    },
+    {
+      "id": "0408",
+      "name": "Dumbbell Side Lying One Hand Raise",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Rhomboids"
+      ],
+      "instructions": "Lie on your side with your legs extended and your head supported by your arm. Hold a dumbbell in your top hand with your palm facing down. Keeping your arm straight, raise the dumbbell up to shoulder height. Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch sides.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0408-fTlkJop.gif"
+      }
+    },
+    {
+      "id": "0418",
+      "name": "Dumbbell Standing Concentration Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a dumbbell in one hand, with your arm fully extended and palm facing inwards. Place your opposite hand on your thigh for support. Keeping your upper arm stationary, exhale and curl the dumbbell towards your shoulder by contracting your biceps. Continue to raise the dumbbell until your biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly lower the dumbbell back to the starting position. Repeat for the desired number of repetitions, then switch arms.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0418-7inpWch.gif"
+      }
+    },
+    {
+      "id": "0419",
+      "name": "Dumbbell Standing Front Raise Above Head",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Biceps"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip. Keep your arms straight and lift the dumbbells in front of you, raising them above your head. Pause for a moment at the top, then slowly lower the dumbbells back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0419-laVRfDf.gif"
+      }
+    },
+    {
+      "id": "0445",
+      "name": "Ez Barbell Anti Gravity Press",
+      "category": "Shoulders",
+      "equipment": "Ez barbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Triceps",
+        "Chest"
+      ],
+      "instructions": "Start by standing with your feet shoulder-width apart and holding the ez barbell with an overhand grip. Raise the barbell to shoulder height, keeping your elbows slightly bent and your palms facing forward. Press the barbell overhead, extending your arms fully. Lower the barbell back to shoulder height and repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0445-fprd84i.gif"
+      }
+    },
+    {
+      "id": "0459",
+      "name": "Flutter Kicks",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hip flexors",
+        "Lower abs"
+      ],
+      "instructions": "Lie flat on your back with your legs extended and your hands by your sides. Engage your core and lift your legs off the ground about 6 inches. Keeping your legs straight, alternate lifting one leg slightly higher than the other. Continue this fluttering motion for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/0459-UVo2Qs2.gif"
+      }
+    },
+    {
+      "id": "0466",
+      "name": "Gironda Sternum Chin",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Rhomboids",
+        "Rear deltoids"
+      ],
+      "instructions": "Stand facing a high bar with your feet shoulder-width apart. Reach up and grab the bar with an overhand grip, slightly wider than shoulder-width apart. Hang from the bar with your arms fully extended and your body straight. Engage your lats and biceps to pull your chest up towards the bar, leading with your sternum. Pause for a moment at the top, then slowly lower yourself back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0466-IL0JUxR.gif"
+      }
+    },
+    {
+      "id": "0474",
+      "name": "Hanging Straight Leg Hip Raise",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors"
+      ],
+      "instructions": "Hang from a pull-up bar with your arms fully extended and your palms facing away from you. Engage your core and lift your legs up in front of you until they are parallel to the ground. Pause for a moment at the top, then slowly lower your legs back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0474-pj0X0tF.gif"
+      }
+    },
+    {
+      "id": "0508",
+      "name": "Janda Sit-Up",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors",
+        "Lower back"
+      ],
+      "instructions": "Lie flat on your back with your knees bent and feet flat on the ground. Place your hands behind your head with your elbows pointing outwards. Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle. Pause for a moment at the top, then slowly lower your upper body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/0508-1GPHRyK.gif"
+      }
+    },
+    {
+      "id": "0514",
+      "name": "Jump Squat",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart. Lower your body into a squat position by bending your knees and pushing your hips back. Jump explosively off the ground, extending your hips, knees, and ankles. While in mid-air, quickly bring your arms forward for balance. Land softly on the balls of your feet and immediately go into the next repetition. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0514-LIlE5Tn.gif"
+      }
+    },
+    {
+      "id": "0534",
+      "name": "Kettlebell Goblet Squat",
+      "category": "Legs",
+      "equipment": "Kettlebell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a kettlebell close to your chest with both hands. Keeping your chest up and core engaged, lower your body down into a squat position by bending at the knees and hips. Continue lowering until your thighs are parallel to the ground, or as low as you can comfortably go. Pause for a moment at the bottom, then push through your heels to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0534-ZA8b5hc.gif"
+      }
+    },
+    {
+      "id": "0573",
+      "name": "Lever Back Extension",
+      "category": "Back",
+      "equipment": "Leverage machine",
+      "target": "spine",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "instructions": "Adjust the machine to fit your body size and range of motion. Sit on the machine with your back against the pad and your feet secured. Place your hands on the handles or grip bars. Engage your core and slowly lean forward, allowing your back to round slightly. Pause for a moment at the bottom position, feeling a stretch in your lower back. Using your back muscles, slowly raise your torso back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0573-rUXfn3R.gif"
+      }
+    },
+    {
+      "id": "0574",
+      "name": "Lever Bent Over Row",
+      "category": "Back",
+      "equipment": "Barbell",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and knees slightly bent. Hold the barbell with an overhand grip, hands slightly wider than shoulder-width apart. Bend forward at the hips, keeping your back straight and chest up. Pull the barbell towards your lower chest, squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the barbell back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0574-X3cqyXz.gif"
+      }
+    },
+    {
+      "id": "0578",
+      "name": "Lever Deadlift",
+      "category": "Legs",
+      "equipment": "Leverage machine",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Quadriceps"
+      ],
+      "instructions": "Adjust the seat height and foot platform to your desired position. Sit on the machine with your back against the pad and your feet flat on the foot platform. Grasp the handles or the sides of the seat for stability. Engage your glutes and hamstrings, and push through your heels to lift the weight up. Keep your back straight and avoid rounding your shoulders. Extend your hips fully at the top of the movement, squeezing your glutes. Lower the weight back down in a controlled manner, keeping tension on your glutes and hamstrings. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0578-GUT8I22.gif"
+      }
+    },
+    {
+      "id": "0582",
+      "name": "Lever Kneeling Leg Curl",
+      "category": "Legs",
+      "equipment": "Leverage machine",
+      "target": "hamstrings",
+      "secondaryMuscles": [
+        "Glutes"
+      ],
+      "instructions": "Adjust the machine to fit your body and select the desired weight. Kneel on the machine facing downwards, with your knees resting on the pad and your feet secured under the footpads. Grasp the handles or the sides of the machine for stability. Keeping your upper body stationary, exhale and curl your legs up towards your glutes by flexing your knees. Pause for a moment at the top of the movement, squeezing your hamstrings. Inhale and slowly lower your legs back to the starting position, fully extending your knees. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0582-nnmCTLN.gif"
+      }
+    },
+    {
+      "id": "0589",
+      "name": "Lever One Arm Bent Over Row",
+      "category": "Back",
+      "equipment": "Barbell",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, knees slightly bent, and hold a barbell with an overhand grip. Bend forward at the hips, keeping your back straight and your head up. Let the barbell hang in front of you with your arms fully extended. Pull the barbell up towards your chest, keeping your elbows close to your body. Squeeze your shoulder blades together at the top of the movement. Lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0589-Fhdtwf3.gif"
+      }
+    },
+    {
+      "id": "0596",
+      "name": "Lever Seated Fly",
+      "category": "Chest",
+      "equipment": "Leverage machine",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Deltoids",
+        "Trapezius"
+      ],
+      "instructions": "Adjust the seat height and position yourself on the machine with your back against the pad. Grasp the handles with a pronated grip and keep your elbows slightly bent. Exhale and push the handles forward, bringing them together in front of your chest. Pause for a moment, squeezing your chest muscles. Inhale and slowly return to the starting position, allowing your chest muscles to stretch. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0596-v3xmPAR.gif"
+      }
+    },
+    {
+      "id": "0652",
+      "name": "Pull-Up",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Hang from a pull-up bar with your palms facing away from you and your arms fully extended. Engage your core and squeeze your shoulder blades together. Pull your body up towards the bar by bending your elbows and bringing your chest towards the bar. Pause at the top of the movement, then slowly lower your body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0652-lBDjFxJ.gif"
+      }
+    },
+    {
+      "id": "0661",
+      "name": "Push-Up Inside Leg Kick",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves",
+        "Core"
+      ],
+      "instructions": "Start in a push-up position with your hands slightly wider than shoulder-width apart and your feet together. Lower your body towards the ground by bending your elbows, keeping your back straight and your core engaged. As you push back up, lift one leg off the ground and kick it out to the side, keeping it straight. Lower your leg back down and repeat the push-up, then switch to the other leg. Continue alternating leg kicks with each push-up repetition.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0661-0br45wL.gif"
+      }
+    },
+    {
+      "id": "0664",
+      "name": "Push-Up to Side Plank",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Chest",
+        "Triceps"
+      ],
+      "instructions": "Start in a push-up position with your hands shoulder-width apart and your body in a straight line. Lower your body towards the ground by bending your elbows, keeping your core engaged. Push back up to the starting position. Shift your weight onto your left hand and rotate your body to the right, lifting your right arm towards the ceiling. Hold the side plank position for a few seconds, then return to the starting position. Repeat the push-up and side plank on the opposite side. Continue alternating sides for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0664-KhHJ338.gif"
+      }
+    },
+    {
+      "id": "0670",
+      "name": "Rear Pull-Up",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Grab the pull-up bar with an overhand grip, slightly wider than shoulder-width apart. Hang from the bar with your arms fully extended and your body straight. Engage your back muscles and pull your body up towards the bar, keeping your elbows close to your body. Continue pulling until your chin is above the bar. Pause for a moment at the top, then slowly lower your body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0670-CbFSYC1.gif"
+      }
+    },
+    {
+      "id": "0672",
+      "name": "Reverse Dip",
+      "category": "Arms",
+      "equipment": "Bodyweight",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Chest",
+        "Shoulders"
+      ],
+      "instructions": "Position yourself between two parallel bars with your arms fully extended and your body straight. Lower your body by bending your elbows until your upper arms are parallel to the ground. Pause for a moment, then push yourself back up to the starting position by straightening your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0672-NZ5Qqkz.gif"
+      }
+    },
+    {
+      "id": "0678",
+      "name": "Rocky Pull-Up Pulldown",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand in front of a pull-up bar with your feet shoulder-width apart. Reach up and grab the bar with an overhand grip, slightly wider than shoulder-width apart. Hang from the bar with your arms fully extended and your body straight. Engage your back muscles and pull your body up towards the bar, leading with your chest. Pause for a moment at the top, then slowly lower your body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0678-cQ19bBP.gif"
+      }
+    },
+    {
+      "id": "0690",
+      "name": "Seated Lower Back Stretch",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "instructions": "Sit on the edge of a chair with your feet flat on the ground. Place your hands on your thighs or on the sides of the chair for support. Slowly lean forward from your hips, keeping your back straight. Feel the stretch in your lower back and hold for 20-30 seconds. Slowly return to the starting position and repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "holdSeconds"
+        ],
+        "gif": "videos/0690-QFmz6ch.gif"
+      }
+    },
+    {
+      "id": "0756",
+      "name": "Smith Hip Raise",
+      "category": "Core",
+      "equipment": "Smith machine",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "instructions": "Position yourself on the smith machine with your back against the pad and your feet shoulder-width apart. Place your hands on the barbell, slightly wider than shoulder-width apart. Engage your core and glutes, then push through your heels to raise your hips off the ground. Continue lifting until your body forms a straight line from your knees to your shoulders. Hold for a moment at the top, then slowly lower your hips back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0756-CqhoytW.gif"
+      }
+    },
+    {
+      "id": "0762",
+      "name": "Smith Rear Delt Row",
+      "category": "Shoulders",
+      "equipment": "Smith machine",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Rhomboids",
+        "Biceps"
+      ],
+      "instructions": "Adjust the seat height and position yourself on the machine with your chest against the pad and your feet flat on the ground. Grasp the handles with an overhand grip, slightly wider than shoulder-width apart. Keep your back straight and your core engaged as you pull the handles towards your chest, squeezing your shoulder blades together. Pause for a moment at the top of the movement, then slowly release the handles back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0762-nFUwqG6.gif"
+      }
+    },
+    {
+      "id": "0771",
+      "name": "Smith Standing Back Wrist Curl",
+      "category": "Arms",
+      "equipment": "Smith machine",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Biceps",
+        "Triceps"
+      ],
+      "instructions": "Stand facing the smith machine with your feet shoulder-width apart. Grasp the barbell with an overhand grip, hands shoulder-width apart. Keep your back straight and your elbows close to your body. Slowly curl your wrists upwards, bringing the barbell towards your body. Pause for a moment at the top, then slowly lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0771-hfmQ0Tz.gif"
+      }
+    },
+    {
+      "id": "0806",
+      "name": "Suspended Push-Up",
+      "category": "Chest",
+      "equipment": "Bodyweight",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core"
+      ],
+      "instructions": "Find a suspension trainer and adjust it to an appropriate height. Stand facing away from the anchor point and hold the handles with an overhand grip. Walk your feet forward, leaning your body forward until your weight is supported by the suspension trainer. Keep your body straight from head to heels, engage your core, and lower your chest towards the handles. Push through your chest and arms to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0806-IaGQCrC.gif"
+      }
+    },
+    {
+      "id": "0811",
+      "name": "Trap Bar Deadlift",
+      "category": "Legs",
+      "equipment": "Trap bar",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Quadriceps",
+        "Lower back"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and the trap bar on the ground in front of you. Bend at the hips and knees to lower yourself down and grip the handles of the trap bar with an overhand grip. Keep your back straight and chest up as you begin to lift the trap bar off the ground by extending your hips and knees. As you lift, focus on driving through your heels and squeezing your glutes at the top of the movement. Lower the trap bar back down to the ground by bending at the hips and knees, keeping your back straight throughout the movement. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0811-jQGwmxN.gif"
+      }
+    },
+    {
+      "id": "0826",
+      "name": "Vertical Leg Raise (on Parallel Bars)",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors"
+      ],
+      "instructions": "Hang from the parallel bars with your arms fully extended and your body straight. Engage your core and lift your legs up in front of you, keeping them straight. Continue lifting until your legs are parallel to the ground or slightly higher. Pause for a moment at the top, then slowly lower your legs back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/0826-ZNgOYQU.gif"
+      }
+    },
+    {
+      "id": "0854",
+      "name": "Weighted Standing Hand Squeeze",
+      "category": "Arms",
+      "equipment": "Weighted",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Biceps",
+        "Triceps"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a weight in each hand. Extend your arms straight in front of you, palms facing each other. Squeeze your hands together as hard as you can, engaging your forearms. Hold the squeeze for a few seconds, then release. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "holdSeconds",
+          "addedWeight"
+        ],
+        "gif": "videos/0854-bjqbauy.gif"
+      }
+    },
+    {
+      "id": "0979",
+      "name": "Band Horizontal Pallof Press",
+      "category": "Core",
+      "equipment": "Band",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Obliques",
+        "Glutes"
+      ],
+      "instructions": "Attach the band to a sturdy anchor point at waist height. Stand perpendicular to the anchor point with your feet shoulder-width apart. Grasp the band handle with both hands and step away from the anchor point to create tension in the band. Bring your hands to your chest, keeping your elbows bent and close to your body. Engage your core and maintain a stable stance. Extend your arms straight out in front of you, pushing the band away from your body. Hold the extended position for a few seconds, focusing on maintaining tension in your core. Slowly bring your hands back to your chest, resisting the pull of the band. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0979-9pa4H5m.gif"
+      }
+    },
+    {
+      "id": "0981",
+      "name": "Band Jack Knife Sit-Up",
+      "category": "Core",
+      "equipment": "Band",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors"
+      ],
+      "instructions": "Lie flat on your back with your legs straight and your arms extended overhead, holding the band. Engage your abs and lift your legs and upper body simultaneously, bringing your hands towards your feet. Pause for a moment at the top, then slowly lower your legs and upper body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0981-KCBKjma.gif"
+      }
+    },
+    {
+      "id": "0988",
+      "name": "Band One Arm Standing Low Row",
+      "category": "Back",
+      "equipment": "Band",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Shoulders"
+      ],
+      "instructions": "Attach the band to a stable anchor point at waist height. Stand facing the anchor point with your feet shoulder-width apart. Hold the band with one hand, palm facing inward, and step back to create tension in the band. Bend your knees slightly and hinge forward at the hips, keeping your back straight. Pull the band towards your waist, squeezing your shoulder blades together. Pause for a moment at the top of the movement, then slowly release the band back to the starting position. Repeat for the desired number of repetitions, then switch sides.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/0988-km0sQC0.gif"
+      }
+    },
+    {
+      "id": "1004",
+      "name": "Band Squat",
+      "category": "Legs",
+      "equipment": "Band",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, with the band placed just above your knees. Keeping your chest up and core engaged, push your hips back and bend your knees to lower into a squat position. Make sure your knees are tracking over your toes and your weight is in your heels. Pause for a moment at the bottom, then push through your heels to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1004-TUZLh71.gif"
+      }
+    },
+    {
+      "id": "1005",
+      "name": "Band Standing Crunch",
+      "category": "Core",
+      "equipment": "Band",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Obliques"
+      ],
+      "instructions": "Attach the band to a sturdy anchor point at waist height. Stand facing away from the anchor point with your feet shoulder-width apart. Hold the band with both hands and bring it up to your chest, keeping your elbows bent and close to your body. Engage your abs and slowly crunch forward, bringing your chest towards your knees. Pause for a moment at the top of the crunch, then slowly return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1005-Kzg30R7.gif"
+      }
+    },
+    {
+      "id": "1017",
+      "name": "Band Y-Raise",
+      "category": "Shoulders",
+      "equipment": "Band",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Traps",
+        "Rhomboids"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold the band in front of your thighs with your palms facing inwards. Keep your arms straight and lift them up and out to the sides, forming a 'Y' shape with your body. Squeeze your shoulder blades together at the top of the movement. Slowly lower your arms back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1017-aHDy5O5.gif"
+      }
+    },
+    {
+      "id": "1253",
+      "name": "Lever Donkey Calf Raise",
+      "category": "Legs",
+      "equipment": "Leverage machine",
+      "target": "calves",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "instructions": "Adjust the leverage machine to the appropriate height for your body. Position yourself facing the machine, with your toes on the foot platform and your heels hanging off the edge. Place your hands on the handles or the support bars for stability. Engage your calves and lift your heels as high as possible, using the balls of your feet. Pause for a moment at the top, then slowly lower your heels back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1253-C9LuR4A.gif"
+      }
+    },
+    {
+      "id": "1281",
+      "name": "Dumbbell Incline One Arm Press",
+      "category": "Chest",
+      "equipment": "Dumbbell",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Triceps"
+      ],
+      "instructions": "Sit on an incline bench with a dumbbell in one hand, resting on your thigh. Lie back on the bench and position the dumbbell at shoulder level, palm facing forward. Press the dumbbell upward and slightly inward, extending your arm fully. Pause for a moment at the top, then slowly lower the dumbbell back to the starting position. Repeat for the desired number of repetitions, then switch to the other arm.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1281-rDAiRf9.gif"
+      }
+    },
+    {
+      "id": "1296",
+      "name": "Exercise Ball Pike Push Up",
+      "category": "Chest",
+      "equipment": "Stability ball",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Triceps",
+        "Core"
+      ],
+      "instructions": "Start in a push-up position with your hands on the floor and your shins resting on the stability ball. Engage your core and lift your hips up towards the ceiling, rolling the ball towards your hands. Keep your legs straight and your body in a pike position, forming an inverted V shape. Bend your elbows and lower your upper body towards the floor, keeping your head in line with your hands. Push through your hands and extend your arms to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/1296-sVvXT5J.gif"
+      }
+    },
+    {
+      "id": "1303",
+      "name": "Medicine Ball Chest Push From 3 Point Stance",
+      "category": "Chest",
+      "equipment": "Medicine ball",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Triceps"
+      ],
+      "instructions": "Start in a 3 point stance with one hand on the medicine ball and the other hand on the ground. Extend your legs and position your body in a straight line. Lower your chest towards the ground while keeping your back straight. Push the medicine ball away from your body, extending your arm fully. Return to the starting position and repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1303-dCJnuVq.gif"
+      }
+    },
+    {
+      "id": "1304",
+      "name": "Medicine Ball Chest Push Multiple Response",
+      "category": "Chest",
+      "equipment": "Medicine ball",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a medicine ball at chest level. Extend your arms forward, pushing the medicine ball away from your chest. Pause for a moment, then slowly bring the medicine ball back to your chest. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1304-7aolH9D.gif"
+      }
+    },
+    {
+      "id": "1332",
+      "name": "Exercise Ball Alternating Arm Ups",
+      "category": "Back",
+      "equipment": "Stability ball",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Core"
+      ],
+      "instructions": "Sit on the stability ball with your feet flat on the ground and your back straight. Hold a dumbbell in each hand with your palms facing inwards and your arms extended down by your sides. Engage your core and slowly lift one arm up towards your shoulder, keeping your elbow slightly bent. Pause for a moment at the top, then slowly lower your arm back down to the starting position. Repeat the movement with the other arm. Continue alternating arms for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/1332-EyLrNC2.gif"
+      }
+    },
+    {
+      "id": "1348",
+      "name": "Lever Reverse Grip Vertical Row",
+      "category": "Back",
+      "equipment": "Leverage machine",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Adjust the seat height and footplate position to ensure proper alignment. Sit on the machine with your chest against the pad and your feet flat on the footplate. Grasp the handles with an underhand grip, palms facing up. Keep your back straight and engage your core. Pull the handles towards your chest, squeezing your shoulder blades together. Pause for a moment at the top of the movement, then slowly release and extend your arms back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1348-ZqNOWQ6.gif"
+      }
+    },
+    {
+      "id": "1350",
+      "name": "Lever Seated Row",
+      "category": "Back",
+      "equipment": "Leverage machine",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Adjust the seat height and footrests to a comfortable position. Sit on the machine with your chest against the pad and your feet on the footrests. Grasp the handles with an overhand grip, shoulder-width apart. Keep your back straight and your core engaged. Pull the handles towards your body, squeezing your shoulder blades together. Pause for a moment at the peak of the movement. Slowly release the handles and return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1350-7I6LNUG.gif"
+      }
+    },
+    {
+      "id": "1359",
+      "name": "Smith Bent Over Row",
+      "category": "Back",
+      "equipment": "Smith machine",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Set up the smith machine with the bar at hip height. Stand facing the bar with your feet shoulder-width apart. Bend your knees slightly and hinge forward at the hips, keeping your back straight. Grasp the bar with an overhand grip, hands slightly wider than shoulder-width apart. Pull the bar towards your lower chest, squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the bar back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1359-ZX9UZmj.gif"
+      }
+    },
+    {
+      "id": "1370",
+      "name": "Barbell Floor Calf Raise",
+      "category": "Legs",
+      "equipment": "Barbell",
+      "target": "calves",
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "instructions": "Place a barbell on the floor in front of you. Stand with the balls of your feet on the edge of the barbell, with your heels hanging off. Hold onto a stable object for balance if needed. Raise your heels as high as possible, using your calves to lift your body. Pause for a moment at the top, then slowly lower your heels back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1370-2IHEa2T.gif"
+      }
+    },
+    {
+      "id": "1382",
+      "name": "Exercise Ball on the Wall Calf Raise",
+      "category": "Legs",
+      "equipment": "Dumbbell",
+      "target": "calves",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Quadriceps"
+      ],
+      "instructions": "Stand with your back against a wall and place an exercise ball between your lower back and the wall. Position your feet shoulder-width apart, with your toes pointing forward. Hold a dumbbell in each hand, with your arms extended by your sides. Raise your heels off the ground, lifting your body weight onto the balls of your feet. Pause for a moment at the top, then slowly lower your heels back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1382-xo6sENf.gif"
+      }
+    },
+    {
+      "id": "1392",
+      "name": "Sled One Leg Calf Press on Leg Press",
+      "category": "Legs",
+      "equipment": "Sled machine",
+      "target": "calves",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "instructions": "Adjust the seat of the leg press machine so that your knees are slightly bent when your feet are on the sled. Sit on the machine with your back against the backrest and your feet on the sled, shoulder-width apart. Place your toes and the balls of your feet on the sled, keeping your heels off. Push the sled forward by extending your ankles, keeping your knees slightly bent. Pause for a moment at the top, then slowly lower the sled back down by flexing your ankles. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1392-u0pLNgz.gif"
+      }
+    },
+    {
+      "id": "1414",
+      "name": "Dumbbell One Arm Reverse Preacher Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Sit on a preacher bench with your chest against the pad and your arm extended over the edge of the bench, holding a dumbbell with an underhand grip. Lower the dumbbell slowly until your arm is fully extended. Curl the dumbbell back up towards your shoulder, keeping your upper arm stationary. Squeeze your biceps at the top of the movement, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch arms.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1414-bWxq4op.gif"
+      }
+    },
+    {
+      "id": "1424",
+      "name": "Seated Glute Stretch",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "instructions": "Sit on the ground with your legs extended in front of you. Bend your right knee and cross your right ankle over your left thigh. Place your right hand on the ground behind you for support. With your left hand, gently press down on your right knee to deepen the stretch. Hold the stretch for 30 seconds to 1 minute. Switch sides and repeat.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "holdSeconds"
+        ],
+        "gif": "videos/1424-DeDThfG.gif"
+      }
+    },
+    {
+      "id": "1426",
+      "name": "Smith Seated Wrist Curl",
+      "category": "Arms",
+      "equipment": "Smith machine",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Biceps",
+        "Brachialis"
+      ],
+      "instructions": "Sit on a bench in front of a Smith machine with your feet flat on the ground. Grasp the barbell with an underhand grip, hands shoulder-width apart. Rest your forearms on your thighs, allowing your wrists to hang off. Slowly curl your wrists upward, bringing the barbell towards your forearms. Pause for a moment at the top, then slowly lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1426-B6dAO1t.gif"
+      }
+    },
+    {
+      "id": "1433",
+      "name": "Smith Front Squat (Clean Grip)",
+      "category": "Legs",
+      "equipment": "Smith machine",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves",
+        "Core"
+      ],
+      "instructions": "Set up the smith machine with the barbell at shoulder height. Stand facing the barbell with your feet shoulder-width apart. Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart. Step back and position the barbell on your front shoulders, resting it on your collarbone and deltoids. Keep your chest up, back straight, and core engaged. Lower your body by bending at the knees and hips, as if sitting back into a chair. Continue lowering until your thighs are parallel to the ground or slightly below. Pause for a moment, then push through your heels to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1433-lFhb2Rw.gif"
+      }
+    },
+    {
+      "id": "1441",
+      "name": "Dumbbell Over Bench One Arm Reverse Wrist Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "forearms",
+      "secondaryMuscles": [
+        "Biceps",
+        "Brachialis"
+      ],
+      "instructions": "Sit on a bench with your feet flat on the ground and hold a dumbbell in one hand, palm facing down. Rest your forearm on the bench with your wrist hanging off the edge. Slowly curl your wrist upwards, bringing the dumbbell towards your forearm. Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch to the other arm.",
+      "notes": {
+        "bodyPart": "lower arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1441-4Jc36XM.gif"
+      }
+    },
+    {
+      "id": "1461",
+      "name": "Barbell Full Squat (Back Pov)",
+      "category": "Legs",
+      "equipment": "Barbell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves",
+        "Core"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, toes slightly turned out. Hold the barbell across your upper back, resting it on your traps or rear delts. Engage your core and keep your chest up as you begin to lower your body down. Bend at the knees and hips, pushing your hips back and down as if sitting into a chair. Lower your body until your thighs are parallel to the ground or slightly below. Keep your knees in line with your toes and your weight in your heels. Drive through your heels to stand back up, extending your hips and knees. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1461-DhMl549.gif"
+      }
+    },
+    {
+      "id": "1471",
+      "name": "Inchworm",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Hamstrings"
+      ],
+      "instructions": "Start in a standing position with your feet hip-width apart. Bend forward at the waist and place your hands on the ground in front of you. Walk your hands forward until you are in a high plank position, with your body in a straight line from head to toe. Pause for a moment, then walk your hands back towards your feet, keeping your legs as straight as possible. Once your hands reach your feet, stand back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/1471-ZgsNQ6d.gif"
+      }
+    },
+    {
+      "id": "1494",
+      "name": "Butterfly Yoga Pose",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "adductors",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Groin"
+      ],
+      "instructions": "Sit on the floor with your legs extended in front of you. Bend your knees and bring the soles of your feet together, allowing your knees to fall out to the sides. Hold onto your ankles or feet with your hands. Sit up tall and lengthen your spine. Gently press your knees down towards the floor, feeling a stretch in your inner thighs. Hold this position for a few breaths. To release, slowly bring your knees back up and extend your legs.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "holdSeconds"
+        ],
+        "gif": "videos/1494-bWlZvXh.gif"
+      }
+    },
+    {
+      "id": "1564",
+      "name": "Intermediate Hip Flexor and Quad Stretch",
+      "category": "Legs",
+      "equipment": "Rope",
+      "target": "quads",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "instructions": "Stand upright with your feet shoulder-width apart. Hold onto a stable object for support. Bend your right knee and bring your right foot towards your glutes, grabbing the rope with your right hand. Slowly pull your right foot towards your glutes, feeling a stretch in your right quad. Hold the stretch for 20-30 seconds. Release the stretch and repeat on the left side.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "holdSeconds"
+        ],
+        "gif": "videos/1564-tFGKm99.gif"
+      }
+    },
+    {
+      "id": "1615",
+      "name": "Lever Hammer Grip Preacher Curl",
+      "category": "Arms",
+      "equipment": "Leverage machine",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Adjust the seat height and position yourself on the leverage machine. Place your upper arms on the preacher pad, ensuring your chest is pressed against it. Grasp the handles with a hammer grip (palms facing each other). Keeping your upper arms stationary, exhale and curl the handles towards your shoulders. Pause for a moment at the top, squeezing your biceps. Inhale and slowly lower the handles back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1615-OAguZoG.gif"
+      }
+    },
+    {
+      "id": "1621",
+      "name": "Dumbbell One Arm Hammer Press on Exercise Ball",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Chest"
+      ],
+      "instructions": "Sit on an exercise ball with your feet flat on the ground and your back straight. Hold a dumbbell in one hand with your palm facing inwards and your elbow bent at a 90-degree angle. Place your other hand on your hip for stability. Press the dumbbell upwards, extending your arm fully. Pause for a moment at the top, then slowly lower the dumbbell back to the starting position. Repeat for the desired number of repetitions, then switch arms.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1621-VYmYxK5.gif"
+      }
+    },
+    {
+      "id": "1625",
+      "name": "Smith Machine Decline Close Grip Bench Press",
+      "category": "Arms",
+      "equipment": "Smith machine",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Chest",
+        "Shoulders"
+      ],
+      "instructions": "Adjust the bench on the smith machine to a decline position. Lie down on the bench with your feet firmly planted on the ground. Grasp the barbell with a close grip, slightly narrower than shoulder-width apart. Unrack the barbell and lower it slowly towards your chest, keeping your elbows close to your body. Pause for a moment when the barbell is just above your chest. Push the barbell back up to the starting position, fully extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1625-yB9SvIF.gif"
+      }
+    },
+    {
+      "id": "1629",
+      "name": "Barbell Standing Wide Grip Biceps Curl",
+      "category": "Arms",
+      "equipment": "Barbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a barbell with an underhand grip, hands wider than shoulder-width apart. Keep your back straight and your elbows close to your torso. Exhale and curl the barbell up towards your shoulders, keeping your upper arms stationary. Pause for a moment at the top, squeezing your biceps. Inhale and slowly lower the barbell back to the starting position, fully extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1629-faHKVkK.gif"
+      }
+    },
+    {
+      "id": "1645",
+      "name": "Cable Two Arm Curl on Incline Bench",
+      "category": "Arms",
+      "equipment": "Cable",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Sit on an incline bench with your back against the pad and your feet flat on the ground. Grasp the cable handles with an underhand grip, palms facing up, and your arms fully extended. Keeping your upper arms stationary, exhale and curl the handles towards your shoulders while contracting your biceps. Pause for a moment at the top of the movement, squeezing your biceps. Inhale and slowly lower the handles back to the starting position, fully extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1645-H9y3Dkr.gif"
+      }
+    },
+    {
+      "id": "1648",
+      "name": "Dumbbell Alternate Seated Hammer Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Sit on a bench with a dumbbell in each hand, palms facing your torso and arms extended down. Keep your back straight and your elbows close to your torso. Exhale and curl the dumbbell in your right hand towards your shoulder, keeping your upper arm stationary. Continue to raise the dumbbell until your biceps are fully contracted and the dumbbell is at shoulder level. Pause for a brief moment, then inhale and slowly lower the dumbbell back to the starting position. Repeat the movement with your left arm. Continue alternating arms for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1648-6em2Dxj.gif"
+      }
+    },
+    {
+      "id": "1658",
+      "name": "Dumbbell Lunge with Bicep Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing forward. Take a step forward with your right foot, lowering your body into a lunge position. Your right knee should be bent at a 90-degree angle and your left knee should be hovering just above the ground. As you lunge forward, simultaneously curl the dumbbells towards your shoulders, keeping your elbows close to your body. Pause for a moment at the bottom of the lunge, then push through your right heel to return to the starting position, lowering the dumbbells back down to your sides. Repeat the lunge and bicep curl on the opposite side, stepping forward with your left foot. Continue alternating sides for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1658-Mz6lLcW.gif"
+      }
+    },
+    {
+      "id": "1684",
+      "name": "Dumbbell Step Up Single Leg Balance with Bicep Curl",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Glutes",
+        "Hamstrings"
+      ],
+      "instructions": "Stand in front of a step or platform with a dumbbell in each hand, palms facing your body. Place your right foot on the step, ensuring your entire foot is in contact with the surface. Engage your core and push through your right heel to lift your body up onto the step, bringing your left knee up towards your chest. At the top of the movement, perform a bicep curl by bending your elbows and bringing the dumbbells towards your shoulders. Lower the dumbbells back down and simultaneously lower your left foot back to the ground. Repeat the movement on the opposite side, stepping up with your left foot and curling the dumbbells. Continue alternating sides for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1684-76vfTdU.gif"
+      }
+    },
+    {
+      "id": "1740",
+      "name": "Dumbbell Standing Bent Over One Arm Triceps Extension",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Back"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold a dumbbell in one hand. Bend forward at the waist, keeping your back straight and parallel to the ground. Extend your arm straight back, keeping your elbow close to your body. Slowly lower the dumbbell back to the starting position. Repeat for the desired number of repetitions, then switch arms.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1740-CJwa0vD.gif"
+      }
+    },
+    {
+      "id": "1748",
+      "name": "Ez Bar Lying Close Grip Triceps Extension Behind Head",
+      "category": "Arms",
+      "equipment": "Ez barbell",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "instructions": "Lie flat on a bench with your feet flat on the ground and your head at the end of the bench. Hold the ez barbell with a close grip, palms facing up, and extend your arms straight up over your chest. Keeping your upper arms stationary, slowly lower the barbell behind your head by bending your elbows. Pause for a moment, then extend your arms back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1748-6CKUx7o.gif"
+      }
+    },
+    {
+      "id": "1754",
+      "name": "Weighted Three Bench Dips",
+      "category": "Arms",
+      "equipment": "Weighted",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Chest",
+        "Shoulders"
+      ],
+      "instructions": "Sit on the edge of a bench with your hands gripping the edge, fingers pointing forward. Walk your feet forward, sliding your butt off the bench and supporting your weight with your arms. Lower your body by bending your elbows, keeping your back close to the bench. Pause for a moment at the bottom, then push yourself back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "addedWeight",
+          "reps"
+        ],
+        "gif": "videos/1754-gtO1ErP.gif"
+      }
+    },
+    {
+      "id": "1765",
+      "name": "Dumbbell Upright Row (Back Pov)",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Traps",
+        "Biceps"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip. Let the dumbbells hang in front of your thighs, with your arms fully extended and your palms facing your body. Keeping your back straight and your core engaged, exhale and lift the dumbbells straight up towards your chin, leading with your elbows. Continue lifting until the dumbbells are at shoulder height, with your elbows pointing out to the sides. Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/1765-Iptlv6x.gif"
+      }
+    },
+    {
+      "id": "1774",
+      "name": "Side Bridge Hip Abduction",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "abductors",
+      "secondaryMuscles": [
+        "Glutes",
+        "Obliques"
+      ],
+      "instructions": "Lie on your side with your legs extended and stacked on top of each other. Prop yourself up on your forearm, keeping your elbow directly below your shoulder. Engage your core and lift your hips off the ground, creating a straight line from your head to your feet. While keeping your core engaged, lift your top leg as high as possible without rotating your hips. Pause for a moment at the top, then lower your leg back down. Repeat for the desired number of repetitions, then switch sides.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/1774-WL4EmxJ.gif"
+      }
+    },
+    {
+      "id": "2142",
+      "name": "Ski Ergometer",
+      "category": "Arms",
+      "equipment": "Skierg machine",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Forearms"
+      ],
+      "instructions": "Adjust the seat height and footrests to a comfortable position. Grasp the handles with an overhand grip, palms facing down. Sit up straight with your feet flat on the footrests. Extend your arms straight out in front of you, keeping your elbows slightly bent. Engage your triceps and push the handles down towards your thighs. Pause for a moment at the bottom, then slowly return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "CARDIO",
+        "fields": [
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/2142-vpQaQkH.gif"
+      }
+    },
+    {
+      "id": "2203",
+      "name": "Roller Seated Shoulder Flexor Depresor Retractor",
+      "category": "Chest",
+      "equipment": "Roller",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Deltoids",
+        "Triceps"
+      ],
+      "instructions": "Sit on a flat surface with your legs extended in front of you. Hold the roller with both hands, palms facing down, and place it on your thighs. Lean forward slightly and roll the roller away from your body, extending your arms straight in front of you. Pause for a moment, then slowly roll the roller back towards your body, bending your arms and bringing the roller back to your thighs. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/2203-8coXSYU.gif"
+      }
+    },
+    {
+      "id": "2315",
+      "name": "Lever Rotary Calf",
+      "category": "Legs",
+      "equipment": "Leverage machine",
+      "target": "calves",
+      "secondaryMuscles": [
+        "Soleus",
+        "Ankle stabilizers"
+      ],
+      "instructions": "Adjust the seat height so that your knees are slightly bent and your feet are flat on the footplate. Place your toes on the footplate, with your heels hanging off the edge. Grasp the handles or the sides of the machine for stability. Push through the balls of your feet, raising your heels as high as possible. Pause for a moment at the top, then slowly lower your heels back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "lower legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/2315-MrgP9L6.gif"
+      }
+    },
+    {
+      "id": "2331",
+      "name": "Cycle Cross Trainer",
+      "category": "Calisthenics",
+      "equipment": "Leverage machine",
+      "target": "cardiovascular system",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Glutes"
+      ],
+      "instructions": "Adjust the seat height and position yourself on the cycle cross trainer. Place your feet on the pedals and grip the handlebars. Start pedaling in a smooth and controlled motion. Maintain a steady pace and increase the resistance if desired. Continue pedaling for the desired duration of your cardio workout.",
+      "notes": {
+        "bodyPart": "cardio",
+        "exerciseType": "CARDIO",
+        "fields": [
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/2331-XSCHmiI.gif"
+      }
+    },
+    {
+      "id": "2407",
+      "name": "Barbell Biceps Curl (with Arm Blaster)",
+      "category": "Arms",
+      "equipment": "Barbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "instructions": "Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing up. Place your upper arms against the arm blaster, keeping your elbows close to your torso. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the barbell until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the barbell back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/2407-aee2Fcj.gif"
+      }
+    },
+    {
+      "id": "2466",
+      "name": "Bridge - Mountain Climber (Cross Body)",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Glutes",
+        "Quadriceps",
+        "Hamstrings",
+        "Shoulders",
+        "Triceps"
+      ],
+      "instructions": "Start in a high plank position with your hands directly under your shoulders and your body in a straight line. Engage your core and lift your right foot off the ground, bringing your right knee towards your left elbow. Return your right foot to the starting position and repeat the movement with your left foot towards your right elbow. Continue alternating sides, moving at a controlled pace. Keep your hips level and avoid lifting your hips too high or sagging them too low. Maintain a steady breathing pattern throughout the exercise. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "timeSeconds"
+        ],
+        "gif": "videos/2466-9c6T1YX.gif"
+      }
+    },
+    {
+      "id": "2616",
+      "name": "Cable Lateral Pulldown with V-Bar",
+      "category": "Back",
+      "equipment": "Cable",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Sit down on the cable pulldown machine and grab the v-bar attachment with an overhand grip. Adjust the knee pad so that your thighs are secured under it. Keep your back straight and lean back slightly. Pull the v-bar down towards your upper chest while keeping your elbows close to your body. Squeeze your back muscles at the bottom of the movement. Slowly return the v-bar to the starting position and repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/2616-4c9BhzB.gif"
+      }
+    },
+    {
+      "id": "2808",
+      "name": "Dumbbell Sumo Pull Through",
+      "category": "Legs",
+      "equipment": "Dumbbell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Quadriceps",
+        "Core"
+      ],
+      "instructions": "Stand with your feet wider than shoulder-width apart, toes pointed outwards. Hold a dumbbell with both hands in front of your body, arms extended. Bend your knees and lower your hips down into a squat position, keeping your back straight. Lower the dumbbell down between your legs, keeping your arms straight. Drive through your heels and extend your hips forward, pulling the dumbbell up and in front of your body. Squeeze your glutes at the top of the movement, then lower the dumbbell back down between your legs. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/2808-BmrwWzo.gif"
+      }
+    },
+    {
+      "id": "2987",
+      "name": "Weighted Close Grip Chin-Up on Dip Cage",
+      "category": "Back",
+      "equipment": "Weighted",
+      "target": "lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand in front of the dip cage and grab the parallel bars with an underhand grip, hands shoulder-width apart. Hang from the bars with your arms fully extended, feet off the ground, and body straight. Engage your back muscles and pull your body up towards the bars, keeping your elbows close to your sides. Continue pulling until your chin is above the bars, then pause for a moment. Slowly lower your body back down to the starting position, fully extending your arms. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/2987-Gk1r408.gif"
+      }
+    },
+    {
+      "id": "3006",
+      "name": "Resistance Band Seated Hip Abduction",
+      "category": "Legs",
+      "equipment": "Resistance band",
+      "target": "abductors",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "instructions": "Sit on a chair or bench with your back straight and feet flat on the ground. Wrap the resistance band around your thighs, just above your knees. Place your hands on the sides of the chair or bench for support. Engage your abductors (outer thigh muscles) and slowly push your knees apart, against the resistance of the band. Pause for a moment at the end of the movement, then slowly bring your knees back together. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3006-0xDpB4L.gif"
+      }
+    },
+    {
+      "id": "3016",
+      "name": "Curl-Up",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Hip flexors"
+      ],
+      "instructions": "Lie flat on your back with your knees bent and feet flat on the ground. Place your hands behind your head with your elbows pointing outwards. Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle. Pause for a moment at the top, then slowly lower your upper body back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps"
+        ],
+        "gif": "videos/3016-g2oKspu.gif"
+      }
+    },
+    {
+      "id": "3017",
+      "name": "Barbell Pendlay Row",
+      "category": "Back",
+      "equipment": "Barbell",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and your knees slightly bent. Bend forward at the hips, keeping your back straight and your chest up. Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart. Pull the barbell towards your upper abdomen, squeezing your shoulder blades together. Lower the barbell back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3017-r0z6xzQ.gif"
+      }
+    },
+    {
+      "id": "3021",
+      "name": "Scapula Push-Up",
+      "category": "Chest",
+      "equipment": "Bodyweight",
+      "target": "serratus anterior",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "instructions": "Start in a high plank position with your hands directly under your shoulders and your body in a straight line. Lower your chest towards the ground, keeping your elbows close to your body. As you lower, squeeze your shoulder blades together and push your chest forward. Pause for a moment at the bottom, then push back up to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3021-jV65tKx.gif"
+      }
+    },
+    {
+      "id": "3122",
+      "name": "Resistance Band Seated Shoulder Press",
+      "category": "Shoulders",
+      "equipment": "Resistance band",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Triceps",
+        "Upper back"
+      ],
+      "instructions": "Sit on a chair or bench with your back straight and feet flat on the ground. Hold the resistance band with both hands, palms facing forward, and bring it up to shoulder level. Press the band overhead, extending your arms fully. Pause for a moment at the top, then slowly lower the band back down to shoulder level. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3122-S93zLTG.gif"
+      }
+    },
+    {
+      "id": "3162",
+      "name": "Bodyweight Standing One Arm Row",
+      "category": "Back",
+      "equipment": "Bodyweight",
+      "target": "upper back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Forearms"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart, knees slightly bent, and hold a dumbbell in one hand. Bend forward at the hips, keeping your back straight and your core engaged. Let the dumbbell hang straight down in front of you, with your arm fully extended. Pull the dumbbell up towards your chest, keeping your elbow close to your body. Squeeze your shoulder blades together at the top of the movement. Lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch sides.",
+      "notes": {
+        "bodyPart": "back",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3162-xbkPfaw.gif"
+      }
+    },
+    {
+      "id": "3194",
+      "name": "Frankenstein Squat",
+      "category": "Legs",
+      "equipment": "Barbell",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart and hold the barbell in front of your body with straight arms. Keeping your back straight, lower your body by bending at the knees and hips, as if sitting back into a chair. Continue lowering until your thighs are parallel to the ground, or as low as you can comfortably go. Pause for a moment, then push through your heels to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3194-bdWcbaU.gif"
+      }
+    },
+    {
+      "id": "3195",
+      "name": "Lever Lying Two-One Leg Curl",
+      "category": "Legs",
+      "equipment": "Leverage machine",
+      "target": "hamstrings",
+      "secondaryMuscles": [
+        "Glutes"
+      ],
+      "instructions": "Adjust the machine to fit your body and sit on it with your back against the backrest. Place your legs on the lever pad, just above your ankles. Grasp the handles on the sides of the machine for support. Keeping your upper body still, exhale and curl your legs up towards your glutes. Pause for a moment at the top, then inhale and slowly lower your legs back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3195-UXpKJoq.gif"
+      }
+    },
+    {
+      "id": "3217",
+      "name": "Modified Hindu Push-Up (Male)",
+      "category": "Chest",
+      "equipment": "Bodyweight",
+      "target": "pectorals",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core"
+      ],
+      "instructions": "Start in a push-up position with your hands slightly wider than shoulder-width apart and your feet hip-width apart. Lower your body towards the ground, bending your elbows and keeping your core engaged. As you lower your body, shift your weight back and lift your hips up towards the ceiling, creating an inverted V shape with your body. Continue to lower your body until your chest is just above the ground, then reverse the movement, pushing your hips back down and extending your arms to return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "chest",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3217-epOSYUZ.gif"
+      }
+    },
+    {
+      "id": "3224",
+      "name": "Jack Jump (Male)",
+      "category": "Calisthenics",
+      "equipment": "Bodyweight",
+      "target": "cardiovascular system",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet together and your arms by your sides. Jump up, spreading your feet apart and raising your arms above your head. As you land, quickly jump back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "cardio",
+        "exerciseType": "CARDIO",
+        "fields": [
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/3224-1g5bPpA.gif"
+      }
+    },
+    {
+      "id": "3235",
+      "name": "Cable Assisted Inverse Leg Curl",
+      "category": "Legs",
+      "equipment": "Cable",
+      "target": "hamstrings",
+      "secondaryMuscles": [
+        "Glutes",
+        "Calves"
+      ],
+      "instructions": "Adjust the cable machine so that the ankle attachment is at the lowest setting. Lie face down on the bench with your legs straight and the ankle attachment secured to your ankles. Hold onto the handles of the bench for stability. Keeping your upper body stationary, exhale and curl your legs up towards your glutes by flexing your knees. Pause for a moment at the top of the movement, squeezing your hamstrings. Inhale and slowly lower your legs back to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3235-zHEpuuc.gif"
+      }
+    },
+    {
+      "id": "3300",
+      "name": "Lean Planche",
+      "category": "Core",
+      "equipment": "Bodyweight",
+      "target": "abs",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Chest",
+        "Triceps"
+      ],
+      "instructions": "Start in a push-up position with your hands shoulder-width apart and your body straight. Engage your core and slowly shift your weight forward, bringing your shoulders past your hands. Keep your elbows slightly bent and your body straight as you lean forward. Hold this position for a few seconds, then slowly return to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "waist",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "holdSeconds",
+          "addedWeight"
+        ],
+        "gif": "videos/3300-LYJodFS.gif"
+      }
+    },
+    {
+      "id": "3302",
+      "name": "Handstand",
+      "category": "Arms",
+      "equipment": "Bodyweight",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Shoulders",
+        "Core"
+      ],
+      "instructions": "Find an open space with enough room to perform a handstand. Place your hands on the ground shoulder-width apart, fingers pointing forward. Kick your legs up towards the wall, using your core and shoulders to maintain balance. Once in a handstand position, engage your triceps to support your body weight. Hold the handstand for as long as you can maintain balance. To come down, slowly lower your legs back to the ground. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "holdSeconds",
+          "addedWeight"
+        ],
+        "gif": "videos/3302-XooAdhl.gif"
+      }
+    },
+    {
+      "id": "3360",
+      "name": "Bear Crawl",
+      "category": "Calisthenics",
+      "equipment": "Bodyweight",
+      "target": "cardiovascular system",
+      "secondaryMuscles": [
+        "Core",
+        "Shoulders",
+        "Triceps"
+      ],
+      "instructions": "Start on all fours with your hands directly under your shoulders and your knees directly under your hips. Lift your knees slightly off the ground, keeping your back flat and your core engaged. Move your right hand and left foot forward simultaneously, followed by your left hand and right foot. Continue crawling forward, alternating your hand and foot movements. Maintain a steady pace and keep your core tight throughout the exercise. Continue for the desired distance or time.",
+      "notes": {
+        "bodyPart": "cardio",
+        "exerciseType": "CARDIO",
+        "fields": [
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/3360-0Yz8WdV.gif"
+      }
+    },
+    {
+      "id": "3523",
+      "name": "Glute Bridge Two Legs on Bench (Male)",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Core"
+      ],
+      "instructions": "Sit on the edge of a bench with your back against it and your feet flat on the ground. Place your hands on the bench beside your hips for support. Engage your glutes and hamstrings, then lift your hips off the bench until your body forms a straight line from your knees to your shoulders. Pause for a moment at the top, then slowly lower your hips back down to the starting position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "PURE_BODYWEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3523-aWedzZX.gif"
+      }
+    },
+    {
+      "id": "3543",
+      "name": "Bodyweight Drop Jump Squat",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart. Lower your body into a squat position by bending your knees and pushing your hips back. Jump up explosively, extending your hips, knees, and ankles. While in mid-air, quickly bring your feet together. Land softly on the balls of your feet and immediately drop back into a squat position. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3543-wfotm7S.gif"
+      }
+    },
+    {
+      "id": "3548",
+      "name": "Dumbbell Single Arm Overhead Carry",
+      "category": "Shoulders",
+      "equipment": "Dumbbell",
+      "target": "delts",
+      "secondaryMuscles": [
+        "Traps",
+        "Core"
+      ],
+      "instructions": "Stand tall with your feet shoulder-width apart, holding a dumbbell in one hand. Raise the dumbbell overhead, fully extending your arm. Engage your core and keep your back straight as you walk forward, maintaining the dumbbell overhead. Continue walking for the desired distance or time. Switch hands and repeat the exercise.",
+      "notes": {
+        "bodyPart": "shoulders",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/3548-mWBtgmb.gif"
+      }
+    },
+    {
+      "id": "3560",
+      "name": "Dumbbell Standing Alternate Hammer Curl and Press",
+      "category": "Arms",
+      "equipment": "Dumbbell",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Forearms",
+        "Shoulders"
+      ],
+      "instructions": "Stand up straight with a dumbbell in each hand, palms facing your body. Keep your elbows close to your torso and your back straight. Exhale and curl the dumbbell in your right hand towards your shoulder, keeping your upper arm stationary. Continue to raise the dumbbell until your biceps are fully contracted and the dumbbell is at shoulder level. Inhale and slowly lower the dumbbell back to the starting position. Repeat the curl with your left hand. After completing the curl with your left hand, exhale and press the dumbbell in your right hand overhead. Extend your arm fully and hold for a moment at the top. Inhale and slowly lower the dumbbell back to the starting position. Repeat the press with your left hand. Continue alternating between curls and presses for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper arms",
+        "exerciseType": "STANDARD_WEIGHT",
+        "fields": [
+          "weight",
+          "reps"
+        ],
+        "gif": "videos/3560-LeaZOIz.gif"
+      }
+    },
+    {
+      "id": "3582",
+      "name": "Lunge with Jump",
+      "category": "Legs",
+      "equipment": "Bodyweight",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Start by standing with your feet shoulder-width apart. Take a step forward with your right foot, lowering your body into a lunge position. Push off with your right foot and jump into the air, switching the position of your feet mid-air. Land softly with your left foot forward and immediately lower your body into a lunge position. Continue alternating between lunges and jumps for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3582-PM1PZjg.gif"
+      }
+    },
+    {
+      "id": "3642",
+      "name": "Weighted Stretch Lunge",
+      "category": "Legs",
+      "equipment": "Weighted",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart. Take a step forward with your right foot, keeping your back straight. Lower your body by bending your knees until your right thigh is parallel to the ground. Push through your right heel to return to the starting position. Repeat with your left leg. Continue alternating legs for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "reps",
+          "addedWeight"
+        ],
+        "gif": "videos/3642-13VW2VO.gif"
+      }
+    },
+    {
+      "id": "3643",
+      "name": "Weighted Cossack Squats (Male)",
+      "category": "Legs",
+      "equipment": "Weighted",
+      "target": "glutes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet wider than shoulder-width apart and toes pointing slightly outward. Hold a weight in front of your chest with both hands. Shift your weight to one side and lower your body by bending the knee of the side you shifted towards, while keeping the other leg straight. Go as low as you can while maintaining balance and keeping your chest up. Push through the heel of the bent leg to return to the starting position. Repeat on the other side, alternating between legs.",
+      "notes": {
+        "bodyPart": "upper legs",
+        "exerciseType": "ADDED_WEIGHT",
+        "fields": [
+          "addedWeight",
+          "reps"
+        ],
+        "gif": "videos/3643-GWoKnIm.gif"
+      }
+    },
+    {
+      "id": "3671",
+      "name": "Ski Step",
+      "category": "Calisthenics",
+      "equipment": "Bodyweight",
+      "target": "cardiovascular system",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Hamstrings",
+        "Glutes",
+        "Calves"
+      ],
+      "instructions": "Stand with your feet shoulder-width apart. Bend your knees slightly and keep your back straight. Jump to the right, landing on your right foot while swinging your left leg behind your right leg. Immediately jump to the left, landing on your left foot while swinging your right leg behind your left leg. Continue alternating jumps from side to side, mimicking a skiing motion. Repeat for the desired number of repetitions.",
+      "notes": {
+        "bodyPart": "cardio",
+        "exerciseType": "CARDIO",
+        "fields": [
+          "timeSeconds",
+          "distanceKm"
+        ],
+        "gif": "videos/3671-5MRH8H2.gif"
+      }
+    }
+  ]
+}

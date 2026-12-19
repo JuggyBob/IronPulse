@@ -44,7 +44,14 @@ object ExerciseMediaStore {
     fun import(context: Context, exerciseId: Long, source: Uri, mimeType: String?): String? {
         val extension = MediaStore.extensionFor(mimeType)
         val target = fileFor(context, exerciseId, extension)
-        return MediaStore.copy(context, target, source, mimeType)
+        val result = MediaStore.copy(context, target, source, mimeType) ?: return null
+        // The new pick may carry a different extension than the previous one; remove the old
+        // copy under its previous name so replacing media never leaves an orphan behind. Only
+        // runs after a successful copy, so a failed import keeps the previous file.
+        dir(context).listFiles { file ->
+            file.isFile && file.name.startsWith("exercise_${exerciseId}.") && file.name != target.name
+        }?.forEach { it.delete() }
+        return result
     }
 
     /**

@@ -38,8 +38,10 @@ object ExerciseInstructions {
     private val ABBREVIATIONS = listOf("e.g.", "i.e.", "etc.", "vs.", "approx.", "No.")
 
     /** A bullet or a number the author already put at the start of a step. */
+    // 11-009: the numbered branch requires whitespace/end after "." or ")" so a leading
+    // decimal ("12.5 kg ...") is preserved instead of losing "12.".
     private val LEADING_MARKER = Regex(
-        """^\s*(?:[-•*–—]|\(?\d+[.)]|(?:step|set)\s*\d+\s*[:.)-])\s*""",
+        """^\s*(?:[-•*–—]|\(?\d+[.)](?=\s|$)|(?:step|set)\s*\d+\s*[:.)-])\s*""",
         RegexOption.IGNORE_CASE
     )
 

@@ -153,6 +153,9 @@ data class PreferencesSectionV1(
     val activeWorkoutDraft: String? = null,
     val weekStartsOnMonday: Boolean? = null,
     val autoSaveIntervalSeconds: Int? = null,
+    val autoPauseWorkoutOnClose: Boolean? = null,
+    val autoPauseWorkoutInactivityEnabled: Boolean? = null,
+    val workoutInactivityTimeoutSeconds: Int? = null,
     val autoCheckUpdatesOnStart: Boolean? = null,
     val aiWorkoutDataAccess: Boolean? = null,
     val postWorkoutAiSummaries: Boolean? = null,
@@ -164,7 +167,15 @@ data class PreferencesSectionV1(
     /** Three independent native-widget appearances. Null in v1 backups. */
     val widgetThemes: WidgetThemesV1? = null,
     /** v7 presentation preference: "RIR" or "RPE". Null keeps the default RIR. */
-    val effortDisplay: String? = null
+    val effortDisplay: String? = null,
+    /** Selected app font storage key (35-005). Null keeps the destination's current font. */
+    val font: String? = null,
+    /** Saved custom accent hex values as stored. Null keeps the destination's saved accents. */
+    val savedCustomAccents: String? = null,
+    /** Selected launcher icon key. Null keeps the destination's current icon. */
+    val launcherIcon: String? = null,
+    /** Per-exercise default rests JSON as stored. Null keeps the destination's values. */
+    val exerciseDefaultRestsJson: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -505,10 +516,17 @@ private fun PreferencesSectionV1.filledFieldCount(): Int {
     if (fullscreenEnabled != null) count++
     if (themeMode != null) count++
     if (accentColor != null) count++
+    if (font != null) count++
+    if (savedCustomAccents != null) count++
+    if (launcherIcon != null) count++
+    if (exerciseDefaultRestsJson != null) count++
     if (onboardingCompleted != null) count++
     if (activeWorkoutDraft != null) count++
     if (weekStartsOnMonday != null) count++
     if (autoSaveIntervalSeconds != null) count++
+    if (autoPauseWorkoutOnClose != null) count++
+    if (autoPauseWorkoutInactivityEnabled != null) count++
+    if (workoutInactivityTimeoutSeconds != null) count++
     if (autoCheckUpdatesOnStart != null) count++
     if (aiWorkoutDataAccess != null) count++
     if (postWorkoutAiSummaries != null) count++

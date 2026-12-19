@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.data.model.BodyWeightLog
 import com.example.data.model.WeightConversion
 import com.example.ui.components.ProgressionLineChart
 import com.example.ui.theme.DarkBg
@@ -57,13 +58,19 @@ import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.DarkSurfaceVariant
 import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.FireRed
 import com.example.ui.theme.MintGreen
+import com.example.ui.theme.OnDanger
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.viewmodel.MainViewModel
+import java.text.DateFormat
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
+import com.example.ui.components.dialogs.WeighInLogDialog
+import com.example.ui.components.dialogs.DeleteWeighInDialog
 
 /**
  * The Body Weight Timeline and Weigh-in Logs moved from Profile to Progress.
@@ -83,12 +90,15 @@ fun BodyWeightProgressSection(
 
     var showLogDialog by remember { mutableStateOf(false) }
     var weighInsExpanded by remember { mutableStateOf(false) }
+    var weightInputError by remember { mutableStateOf<String?>(null) }
+    var weighInToDelete by remember { mutableStateOf<BodyWeightLog?>(null) }
+    val invalidWeightMessage = stringResource(R.string.home_invalid_weight)
     var newWeightInput by remember { mutableStateOf("") }
     var weightNoteInput by remember { mutableStateOf("") }
     val sortedLogs = remember(weightLogs) { weightLogs.sortedByDescending { it.timestamp } }
     // Keyed on the current default locale so an app language change rebuilds the formatter.
     val dateFormat = remember(Locale.getDefault()) {
-        SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault())
+        (DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.getDefault()) as SimpleDateFormat)
     }
 
     Column(
@@ -134,6 +144,7 @@ fun BodyWeightProgressSection(
                                 withUnit = false
                             )
                             weightNoteInput = MainViewModel.WEIGH_IN_NOTE_MORNING
+                            weightInputError = null
                             showLogDialog = true
                         },
                         colors = ButtonDefaults.buttonColors(
@@ -224,76 +235,54 @@ fun BodyWeightProgressSection(
                     weightUnit = weightUnit,
                     dateFormat = dateFormat,
                     onShowAll = { weighInsExpanded = true },
-                    onDelete = { viewModel.deleteWeightLog(it) }
+                    onDelete = { weighInToDelete = it }
                 )
             }
         }
     }
 
     if (showLogDialog) {
-        AlertDialog(
-            onDismissRequest = { showLogDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.history_log_body_weight),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
+        WeighInLogDialog(
+            weightInput = newWeightInput,
+            onWeightChange = { input ->
+                newWeightInput = input
+                weightInputError = null
             },
-            text = {
-                Column {
-                    Text(
-                        stringResource(R.string.history_enter_morning_weigh_in),
-                        color = TextMuted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = newWeightInput,
-                        onValueChange = { newWeightInput = it },
-                        placeholder = { Text(stringResource(R.string.history_weight_example), color = TextMuted) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = weightFieldColors(),
-                        singleLine = true
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    OutlinedTextField(
-                        value = weightNoteInput,
-                        onValueChange = { weightNoteInput = it },
-                        placeholder = { Text(stringResource(R.string.history_note_hint), color = TextMuted) },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = weightFieldColors(),
-                        singleLine = true
-                    )
+            noteInput = weightNoteInput,
+            onNoteChange = { weightNoteInput = it },
+            weightError = weightInputError,
+            onSaveClick = {
+                val parsed = WeightConversion.parseToKg(newWeightInput, weightUnit)
+                // 30-003: finite, sane body-weight range only. A typo such as "8200" or
+                // "1e999" (Infinity) must never overwrite the profile weight; keep the
+                // dialog open with an error instead of saving or silently closing.
+                if (parsed != null && parsed.isFinite() && parsed <= 500.0) {
+                    viewModel.addWeightLog(parsed, weightNoteInput)
+                    showLogDialog = false
+                } else {
+                    weightInputError = invalidWeightMessage
                 }
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val parsed = WeightConversion.parseToKg(newWeightInput, weightUnit)
-                        if (parsed != null) viewModel.addWeightLog(parsed, weightNoteInput)
-                        showLogDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MintGreen,
-                        contentColor = OnAccent
-                    ),
-                    shape = RoundedCornerShape(10.dp)
-                ) { Text(stringResource(R.string.history_save_weigh_in), color = OnAccent, fontWeight = FontWeight.Bold) }
+            onDismiss = { showLogDialog = false }
+        )
+    }
+
+    // 30-004: deleting a weigh-in asks first, like the set deletions on the Progress tab.
+    weighInToDelete?.let { logToDelete ->
+        DeleteWeighInDialog(
+            message = dateFormat.format(Date(logToDelete.timestamp)) + " • " +
+                WeightConversion.format(logToDelete.weightKg, weightUnit),
+            onConfirm = {
+                weighInToDelete = null
+                viewModel.deleteWeightLog(logToDelete)
             },
-            dismissButton = {
-                TextButton(onClick = { showLogDialog = false }) {
-                    Text(stringResource(R.string.history_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { weighInToDelete = null }
         )
     }
 }
 
 @Composable
-private fun weightFieldColors() = OutlinedTextFieldDefaults.colors(
+internal fun weightFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedContainerColor = DarkSurfaceVariant,
     unfocusedContainerColor = DarkSurfaceVariant,
     focusedBorderColor = ElectricCyan,

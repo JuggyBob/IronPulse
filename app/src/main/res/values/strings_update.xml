@@ -22,6 +22,7 @@
     <string name="update_install_update" translatable="true">Install the update</string>
     <string name="update_try_again" translatable="true">Try again</string>
     <string name="update_cancelled" translatable="true">The check was cancelled.</string>
+    <string name="update_cancel_download">Cancel download</string>
     <string name="update_check_again" translatable="true">Check again</string>
     <string name="update_close" translatable="true">Close</string>
 

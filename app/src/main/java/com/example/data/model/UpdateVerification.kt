@@ -23,12 +23,19 @@ object UpdateVerification {
      *        be calculated.
      * @param packageProblem why the file is not an installable build of this app, or null when it
      *        is. This covers the package name and the signing key.
+     * @param downloadedVersion the versionName inside the downloaded APK, or null when the caller
+     *        did not read it (the version checks below are then skipped).
+     * @param expectedVersion the release's version the download claims to be, when known.
+     * @param installedVersion the running build's version, when known; the release must be newer.
      * @return null when the file may be installed, or the reason it may not.
      */
     fun problem(
         expectedDigest: String?,
         actualDigest: String?,
-        packageProblem: String?
+        packageProblem: String?,
+        downloadedVersion: String? = null,
+        expectedVersion: AppVersion? = null,
+        installedVersion: AppVersion? = null
     ): String? {
         if (expectedDigest != null) {
             if (actualDigest == null) {
@@ -40,6 +47,16 @@ object UpdateVerification {
         }
         if (packageProblem != null) {
             return packageProblem
+        }
+        if (expectedVersion != null) {
+            val downloaded = AppVersion.parse(downloadedVersion)
+                ?: return "The downloaded file's version could not be read, so it was not used."
+            if (downloaded.compareTo(expectedVersion) != 0) {
+                return "The downloaded file is not version ${expectedVersion.text}, so it was not used."
+            }
+            if (installedVersion != null && !expectedVersion.isNewerThan(installedVersion)) {
+                return "The downloaded file is not newer than the installed version, so it was not used."
+            }
         }
         return null
     }

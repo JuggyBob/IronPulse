@@ -3,6 +3,7 @@ package com.example
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseMedia
 import com.example.data.model.ExerciseType
+import com.example.data.model.ExerciseSchema
 import com.example.data.model.MuscleCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -63,32 +64,53 @@ class DatasetCatalogTest {
 
     @Test
     fun `every category the AI is told to use is a category the app can store`() {
-        // The prompt hardcodes this list; if MuscleCategory ever drifts, the AI would be asked to
-        // emit a value the catalog cannot represent and the exercise would land misfiled.
-        val promptCategories = listOf("Chest", "Back", "Legs", "Shoulders", "Arms", "Core", "Calisthenics")
-        assertEquals(promptCategories.sorted(), MuscleCategory.ALL.sorted())
+        // Production source of truth: AiExerciseFactory validates the AI reply against
+        // MuscleCategory.ALL, and ExerciseSchema exposes that same list as the editor chips.
+        // This replaces a hardcoded duplicate of the prompt string, which passed even if the
+        // production vocabulary drifted (39-001). The prompt literals in MainViewModel still
+        // repeat these words by hand; extracting them is a production change, tracked separately.
+        assertEquals(MuscleCategory.ALL, ExerciseSchema.MUSCLE_GROUP_CHIPS)
+        assertEquals(7, MuscleCategory.ALL.size)
+        assertEquals(MuscleCategory.ALL.distinct(), MuscleCategory.ALL)
+        // Every category must derive a body part the editor dropdown actually offers, so an
+        // AI-created exercise can never land outside the stored vocabulary.
+        for (category in MuscleCategory.ALL) {
+            assertTrue(
+                "category $category must map into the editor body parts",
+                ExerciseSchema.categoryToBodyPart(category) in ExerciseSchema.BODY_PART_OPTIONS
+            )
+        }
     }
 
     @Test
     fun `every body part the AI is told to use is one the dataset actually contains`() {
-        val promptBodyParts = listOf(
-            "chest", "back", "shoulders", "upper arms", "lower arms",
-            "waist", "upper legs", "lower legs", "cardio", "neck"
-        )
+        // Production vocabulary: ExerciseSchema.DATASET_BODY_PARTS is the key set the seeder,
+        // the body map and AiExerciseFactory all speak. The previous version asserted a
+        // test-local literal against itself (39-001).
+        val keys = ExerciseSchema.DATASET_BODY_PARTS
         // Exactly the ten body parts hasaneyldrm/exercises-dataset documents.
-        assertEquals(10, promptBodyParts.size)
-        assertEquals(promptBodyParts, promptBodyParts.distinct())
-        assertTrue("the dataset calls the core \"waist\"", promptBodyParts.contains("waist"))
+        assertEquals(10, keys.size)
+        assertTrue("the dataset calls the core waist", keys.contains("waist"))
+        assertTrue("every dataset key is lower case", keys.all { it == it.lowercase(java.util.Locale.ROOT) })
+        assertEquals(keys.size, ExerciseSchema.BODY_PART_OPTIONS.size)
+        assertEquals(ExerciseSchema.BODY_PART_OPTIONS.size, ExerciseSchema.BODY_PART_OPTIONS.distinct().size)
+        // Every key canonicalises to a display option the editor offers, and back.
+        for (key in keys) {
+            val display = ExerciseSchema.canonicalBodyPart(key)
+            assertTrue(display in ExerciseSchema.BODY_PART_OPTIONS)
+            assertEquals(key, display.lowercase(java.util.Locale.ROOT))
+            assertTrue(ExerciseSchema.isKnownBodyPart(key))
+        }
     }
 
     @Test
-    fun `the three exercise types are the ones the logging screens branch on`() {
-        val types = listOf(
-            ExerciseType.STANDARD_WEIGHT,
-            ExerciseType.ADDED_WEIGHT,
-            ExerciseType.PURE_BODYWEIGHT
-        )
-        assertEquals(3, types.distinct().size)
+    fun `the exercise types are the ones the logging screens branch on`() {
+        // Production list the editor iterates (ExerciseType.ALL), not a test-local subset:
+        // it must carry all four loggable types, CARDIO included, with no duplicates.
+        assertEquals(4, ExerciseType.ALL.size)
+        assertEquals(ExerciseType.ALL.distinct(), ExerciseType.ALL)
+        assertTrue(ExerciseType.CARDIO in ExerciseType.ALL)
+        assertEquals(setOf(ExerciseType.CARDIO), ExerciseType.DISTANCE_BASED)
     }
 
     // ---------------- Ownership semantics ----------------

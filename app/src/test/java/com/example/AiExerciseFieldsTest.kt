@@ -90,7 +90,8 @@ class AiExerciseFieldsTest {
         )
 
         assertNotNull(exercise)
-        // The bodyweight default is safe; the conflicting pair is never persisted.
-        assertEquals("reps,holdSeconds", exercise!!.supportedFields)
+        // The conflicting pair is repaired field-by-field (first selected wins, 11-004);
+        // the invalid combination is never persisted as-is.
+        assertEquals("weight", exercise!!.supportedFields)
     }
 }

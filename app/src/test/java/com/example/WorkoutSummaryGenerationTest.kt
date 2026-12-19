@@ -30,6 +30,7 @@ import com.example.data.repository.FitnessRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -209,6 +210,62 @@ class WorkoutSummaryGenerationTest {
         assertNotNull(db.workoutAiSummaryDao().getSummaryForWorkout(currentId))
     }
 
+    @Test
+    fun `summary prompt counts full totals while showing only the first eighty sets`() {
+        fun set(number: Int, isWarmup: Boolean = false, isDropSet: Boolean = false) = LoggedSet(
+            sessionId = 99,
+            exerciseId = 1,
+            exerciseName = "Push-up",
+            exerciseType = com.example.data.model.ExerciseType.PURE_BODYWEIGHT,
+            setNumber = number,
+            reps = 10,
+            isCompleted = true,
+            isWarmup = isWarmup,
+            // LoggedSet.isDropSet is derived from a non-blank parentSetUid.
+            parentSetUid = if (isDropSet) "parent-set" else null,
+            dropIndex = if (isDropSet) 1 else 0
+        )
+        val sets = buildList {
+            repeat(82) { add(set(it + 1)) }
+            repeat(5) { add(set(83 + it, isWarmup = true)) }
+            repeat(3) { add(set(88 + it, isDropSet = true)) }
+        }
+        val current = com.example.data.model.SessionWithSets(
+            session = WorkoutSession(
+                id = 99,
+                title = "Long Day",
+                startTime = 1_735_689_600_000L,
+                endTime = 1_735_689_600_000L + 3_600_000L
+            ),
+            sets = sets
+        )
+        val generator = WorkoutSummaryGenerator(repository, aiService())
+        val prompt = generator.buildPrompt(
+            com.example.data.ai.WorkoutComparison(
+                current = current,
+                previous = null,
+                match = com.example.data.ai.WorkoutComparisonMatch.NONE
+            )
+        )
+
+        assertTrue(prompt.contains("completedSets: 90 (showing first 80)"))
+        assertTrue(prompt.contains("warmupSets: 5"))
+        assertTrue(prompt.contains("dropSets: 3"))
+        assertTrue(prompt.contains("workingSets: 82"))
+        assertTrue(prompt.contains("additional sets were omitted"))
+        assertEquals(80, prompt.lineSequence().count { it.startsWith("- Push-up") })
+
+        val small = current.copy(sets = listOf(set(1), set(2)))
+        val smallPrompt = generator.buildPrompt(
+            com.example.data.ai.WorkoutComparison(
+                current = small,
+                previous = null,
+                match = com.example.data.ai.WorkoutComparisonMatch.NONE
+            )
+        )
+        assertTrue(smallPrompt.contains("completedSets: 2"))
+        assertFalse(smallPrompt.contains("(showing first 80)"))
+    }
     @Test
     fun `a provider failure leaves the workout and stores no summary`() = runBlocking {
         val currentId = insertSession("Solo Push Day", 7_000_000L, reps = 10)

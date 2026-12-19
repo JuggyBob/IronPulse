@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">Elige un formato. La vista previa usa los mismos datos que el archivo guardado.</string>
     <string name="export_ui_preparing" translatable="true">Preparando %1$s…</string>
     <string name="export_ui_format_preview" translatable="true">Vista previa de %1$s</string>
+    <string name="export_ui_pdf_preview_limited">La vista previa muestra las primeras %1$d de %2$d páginas.</string>
+    <string name="export_ui_pdf_preview_unavailable">Vista previa del PDF no disponible: el archivo se creó correctamente.</string>
     <string name="export_ui_pdf_page" translatable="true">Página PDF %1$d</string>
     <string name="export_ui_export" translatable="true">Exportar</string>
     <string name="export_ui_cancel" translatable="true">Cancelar</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">Valores separados por comas</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Libro de Excel</string>
     <string name="export_ui_no_rows" translatable="true">No hay filas para previsualizar.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d páginas más</string>
 </resources>

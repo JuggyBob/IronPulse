@@ -1,11 +1,14 @@
 package com.example.data.preferences
 
+import com.example.data.ai.ApiKeyCipher
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -16,10 +19,15 @@ import com.example.ui.theme.AccentColors
 import com.example.ui.theme.AppFont
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
-val Context.userDataStore: DataStore<Preferences> by preferencesDataStore(name = "user_preferences")
+val Context.userDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "user_preferences",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 /**
  * Everything that decides which Home widgets are shown and how they are personalized.
@@ -214,6 +222,15 @@ class UserPreferencesRepository(private val context: Context) {
          */
         val AUTO_SAVE_INTERVAL_SECONDS = intPreferencesKey("auto_save_interval_seconds")
 
+        /** Whether the workout timer freezes automatically when the app is closed/backgrounded. */
+        val AUTO_PAUSE_WORKOUT_ON_CLOSE = booleanPreferencesKey("auto_pause_workout_on_close")
+
+        /** Whether the workout timer pauses after a chosen span without interaction. */
+        val AUTO_PAUSE_WORKOUT_INACTIVITY_ENABLED = booleanPreferencesKey("auto_pause_workout_inactivity_enabled")
+
+        /** Inactivity span after which the workout timer auto-pauses, in seconds. */
+        val WORKOUT_INACTIVITY_TIMEOUT_SECONDS = intPreferencesKey("workout_inactivity_timeout_seconds")
+
         /**
          * Whether the app looks for a newer release when it starts.
          *
@@ -266,6 +283,10 @@ class UserPreferencesRepository(private val context: Context) {
         /** The intervals the settings page offers, in seconds. */
         val AUTO_SAVE_INTERVAL_OPTIONS = listOf(5, 10, 15, 30, 60)
         const val DEFAULT_AUTO_SAVE_INTERVAL_SECONDS = 10
+
+        /** Inactivity timeout choices for the workout auto-pause setting, in seconds. */
+        val WORKOUT_INACTIVITY_TIMEOUT_OPTIONS = listOf(60, 120, 300, 600)
+        const val DEFAULT_WORKOUT_INACTIVITY_TIMEOUT_SECONDS = 300
 
         /**
          * The routine the athlete has scheduled their week with.
@@ -331,6 +352,12 @@ class UserPreferencesRepository(private val context: Context) {
         val weekStartsOnMonday: Boolean = true,
         /** How often the in-progress workout is auto saved, in seconds. */
         val autoSaveIntervalSeconds: Int = DEFAULT_AUTO_SAVE_INTERVAL_SECONDS,
+        /** Whether the workout timer freezes automatically when the app is closed/backgrounded. */
+        val autoPauseWorkoutOnClose: Boolean = false,
+        /** Whether the workout timer pauses after a chosen span without interaction. */
+        val autoPauseWorkoutInactivityEnabled: Boolean = false,
+        /** Inactivity span after which the workout timer auto-pauses, in seconds. */
+        val workoutInactivityTimeoutSeconds: Int = DEFAULT_WORKOUT_INACTIVITY_TIMEOUT_SECONDS,
         /** Whether a newer release is looked up automatically when the app starts. */
         val autoCheckUpdatesOnStart: Boolean = true,
         /** Explicit permission for the AI Coach to retrieve personal workout data. */
@@ -341,7 +368,12 @@ class UserPreferencesRepository(private val context: Context) {
         val materialExpressive3: Boolean = false
     )
 
-    val appSettingsFlow: Flow<AppSettings> = context.userDataStore.data.map { prefs ->
+    // A corrupt or unreadable preferences file must degrade to defaults, never crash-loop launch.
+    private val safePreferencesFlow: Flow<Preferences> = context.userDataStore.data.catch { throwable ->
+        if (throwable is IOException) emit(emptyPreferences()) else throw throwable
+    }
+
+    val appSettingsFlow: Flow<AppSettings> = safePreferencesFlow.map { prefs ->
         AppSettings(
             languageTag = com.example.data.locale.AppLanguage.fromTag(prefs[LANGUAGE_TAG]).tag,
             unit = prefs[WEIGHT_UNIT] ?: "kg",
@@ -358,6 +390,10 @@ class UserPreferencesRepository(private val context: Context) {
             weekStartsOnMonday = prefs[WEEK_STARTS_ON_MONDAY] ?: true,
             autoSaveIntervalSeconds = (prefs[AUTO_SAVE_INTERVAL_SECONDS]
                 ?: DEFAULT_AUTO_SAVE_INTERVAL_SECONDS).coerceIn(5, 300),
+            autoPauseWorkoutOnClose = prefs[AUTO_PAUSE_WORKOUT_ON_CLOSE] ?: false,
+            autoPauseWorkoutInactivityEnabled = prefs[AUTO_PAUSE_WORKOUT_INACTIVITY_ENABLED] ?: false,
+            workoutInactivityTimeoutSeconds = (prefs[WORKOUT_INACTIVITY_TIMEOUT_SECONDS]
+                ?: DEFAULT_WORKOUT_INACTIVITY_TIMEOUT_SECONDS).coerceIn(60, 600),
             autoCheckUpdatesOnStart = prefs[AUTO_CHECK_UPDATES_ON_START] ?: true,
             aiWorkoutDataAccess = prefs[AI_WORKOUT_DATA_ACCESS] ?: false,
             postWorkoutAiSummaries = prefs[POST_WORKOUT_AI_SUMMARIES] ?: false,
@@ -365,7 +401,7 @@ class UserPreferencesRepository(private val context: Context) {
         )
     }
 
-    val aiWorkoutDataAccessFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val aiWorkoutDataAccessFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[AI_WORKOUT_DATA_ACCESS] ?: false
     }
 
@@ -377,7 +413,7 @@ class UserPreferencesRepository(private val context: Context) {
         context.userDataStore.edit { it[AI_WORKOUT_DATA_ACCESS] = enabled }
     }
 
-    val postWorkoutAiSummariesFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val postWorkoutAiSummariesFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[POST_WORKOUT_AI_SUMMARIES] ?: false
     }
 
@@ -386,7 +422,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     val androidWidgetThemesFlow: Flow<com.example.data.model.AndroidWidgetThemes> =
-        context.userDataStore.data.map { prefs ->
+        safePreferencesFlow.map { prefs ->
             com.example.data.model.AndroidWidgetThemes(
                 streak = widgetTheme(prefs[ANDROID_WIDGET_THEME_STREAK]),
                 weekly = widgetTheme(prefs[ANDROID_WIDGET_THEME_WEEKLY]),
@@ -410,7 +446,7 @@ class UserPreferencesRepository(private val context: Context) {
      * The language tag on its own, for surfaces that must observe a language change without
      * recomposing every other setting.
      */
-    val languageTagFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val languageTagFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         com.example.data.locale.AppLanguage.fromTag(prefs[LANGUAGE_TAG]).tag
     }
 
@@ -433,7 +469,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** Whether the athlete profile may be sent to Gemini together with the AI prompts. */
-    val shareAthleteDataFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val shareAthleteDataFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[SHARE_ATHLETE_DATA_WITH_AI] ?: false
     }
 
@@ -445,7 +481,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Whether exercise animations loop on their own. When false the athlete taps to start them,
      * which is the setting to use on metered data or a low battery.
      */
-    val autoplayExerciseDemosFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val autoplayExerciseDemosFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[AUTOPLAY_EXERCISE_DEMOS] ?: true
     }
 
@@ -459,7 +495,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Exposed as its own flow as well as through [AppSettings] so the app root can subscribe to the
      * single boolean instead of recomposing the whole tree whenever another preference changes.
      */
-    val liquidGlassEnabledFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val liquidGlassEnabledFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[LIQUID_GLASS_ENABLED] ?: true
     }
 
@@ -473,7 +509,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Its own flow so the activity can apply the window policy immediately, without waiting for the
      * rest of the settings snapshot.
      */
-    val fullscreenEnabledFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val fullscreenEnabledFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[FULLSCREEN_MODE] ?: true
     }
 
@@ -488,7 +524,7 @@ class UserPreferencesRepository(private val context: Context) {
      * the autosave interval never re-applies the theme, and changing the theme never touches the
      * Liquid Glass toggle. An unknown or missing value falls back to IronPulse.
      */
-    val themeModeFlow: Flow<ThemeMode> = context.userDataStore.data.map { prefs ->
+    val themeModeFlow: Flow<ThemeMode> = safePreferencesFlow.map { prefs ->
         ThemeMode.fromStorageKey(prefs[THEME_MODE])
     }
 
@@ -502,7 +538,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Blank means the original per-theme IronPulse blue. Invalid stored values fall back to the
      * default instead of making the app render an unpredictable colour.
      */
-    val accentColorHexFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val accentColorHexFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         AccentColors.normalizeHex(prefs[ACCENT_COLOR]).orEmpty()
     }
 
@@ -526,7 +562,7 @@ class UserPreferencesRepository(private val context: Context) {
      *
      * A corrupt or obsolete key reads back as [AppFont.DEFAULT] instead of crashing the app root.
      */
-    val fontFlow: Flow<AppFont> = context.userDataStore.data.map { prefs ->
+    val fontFlow: Flow<AppFont> = safePreferencesFlow.map { prefs ->
         AppFont.fromKey(prefs[APP_FONT])
     }
 
@@ -536,7 +572,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** The selected launcher icon key; absent means the original icon. */
-    val launcherIconFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val launcherIconFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         prefs[LAUNCHER_ICON]?.takeIf { it.isNotBlank() } ?: "default"
     }
 
@@ -547,7 +583,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** Custom accents saved by the athlete, oldest first and de-duplicated. */
-    val savedCustomAccentsFlow: Flow<List<String>> = context.userDataStore.data.map { prefs ->
+    val savedCustomAccentsFlow: Flow<List<String>> = safePreferencesFlow.map { prefs ->
         val raw = prefs[SAVED_CUSTOM_ACCENTS].orEmpty()
         if (raw.isBlank()) return@map emptyList()
         runCatching {
@@ -598,7 +634,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** How often the workout in progress is written to disk, in seconds. */
-    val autoSaveIntervalSecondsFlow: Flow<Int> = context.userDataStore.data.map { prefs ->
+    val autoSaveIntervalSecondsFlow: Flow<Int> = safePreferencesFlow.map { prefs ->
         (prefs[AUTO_SAVE_INTERVAL_SECONDS] ?: DEFAULT_AUTO_SAVE_INTERVAL_SECONDS).coerceIn(5, 300)
     }
 
@@ -608,8 +644,22 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun setAutoPauseWorkoutOnClose(enabled: Boolean) {
+        context.userDataStore.edit { it[AUTO_PAUSE_WORKOUT_ON_CLOSE] = enabled }
+    }
+
+    suspend fun setAutoPauseWorkoutInactivityEnabled(enabled: Boolean) {
+        context.userDataStore.edit { it[AUTO_PAUSE_WORKOUT_INACTIVITY_ENABLED] = enabled }
+    }
+
+    suspend fun setWorkoutInactivityTimeoutSeconds(seconds: Int) {
+        context.userDataStore.edit {
+            it[WORKOUT_INACTIVITY_TIMEOUT_SECONDS] = seconds.coerceIn(60, 600)
+        }
+    }
+
     /** Whether a newer release is looked up automatically when the app starts. */
-    val autoCheckUpdatesOnStartFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val autoCheckUpdatesOnStartFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[AUTO_CHECK_UPDATES_ON_START] ?: true
     }
 
@@ -623,7 +673,7 @@ class UserPreferencesRepository(private val context: Context) {
      * The UI compares it with the running version: once the app is updated the stored version is
      * older and the reminder is allowed again.
      */
-    val dismissedUpdatePromptVersionFlow: Flow<String?> = context.userDataStore.data.map { prefs ->
+    val dismissedUpdatePromptVersionFlow: Flow<String?> = safePreferencesFlow.map { prefs ->
         prefs[DISMISSED_UPDATE_PROMPT_VERSION]?.takeIf { it.isNotBlank() }
     }
 
@@ -635,7 +685,7 @@ class UserPreferencesRepository(private val context: Context) {
      * The Home widget configuration, read as one value so the order and the hidden set can never
      * be observed half-updated by the Home screen.
      */
-    val homeWidgetConfigFlow: Flow<HomeWidgetConfig> = context.userDataStore.data.map { prefs ->
+    val homeWidgetConfigFlow: Flow<HomeWidgetConfig> = safePreferencesFlow.map { prefs ->
         HomeWidgetConfig(
             order = parseWidgetIds(prefs[HOME_WIDGET_ORDER]),
             hiddenIds = prefs[HOME_WIDGET_HIDDEN]?.let { parseWidgetIdSet(it) }
@@ -649,12 +699,12 @@ class UserPreferencesRepository(private val context: Context) {
     val homeWidgetHiddenFlow: Flow<Set<String>?> = homeWidgetConfigFlow.map { it.hiddenIds }
 
     /** The app-private motivation photo path, or blank when none is selected. */
-    val homeWidgetPhotoPathFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val homeWidgetPhotoPathFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         prefs[HOME_WIDGET_PHOTO_PATH].orEmpty()
     }
 
     /** The athlete's weekly workout target, clamped to the range the manager offers. */
-    val homeWidgetWeeklyGoalFlow: Flow<Int> = context.userDataStore.data.map { prefs ->
+    val homeWidgetWeeklyGoalFlow: Flow<Int> = safePreferencesFlow.map { prefs ->
         (prefs[HOME_WIDGET_WEEKLY_GOAL] ?: DEFAULT_HOME_WIDGET_WEEKLY_GOAL).coerceIn(1, 7)
     }
 
@@ -711,7 +761,7 @@ class UserPreferencesRepository(private val context: Context) {
     /**
      * The routine the athlete has scheduled their week with, or 0 when none has been picked.
      */
-    val activeRoutineIdFlow: Flow<Long> = context.userDataStore.data.map { prefs ->
+    val activeRoutineIdFlow: Flow<Long> = safePreferencesFlow.map { prefs ->
         prefs[ACTIVE_ROUTINE_ID] ?: 0L
     }
 
@@ -720,7 +770,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** The active weekly Schedule, or 0 when the athlete has not chosen one. */
-    val activeScheduleIdFlow: Flow<Long> = context.userDataStore.data.map { prefs ->
+    val activeScheduleIdFlow: Flow<Long> = safePreferencesFlow.map { prefs ->
         prefs[ACTIVE_SCHEDULE_ID] ?: 0L
     }
 
@@ -761,7 +811,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Kept so the About screen can show the release notes without a network, and so it can say
      * that what it is showing was last refreshed at a certain time.
      */
-    val cachedReleaseFlow: Flow<String?> = context.userDataStore.data.map { prefs ->
+    val cachedReleaseFlow: Flow<String?> = safePreferencesFlow.map { prefs ->
         prefs[CACHED_GITHUB_RELEASE]
     }
 
@@ -772,7 +822,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** False until the athlete finishes the first run onboarding. */
-    val onboardingCompletedFlow: Flow<Boolean> = context.userDataStore.data.map { prefs ->
+    val onboardingCompletedFlow: Flow<Boolean> = safePreferencesFlow.map { prefs ->
         prefs[ONBOARDING_COMPLETED] ?: false
     }
 
@@ -786,7 +836,7 @@ class UserPreferencesRepository(private val context: Context) {
         com.example.data.model.CustomRestTimer(name = "Heavy Compound", totalSeconds = 180)
     )
 
-    val savedRestTimersFlow: Flow<List<com.example.data.model.CustomRestTimer>> = context.userDataStore.data.map { preferences ->
+    val savedRestTimersFlow: Flow<List<com.example.data.model.CustomRestTimer>> = safePreferencesFlow.map { preferences ->
         decodeRestTimers(preferences[SAVED_REST_TIMERS_JSON])
     }
 
@@ -796,12 +846,21 @@ class UserPreferencesRepository(private val context: Context) {
             val array = org.json.JSONArray(rawJson)
             val list = mutableListOf<com.example.data.model.CustomRestTimer>()
             for (i in 0 until array.length()) {
-                val obj = array.getJSONObject(i)
+                // Skip a malformed element instead of discarding every timer with it.
+                val obj = array.optJSONObject(i) ?: continue
+                val name = obj.optString("name", "Rest Timer").ifBlank { "Rest Timer" }
+                val totalSeconds = obj.optInt("totalSeconds", 90).coerceIn(5, 3600)
+                val storedId = obj.optString("id", "")
+                val id = storedId.ifBlank {
+                    // Deterministic, so a legacy timer keeps one identity across reads and the
+                    // first save that includes it persists that same id.
+                    java.util.UUID.nameUUIDFromBytes("$i|$name|$totalSeconds".toByteArray(Charsets.UTF_8)).toString()
+                }
                 list.add(
                     com.example.data.model.CustomRestTimer(
-                        id = obj.optString("id", java.util.UUID.randomUUID().toString()),
-                        name = obj.optString("name", "Rest Timer"),
-                        totalSeconds = obj.optInt("totalSeconds", 90)
+                        id = id,
+                        name = name,
+                        totalSeconds = totalSeconds
                     )
                 )
             }
@@ -812,7 +871,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** Per-exercise default rest in seconds; absent means no automatic timer. */
-    val exerciseDefaultRestsFlow: Flow<Map<Long, Int>> = context.userDataStore.data.map { prefs ->
+    val exerciseDefaultRestsFlow: Flow<Map<Long, Int>> = safePreferencesFlow.map { prefs ->
         parseExerciseDefaultRests(prefs[EXERCISE_DEFAULT_RESTS_JSON])
     }
 
@@ -880,11 +939,11 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
-    val geminiApiKeyFlow: Flow<String> = context.userDataStore.data.map { preferences ->
-        preferences[GEMINI_API_KEY] ?: ""
+    val geminiApiKeyFlow: Flow<String> = safePreferencesFlow.map { preferences ->
+        ApiKeyCipher.decrypt(preferences[GEMINI_API_KEY] ?: "")
     }
 
-    val geminiModelFlow: Flow<String> = context.userDataStore.data.map { preferences ->
+    val geminiModelFlow: Flow<String> = safePreferencesFlow.map { preferences ->
         preferences[GEMINI_MODEL_NAME] ?: ""
     }
 
@@ -902,11 +961,11 @@ class UserPreferencesRepository(private val context: Context) {
      * existed and who has never opened Settings. Reading the profile key alone is what kept the
      * onboarding chips dead: nothing writes it until the form is submitted.
      */
-    val preferredUnitFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val preferredUnitFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         prefs[WEIGHT_UNIT] ?: prefs[PROFILE_PREFERRED_UNIT] ?: "kg"
     }
 
-    val userProfileFlow: Flow<UserProfile?> = context.userDataStore.data.map { prefs ->
+    val userProfileFlow: Flow<UserProfile?> = safePreferencesFlow.map { prefs ->
         if (prefs[PROFILE_IS_SAVED] == true) {
             UserProfile(
                 id = 1,
@@ -918,8 +977,7 @@ class UserPreferencesRepository(private val context: Context) {
                 targetWeightKg = prefs[PROFILE_TARGET_WEIGHT_KG] ?: 78.0,
                 age = prefs[PROFILE_AGE] ?: 26,
                 preferredUnit = prefs[PROFILE_PREFERRED_UNIT] ?: "kg",
-                fitnessLevel = prefs[PROFILE_FITNESS_LEVEL] ?: "Intermediate",
-                customApiKey = prefs[GEMINI_API_KEY] ?: ""
+                fitnessLevel = prefs[PROFILE_FITNESS_LEVEL] ?: "Intermediate"
             )
         } else {
             null
@@ -934,7 +992,7 @@ class UserPreferencesRepository(private val context: Context) {
      * not usable.
      */
     suspend fun storedProfileWeightKg(): Double? {
-        val prefs = context.userDataStore.data.first()
+        val prefs = safePreferencesFlow.first()
         if (prefs[PROFILE_IS_SAVED] != true) return null
         return prefs[PROFILE_CURRENT_WEIGHT_KG]?.takeIf { it > 0.0 }
     }
@@ -972,7 +1030,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Non-null on startup means the athlete closed the app mid workout and the session can be
      * offered back to them.
      */
-    val activeWorkoutDraftFlow: Flow<String?> = context.userDataStore.data.map { prefs ->
+    val activeWorkoutDraftFlow: Flow<String?> = safePreferencesFlow.map { prefs ->
         prefs[ACTIVE_WORKOUT_DRAFT]?.takeIf { it.isNotBlank() }
     }
 
@@ -996,7 +1054,7 @@ class UserPreferencesRepository(private val context: Context) {
      * Kept beside the profile rather than inside it because the picture is a file on disk, not a
      * field of the athlete.
      */
-    val profileAvatarPathFlow: Flow<String> = context.userDataStore.data.map { prefs ->
+    val profileAvatarPathFlow: Flow<String> = safePreferencesFlow.map { prefs ->
         prefs[PROFILE_AVATAR_PATH].orEmpty()
     }
 
@@ -1023,17 +1081,17 @@ class UserPreferencesRepository(private val context: Context) {
      * entirely, and there was no way to tell "20 reps at bodyweight" apart from "20 reps holding
      * +10 kg", which are very different athletes.
      */
-    val benchmarkPullUpsFlow: Flow<Int> = context.userDataStore.data.map { it[PR_PULL_UPS] ?: 0 }
-    val benchmarkPushUpsFlow: Flow<Int> = context.userDataStore.data.map { it[PR_PUSH_UPS] ?: 0 }
+    val benchmarkPullUpsFlow: Flow<Int> = safePreferencesFlow.map { it[PR_PULL_UPS] ?: 0 }
+    val benchmarkPushUpsFlow: Flow<Int> = safePreferencesFlow.map { it[PR_PUSH_UPS] ?: 0 }
     val benchmarkBulgarianSplitSquatFlow: Flow<Int> =
-        context.userDataStore.data.map { it[PR_BULGARIAN_SPLIT_SQUAT] ?: 0 }
+        safePreferencesFlow.map { it[PR_BULGARIAN_SPLIT_SQUAT] ?: 0 }
 
     val benchmarkPullUpsAddedWeightFlow: Flow<Int> =
-        context.userDataStore.data.map { it[PR_PULL_UPS_ADDED] ?: 0 }
+        safePreferencesFlow.map { it[PR_PULL_UPS_ADDED] ?: 0 }
     val benchmarkPushUpsAddedWeightFlow: Flow<Int> =
-        context.userDataStore.data.map { it[PR_PUSH_UPS_ADDED] ?: 0 }
+        safePreferencesFlow.map { it[PR_PUSH_UPS_ADDED] ?: 0 }
     val benchmarkBulgarianSplitSquatAddedWeightFlow: Flow<Int> =
-        context.userDataStore.data.map { it[PR_BULGARIAN_SPLIT_SQUAT_ADDED] ?: 0 }
+        safePreferencesFlow.map { it[PR_BULGARIAN_SPLIT_SQUAT_ADDED] ?: 0 }
 
     suspend fun saveBenchmarkPullUps(reps: Int, addedKg: Int = 0) {
         if (reps <= 0) return
@@ -1073,7 +1131,7 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun saveGeminiApiKey(apiKey: String) {
         context.userDataStore.edit { preferences ->
-            preferences[GEMINI_API_KEY] = apiKey.trim()
+            preferences[GEMINI_API_KEY] = ApiKeyCipher.encrypt(apiKey.trim())
         }
     }
 

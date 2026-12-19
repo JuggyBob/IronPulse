@@ -6,6 +6,8 @@
  */
 package com.example.ui.viewmodel
 
+import com.example.data.backup.UserDataBackupManager
+import kotlinx.coroutines.sync.withLock
 import com.example.data.model.LocalDateKey
 import com.example.data.model.RoutineDay
 import com.example.data.model.RoutineParser
@@ -28,6 +30,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
@@ -62,6 +65,20 @@ class PlanController(
 
     val scheduleSlots: StateFlow<List<ScheduleDaySlot>> = planRepository.scheduleSlots
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** True only after the underlying Room flows have emitted once (25-012): the seeded empty
+     * lists above are indistinguishable from a genuinely empty library until then. */
+    val routinesReady: StateFlow<Boolean> = planRepository.routines
+        .map { true }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), false)
+
+    val schedulesReady: StateFlow<Boolean> = planRepository.schedules
+        .map { true }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), false)
+
+    val scheduleSlotsReady: StateFlow<Boolean> = planRepository.scheduleSlots
+        .map { true }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), false)
 
     val activeScheduleId: StateFlow<Long> = preferences.activeScheduleIdFlow
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), 0L)
@@ -128,7 +145,10 @@ class PlanController(
             today = System.currentTimeMillis(),
             weekStartsOnMonday = mondayFirst
         )
-    }.stateIn(
+    }
+        // 05-009: streak math (all sessions x sets, day walk) runs off the main thread.
+        .flowOn(Dispatchers.Default)
+        .stateIn(
         scope,
         SharingStarted.WhileSubscribed(5_000),
         WorkoutStreak.calculate(emptyList(), emptyList(), System.currentTimeMillis())
@@ -155,11 +175,20 @@ class PlanController(
                 if (activeSchedule != 0L || legacyActive <= 0L) return@collectLatest
                 val migrated = schedules.firstOrNull { it.legacyRoutineId == legacyActive }
                     ?: return@collectLatest
-                preferences.migrateActiveRoutine(
-                    legacyRoutineId = legacyActive,
-                    scheduleId = migrated.id,
-                    consumeLegacyKey = true
-                )
+                // 05-008: serialized with the backup importer; re-read the persisted keys
+                // inside the lock so a restore that landed meanwhile is never clobbered.
+                while (isImportApplying()) delay(200)
+                UserDataBackupManager.operationMutex.withLock {
+                    val activeNow = preferences.activeScheduleIdFlow.first()
+                    val legacyNow = preferences.activeRoutineIdFlow.first()
+                    if (activeNow == 0L && legacyNow == legacyActive) {
+                        preferences.migrateActiveRoutine(
+                            legacyRoutineId = legacyActive,
+                            scheduleId = migrated.id,
+                            consumeLegacyKey = true
+                        )
+                    }
+                }
             }
         }
 
@@ -174,20 +203,27 @@ class PlanController(
                 // Restored rows are verified exactly before the import commits; rewriting them
                 // here would fail that comparison and roll the import back.
                 while (isImportApplying()) delay(200)
-                val today = com.example.data.model.ActivityHeatmap.startOfDay(
-                    System.currentTimeMillis()
-                )
-                val rows = if (schedule == null) {
-                    emptyList()
-                } else {
-                    WorkoutStreak.buildScheduleRows(
-                        routineId = schedule.id,
-                        days = days,
-                        fromDate = today
-                    )
+                // 05-008: serialized with the backup importer, and the captured schedule/days are
+                // re-validated inside the lock - a mismatch means an import landed while this
+                // block waited, so skip and let the next emission rematerialize restored data.
+                UserDataBackupManager.operationMutex.withLock {
+                    if (activeSchedule.value?.id == schedule?.id && activeScheduleDays.value == days) {
+                        val today = com.example.data.model.ActivityHeatmap.startOfDay(
+                            System.currentTimeMillis()
+                        )
+                        val rows = if (schedule == null) {
+                            emptyList()
+                        } else {
+                            WorkoutStreak.buildScheduleRows(
+                                routineId = schedule.id,
+                                days = days,
+                                fromDate = today
+                            )
+                        }
+                        planRepository.replaceFutureSchedule(fromDate = today, rows = rows)
+                        onPlanChanged()
+                    }
                 }
-                planRepository.replaceFutureSchedule(fromDate = today, rows = rows)
-                onPlanChanged()
             }
         }
     }

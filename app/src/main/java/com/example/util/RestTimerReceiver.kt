@@ -8,13 +8,22 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.example.MainActivity
 import com.example.R
+import com.example.data.locale.AppLanguage
+import com.example.data.locale.AppLocale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 class RestTimerReceiver : BroadcastReceiver() {
     companion object {
+        private const val TAG = "RestTimerReceiver"
+
         /** Channel id used by older builds; retired during the locale-channel migration. */
         internal const val LEGACY_CHANNEL_ID = "fitpulse_rest_timer_channel"
         const val NOTIFICATION_ID = 4001
@@ -41,8 +50,25 @@ class RestTimerReceiver : BroadcastReceiver() {
         }
 
         private fun resolvedLocale(context: Context): Locale {
-            val locales = context.resources.configuration.locales
-            return if (locales.size() > 0) locales[0] else Locale.getDefault()
+            // The persisted app language wins over the system locale, which is all a cold
+            // receiver process would otherwise see on pre-33 devices.
+            val tag = AppLocale.persistedTagBlocking(context)
+            val language = if (tag.isBlank()) {
+                AppLocale.platformLanguage(context) ?: AppLanguage.DEFAULT
+            } else {
+                AppLanguage.fromTag(tag)
+            }
+            return language.displayLocale
+        }
+
+        private fun localizedContext(context: Context): Context {
+            val tag = AppLocale.persistedTagBlocking(context)
+            val language = if (tag.isBlank()) {
+                AppLocale.platformLanguage(context) ?: AppLanguage.DEFAULT
+            } else {
+                AppLanguage.fromTag(tag)
+            }
+            return AppLocale.wrap(context.applicationContext, language)
         }
 
         /** Guard rail: only channels this app owns may be deleted during a locale switch. */
@@ -85,41 +111,74 @@ class RestTimerReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent?) {
-        val timerName = intent?.getStringExtra(RestTimerScheduler.EXTRA_TIMER_NAME)
+        var timerName = intent?.getStringExtra(RestTimerScheduler.EXTRA_TIMER_NAME)
             ?.takeIf { it.isNotBlank() }
             ?: context.getString(R.string.notification_rest_timer_default_name)
-        val endTime = intent?.getLongExtra(RestTimerScheduler.EXTRA_TIMER_END_TIME, 0L) ?: 0L
+        var endTime = intent?.getLongExtra(RestTimerScheduler.EXTRA_TIMER_END_TIME, 0L) ?: 0L
+
+        // Alarms do not survive a reboot or an app update: restore the persisted timer
+        // instead of silently losing the alert.
+        val action = intent?.action
+        if (action == Intent.ACTION_BOOT_COMPLETED || action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            val pending = RestTimerScheduler.pendingTimer(context) ?: return
+            val nowMs = System.currentTimeMillis()
+            if (pending.first > nowMs) {
+                val remainingSeconds = ((pending.first - nowMs) / 1000L).toInt().coerceAtLeast(1)
+                RestTimerScheduler.scheduleRestTimer(context, remainingSeconds, pending.second, pending.first)
+                return
+            }
+            // The end time passed while the device was off: fall through and alert now.
+            endTime = pending.first
+            timerName = pending.second.takeIf { it.isNotBlank() } ?: timerName
+        }
+        // This firing consumes the persisted timer (also a no-op after the boot branch above).
+        RestTimerScheduler.clearPendingTimer(context)
+
         // Identifies this exact timer so the alarm broadcast and the in-app countdown loop
         // never play the alert twice for the same rest period.
         val timerKey = if (endTime > 0L) endTime.toString() else "alarm_${System.currentTimeMillis()}"
-
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         val wakeLock = powerManager?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
             "fitpulse:rest_timer_wakelock"
         )
 
-        try {
-            // Keep the CPU awake for the whole alert (~3s sound) even if the app was closed
-            // or the device was dozing.
-            wakeLock?.acquire(
-                (RestTimerAlertCoordinator.ALERT_DURATION_MS + 2_000L).coerceAtMost(10_000L)
-            )
-
-            // 1. Phone vibration + alert sound ("beep beep beep" ... pause ... "beeeeeep")
-            RestTimerAlertCoordinator.playFinishedAlert(context, timerKey)
-
-            // 2. Notify in-memory event manager for active ViewModels/screens
-            RestTimerEventManager.notifyFinished()
-
-            // 3. Post system notification
-            showFinishedNotification(context, timerName)
-        } catch (_: Exception) {
-        } finally {
-            if (wakeLock?.isHeld == true) {
+        // goAsync keeps the broadcast (and this process) alive until the alert has finished
+        // playing; the wake lock is held for the same span instead of being released as soon
+        // as the synchronous setup returns.
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.Default).launch {
+            try {
                 try {
-                    wakeLock.release()
-                } catch (_: Exception) {}
+                    // Keep the CPU awake for the whole alert (~3s sound) even if the app was
+                    // closed or the device was dozing.
+                    wakeLock?.acquire(
+                        (RestTimerAlertCoordinator.ALERT_DURATION_MS + 2_000L).coerceAtMost(10_000L)
+                    )
+                } catch (e: Exception) {
+                    Log.w(TAG, "could not acquire the rest-timer wake lock", e)
+                }
+
+                // 1. Phone vibration + alert sound ("beep beep beep" ... pause ... "beeeeeep")
+                runCatching { RestTimerAlertCoordinator.playFinishedAlert(context, timerKey) }
+                    .onFailure { Log.w(TAG, "rest-timer alert playback failed", it) }
+
+                // 2. Notify in-memory event manager for active ViewModels/screens
+                runCatching { RestTimerEventManager.notifyFinished(endTime) }
+                    .onFailure { Log.w(TAG, "rest-timer in-app finish signal failed", it) }
+
+                // 3. Post system notification, with strings in the persisted app language
+                runCatching { showFinishedNotification(localizedContext(context), timerName) }
+                    .onFailure { Log.w(TAG, "rest-timer notification failed", it) }
+
+                delay(RestTimerAlertCoordinator.ALERT_DURATION_MS)
+            } finally {
+                if (wakeLock?.isHeld == true) {
+                    try {
+                        wakeLock.release()
+                    } catch (_: Exception) {}
+                }
+                pendingResult.finish()
             }
         }
     }
@@ -132,7 +191,8 @@ class RestTimerReceiver : BroadcastReceiver() {
             val channelId = currentChannelId(context, notificationManager)
 
             val openAppIntent = Intent(context, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
             val pendingOpenIntent = PendingIntent.getActivity(
                 context,

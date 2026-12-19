@@ -82,6 +82,7 @@
     <string name="profile_accent_subtitle" translatable="true">Pick a hue, then tune saturation and brightness.</string>
     <string name="profile_accent_close_content_desc" translatable="true">Close</string>
     <string name="profile_accent_live_preview" translatable="true">Live preview</string>
+    <string name="profile_accent_adjusted_note">Adjusted automatically to keep contrast readable in the current theme.</string>
     <string name="profile_accent_hex_label" translatable="false">HEX</string>
     <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
     <string name="profile_accent_hex_error" translatable="true">Enter a six-digit HEX color, for example #3985E8.</string>

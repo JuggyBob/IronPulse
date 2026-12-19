@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">Choisissez un format. L\'aperçu utilise les mêmes données que le fichier enregistré.</string>
     <string name="export_ui_preparing" translatable="true">Préparation de %1$s…</string>
     <string name="export_ui_format_preview" translatable="true">Aperçu %1$s</string>
+    <string name="export_ui_pdf_preview_limited">L\'aperçu affiche les %1$d premières pages sur %2$d.</string>
+    <string name="export_ui_pdf_preview_unavailable">Aperçu PDF indisponible — le fichier a été créé avec succès.</string>
     <string name="export_ui_pdf_page" translatable="true">Page PDF %1$d</string>
     <string name="export_ui_export" translatable="true">Exporter</string>
     <string name="export_ui_cancel" translatable="true">Annuler</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">Valeurs séparées par des virgules</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Classeur Excel</string>
     <string name="export_ui_no_rows" translatable="true">Aucune ligne à prévisualiser.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d pages supplémentaires</string>
 </resources>

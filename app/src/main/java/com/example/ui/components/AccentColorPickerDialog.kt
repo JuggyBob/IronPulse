@@ -83,11 +83,15 @@ import com.example.ui.theme.OnAccent
 import com.example.ui.theme.TextDim
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
+import com.example.ui.theme.ThemeRuntime
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
+import com.example.ui.components.dialogs.IronDialogButtonView
 
 /**
  * A modern, dependency-free custom accent picker.
@@ -155,6 +159,9 @@ fun AccentColorPickerDialog(
         text.toIntOrNull()?.let { it in 0..255 } == true
     }
     val canApply = hexValid && rgbValid
+    // 35-003 (partial): the preview circle shows the colour as the active theme will
+    // actually apply it after contrast adjustment; the fields keep the chosen value.
+    val appliedColor = AccentColors.adjustForTheme(selectedColor, ThemeRuntime.palette)
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -218,7 +225,7 @@ fun AccentColorPickerDialog(
                             modifier = Modifier
                                 .size(52.dp)
                                 .clip(CircleShape)
-                                .background(selectedColor)
+                                .background(appliedColor)
                                 .border(2.dp, TextWhite.copy(alpha = 0.35f), CircleShape)
                                 .testTag("accent_picker_preview")
                         )
@@ -236,6 +243,15 @@ fun AccentColorPickerDialog(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted
                             )
+                            // 35-003: say out loud when the applied colour differs from the picked one,
+                            // instead of silently recolouring behind the picker's back.
+                            if (appliedColor != selectedColor) {
+                                Text(
+                                    text = stringResource(R.string.profile_accent_adjusted_note),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TextMuted
+                                )
+                            }
                         }
                     }
 
@@ -347,40 +363,31 @@ fun AccentColorPickerDialog(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TextButton(
-                            onClick = onDismiss,
-                            modifier = Modifier.testTag("accent_picker_cancel")
-                        ) {
-                            Text(
-                                stringResource(R.string.profile_cancel),
-                                color = TextMuted,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Button(
-                            onClick = {
-                                val finalColor = AccentColors.parseHex(hexText) ?: selectedColor
-                                onApply(finalColor)
-                            },
-                            enabled = canApply,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = ElectricCyan,
-                                contentColor = OnAccent,
-                                disabledContainerColor = DarkSurfaceVariant,
-                                disabledContentColor = TextDim
+                        IronDialogButtonView(
+                            button = IronDialogButton(
+                                text = stringResource(R.string.profile_cancel),
+                                role = IronDialogButtonRole.NEUTRAL,
+                                testTag = "accent_picker_cancel",
+                                onClick = onDismiss
                             ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("accent_picker_apply")
-                        ) {
-                            Text(
-                                stringResource(R.string.profile_accent_apply),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                            modifier = Modifier.weight(1f)
+                        )
+                        IronDialogButtonView(
+                            button = IronDialogButton(
+                                text = stringResource(R.string.profile_accent_apply),
+                                role = IronDialogButtonRole.CONFIRM,
+                                testTag = "accent_picker_apply",
+                                enabled = canApply,
+                                onClick = {
+                                    val finalColor = AccentColors.parseHex(hexText) ?: selectedColor
+                                    onApply(finalColor)
+                                }
+                            ),
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }

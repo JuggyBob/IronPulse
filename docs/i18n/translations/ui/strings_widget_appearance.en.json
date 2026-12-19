@@ -1,0 +1,288 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_widget_appearance.xml",
+  "entry_count": 24,
+  "entries": [
+    {
+      "key": "widget_appearance_add_body",
+      "en": "Long-press your home screen and open the widget picker, then choose Workout Streak, Weekly Workout Overview or Workout Profile. The theme selected below applies to every installed copy of that widget.",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "widget_appearance_add_title",
+      "en": "Add widgets from your launcher",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_amoled_note",
+      "en": "AMOLED uses true black for the widget background.",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_appearance_label",
+      "en": "Appearance",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Theme chips"
+      ]
+    },
+    {
+      "key": "widget_appearance_back_content_desc",
+      "en": "Back",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Screen header and instructions"
+      ]
+    },
+    {
+      "key": "widget_appearance_best",
+      "en": "Best: %1$d workout day",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Best: %1$d workout day",
+        "other": "Best: %1$d workout days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "widget_appearance_bmi_label",
+      "en": "BMI",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_appearance_height_label",
+      "en": "HEIGHT",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_appearance_height_value",
+      "en": "%1$d cm",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: %1$d = height rounded to whole centimetres."
+      ]
+    },
+    {
+      "key": "widget_appearance_open",
+      "en": "Open",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_profile_fallback",
+      "en": "Athlete",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_profile_label",
+      "en": "Profile",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Profile preview"
+      ]
+    },
+    {
+      "key": "widget_appearance_start",
+      "en": "Start",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_streak_broken",
+      "en": "streak broken",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_streak_title",
+      "en": "WORKOUT STREAK",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Streak preview"
+      ]
+    },
+    {
+      "key": "widget_appearance_subtitle",
+      "en": "Each launcher widget has its own appearance",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_theme_ironpulse",
+      "en": "IronPulse Theme",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_theme_note",
+      "en": "This choice is independent of the app theme and the other two widgets.",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "widget_appearance_title",
+      "en": "Android Widgets",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_today_rest",
+      "en": "Today is a rest day",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_appearance_today_workout",
+      "en": "Today: %1$s",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Weekly preview. %1$s = the title of today's workout."
+      ]
+    },
+    {
+      "key": "widget_appearance_weekday_pattern",
+      "en": "EEE",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: SimpleDateFormat pattern for the one-letter weekday labels: the letters are pattern codes."
+      ]
+    },
+    {
+      "key": "widget_appearance_weight_label",
+      "en": "WEIGHT",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_appearance_workout_days",
+      "en": "workout days",
+      "feature_file": "strings_widget_appearance.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

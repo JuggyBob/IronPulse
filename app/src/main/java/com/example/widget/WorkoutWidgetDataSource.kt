@@ -24,6 +24,7 @@ import com.example.data.model.WorkoutStreak
 import com.example.data.preferences.UserPreferencesRepository
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
+import java.util.Locale
 
 data class WidgetStreakData(
     val current: Int,
@@ -83,6 +84,8 @@ object WorkoutWidgetDataSource {
         prefs: UserPreferencesRepository,
         now: Long = System.currentTimeMillis()
     ): WidgetSnapshot {
+        val localizedContext = WidgetLocaleFormatting.localizedContext(context)
+        val locale = WidgetLocaleFormatting.currentLocale(localizedContext)
         val settings = prefs.appSettingsFlow.first()
         val themes = prefs.androidWidgetThemesFlow.first()
         val activeScheduleId = prefs.activeScheduleIdFlow.first()
@@ -124,18 +127,22 @@ object WorkoutWidgetDataSource {
         }.orEmpty()
         var workoutDay = todayItems.isNotEmpty()
         var workoutName = if (workoutDay) {
-            todayRoutine?.name ?: Weekday.name(todayWeekday)
+            todayRoutine?.name?.takeIf { it.isNotBlank() }
+                ?: WidgetLocaleFormatting.localizedWeekday(todayWeekday, locale)
         } else {
             ""
         }
-        if (!workoutDay && activeSchedule == null) {
+        // A slot that points at a missing, legacy-version or unparseable routine must not be
+        // reported as a planned rest day; fall through to the legacy resolution instead. A
+        // schedule with no slot for today is a genuine rest day and stays one.
+        if (!workoutDay && (activeSchedule == null || todaySlot != null)) {
             val legacyRow = room.schedule.firstOrNull { day ->
                 (day.dateKey.takeIf { it > 0L } ?: LocalDateKey.keyOf(day.dateStart)) == todayKey
             }
             if (legacyRow != null) {
                 workoutDay = legacyRow.exerciseCount > 0
                 workoutName = if (workoutDay) {
-                    legacyRow.dayTitle.ifBlank { Weekday.name(legacyRow.weekday) }
+                    legacyRow.dayTitle.ifBlank { WidgetLocaleFormatting.localizedWeekday(legacyRow.weekday, locale) }
                 } else {
                     ""
                 }
@@ -154,7 +161,9 @@ object WorkoutWidgetDataSource {
                     }.getOrNull()
                     workoutDay = legacyDay != null && legacyDay.exercises.isNotEmpty()
                     workoutName = if (workoutDay) {
-                        legacyDay?.dayTitle?.ifBlank { legacyRoutine.name }.orEmpty()
+                        legacyDay?.dayTitle?.ifBlank { legacyRoutine.name }
+                            ?.takeIf { it.isNotBlank() }
+                            ?: WidgetLocaleFormatting.localizedWeekday(todayWeekday, locale)
                     } else {
                         ""
                     }
@@ -163,15 +172,19 @@ object WorkoutWidgetDataSource {
         }
 
         val week = HomeDashboard.rollingWindow(now)
-        val weeklyDays = week.map { dayStart ->
-            val completed = room.sessions.any { wrapper ->
-                wrapper.sets.any { it.isCompleted } &&
-                    ActivityHeatmap.startOfDay(wrapper.session.startTime) == dayStart
+        // One pass over the sessions instead of a full scan per week day.
+        val completedDays = HashSet<Long>()
+        for (wrapper in room.sessions) {
+            if (wrapper.sets.any { it.isCompleted }) {
+                completedDays += ActivityHeatmap.startOfDay(wrapper.session.startTime)
             }
+        }
+        val todayStart = ActivityHeatmap.startOfDay(now)
+        val weeklyDays = week.map { dayStart ->
             WidgetWeeklyDay(
-                label = dayLabel(dayStart),
-                completed = completed,
-                isToday = dayStart == ActivityHeatmap.startOfDay(now)
+                label = dayLabel(dayStart, locale),
+                completed = dayStart in completedDays,
+                isToday = dayStart == todayStart
             )
         }
 
@@ -193,19 +206,19 @@ object WorkoutWidgetDataSource {
         val heightCm = profile?.heightCm?.takeIf { it > 0.0 }
         val profileData = WidgetProfileData(
             name = profile?.name?.takeIf { it.isNotBlank() }
-                ?: context.getString(
+                ?: localizedContext.getString(
                     if (profile != null) R.string.widget_profile_name_fallback
                     else R.string.widget_profile_missing
                 ),
             weight = if (weightKg != null && weightKg > 0.0) {
                 WeightConversion.format(weightKg, unit)
             } else {
-                context.getString(R.string.widget_value_unavailable)
+                localizedContext.getString(R.string.widget_value_unavailable)
             },
             height = if (heightCm != null && heightCm > 0.0) {
-                context.getString(R.string.widget_profile_height_value, heightCm.roundToInt())
+                localizedContext.getString(R.string.widget_profile_height_value, heightCm.roundToInt())
             } else {
-                context.getString(R.string.widget_value_unavailable)
+                localizedContext.getString(R.string.widget_value_unavailable)
             },
             bmi = ProfileMetrics.bmiText(weightKg ?: 0.0, heightCm ?: 0.0),
             hasProfile = profile != null
@@ -227,8 +240,8 @@ object WorkoutWidgetDataSource {
         )
     }
 
-    private fun dayLabel(dayStart: Long): String =
-        WidgetLocaleFormatting.localizedWeekday(Weekday.of(dayStart))
+    private fun dayLabel(dayStart: Long, locale: Locale): String =
+        WidgetLocaleFormatting.localizedWeekday(Weekday.of(dayStart), locale)
 
     private data class WidgetRoomData(
         val schedule: List<com.example.data.model.ScheduledWorkoutDay>,

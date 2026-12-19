@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Estratégia da meta *</string>
     <string name="routine_week_schedule_section" translatable="true">CRONOGRAMA SEMANAL</string>
     <string name="routine_rest_day_label" translatable="true">Descanso</string>
+    <string name="routine_stepper_increase">Aumentar %1$s</string>
+    <string name="routine_stepper_decrease">Diminuir %1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">Um dia sem exercício é um dia de descanso. Toque em um dia para abri-lo, e os novos exercícios serão adicionados ao dia tocado.</string>
     <string name="routine_description_label" translatable="true">Descrição / anotações (opcional)</string>
     <string name="routine_description_placeholder" translatable="true">ex.: Foque em barra fixa explosiva e mergulhos com boa forma...</string>

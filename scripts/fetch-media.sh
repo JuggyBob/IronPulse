@@ -20,8 +20,10 @@
 set -euo pipefail
 
 REPO="hasaneyldrm/exercises-dataset"
-BRANCH="main"
-BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
+# 13-011: pin the upstream snapshot by commit SHA (override with IRONPULSE_MEDIA_REF)
+# instead of trusting whatever `main` points at on the day the script runs.
+REF="${IRONPULSE_MEDIA_REF:-7455efae41b330c265e7cd4b78dfa848e7ce5ebd}"
+BASE="https://raw.githubusercontent.com/${REPO}/${REF}"
 INDEX="${BASE}/data/exercises.json"
 OUT_DIR="${IRONPULSE_MEDIA_DIR:-$PWD/build/exercise-media}"
 CONCURRENCY="${IRONPULSE_MEDIA_CONCURRENCY:-8}"
@@ -34,6 +36,10 @@ usage() {
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --out)
+      if [[ $# -lt 2 || "$2" == -* ]]; then
+        echo "--out requires a directory argument" >&2
+        usage 1
+      fi
       OUT_DIR="$2"
       shift 2
       ;;
@@ -107,7 +113,7 @@ echo "Downloading the dataset index..."
 INDEX_FILE="$(mktemp)"
 PATHS_FILE="$(mktemp)"
 trap 'rm -f "$INDEX_FILE" "$PATHS_FILE"' EXIT
-curl -fsSL "$INDEX" -o "$INDEX_FILE"
+curl -fsSL --proto '=https' --proto-redir '=https' "$INDEX" -o "$INDEX_FILE"
 
 if [[ $# -gt 0 ]]; then
   # Only the requested ids, resolved out of the index so the caller uses dataset ids ("0025").
@@ -121,13 +127,20 @@ FILTERED="$PATHS_FILE"
 
 fetch_one() {
   local path="$1"
+  # 13-011: the path comes from the remote index. Only accept the dataset shape
+  # videos/<id>-<hash>.gif (single filename segment, no traversal) so a poisoned
+  # index cannot write outside OUT_DIR.
+  if [[ ! "$path" =~ ^videos/[A-Za-z0-9][A-Za-z0-9._-]*\.gif$ || "$path" == *".."* ]]; then
+    echo "refusing unsafe index path: ${path}" >&2
+    return 1
+  fi
   local dest="${OUT_DIR}/${path#videos/}"
   if [[ -s "$dest" ]]; then
     echo "skip   ${path}"
     return 0
   fi
   mkdir -p "$(dirname "$dest")"
-  if curl -fsSL --retry 3 --retry-delay 1 "$BASE/${path}" -o "$dest.tmp"; then
+  if curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --retry-delay 1 "$BASE/${path}" -o "$dest.tmp"; then
     mv "$dest.tmp" "$dest"
     echo "ok     ${path}"
   else

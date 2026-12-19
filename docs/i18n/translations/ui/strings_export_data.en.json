@@ -1,0 +1,693 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_export_data.xml",
+  "entry_count": 62,
+  "entries": [
+    {
+      "key": "export_data_brand",
+      "en": "IronPulse",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Brand token: identical in every language."
+      ]
+    },
+    {
+      "key": "export_data_col_actual_effort",
+      "en": "Actual effort",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_date",
+      "en": "Date",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_day",
+      "en": "Day",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_distance",
+      "en": "Distance",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_exercise",
+      "en": "Exercise",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_load",
+      "en": "Load",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_reps",
+      "en": "Reps",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_rest",
+      "en": "Rest",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_routine",
+      "en": "Routine",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_session",
+      "en": "Session",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_sets",
+      "en": "Sets",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_superset",
+      "en": "Superset",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_target_effort",
+      "en": "Target effort",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_col_type",
+      "en": "Type",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_column_value",
+      "en": "Value",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_date_label",
+      "en": "Date: %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_default_sheet_name",
+      "en": "Sheet %1$d",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_distance_km",
+      "en": "%1$.2f km",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$.2f"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_drop_bullet",
+      "en": "Drop %1$d: ",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_drop_number",
+      "en": " drop %1$d",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_error_prepare_failed",
+      "en": "The export could not be prepared.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Error copy displayed in the export sheet."
+      ]
+    },
+    {
+      "key": "export_data_error_provider_open_failed",
+      "en": "The document provider did not open the file.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_error_routine_missing",
+      "en": "The routine no longer exists.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_error_save_failed",
+      "en": "The file could not be saved.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_error_schedule_missing",
+      "en": "The schedule no longer exists.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_error_workout_missing",
+      "en": "The workout no longer exists.",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_exercise_history",
+      "en": "Exercise history",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_goal",
+      "en": "Goal: %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Formatted strings. %1$d / %2$s are positional arguments supplied by Kotlin."
+      ]
+    },
+    {
+      "key": "export_data_heading_exercises",
+      "en": "Exercises",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_history_summary",
+      "en": "%1$d recorded set(s) across %2$d session(s).",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "export_data_instructions_heading",
+      "en": "INSTRUCTIONS",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "export_data_load_with_unit",
+      "en": "%1$.1f %2$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$.1f",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_no_image",
+      "en": "No image",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_no_target",
+      "en": "No target",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_notes_label",
+      "en": "Notes: %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_reps_count",
+      "en": "%1$d reps",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_rest_day",
+      "en": "Rest day",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_rest_seconds",
+      "en": "%1$ds",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_seconds_suffix",
+      "en": "%1$ds",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_set_bullet",
+      "en": "Set %1$d: ",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_set_number",
+      "en": "Set %1$d",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_sets_heading",
+      "en": "SETS",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "export_data_subtitle_completed_workout",
+      "en": "Completed workout • %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "export_data_subtitle_saved_routine",
+      "en": "Saved routine • %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "export_data_subtitle_weekly_schedule",
+      "en": "Weekly schedule • %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "export_data_superset_label",
+      "en": "Superset %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_superset_paired",
+      "en": " · paired with %1$s",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points"
+      ]
+    },
+    {
+      "key": "export_data_table_routine",
+      "en": "Routine",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Headings, section names and cell labels."
+      ]
+    },
+    {
+      "key": "export_data_table_schedule",
+      "en": "Schedule",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_table_workout",
+      "en": "Workout",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_type_drop",
+      "en": "Drop",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_type_main",
+      "en": "Main",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_type_warmup",
+      "en": "Warm-up",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_warmup_suffix",
+      "en": " (warm-up)",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_friday",
+      "en": "Friday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_monday",
+      "en": "Monday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_saturday",
+      "en": "Saturday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_sunday",
+      "en": "Sunday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_thursday",
+      "en": "Thursday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_tuesday",
+      "en": "Tuesday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_data_weekday_wednesday",
+      "en": "Wednesday",
+      "feature_file": "strings_export_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

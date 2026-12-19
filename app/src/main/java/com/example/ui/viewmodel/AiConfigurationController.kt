@@ -6,8 +6,10 @@
  */
 package com.example.ui.viewmodel
 
-import com.example.BuildConfig
 import com.example.data.ai.AiConfigurationRepository
+import com.example.data.ai.AiEndpointValidator
+import com.example.data.ai.AiErrorKind
+import com.example.data.ai.AiException
 import com.example.data.ai.AiModelDescriptor
 import com.example.data.ai.AiProviderConfiguration
 import com.example.data.ai.AiProviderId
@@ -15,8 +17,10 @@ import com.example.data.ai.AiService
 import com.example.data.ai.AiToolMode
 import com.example.data.model.UserProfile
 import com.example.data.repository.FitnessRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +31,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Owns AI provider selection, credential/model persistence, model discovery and connection tests.
@@ -40,7 +45,6 @@ class AiConfigurationController(
     private val repository: FitnessRepository,
     private val scope: CoroutineScope,
     private val geminiApiKeyProvider: () -> String,
-    private val legacyProfileProvider: () -> UserProfile,
     private val aiErrorMessageProvider: (Throwable, String) -> String
 ) {
     val activeAiProvider: StateFlow<AiProviderId> = aiService.activeProviderFlow
@@ -71,6 +75,10 @@ class AiConfigurationController(
     private val _modelDiscoveryError = MutableStateFlow<String?>(null)
     val modelDiscoveryError: StateFlow<String?> = _modelDiscoveryError.asStateFlow()
 
+    private val modelDiscoveryGeneration = AtomicInteger(0)
+    private val modelDiscoveryLock = Any()
+    private var modelDiscoveryJob: Job? = null
+
     private fun modelsFor(configuration: AiProviderConfiguration): List<AiModelDescriptor> {
         val saved = configuration.model.trim().takeIf { it.isNotBlank() }?.let {
             AiModelDescriptor(id = it, displayName = it)
@@ -80,42 +88,66 @@ class AiConfigurationController(
     }
 
     fun loadAvailableModels() {
-        scope.launch(Dispatchers.IO) {
-            _isLoadingModels.value = true
-            _modelDiscoveryError.value = null
-            val provider = aiService.activeProviderFlow.first()
-            val stored = aiService.configuration(provider)
-            val config = stored.copy(
-                apiKey = stored.apiKey.ifBlank { fallbackApiKey(provider) }
-            )
-            if (config.apiKey.isBlank() && !provider.isCustomEndpoint) {
-                _availableModels.value = modelsFor(config)
-                _modelDiscoveryError.value =
-                    "Add and save an API key for ${provider.displayName} to load its model list."
-                _isLoadingModels.value = false
-                return@launch
-            }
-
-            aiService.discoverModels(provider, config).fold(
-                onSuccess = { models ->
-                    _availableModels.value = (models + modelsFor(config)).distinctBy { it.id }
-                    if (models.isEmpty()) {
-                        _modelDiscoveryError.value =
-                            "${provider.displayName} returned an empty model list. You can still " +
-                                "type a model id manually."
+        synchronized(modelDiscoveryLock) {
+            val generation = modelDiscoveryGeneration.incrementAndGet()
+            modelDiscoveryJob?.cancel()
+            modelDiscoveryJob = scope.launch(Dispatchers.IO) {
+                try {
+                    _isLoadingModels.value = true
+                    _modelDiscoveryError.value = null
+                    val provider = aiService.activeProviderFlow.first()
+                    val stored = aiService.configuration(provider)
+                    val config = stored.copy(
+                        apiKey = stored.apiKey.ifBlank { fallbackApiKey(provider) }
+                    )
+                    if (config.apiKey.isBlank() && !provider.isCustomEndpoint) {
+                        if (generation == modelDiscoveryGeneration.get()) {
+                            _availableModels.value = modelsFor(config)
+                            _modelDiscoveryError.value =
+                                "Add and save an API key for ${provider.displayName} to load its model list."
+                        }
+                        return@launch
                     }
-                },
-                onFailure = { error ->
-                    _availableModels.value = modelsFor(config)
-                    _modelDiscoveryError.value = aiErrorMessageProvider(error, "The model list")
+
+                    aiService.discoverModels(provider, config).fold(
+                        onSuccess = { models ->
+                            if (generation == modelDiscoveryGeneration.get()) {
+                                _availableModels.value =
+                                    (models + modelsFor(config)).distinctBy { it.id }
+                                if (models.isEmpty()) {
+                                    _modelDiscoveryError.value =
+                                        "${provider.displayName} returned an empty model list. You can still " +
+                                            "type a model id manually."
+                                }
+                            }
+                        },
+                        onFailure = { error ->
+                            if (generation == modelDiscoveryGeneration.get()) {
+                                _availableModels.value = modelsFor(config)
+                                _modelDiscoveryError.value =
+                                    aiErrorMessageProvider(error, "The model list")
+                            }
+                        }
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    if (generation == modelDiscoveryGeneration.get()) {
+                        _modelDiscoveryError.value = aiErrorMessageProvider(e, "The model list")
+                    }
+                } finally {
+                    if (generation == modelDiscoveryGeneration.get()) {
+                        _isLoadingModels.value = false
+                    }
                 }
-            )
-            _isLoadingModels.value = false
+            }
         }
     }
 
     fun selectProvider(provider: AiProviderId) {
         scope.launch(Dispatchers.IO) {
+            modelDiscoveryGeneration.incrementAndGet()
+            modelDiscoveryJob?.cancel()
             aiService.setActiveProvider(provider)
             val config = aiService.configuration(provider)
             _availableModels.value = modelsFor(config)
@@ -126,20 +158,20 @@ class AiConfigurationController(
 
     fun saveApiKey(apiKey: String) {
         val cleanKey = apiKey.trim()
-        val provider = activeAiProvider.value
         scope.launch(Dispatchers.IO) {
-            aiService.saveApiKey(provider, cleanKey)
-            if (provider == AiProviderId.GOOGLE) {
-                val current = repository.getUserProfile().firstOrNull() ?: legacyProfileProvider()
-                repository.saveUserProfile(current.copy(customApiKey = cleanKey))
-            }
+            persistApiKey(aiService.activeProviderFlow.first(), cleanKey)
         }
+    }
+
+    private suspend fun persistApiKey(provider: AiProviderId, cleanKey: String) {
+        // 08-007: the encrypted DataStore slot is the only copy of the credential now.
+        aiService.saveApiKey(provider, cleanKey)
     }
 
     fun saveModel(modelName: String) {
         val cleanModel = modelName.trim().removePrefix("models/")
-        val provider = activeAiProvider.value
         scope.launch(Dispatchers.IO) {
+            val provider = aiService.activeProviderFlow.first()
             aiService.saveModel(provider, cleanModel)
             if (cleanModel.isNotBlank()) {
                 val saved = AiModelDescriptor(id = cleanModel, displayName = cleanModel)
@@ -150,9 +182,17 @@ class AiConfigurationController(
 
     suspend fun validateAndSaveModel(modelName: String): Result<Unit> =
         withContext(Dispatchers.IO) {
-            val provider = activeAiProvider.value
+            val provider = aiService.activeProviderFlow.first()
             val cleanModel = modelName.trim().removePrefix("models/")
             if (cleanModel.isBlank()) {
+                if (provider != AiProviderId.GOOGLE) {
+                    return@withContext Result.failure(
+                        AiException(
+                            AiErrorKind.CONFIGURATION,
+                            "Choose a model for ${provider.displayName} before testing."
+                        )
+                    )
+                }
                 aiService.saveModel(provider, "")
                 return@withContext Result.success(Unit)
             }
@@ -174,7 +214,7 @@ class AiConfigurationController(
         }
 
     suspend fun testConnection(): Result<Unit> = withContext(Dispatchers.IO) {
-        val provider = activeAiProvider.value
+        val provider = aiService.activeProviderFlow.first()
         val stored = aiService.configuration(provider)
         aiService.testConnection(
             provider,
@@ -187,12 +227,24 @@ class AiConfigurationController(
         baseUrl: String? = null,
         acknowledgeEndpoint: Boolean = false
     ): Result<Unit> = withContext(Dispatchers.IO) {
-        val provider = activeAiProvider.value
-        aiService.saveApiKey(provider, apiKey)
+        val provider = aiService.activeProviderFlow.first()
+        var validatedBaseUrl: String? = null
+        var alreadyAcknowledged = false
         if (provider.isCustomEndpoint && baseUrl != null) {
-            aiService.saveBaseUrl(baseUrl)
-            if (acknowledgeEndpoint) {
-                aiService.acknowledgeCustomEndpoint(baseUrl)
+            val validated = AiEndpointValidator.validateCustomBaseUrl(baseUrl)
+                .getOrElse { return@withContext Result.failure(it) }
+            validatedBaseUrl = validated.baseUrl
+            // The caller flag alone must never consent to a new endpoint: only an endpoint that
+            // is already the acknowledged one in stored state may be re-acknowledged here.
+            val storedBefore = aiService.configuration(provider)
+            alreadyAcknowledged = acknowledgeEndpoint &&
+                validated.baseUrl == storedBefore.acknowledgedEndpoint
+        }
+        persistApiKey(provider, apiKey.trim())
+        if (validatedBaseUrl != null) {
+            aiService.saveBaseUrl(validatedBaseUrl)
+            if (alreadyAcknowledged) {
+                aiService.acknowledgeCustomEndpoint(validatedBaseUrl)
             }
         }
         val stored = aiService.configuration(provider)
@@ -204,9 +256,11 @@ class AiConfigurationController(
 
     fun saveBaseUrl(baseUrl: String, acknowledge: Boolean) {
         scope.launch(Dispatchers.IO) {
-            aiService.saveBaseUrl(baseUrl)
+            val validated = AiEndpointValidator.validateCustomBaseUrl(baseUrl)
+                .getOrElse { return@launch }
+            aiService.saveBaseUrl(validated.baseUrl)
             if (acknowledge) {
-                aiService.acknowledgeCustomEndpoint(baseUrl)
+                aiService.acknowledgeCustomEndpoint(validated.baseUrl)
             } else {
                 aiService.clearCustomEndpointAcknowledgement()
             }
@@ -215,36 +269,28 @@ class AiConfigurationController(
 
     fun acknowledgeCustomEndpoint(baseUrl: String) {
         scope.launch(Dispatchers.IO) {
-            aiService.acknowledgeCustomEndpoint(baseUrl)
+            val validated = AiEndpointValidator.validateCustomBaseUrl(baseUrl)
+                .getOrElse { return@launch }
+            aiService.acknowledgeCustomEndpoint(validated.baseUrl)
         }
     }
 
     fun saveToolMode(mode: AiToolMode) {
-        val provider = activeAiProvider.value
         scope.launch(Dispatchers.IO) {
-            aiService.saveToolMode(provider, mode)
+            aiService.saveToolMode(aiService.activeProviderFlow.first(), mode)
         }
     }
 
     fun resetModelDiscovery() {
-        _availableModels.value = aiService.knownModels(activeAiProvider.value)
-        _modelDiscoveryError.value = null
+        scope.launch(Dispatchers.IO) {
+            _availableModels.value =
+                aiService.knownModels(aiService.activeProviderFlow.first())
+            _modelDiscoveryError.value = null
+        }
     }
 
     fun fallbackApiKey(provider: AiProviderId): String {
         if (provider != AiProviderId.GOOGLE) return ""
         return geminiApiKeyProvider().trim()
-            .ifBlank { legacyProfileProvider().customApiKey.trim() }
-            .ifBlank {
-                // A build-time key is a development convenience only. Shipping it in a release
-                // would embed a recoverable credential, so release builds require a user key.
-                if (!BuildConfig.DEBUG) {
-                    ""
-                } else {
-                    BuildConfig.GEMINI_API_KEY.takeIf {
-                        it.isNotBlank() && it != "MY_GEMINI_API_KEY"
-                    }.orEmpty()
-                }
-            }
     }
 }

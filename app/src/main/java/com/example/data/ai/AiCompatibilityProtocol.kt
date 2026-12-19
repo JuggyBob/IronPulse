@@ -64,8 +64,9 @@ object AiCompatibilityProtocol {
     /**
      * Returns the calls in [text], or null when the text is a normal answer.
      *
-     * Only a top-level object with an explicit `tool_calls`/`tool_call` key is accepted, so prose
-     * containing an example object is not mistaken for an execution request.
+     * The trimmed text (after an optional code fence) must be exactly one JSON object with an
+     * explicit `tool_calls`/`tool_call` key, so prose containing an example object, a bare
+     * `{"name":…,"arguments":…}` object, or surrounding text is never executed (14-009).
      */
     fun parseToolCalls(text: String): List<AiToolCall>? {
         val json = extractTopLevelObject(text) ?: return null
@@ -74,7 +75,6 @@ object AiCompatibilityProtocol {
         val rawCalls: List<JSONObject> = when {
             array != null -> (0 until array.length()).mapNotNull { array.optJSONObject(it) }
             single != null -> listOf(single)
-            json.has("name") && json.has("arguments") -> listOf(json)
             else -> return null
         }
         if (rawCalls.isEmpty()) return null
@@ -118,9 +118,39 @@ object AiCompatibilityProtocol {
         } else {
             trimmed
         }
-        val start = unfenced.indexOf('{')
-        val end = unfenced.lastIndexOf('}')
-        if (start < 0 || end <= start) return null
-        return runCatching { JSONObject(unfenced.substring(start, end + 1)) }.getOrNull()
+        if (!unfenced.startsWith("{")) return null
+        // Exactly one object: the matching closing brace must be the last character, so any
+        // surrounding prose (or a second object) rejects the text instead of extracting a slice.
+        val end = matchingBraceEnd(unfenced) ?: return null
+        if (end != unfenced.lastIndex) return null
+        return runCatching { JSONObject(unfenced) }.getOrNull()
+    }
+
+    /** Index of the `}` closing the object opened at index 0, skipping braces inside strings. */
+    private fun matchingBraceEnd(text: String): Int? {
+        var depth = 0
+        var inString = false
+        var escaped = false
+        for (index in text.indices) {
+            val ch = text[index]
+            if (inString) {
+                when {
+                    escaped -> escaped = false
+                    ch == '\\' -> escaped = true
+                    ch == '"' -> inString = false
+                }
+                continue
+            }
+            when (ch) {
+                '"' -> inString = true
+                '{' -> depth++
+                '}' -> {
+                    depth--
+                    if (depth == 0) return index
+                    if (depth < 0) return null
+                }
+            }
+        }
+        return null
     }
 }

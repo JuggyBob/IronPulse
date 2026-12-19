@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Stratégie d\'objectif *</string>
     <string name="routine_week_schedule_section" translatable="true">PLANNING HEBDOMADAIRE</string>
     <string name="routine_rest_day_label" translatable="true">Repos</string>
+    <string name="routine_stepper_increase">Augmenter %1$s</string>
+    <string name="routine_stepper_decrease">Diminuer %1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">Un jour sans exercice est un jour de repos. Touchez un jour pour l\'ouvrir ; les nouveaux exercices sont ajoutés au jour touché.</string>
     <string name="routine_description_label" translatable="true">Description / notes de coaching (facultatif)</string>
     <string name="routine_description_placeholder" translatable="true">ex. Privilégiez les tractions explosives et les dips en technique stricte...</string>

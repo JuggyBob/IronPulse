@@ -1,0 +1,2030 @@
+{
+  "schema": "ironpulse.glossary/v1",
+  "locale": "zh-CN",
+  "source": "docs/i18n/translations/glossary-terms.json",
+  "term_count": 327,
+  "sections": [
+    {
+      "id": "equipment",
+      "terms": [
+        {
+          "term": "Assisted",
+          "translation": "辅助式",
+          "abbreviation": "",
+          "notes": "辅助器械（如辅助引体机）的装备标签。"
+        },
+        {
+          "term": "Band",
+          "translation": "弹力带",
+          "abbreviation": "",
+          "notes": "短标签；与「阻力带」对应不同器械取值，保持区分。"
+        },
+        {
+          "term": "Bar & Vest",
+          "translation": "杠铃 & 负重背心",
+          "abbreviation": "",
+          "notes": "保留分隔符 &。"
+        },
+        {
+          "term": "Barbell",
+          "translation": "杠铃",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "自重",
+          "abbreviation": "",
+          "notes": "装备标签「自重」；与表示体重的「体重」区分。"
+        },
+        {
+          "term": "Bosu ball",
+          "translation": "Bosu 平衡球",
+          "abbreviation": "",
+          "notes": "保留品牌词 Bosu。"
+        },
+        {
+          "term": "Cable",
+          "translation": "龙门架",
+          "abbreviation": "",
+          "notes": "Cable 指绳索训练器械，中文常称龙门架；与 Rope「绳索」区分。"
+        },
+        {
+          "term": "Dip Belt / Parallel Bars",
+          "translation": "负重腰带 / 双杠",
+          "abbreviation": "",
+          "notes": "保留分隔符 /；Dip belt 译为负重腰带。"
+        },
+        {
+          "term": "Dip Belt / Pull-up Bar",
+          "translation": "负重腰带 / 引体向上杆",
+          "abbreviation": "",
+          "notes": "保留分隔符 /。"
+        },
+        {
+          "term": "Dumbbell",
+          "translation": "哑铃",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Dumbbell / Barbell",
+          "translation": "哑铃 / 杠铃",
+          "abbreviation": "",
+          "notes": "保留分隔符 /。"
+        },
+        {
+          "term": "Elliptical machine",
+          "translation": "椭圆机",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Ez barbell",
+          "translation": "EZ 杠铃",
+          "abbreviation": "",
+          "notes": "保留产品式标记 EZ（源为 Ez）。"
+        },
+        {
+          "term": "Gymnastic Rings & Vest",
+          "translation": "体操吊环 & 负重背心",
+          "abbreviation": "",
+          "notes": "保留分隔符 &。"
+        },
+        {
+          "term": "Hammer",
+          "translation": "锤",
+          "abbreviation": "",
+          "notes": "指训练用锤，非工具泛称。"
+        },
+        {
+          "term": "Kettlebell",
+          "translation": "壶铃",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Leverage machine",
+          "translation": "杠杆训练机",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Medicine ball",
+          "translation": "药球",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Olympic barbell",
+          "translation": "奥林匹克杠铃",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Resistance band",
+          "translation": "阻力带",
+          "abbreviation": "",
+          "notes": "与短标签「弹力带」区分，对应不同器械取值。"
+        },
+        {
+          "term": "Rings / Dip Belt",
+          "translation": "吊环 / 负重腰带",
+          "abbreviation": "",
+          "notes": "保留分隔符 /。"
+        },
+        {
+          "term": "Roller",
+          "translation": "滚轮",
+          "abbreviation": "",
+          "notes": "指健腹滚轮类器械。"
+        },
+        {
+          "term": "Rope",
+          "translation": "绳索",
+          "abbreviation": "",
+          "notes": "与 Cable「龙门架」区分。"
+        },
+        {
+          "term": "Skierg machine",
+          "translation": "Skierg 滑雪机",
+          "abbreviation": "",
+          "notes": "保留品牌词 Skierg。"
+        },
+        {
+          "term": "Sled machine",
+          "translation": "雪橇机",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Smith machine",
+          "translation": "史密斯机",
+          "abbreviation": "",
+          "notes": "Smith 采用中文健身界通行的音译「史密斯」。"
+        },
+        {
+          "term": "Stability ball",
+          "translation": "稳定球",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Stationary bike",
+          "translation": "固定式健身车",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Stepmill machine",
+          "translation": "爬楼机",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Tire",
+          "translation": "轮胎",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Trap bar",
+          "translation": "六角杠铃",
+          "abbreviation": "",
+          "notes": "中文通行称法；避免与肌肉「斜方肌」（Traps）混淆。"
+        },
+        {
+          "term": "Upper body ergometer",
+          "translation": "上肢测功仪",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Weight Plate",
+          "translation": "杠铃片",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Weight Plate / Machine",
+          "translation": "杠铃片 / 器械",
+          "abbreviation": "",
+          "notes": "保留分隔符 /。"
+        },
+        {
+          "term": "Weight Plate / Vest",
+          "translation": "杠铃片 / 负重背心",
+          "abbreviation": "",
+          "notes": "保留分隔符 /。"
+        },
+        {
+          "term": "Weighted",
+          "translation": "负重",
+          "abbreviation": "",
+          "notes": "加重/负重类装备。"
+        },
+        {
+          "term": "Wheel roller",
+          "translation": "健腹轮",
+          "abbreviation": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "bodyParts",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "胸部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Back",
+          "translation": "背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Shoulders",
+          "translation": "肩部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Upper Arms",
+          "translation": "上臂",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Lower Arms",
+          "translation": "前臂",
+          "abbreviation": "",
+          "notes": "Lower Arms 按中文解剖习惯译为前臂。"
+        },
+        {
+          "term": "Waist",
+          "translation": "腰部",
+          "abbreviation": "",
+          "notes": "与肌群标签「核心」保持区分。"
+        },
+        {
+          "term": "Upper Legs",
+          "translation": "大腿",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Lower Legs",
+          "translation": "小腿",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Cardio",
+          "translation": "有氧",
+          "abbreviation": "",
+          "notes": "身体部位映射中的有氧分区。"
+        },
+        {
+          "term": "Neck",
+          "translation": "颈部",
+          "abbreviation": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "胸",
+          "abbreviation": "",
+          "notes": "筛选芯片，短标签。"
+        },
+        {
+          "term": "Back",
+          "translation": "背",
+          "abbreviation": "",
+          "notes": "筛选芯片，短标签。"
+        },
+        {
+          "term": "Legs",
+          "translation": "腿",
+          "abbreviation": "",
+          "notes": "筛选芯片，短标签。"
+        },
+        {
+          "term": "Shoulders",
+          "translation": "肩",
+          "abbreviation": "",
+          "notes": "筛选芯片，短标签。"
+        },
+        {
+          "term": "Arms",
+          "translation": "手臂",
+          "abbreviation": "",
+          "notes": "筛选芯片，短标签。"
+        },
+        {
+          "term": "Core",
+          "translation": "核心",
+          "abbreviation": "",
+          "notes": "与身体部位「腰部」区分。"
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "自重训练",
+          "abbreviation": "",
+          "notes": "不采用「体操」；与动作类型「自重」区分。"
+        }
+      ]
+    },
+    {
+      "id": "exerciseTypes",
+      "terms": [
+        {
+          "term": "Standard weight / Standard Wt",
+          "translation": "标准负重 / 标准负重",
+          "abbreviation": "",
+          "notes": "两个显示变体在中文中无自然缩写差异，统一为「标准负重」。"
+        },
+        {
+          "term": "Added weight / Added Wt",
+          "translation": "额外负重 / 额外负重",
+          "abbreviation": "",
+          "notes": "两个显示变体在中文中无自然缩写差异，统一为「额外负重」。"
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "自重",
+          "abbreviation": "",
+          "notes": "无外部负重；与「体重」区分。"
+        },
+        {
+          "term": "Cardio",
+          "translation": "有氧",
+          "abbreviation": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "muscleGroupsTargets",
+      "terms": [
+        {
+          "term": "Pectorals",
+          "translation": "胸大肌",
+          "abbreviation": "",
+          "notes": "解剖学名称，不用口语「胸肌」。"
+        },
+        {
+          "term": "Lats",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Upper Back",
+          "translation": "上背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Lower Back",
+          "translation": "下背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Trapezius",
+          "translation": "斜方肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Deltoids",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rotator Cuff",
+          "translation": "肩袖",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Biceps",
+          "translation": "肱二头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Triceps",
+          "translation": "肱三头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Forearms",
+          "translation": "前臂肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Abdominals",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Obliques",
+          "translation": "腹斜肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Serratus Anterior",
+          "translation": "前锯肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Hip Flexors",
+          "translation": "髋屈肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Adductors",
+          "translation": "内收肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Abductors",
+          "translation": "外展肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Glutes",
+          "translation": "臀肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "腘绳肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "股四头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Calves",
+          "translation": "小腿肌群",
+          "abbreviation": "",
+          "notes": "与比目鱼肌、胫骨前肌保持区分。"
+        },
+        {
+          "term": "Soleus",
+          "translation": "比目鱼肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Tibialis",
+          "translation": "胫骨前肌",
+          "abbreviation": "",
+          "notes": "Tibialis 按常见的胫骨前肌处理。"
+        },
+        {
+          "term": "Ankles",
+          "translation": "踝部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Neck",
+          "translation": "颈部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Cardiovascular System",
+          "translation": "心血管系统",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Full Body",
+          "translation": "全身",
+          "abbreviation": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "targetAliases",
+      "terms": [
+        {
+          "term": "abdominals",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "映射到 Abdominals（腹肌）。"
+        },
+        {
+          "term": "abductors",
+          "translation": "外展肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "abs",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "口语 Abs 与解剖 Abdominals 在中文共用「腹肌」，口语色彩由语境体现。"
+        },
+        {
+          "term": "adductors",
+          "translation": "内收肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "ankles",
+          "translation": "踝部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "back",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": "源值 back 映射到 Lats（背阔肌），不是「背部」。"
+        },
+        {
+          "term": "biceps",
+          "translation": "肱二头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "calves",
+          "translation": "小腿肌群",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "cardiovascular system",
+          "translation": "心血管系统",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "chest",
+          "translation": "胸大肌",
+          "abbreviation": "",
+          "notes": "映射到 Pectorals。"
+        },
+        {
+          "term": "core",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "core 在本数据集中映射到 Abdominals，故沿用「腹肌」，不译作「核心」。"
+        },
+        {
+          "term": "deltoids",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "delts",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "forearms",
+          "translation": "前臂肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "full body",
+          "translation": "全身",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "glutes",
+          "translation": "臀肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "hamstrings",
+          "translation": "腘绳肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "hip flexors",
+          "translation": "髋屈肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "latissimus dorsi",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": "Latissimus dorsi 的解剖名。"
+        },
+        {
+          "term": "lats",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "legs",
+          "translation": "股四头肌",
+          "abbreviation": "",
+          "notes": "源值 legs 映射到 Quadriceps。"
+        },
+        {
+          "term": "levator scapulae",
+          "translation": "肩胛提肌",
+          "abbreviation": "",
+          "notes": "映射到 Neck（颈部）。"
+        },
+        {
+          "term": "lower back",
+          "translation": "下背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "neck",
+          "translation": "颈部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "obliques",
+          "translation": "腹斜肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "pecs",
+          "translation": "胸大肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "pectorals",
+          "translation": "胸大肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "quadriceps",
+          "translation": "股四头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "quads",
+          "translation": "股四头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "rotator cuff",
+          "translation": "肩袖",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "serratus anterior",
+          "translation": "前锯肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "shoulders",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": "映射到 Deltoids。"
+        },
+        {
+          "term": "soleus",
+          "translation": "比目鱼肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "spinal erectors",
+          "translation": "竖脊肌",
+          "abbreviation": "",
+          "notes": "映射到 Lower Back（下背部）。"
+        },
+        {
+          "term": "spine",
+          "translation": "脊柱",
+          "abbreviation": "",
+          "notes": "映射到 Lower Back（下背部）。"
+        },
+        {
+          "term": "tibialis",
+          "translation": "胫骨前肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "trapezius",
+          "translation": "斜方肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "traps",
+          "translation": "斜方肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "triceps",
+          "translation": "肱三头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "upper back",
+          "translation": "上背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "waist",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "身体部位 waist 在本数据集中映射到 Abdominals。"
+        }
+      ]
+    },
+    {
+      "id": "secondaryMuscleValues",
+      "terms": [
+        {
+          "term": "Abdominals",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Ankle stabilizers",
+          "translation": "踝稳定肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Ankles",
+          "translation": "踝部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Back",
+          "translation": "上背部",
+          "abbreviation": "",
+          "notes": "映射到 Upper Back。"
+        },
+        {
+          "term": "Biceps",
+          "translation": "肱二头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Brachialis",
+          "translation": "肱肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Calves",
+          "translation": "小腿肌群",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Chest",
+          "translation": "胸大肌",
+          "abbreviation": "",
+          "notes": "映射到 Pectorals。"
+        },
+        {
+          "term": "Core",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "映射到 Abdominals。"
+        },
+        {
+          "term": "Deltoids",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Feet",
+          "translation": "足部",
+          "abbreviation": "",
+          "notes": "映射到 Ankles（踝部）；按字面译「足部」。"
+        },
+        {
+          "term": "Forearms",
+          "translation": "前臂肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Glutes",
+          "translation": "臀肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Grip muscles",
+          "translation": "握力肌群",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Groin",
+          "translation": "腹股沟",
+          "abbreviation": "",
+          "notes": "映射到 Adductors（内收肌）。"
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "腘绳肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Hands",
+          "translation": "手部",
+          "abbreviation": "",
+          "notes": "映射到 Forearms（前臂肌）。"
+        },
+        {
+          "term": "Hip flexors",
+          "translation": "髋屈肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Inner thighs",
+          "translation": "大腿内侧",
+          "abbreviation": "",
+          "notes": "映射到 Adductors。"
+        },
+        {
+          "term": "Latissimus dorsi",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Lats",
+          "translation": "背阔肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Lower abs",
+          "translation": "下腹部",
+          "abbreviation": "",
+          "notes": "映射到 Abdominals。"
+        },
+        {
+          "term": "Lower back",
+          "translation": "下背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Obliques",
+          "translation": "腹斜肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "股四头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rear deltoids",
+          "translation": "三角肌后束",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rhomboids",
+          "translation": "菱形肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rotator cuff",
+          "translation": "肩袖",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Shins",
+          "translation": "胫部",
+          "abbreviation": "",
+          "notes": "映射到 Tibialis。"
+        },
+        {
+          "term": "Shoulders",
+          "translation": "三角肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Soleus",
+          "translation": "比目鱼肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Sternocleidomastoid",
+          "translation": "胸锁乳突肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Trapezius",
+          "translation": "斜方肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Traps",
+          "translation": "斜方肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Triceps",
+          "translation": "肱三头肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Upper back",
+          "translation": "上背部",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Upper chest",
+          "translation": "上胸部",
+          "abbreviation": "",
+          "notes": "映射到 Pectorals。"
+        },
+        {
+          "term": "Wrist extensors",
+          "translation": "腕伸肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Wrist flexors",
+          "translation": "腕屈肌",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Wrists",
+          "translation": "腕部",
+          "abbreviation": "",
+          "notes": "映射到 Forearms。"
+        }
+      ]
+    },
+    {
+      "id": "fieldLabels",
+      "terms": [
+        {
+          "term": "Reps",
+          "translation": "次数",
+          "abbreviation": "",
+          "notes": "源 short_label 出现 Weight (${unit})，疑为源数据笔误；占位符 ${unit} 不得译出。"
+        },
+        {
+          "term": "Weight",
+          "translation": "重量",
+          "abbreviation": "",
+          "notes": "短标签：重量 (${unit})；占位符 ${unit} 原样保留。"
+        },
+        {
+          "term": "Added weight",
+          "translation": "额外负重",
+          "abbreviation": "",
+          "notes": "短标签：额外负重 (${unit})；与「重量」区分。"
+        },
+        {
+          "term": "Hold (seconds)",
+          "translation": "保持（秒）",
+          "abbreviation": "",
+          "notes": "短标签：保持 (s)；单位记号 s 保持不变。"
+        },
+        {
+          "term": "Time (minutes)",
+          "translation": "时长（分钟）",
+          "abbreviation": "",
+          "notes": "短标签：时长 (min)；单位记号 min 保持不变。"
+        },
+        {
+          "term": "Distance",
+          "translation": "距离",
+          "abbreviation": "",
+          "notes": "短标签：距离 (${unit})；占位符原样保留。"
+        }
+      ]
+    },
+    {
+      "id": "weekdaysMonths",
+      "terms": [
+        {
+          "term": "Monday",
+          "translation": "星期一",
+          "abbreviation": "周一",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Tuesday",
+          "translation": "星期二",
+          "abbreviation": "周二",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Wednesday",
+          "translation": "星期三",
+          "abbreviation": "周三",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Thursday",
+          "translation": "星期四",
+          "abbreviation": "周四",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Friday",
+          "translation": "星期五",
+          "abbreviation": "周五",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Saturday",
+          "translation": "星期六",
+          "abbreviation": "周六",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "Sunday",
+          "translation": "星期日",
+          "abbreviation": "周日",
+          "notes": "中文缩写用「周X」，不使用单字截断。"
+        },
+        {
+          "term": "January",
+          "translation": "一月",
+          "abbreviation": "1月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "February",
+          "translation": "二月",
+          "abbreviation": "2月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "March",
+          "translation": "三月",
+          "abbreviation": "3月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "April",
+          "translation": "四月",
+          "abbreviation": "4月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "May",
+          "translation": "五月",
+          "abbreviation": "5月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "June",
+          "translation": "六月",
+          "abbreviation": "6月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "July",
+          "translation": "七月",
+          "abbreviation": "7月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "August",
+          "translation": "八月",
+          "abbreviation": "8月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "September",
+          "translation": "九月",
+          "abbreviation": "9月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "October",
+          "translation": "十月",
+          "abbreviation": "10月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "November",
+          "translation": "十一月",
+          "abbreviation": "11月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        },
+        {
+          "term": "December",
+          "translation": "十二月",
+          "abbreviation": "12月",
+          "notes": "与 SimpleDateFormat 的 MMM 输出一致：数字+月。"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "terms": [
+        {
+          "term": "kg",
+          "translation": "kg",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "lb",
+          "translation": "lb",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "km",
+          "translation": "km",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "mi",
+          "translation": "mi",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "s",
+          "translation": "s",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "min",
+          "translation": "min",
+          "abbreviation": "",
+          "notes": "单位记号保持不变。"
+        },
+        {
+          "term": "second",
+          "translation": "秒",
+          "abbreviation": "",
+          "notes": "中文无单复数变化。"
+        },
+        {
+          "term": "minute",
+          "translation": "分钟",
+          "abbreviation": "",
+          "notes": "中文无单复数变化。"
+        },
+        {
+          "term": "rep",
+          "translation": "次",
+          "abbreviation": "",
+          "notes": "rep 单数；中文无单复数变化。"
+        },
+        {
+          "term": "set",
+          "translation": "组",
+          "abbreviation": "",
+          "notes": "set 单数；指训练组，非「设置」。"
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "abbreviation": "",
+          "notes": "保留缩写与数字大小写；一次最大重量。"
+        },
+        {
+          "term": "BMI",
+          "translation": "BMI",
+          "abbreviation": "",
+          "notes": "保留缩写；身体质量指数。"
+        },
+        {
+          "term": "%",
+          "translation": "%",
+          "abbreviation": "",
+          "notes": "百分号保持不变。"
+        },
+        {
+          "term": "°",
+          "translation": "°",
+          "abbreviation": "",
+          "notes": "度数符号保持不变。"
+        }
+      ]
+    },
+    {
+      "id": "workoutUiVerbsNouns",
+      "terms": [
+        {
+          "term": "Start",
+          "translation": "开始",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Continue",
+          "translation": "继续",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Cancel",
+          "translation": "取消",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Save",
+          "translation": "保存",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Discard",
+          "translation": "放弃",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Close",
+          "translation": "关闭",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Back",
+          "translation": "返回",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Next",
+          "translation": "下一步",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Skip",
+          "translation": "跳过",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Done",
+          "translation": "完成",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "OK",
+          "translation": "确定",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Got it",
+          "translation": "知道了",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Edit",
+          "translation": "编辑",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Delete",
+          "translation": "删除",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Add",
+          "translation": "添加",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Remove",
+          "translation": "移除",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Log",
+          "translation": "记录",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Log workout",
+          "translation": "记录训练",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rest",
+          "translation": "休息",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rest timer",
+          "translation": "休息计时器",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Repeat",
+          "translation": "重复",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Complete",
+          "translation": "完成",
+          "abbreviation": "",
+          "notes": "与 Done 同译「完成」，均表示结束状态。"
+        },
+        {
+          "term": "Finish",
+          "translation": "结束",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Resume",
+          "translation": "恢复",
+          "abbreviation": "",
+          "notes": "与 Continue「继续」区分，指恢复已中断的会话。"
+        },
+        {
+          "term": "Pause",
+          "translation": "暂停",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Reset",
+          "translation": "重置",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Settings",
+          "translation": "设置",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Workout",
+          "translation": "训练",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Workout history",
+          "translation": "训练历史",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Exercise",
+          "translation": "动作",
+          "abbreviation": "",
+          "notes": "指单个训练动作。"
+        },
+        {
+          "term": "Exercises",
+          "translation": "动作库",
+          "abbreviation": "",
+          "notes": "动作库页面标题。"
+        },
+        {
+          "term": "Routine",
+          "translation": "训练方案",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Set",
+          "translation": "组",
+          "abbreviation": "",
+          "notes": "训练组，非「设置」。"
+        },
+        {
+          "term": "Rep",
+          "translation": "次",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Weight",
+          "translation": "重量",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Duration",
+          "translation": "时长",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Distance",
+          "translation": "距离",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Speed",
+          "translation": "速度",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Streak",
+          "translation": "连续天数",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Current streak",
+          "translation": "当前连续天数",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Best streak",
+          "translation": "最高连续天数",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Profile",
+          "translation": "个人资料",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Progress",
+          "translation": "进度",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Home",
+          "translation": "首页",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Plan",
+          "translation": "计划",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "AI Coach",
+          "translation": "AI 教练",
+          "abbreviation": "",
+          "notes": "保留技术缩写 AI。"
+        },
+        {
+          "term": "Today",
+          "translation": "今天",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Rest day",
+          "translation": "休息日",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Week",
+          "translation": "周",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Month",
+          "translation": "月",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Day",
+          "translation": "日",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Calendar",
+          "translation": "日历",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Reminder",
+          "translation": "提醒",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Notification",
+          "translation": "通知",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Widget",
+          "translation": "小组件",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Appearance",
+          "translation": "外观",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Accent color",
+          "translation": "强调色",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Theme",
+          "translation": "主题",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Language",
+          "translation": "语言",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Unit",
+          "translation": "单位",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Kilograms (kg)",
+          "translation": "千克 (kg)",
+          "abbreviation": "",
+          "notes": "保留括号内的单位记号 kg。"
+        },
+        {
+          "term": "Pounds (lb)",
+          "translation": "磅 (lb)",
+          "abbreviation": "",
+          "notes": "保留括号内的单位记号 lb。"
+        },
+        {
+          "term": "Body weight",
+          "translation": "体重",
+          "abbreviation": "",
+          "notes": "运动员自身体重；与动作类型「自重」区分。"
+        },
+        {
+          "term": "Target",
+          "translation": "目标肌群",
+          "abbreviation": "",
+          "notes": "TARGETS 区域标签。"
+        },
+        {
+          "term": "Secondary muscles",
+          "translation": "次要肌群",
+          "abbreviation": "",
+          "notes": "协同肌；与「目标肌群」区分。"
+        },
+        {
+          "term": "Fields you log",
+          "translation": "记录项目",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Instructions",
+          "translation": "动作说明",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Default rest",
+          "translation": "默认休息",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Muscle group",
+          "translation": "肌群",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Body map",
+          "translation": "身体部位图",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Check for updates",
+          "translation": "检查更新",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Update available",
+          "translation": "有可用更新",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "API key",
+          "translation": "API 密钥",
+          "abbreviation": "",
+          "notes": "保留技术缩写 API。"
+        },
+        {
+          "term": "Endpoint URL",
+          "translation": "接口 URL",
+          "abbreviation": "",
+          "notes": "保留技术缩写 URL。"
+        },
+        {
+          "term": "Model",
+          "translation": "模型",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Hide",
+          "translation": "隐藏",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Show",
+          "translation": "显示",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Invalid endpoint URL.",
+          "translation": "接口 URL 无效.",
+          "abbreviation": "",
+          "notes": "保留句末英文句点；保留缩写 URL。"
+        },
+        {
+          "term": "Unfinished workout",
+          "translation": "未完成的训练",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Continue?",
+          "translation": "继续?",
+          "abbreviation": "",
+          "notes": "保留英文问号。"
+        }
+      ]
+    },
+    {
+      "id": "ambiguousFitnessTerms",
+      "terms": [
+        {
+          "term": "Set",
+          "translation": "组",
+          "abbreviation": "",
+          "notes": "训练名词，不译作「设置」。"
+        },
+        {
+          "term": "Reps",
+          "translation": "次数",
+          "abbreviation": "",
+          "notes": "每组重复次数。"
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "自重",
+          "abbreviation": "",
+          "notes": "不译作「体重」。"
+        },
+        {
+          "term": "Added weight",
+          "translation": "额外负重",
+          "abbreviation": "",
+          "notes": "与「重量」区分。"
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "自重训练",
+          "abbreviation": "",
+          "notes": "不改用「体操」。"
+        },
+        {
+          "term": "Cardio",
+          "translation": "有氧",
+          "abbreviation": "",
+          "notes": "中文健身界通行借词。"
+        },
+        {
+          "term": "Core",
+          "translation": "核心",
+          "abbreviation": "",
+          "notes": "与身体部位「腰部」区分。"
+        },
+        {
+          "term": "Abs",
+          "translation": "腹肌",
+          "abbreviation": "",
+          "notes": "口语色彩由语境体现；中文与解剖 Abdominals 共用「腹肌」。"
+        },
+        {
+          "term": "Waist",
+          "translation": "腰部",
+          "abbreviation": "",
+          "notes": "身体部位标签，非服装尺寸。"
+        },
+        {
+          "term": "Full Body",
+          "translation": "全身",
+          "abbreviation": "",
+          "notes": ""
+        },
+        {
+          "term": "Band",
+          "translation": "弹力带",
+          "abbreviation": "",
+          "notes": "与「阻力带」及「负重腰带」区分。"
+        },
+        {
+          "term": "Resistance band",
+          "translation": "阻力带",
+          "abbreviation": "",
+          "notes": "正式用词，不在正文简写为「弹力带」。"
+        },
+        {
+          "term": "Trap bar",
+          "translation": "六角杠铃",
+          "abbreviation": "",
+          "notes": "不译作肌肉「斜方肌」。"
+        },
+        {
+          "term": "EZ barbell",
+          "translation": "EZ 杠铃",
+          "abbreviation": "",
+          "notes": "保留产品式标记 EZ。"
+        },
+        {
+          "term": "Smith machine",
+          "translation": "史密斯机",
+          "abbreviation": "",
+          "notes": "保留专有名词的音译「史密斯」。"
+        },
+        {
+          "term": "Dip belt",
+          "translation": "负重腰带",
+          "abbreviation": "",
+          "notes": "保留斜杠分隔的器械变体。"
+        },
+        {
+          "term": "Parallel bars",
+          "translation": "双杠",
+          "abbreviation": "",
+          "notes": "臂屈伸器械，非泛称杠铃。"
+        },
+        {
+          "term": "Spotter",
+          "translation": "保护者",
+          "abbreviation": "",
+          "notes": "不译作「观察者」。"
+        },
+        {
+          "term": "Failure",
+          "translation": "力竭",
+          "abbreviation": "",
+          "notes": "训练语义，非「错误」。"
+        },
+        {
+          "term": "Tempo",
+          "translation": "节奏",
+          "abbreviation": "",
+          "notes": "训练语义（动作节奏），非音乐语义。"
+        },
+        {
+          "term": "Superset",
+          "translation": "超级组",
+          "abbreviation": "",
+          "notes": "两个动作连续完成；不等于数据库「组」。"
+        },
+        {
+          "term": "Drop set",
+          "translation": "递减组",
+          "abbreviation": "",
+          "notes": "降低负重后继续的组；作为复合词整体翻译。"
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "abbreviation": "",
+          "notes": "保留缩写与数字大小写；一次最大重量。"
+        },
+        {
+          "term": "PR",
+          "translation": "PR",
+          "abbreviation": "",
+          "notes": "保留缩写；个人纪录。"
+        },
+        {
+          "term": "Warm-up",
+          "translation": "热身",
+          "abbreviation": "",
+          "notes": "中文复合词不使用英文连字符。"
+        },
+        {
+          "term": "Cool-down",
+          "translation": "放松",
+          "abbreviation": "",
+          "notes": "训练后整理；中文复合词不使用连字符。"
+        },
+        {
+          "term": "Form",
+          "translation": "动作姿势",
+          "abbreviation": "",
+          "notes": "指动作技术，非 UI 表单。"
+        },
+        {
+          "term": "Range of motion",
+          "translation": "活动范围",
+          "abbreviation": "ROM",
+          "notes": "可保留缩写 ROM。"
+        },
+        {
+          "term": "Neutral grip",
+          "translation": "中立握",
+          "abbreviation": "",
+          "notes": "非「默认握」。"
+        },
+        {
+          "term": "Kipping",
+          "translation": "摆浪",
+          "abbreviation": "",
+          "notes": "借力摆浪式动作；与「严格」区分。"
+        },
+        {
+          "term": "Strict",
+          "translation": "严格",
+          "abbreviation": "",
+          "notes": "不使用惯性的动作执行方式。"
+        },
+        {
+          "term": "Negative",
+          "translation": "负向",
+          "abbreviation": "",
+          "notes": "指离心为主的负向次数；非「负数」。"
+        },
+        {
+          "term": "Isometric",
+          "translation": "等长",
+          "abbreviation": "",
+          "notes": "等长收缩；与「增强式」区分。"
+        },
+        {
+          "term": "Plyometric",
+          "translation": "增强式",
+          "abbreviation": "",
+          "notes": "爆发性跳跃训练；与「等长」区分。"
+        },
+        {
+          "term": "Concentric",
+          "translation": "向心",
+          "abbreviation": "",
+          "notes": "肌肉缩短相；解剖学用词。"
+        },
+        {
+          "term": "Eccentric",
+          "translation": "离心",
+          "abbreviation": "",
+          "notes": "肌肉拉长相；解剖学用词。"
+        },
+        {
+          "term": "AMRAP",
+          "translation": "AMRAP",
+          "abbreviation": "",
+          "notes": "保留缩写；尽可能多做次数/回合。"
+        },
+        {
+          "term": "EMOM",
+          "translation": "EMOM",
+          "abbreviation": "",
+          "notes": "保留缩写；每分钟开始一组。"
+        },
+        {
+          "term": "HIIT",
+          "translation": "HIIT",
+          "abbreviation": "",
+          "notes": "保留缩写；高强度间歇训练。"
+        },
+        {
+          "term": "RPE",
+          "translation": "RPE",
+          "abbreviation": "",
+          "notes": "保留缩写；自觉用力程度。"
+        },
+        {
+          "term": "RIR",
+          "translation": "RIR",
+          "abbreviation": "",
+          "notes": "保留缩写；保留次数。"
+        },
+        {
+          "term": "TUT",
+          "translation": "TUT",
+          "abbreviation": "",
+          "notes": "保留缩写；张力下时间。"
+        },
+        {
+          "term": "BPM",
+          "translation": "BPM",
+          "abbreviation": "",
+          "notes": "保留缩写；每分钟节拍数。"
+        }
+      ]
+    }
+  ]
+}

@@ -152,6 +152,101 @@ class BackupArchiveCodecTest {
         }
     }
 
+    private fun writeRawZip(file: File, entries: List<Pair<String, ByteArray>>) {
+        ZipOutputStream(file.outputStream()).use { zip ->
+            entries.forEach { (name, bytes) ->
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(bytes)
+                zip.closeEntry()
+            }
+        }
+    }
+
+    private fun assertFailureWithLimits(file: File, limits: BackupArchiveLimits, code: BackupErrorCode) {
+        try {
+            BackupArchiveReader(file, limits).read()
+            fail("expected ${code.name}")
+        } catch (e: BackupException) {
+            assertEquals(code, e.code)
+        }
+    }
+
+    @Test
+    fun `the default archive limits are the production caps`() {
+        val limits = BackupArchiveLimits()
+        assertEquals(64L * 1024 * 1024, limits.maxArchiveBytes)
+        assertEquals(64L * 1024 * 1024, limits.maxTotalUncompressedBytes)
+        assertEquals(32L * 1024 * 1024, limits.maxEntryBytes)
+        assertEquals(64, limits.maxEntries)
+    }
+
+    @Test
+    fun `entry count limit rejects an archive with too many entries`() {
+        val file = temp.newFile("many-entries.ironpulse")
+        writeRawZip(file, (0 until 6).map { "payload/entry$it.json" to "{}".toByteArray() })
+        assertFailureWithLimits(file, BackupArchiveLimits(maxEntries = 3), BackupErrorCode.TOO_LARGE)
+    }
+
+    @Test
+    fun `per entry size limit rejects an oversized entry`() {
+        val file = temp.newFile("big-entry.ironpulse")
+        writeRawZip(file, listOf("payload/big.json" to ByteArray(100)))
+        assertFailureWithLimits(file, BackupArchiveLimits(maxEntryBytes = 10L), BackupErrorCode.TOO_LARGE)
+    }
+
+    @Test
+    fun `total uncompressed limit rejects zip bombs across entries`() {
+        val file = validArchive("total-limit.ironpulse")
+        assertFailureWithLimits(
+            file,
+            BackupArchiveLimits(maxTotalUncompressedBytes = 10L),
+            BackupErrorCode.TOO_LARGE
+        )
+    }
+
+    @Test
+    fun `unsafe compression ratio is rejected`() {
+        val file = temp.newFile("ratio-bomb.ironpulse")
+        // Two megabytes of zeroes deflate to roughly two kilobytes: a ratio near 1000:1
+        // against a limit of 10 must fail before any payload is retained.
+        writeRawZip(file, listOf("payload/bomb.json" to ByteArray(2_000_000)))
+        assertFailureWithLimits(file, BackupArchiveLimits(maxCompressionRatio = 10L), BackupErrorCode.TOO_LARGE)
+    }
+
+    @Test
+    fun `every traversal spelling is rejected`() {
+        val spellings = listOf(
+            "payload/../escape.json",
+            "/payload/escape.json",
+            "payload\\escape.json",
+            "C:payload/escape.json",
+            "payload//escape.json",
+            "payload/./escape.json",
+            "../escape.json"
+        )
+        spellings.forEachIndexed { index, name ->
+            val file = temp.newFile("traversal-$index.ironpulse")
+            writeRawZip(file, listOf(name to "{}".toByteArray()))
+            assertFailure(file, BackupErrorCode.MALFORMED_ARCHIVE)
+        }
+    }
+
+    @Test
+    fun `a manifest listing the same file twice is rejected`() {
+        val file = validArchive("duplicate-file.ironpulse")
+        val manifest = readManifest(file)
+        val entry = manifest.files.single()
+        val changed = manifest.copy(files = listOf(entry, entry))
+        val corrupt = temp.newFile("duplicate-file-corrupt.ironpulse")
+        rewriteEntry(
+            file,
+            corrupt,
+            BackupFormat.MANIFEST_PATH,
+            BackupJson.toBytes(changed, BackupManifest::class.java)
+        )
+        assertFailure(corrupt, BackupErrorCode.INVALID_MANIFEST)
+    }
+
     @Test
     fun `the archive is byte for byte deterministic for the same snapshot`() {
         val a = validArchive("deterministic-a.ironpulse")

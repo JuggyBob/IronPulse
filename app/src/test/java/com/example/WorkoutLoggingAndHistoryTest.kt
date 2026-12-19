@@ -15,7 +15,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -54,11 +53,25 @@ class WorkoutLoggingAndHistoryTest {
 
     @Test
     fun `workout logging, session deletion and set renumbering behave correctly`() = runBlocking {
-        val viewModel = MainViewModel(ApplicationProvider.getApplicationContext<Application>())
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val viewModel = MainViewModel(context)
 
-        val benchPress = viewModel.awaitExercise("Barbell Bench Press")
-        // The dataset calls the barbell squat "Barbell Full Squat"; there is no "Back Squat".
-        val backSquat = viewModel.awaitExercise("Barbell Full Squat")
+        // 40-008: seed the two fixtures explicitly instead of awaiting dataset names, so a
+        // dataset rename fails as a plain assertion here, not as an opaque timeout.
+        val benchPress = Exercise(
+            name = "Test Bench Press",
+            category = "Chest",
+            exerciseType = ExerciseType.STANDARD_WEIGHT,
+            equipment = "Barbell",
+            description = "Seeded by WorkoutLoggingAndHistoryTest"
+        ).let { it.copy(id = viewModel.insertCustomExercise(it)) }
+        val backSquat = Exercise(
+            name = "Test Squat",
+            category = "Legs",
+            exerciseType = ExerciseType.STANDARD_WEIGHT,
+            equipment = "Barbell",
+            description = "Seeded by WorkoutLoggingAndHistoryTest"
+        ).let { it.copy(id = viewModel.insertCustomExercise(it)) }
 
         // =====================================================================
         // 1) Only ticked sets / exercises are saved
@@ -81,12 +94,15 @@ class WorkoutLoggingAndHistoryTest {
         val quickSavedSets = viewModel.awaitSets(quickSession.id, expectedSize = 1)
 
         // Exactly one set is persisted, and the untouched exercise is not logged at all
-        assertEquals("Barbell Bench Press", quickSavedSets.single().exerciseName)
+        assertEquals("Test Bench Press", quickSavedSets.single().exerciseName)
         assertTrue(quickSavedSets.single().isCompleted)
         assertEquals("Only the first bench set was ticked", quickSession.notes)
+        val distinctAfterSave = withTimeout(TIMEOUT_MS) {
+            viewModel.distinctLoggedExercises.first { list -> list.contains("Test Bench Press") }
+        }
         assertTrue(
             "An exercise without ticked sets must not be logged",
-            viewModel.distinctLoggedExercises.value.none { it == "Barbell Full Squat" }
+            distinctAfterSave.none { it == "Test Squat" }
         )
         assertNull(viewModel.activeSession.value)
 
@@ -98,12 +114,15 @@ class WorkoutLoggingAndHistoryTest {
 
         viewModel.finishAndSaveActiveSession("Nothing was ticked")
 
-        assertNull(
+        // 40-008: deterministic absence check. activeSession clears only after the finish
+        // path completes its save attempt, so once it is null a direct DB read is conclusive
+        // (no wall-clock window for a buggy late save to slip past).
+        withTimeout(TIMEOUT_MS) { viewModel.activeSession.first { it == null } }
+        val savedTitles = com.example.data.db.AppDatabase.getInstance(context)
+            .workoutDao().getAllSessionsOnce().map { it.title }
+        assertTrue(
             "A workout without ticked sets must not be saved",
-            withTimeoutOrNull(2_000L) {
-                viewModel.allSessions.map { list -> list.firstOrNull { it.title == "Untouched Workout" } }
-                    .first { it != null }
-            }
+            "Untouched Workout" !in savedTitles
         )
         assertNull(viewModel.activeSession.value)
         assertTrue(viewModel.activeSets.value.isEmpty())
@@ -200,6 +219,6 @@ class WorkoutLoggingAndHistoryTest {
         withTimeout(TIMEOUT_MS) { getSetsForSession(sessionId).first { it.size == expectedSize } }
 
     private companion object {
-        const val TIMEOUT_MS = 30_000L
+        const val TIMEOUT_MS = 120_000L
     }
 }

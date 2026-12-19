@@ -1,0 +1,879 @@
+{
+  "schema": "ironpulse.exercise-translations/v1",
+  "locale": "es",
+  "batch_id": "batch-05-b",
+  "source_file": "docs/i18n/translations/exercise-batches/split/batch-05-b.json",
+  "source_sha256": "87cc8bd02b633c1a5447f14815ed5b8af77867acf7a194aa2033d6360bbd613c",
+  "translation_version": 1,
+  "record_count": 66,
+  "records": [
+    {
+      "id": "1743",
+      "name": "Press de banca con mancuernas y giro",
+      "category": "Brazos",
+      "equipment": "Mancuerna",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Pectorales",
+        "Deltoides"
+      ],
+      "instructions": "Acuéstate boca arriba en un banco con los pies apoyados en el suelo y la espalda pegada al banco. Sujeta una mancuerna en cada mano con un agarre por encima, con las palmas alejadas de ti. Extiende los brazos rectos hacia arriba sobre el pecho, manteniendo una ligera flexión en los codos. Baja las mancuernas hacia el pecho, manteniendo los codos cerca del cuerpo. Al bajar las mancuernas, gira las muñecas para que las palmas miren hacia ti al final del movimiento. Haz una breve pausa abajo, luego invierte el movimiento empujando las mancuernas de vuelta a la posición inicial. Al empujar las mancuernas hacia arriba, gira las muñecas de vuelta a la posición inicial con las palmas alejadas de ti. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0154",
+      "name": "Vuelo inverso en crossover de cables",
+      "category": "Hombros",
+      "equipment": "Cable",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Espalda alta",
+        "Trapecio"
+      ],
+      "instructions": "Coloca un tirador en forma de D en cada cable de polea baja y párate en el centro de la máquina de cables. Agarra los tiradores con un agarre por encima (palmas mirando hacia abajo) y da un paso al frente, con los pies separados a la anchura de los hombros. Flexiona ligeramente las rodillas e inclínate hacia delante desde la cintura, manteniendo la espalda recta y el core activado. Con los brazos extendidos hacia los lados y ligeramente flexionados en los codos, exhala y junta las escápulas mientras tiras de los cables hacia atrás y hacia arriba en un movimiento de vuelo inverso. Haz una breve pausa en la contracción máxima, luego inhala y vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0295",
+      "name": "Arranque con mancuernas",
+      "category": "Piernas",
+      "equipment": "Mancuerna",
+      "target": "glúteos",
+      "secondaryMuscles": [
+        "Isquiotibiales",
+        "Cuádriceps",
+        "Gemelos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sosteniendo una mancuerna en cada mano con un agarre por encima. Flexiona las rodillas y baja las caderas hasta una posición de sentadilla, manteniendo la espalda recta y el pecho erguido. Extiende las caderas y las rodillas de forma explosiva, empujando con los talones para saltar del suelo. Al saltar, eleva los hombros y tira de las mancuernas hacia los hombros, manteniéndolas cerca del cuerpo. Recibe las mancuernas a la altura de los hombros, con los codos apuntando hacia delante y las palmas mirando hacia arriba. Baja las mancuernas de vuelta a la posición inicial invirtiendo el movimiento. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0536",
+      "name": "Zancada con pase de kettlebell por debajo del muslo",
+      "category": "Piernas",
+      "equipment": "Kettlebell",
+      "target": "glúteos",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sosteniendo una kettlebell delante del pecho con ambas manos. Da un paso al frente con el pie derecho, bajando el cuerpo a una posición de zancada. Al avanzar en la zancada, pasa la kettlebell por debajo del muslo derecho y transfiérela a la mano izquierda. Empuja con el pie derecho para volver a la posición inicial mientras devuelves la kettlebell a la mano derecha. Repite la zancada del lado opuesto, pasando la kettlebell por debajo del muslo izquierdo. Continúa alternando zancadas y pasando la kettlebell de una mano a otra el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1757",
+      "name": "Peso muerto a una pierna con mancuerna",
+      "category": "Piernas",
+      "equipment": "Mancuerna",
+      "target": "glúteos",
+      "secondaryMuscles": [
+        "Isquiotibiales",
+        "Espalda baja"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de las caderas y sosteniendo una mancuerna en la mano derecha. Desplaza el peso a la pierna izquierda y levanta ligeramente el pie derecho del suelo. Manteniendo la espalda recta, inclínate hacia delante desde las caderas y baja la mancuerna hacia el suelo. Al mismo tiempo, extiende la pierna derecha recta hacia atrás, manteniendo una ligera flexión en la rodilla izquierda. Baja la mancuerna hasta que el torso y la pierna derecha estén paralelos al suelo. Haz una breve pausa, luego activa los glúteos y los isquiotibiales para volver a la posición inicial. Repite el número deseado de repeticiones, luego cambia de lado.",
+      "untranslated": []
+    },
+    {
+      "id": "3327",
+      "name": "Flexión de plancha completa",
+      "category": "Pecho",
+      "equipment": "Peso corporal",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Tríceps",
+        "Abdominales"
+      ],
+      "instructions": "Empieza en posición de flexión con las manos ligeramente más separadas que los hombros. Activa el core y baja el cuerpo hacia el suelo, manteniendo los codos cerca de los costados. Al bajar, inclina el cuerpo hacia delante y levanta los pies del suelo, equilibrándote sobre las manos. Sigue bajando hasta que el pecho esté justo por encima del suelo. Empuja con las manos y extiende los brazos para volver a levantar el cuerpo hasta la posición inicial. Mantén una línea recta desde la cabeza hasta los talones durante todo el movimiento. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1630",
+      "name": "Curl de bíceps en cable con agarre cerrado",
+      "category": "Brazos",
+      "equipment": "Cable",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Coloca una barra recta en una máquina de polea baja. Párate de cara a la máquina con los pies separados a la anchura de los hombros y las rodillas ligeramente flexionadas. Agarra la barra con un agarre por debajo, con las manos separadas a la anchura de los hombros. Mantén los codos cerca de los costados y los brazos superiores inmóviles durante todo el ejercicio. Exhala y eleva la barra hacia los hombros, contrayendo los bíceps. Haz una breve pausa en lo alto del movimiento, apretando los bíceps. Inhala y baja lentamente la barra a la posición inicial, extendiendo los brazos por completo. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0558",
+      "name": "Subida a la barra con kipping",
+      "category": "Espalda",
+      "equipment": "Peso corporal",
+      "target": "dorsales",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Tríceps",
+        "Deltoides",
+        "Abdominales"
+      ],
+      "instructions": "Empieza colgado de una barra de dominadas con un agarre por encima, con las manos ligeramente más separadas que los hombros. Activa el core y usa un movimiento de balanceo para generar impulso. Al balancearte hacia delante, tira del pecho hacia la barra, usando los dorsales y los bíceps para iniciar el movimiento. Continúa el movimiento ascendente hasta que el pecho llegue a la barra, entonces pasa a una posición de fondos empujando hacia abajo sobre la barra y extendiendo los brazos. Baja de vuelta a la posición inicial flexionando los brazos y controlando el descenso. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0410",
+      "name": "Sentadilla split a una pierna con mancuernas",
+      "category": "Piernas",
+      "equipment": "Mancuerna",
+      "target": "cuádriceps",
+      "secondaryMuscles": [
+        "Glúteos",
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en cada mano. Da un paso al frente con un pie y coloca los pies de modo que el pie delantero esté apoyado en el suelo y el trasero elevado sobre un banco o escalón. Baja el cuerpo flexionando la rodilla y la cadera delanteras, manteniendo la rodilla trasera ligeramente flexionada y el talón trasero levantado del suelo. Sigue bajando hasta que el muslo delantero esté paralelo al suelo, luego empuja con el talón delantero para volver a la posición inicial. Repite el número deseado de repeticiones, luego cambia de pierna y repite.",
+      "untranslated": []
+    },
+    {
+      "id": "2141",
+      "name": "Caminar en máquina elíptica",
+      "category": "Calistenia",
+      "equipment": "Máquina elíptica",
+      "target": "sistema cardiovascular",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Glúteos",
+        "Gemelos"
+      ],
+      "instructions": "Ajusta el nivel de resistencia y la inclinación de la máquina elíptica a tus preferencias. Sube a los pedales de la máquina y sujeta las manijas con firmeza suave. Empieza empujando hacia abajo con los pies y tirando de las manijas hacia tu cuerpo. Continúa este movimiento, alternando entre empujar y tirar, para simular una marcha o una carrera. Mantén un ritmo constante y el core activado durante todo el ejercicio. Continúa durante el tiempo deseado de tu entrenamiento de cardio. Reduce gradualmente la intensidad y la velocidad de la máquina antes de bajar.",
+      "untranslated": []
+    },
+    {
+      "id": "0097",
+      "name": "Sentadilla split lateral con barra V. 2",
+      "category": "Piernas",
+      "equipment": "Barra",
+      "target": "cuádriceps",
+      "secondaryMuscles": [
+        "Glúteos",
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Párate con los pies más separados que los hombros, con los dedos ligeramente hacia fuera. Sostén una barra sobre la parte alta de la espalda, apoyada en los hombros. Da un paso grande hacia el lado con el pie derecho, manteniendo el pie izquierdo plantado. Flexiona la rodilla derecha y baja el cuerpo a una posición de sentadilla, manteniendo el pecho erguido y la espalda recta. Empuja con el talón derecho para volver a la posición inicial. Repite del otro lado, dando un paso hacia fuera con el pie izquierdo. Continúa alternando lados el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "2187",
+      "name": "Press de banca con agarre cerrado inverso y barra",
+      "category": "Brazos",
+      "equipment": "Barra",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Pectorales",
+        "Deltoides"
+      ],
+      "instructions": "Acuéstate boca arriba en un banco con los pies apoyados en el suelo y la espalda pegada al banco. Agarra la barra con un agarre inverso, con las manos separadas a la anchura de los hombros. Retira la barra del soporte y sostenla directamente sobre el pecho con los brazos completamente extendidos. Baja lentamente la barra hacia el pecho, manteniendo los codos cerca del cuerpo. Haz una breve pausa cuando la barra esté justo por encima del pecho. Empuja la barra de vuelta a la posición inicial, extendiendo los brazos por completo. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1349",
+      "name": "Remo con barra T invertida en máquina de palanca",
+      "category": "Espalda",
+      "equipment": "Máquina de palanca",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebrazos"
+      ],
+      "instructions": "Ajusta la altura del asiento y la posición de la plataforma para los pies en la máquina de palanca. Siéntate en la máquina con el pecho apoyado en la almohadilla y los pies apoyados en la plataforma. Agarra las manijas con un agarre por encima, ligeramente más separadas que los hombros. Mantén la espalda recta y activa el core. Tira de las manijas hacia el pecho, juntando las escápulas. Haz una breve pausa en lo alto del movimiento, luego afloja lentamente y extiende los brazos de vuelta a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1312",
+      "name": "Empuje de pecho con balón medicinal con carrera y suelta",
+      "category": "Pecho",
+      "equipment": "Balón medicinal",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoides",
+        "Abdominales"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sosteniendo un balón medicinal a la altura del pecho. Da un paso al frente con el pie derecho y, al mismo tiempo, empuja el balón medicinal hacia delante, extendiendo los brazos por completo. Al empujar el balón hacia delante, suéltalo y deja que ruede. Corre rápidamente hacia delante y atrapa el balón antes de que toque el suelo. Cuando lo atrapes, vuelve a llevarlo al pecho y repite el movimiento con el pie izquierdo al frente. Continúa alternando las piernas y repitiendo el ejercicio el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1330",
+      "name": "Remo a un brazo con mancuerna en banco inclinado con agarre inverso",
+      "category": "Espalda",
+      "equipment": "Mancuerna",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Deltoides"
+      ],
+      "instructions": "Coloca un banco inclinado a un ángulo de 45 grados. Pon una mancuerna en el suelo junto al banco. Párate de cara al banco con los pies separados a la anchura de los hombros. Inclínate desde la cintura y apoya la rodilla izquierda y la mano izquierda en el banco como soporte. Recoge la mancuerna con la mano derecha usando un agarre inverso (palma mirando hacia abajo). Mantén la espalda recta y el core activado. Tira de la mancuerna hacia el pecho, manteniendo el codo cerca del cuerpo. Contrae los músculos de la espalda en lo alto del movimiento. Baja la mancuerna de vuelta a la posición inicial de forma controlada. Repite el número deseado de repeticiones. Cambia de lado y repite el ejercicio con el brazo izquierdo.",
+      "untranslated": []
+    },
+    {
+      "id": "0031",
+      "name": "Curl de bíceps con barra",
+      "category": "Brazos",
+      "equipment": "Barra",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Párate derecho con los pies separados a la anchura de los hombros y sostén una barra con un agarre por debajo, con las palmas mirando hacia delante. Mantén los codos cerca del torso y exhala mientras elevas los pesos contrayendo los bíceps. Sigue levantando la barra hasta que los bíceps estén completamente contraídos y la barra esté a la altura de los hombros. Mantén la posición contraída durante una breve pausa apretando los bíceps. Inhala mientras empiezas a bajar lentamente la barra a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0195",
+      "name": "Curl de predicador en cable",
+      "category": "Brazos",
+      "equipment": "Cable",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Ajusta la máquina de cable para que la almohadilla del curl de predicador esté a la altura del pecho. Siéntate en el banco de predicador y apoya los brazos superiores en la almohadilla, agarrando el accesorio del cable con un agarre por debajo. Mantén la espalda recta y los codos recogidos en los costados. Eleva lentamente el accesorio del cable hacia los hombros, apretando los bíceps en lo alto del movimiento. Haz una breve pausa, luego baja lentamente el accesorio del cable a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3638",
+      "name": "Flexión y carrera",
+      "category": "Calistenia",
+      "equipment": "Peso corporal",
+      "target": "sistema cardiovascular",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Empieza en posición de flexión con las manos separadas a la anchura de los hombros y el cuerpo en línea recta. Baja el pecho hacia el suelo flexionando los codos, manteniendo el cuerpo recto. Empuja con las manos para extender los brazos y volver a la posición inicial. Lleva rápidamente una rodilla hacia el pecho, luego cambia rápido y lleva la otra rodilla hacia el pecho. Continúa alternando las rodillas tan rápido como puedas manteniendo una buena técnica. Continúa durante el tiempo deseado o el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1344",
+      "name": "Remo inclinado con barra EZ y agarre inverso",
+      "category": "Espalda",
+      "equipment": "Barra EZ",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebrazos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y las rodillas ligeramente flexionadas. Sostén la barra EZ con un agarre por debajo, con las palmas mirando hacia arriba y las manos separadas a la anchura de los hombros. Inclínate hacia delante desde las caderas, manteniendo la espalda recta y el pecho erguido, hasta que el torso esté casi paralelo al suelo. Tira de la barra EZ hacia la parte baja del pecho, juntando las escápulas. Haz una breve pausa arriba, luego baja lentamente la barra EZ a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0127",
+      "name": "Sentadilla Zercher con barra",
+      "category": "Piernas",
+      "equipment": "Barra",
+      "target": "glúteos",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Gemelos",
+        "Abdominales"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y los dedos ligeramente hacia fuera. Sostén la barra en el hueco de los codos, agarrándola con las manos para mayor estabilidad. Activa el core y mantén el pecho elevado mientras bajas las caderas hacia atrás y hacia abajo hasta una posición de sentadilla. Mantén las rodillas alineadas con los dedos de los pies y el peso en los talones. Haz una breve pausa al final de la sentadilla, luego empuja con los talones para volver a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0400",
+      "name": "Elevación de gemelos a una pierna sentado con mancuerna",
+      "category": "Piernas",
+      "equipment": "Mancuerna",
+      "target": "gemelos",
+      "secondaryMuscles": [
+        "Isquiotibiales",
+        "Glúteos"
+      ],
+      "instructions": "Siéntate en un banco o silla con los pies apoyados en el suelo y una mancuerna descansando sobre el muslo derecho. Extiende la pierna izquierda recta hacia delante, manteniendo el pie flexionado. Coloca la punta del pie derecho sobre una superficie elevada, como un escalón o un disco de peso. Usando los músculos de los gemelos, eleva el talón derecho lo más alto posible. Haz una breve pausa arriba, luego baja lentamente el talón a la posición inicial. Repite el número deseado de repeticiones, luego cambia de pierna.",
+      "untranslated": []
+    },
+    {
+      "id": "0237",
+      "name": "Tirón de cable con brazos rectos (con cuerda)",
+      "category": "Espalda",
+      "equipment": "Cable",
+      "target": "dorsales",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebrazos"
+      ],
+      "instructions": "Coloca una cuerda en la máquina de cable en la posición más alta. Párate de cara a la máquina con los pies separados a la anchura de los hombros. Agarra la cuerda con ambas manos, con las palmas mirando hacia abajo. Extiende los brazos por completo delante de ti, manteniendo los codos ligeramente flexionados. Activa los dorsales y tira lentamente de la cuerda hacia los muslos, manteniendo los brazos rectos. Haz una breve pausa abajo, luego afloja lentamente la tensión y vuelve a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0378",
+      "name": "Aperturas posteriores con mancuernas",
+      "category": "Hombros",
+      "equipment": "Mancuerna",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Trapecio",
+        "Espalda alta"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en cada mano. Flexiona ligeramente las rodillas e inclínate hacia delante desde las caderas, manteniendo la espalda recta. Extiende los brazos rectos hacia el suelo, con las palmas mirándose entre sí. Manteniendo una ligera flexión en los codos, levanta los brazos hacia los lados y junta las escápulas. Haz una breve pausa arriba, luego baja lentamente los brazos a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3361",
+      "name": "Saltos de patinador",
+      "category": "Calistenia",
+      "equipment": "Peso corporal",
+      "target": "sistema cardiovascular",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Glúteos",
+        "Gemelos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros. Flexiona ligeramente las rodillas y salta hacia la derecha, aterrizando sobre el pie derecho. Al aterrizar, balancea la pierna izquierda por detrás de la derecha y toca el suelo con los dedos del pie izquierdo. Salta inmediatamente hacia la izquierda, aterrizando sobre el pie izquierdo. Al aterrizar, balancea la pierna derecha por detrás de la izquierda y toca el suelo con los dedos del pie derecho. Continúa alternando lados, saltando y tocando el suelo con cada pierna. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0601",
+      "name": "Vuelo inverso sentado en máquina de palanca (agarre paralelo)",
+      "category": "Hombros",
+      "equipment": "Máquina de palanca",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Trapecio",
+        "Espalda alta"
+      ],
+      "instructions": "Ajusta la altura del asiento y colócate en la máquina con el pecho apoyado en la almohadilla y los pies apoyados en el suelo. Agarra las manijas con un agarre paralelo, con las palmas mirándose entre sí, y mantén los brazos ligeramente flexionados. Exhala y junta las escápulas mientras tira de las manijas hacia atrás y hacia fuera, alejándolas del cuerpo. Haz una breve pausa en la contracción máxima, luego inhala y vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0609",
+      "name": "Puente de Londres",
+      "category": "Espalda",
+      "equipment": "Cuerda",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Bíceps",
+        "Antebrazos"
+      ],
+      "instructions": "Fija la cuerda a un punto de anclaje alto. Párate de espaldas al punto de anclaje con los pies separados a la anchura de los hombros. Agarra la cuerda con un agarre por encima, con las palmas mirando hacia abajo. Inclínate ligeramente hacia delante, manteniendo la espalda recta y el core activado. Tira de la cuerda hacia tu cuerpo, juntando las escápulas. Haz una breve pausa en lo alto del movimiento, luego afloja lentamente la tensión y vuelve a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0591",
+      "name": "Fondos de tríceps en máquina de palanca con agarre por encima",
+      "category": "Brazos",
+      "equipment": "Máquina de palanca",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Pectorales",
+        "Deltoides"
+      ],
+      "instructions": "Ajusta la máquina a la altura adecuada y asegura tu cuerpo en la posición. Agarra las manijas con un agarre por encima y coloca el cuerpo de modo que los brazos estén completamente extendidos. Baja el cuerpo flexionando los codos, manteniendo los brazos superiores cerca de los costados. Sigue bajando hasta que los brazos superiores estén paralelos al suelo. Haz una breve pausa, luego empuja de vuelta a la posición inicial extendiendo los codos. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0180",
+      "name": "Remo sentado bajo en cable",
+      "category": "Espalda",
+      "equipment": "Cable",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebrazos"
+      ],
+      "instructions": "Siéntate en la máquina con los pies apoyados en los reposapiés y las rodillas ligeramente flexionadas. Agarra las manijas con un agarre por encima, con las palmas mirando hacia abajo. Mantén la espalda recta e inclínate ligeramente hacia delante, manteniendo una ligera flexión en los codos. Tira de las manijas hacia tu cuerpo, juntando las escápulas. Haz una breve pausa en lo alto del movimiento, luego suelta lentamente las manijas de vuelta a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0437",
+      "name": "Remo vertical con mancuernas",
+      "category": "Hombros",
+      "equipment": "Mancuerna",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Trapecio",
+        "Bíceps"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en cada mano con un agarre por encima. Deja que las mancuernas cuelguen delante de los muslos, con los brazos completamente extendidos. Manteniendo la espalda recta y el core activado, exhala y levanta las mancuernas rectas hacia la barbilla, guiando con los codos. Haz una breve pausa arriba, luego inhala y baja lentamente las mancuernas a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1160",
+      "name": "Burpee",
+      "category": "Calistenia",
+      "equipment": "Peso corporal",
+      "target": "sistema cardiovascular",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Gemelos",
+        "Deltoides",
+        "Pectorales"
+      ],
+      "instructions": "Empieza de pie con los pies separados a la anchura de los hombros. Baja el cuerpo a una posición de sentadilla flexionando las rodillas y colocando las manos en el suelo delante de ti. Lanza los pies hacia atrás para adoptar una posición de flexión. Haz una flexión manteniendo el cuerpo en línea recta. Salta con los pies de vuelta a la posición de sentadilla. Salta hacia arriba de forma explosiva, extendiendo los brazos por encima de la cabeza. Aterra suavemente y vuelve de inmediato a una posición de sentadilla para empezar la siguiente repetición.",
+      "untranslated": []
+    },
+    {
+      "id": "1719",
+      "name": "Press de banca inclinado con barra y agarre cerrado",
+      "category": "Brazos",
+      "equipment": "Barra",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Pectorales",
+        "Deltoides"
+      ],
+      "instructions": "Coloca un banco inclinado a un ángulo de 45 grados. Acuéstate en el banco con los pies apoyados en el suelo. Agarra la barra con un agarre cerrado, ligeramente más estrecho que la anchura de los hombros. Retira la barra del soporte y bájala lentamente hacia el pecho, manteniendo los codos cerca del cuerpo. Haz una breve pausa cuando la barra toque el pecho. Empuja la barra de vuelta a la posición inicial, extendiendo los brazos por completo. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "2294",
+      "name": "Curl de predicador Zottman con mancuernas",
+      "category": "Brazos",
+      "equipment": "Mancuerna",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Siéntate en un banco de predicador con una mancuerna en cada mano, con las palmas mirando hacia arriba y los codos apoyados en la almohadilla. Eleva las mancuernas hacia los hombros, manteniendo los brazos superiores inmóviles y las palmas mirando hacia arriba. En lo alto del curl, gira las muñecas para que las palmas miren hacia abajo. Baja lentamente las mancuernas a la posición inicial, devolviendo las muñecas a su posición inicial al hacerlo. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3305",
+      "name": "Sentadilla con press por encima de la cabeza y barra",
+      "category": "Hombros",
+      "equipment": "Barra",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Glúteos",
+        "Isquiotibiales",
+        "Abdominales"
+      ],
+      "instructions": "Empieza de pie con los pies separados a la anchura de los hombros y sosteniendo una barra a la altura de los hombros con un agarre por encima. Baja a una posición de sentadilla flexionando las rodillas y empujando las caderas hacia atrás. Al llegar al fondo de la sentadilla, empuja con los talones de forma explosiva para ponerte de pie mientras empujas la barra por encima de la cabeza. Baja la barra de vuelta a la altura de los hombros mientras vuelves a la posición de sentadilla. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3123",
+      "name": "Curl de bíceps sentado con banda de resistencia",
+      "category": "Brazos",
+      "equipment": "Banda de resistencia",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Siéntate en una silla o banco con la espalda recta y los pies apoyados en el suelo. Sostén la banda de resistencia con un agarre por debajo, con las palmas mirando hacia arriba y los brazos extendidos hacia abajo a los costados. Manteniendo los brazos superiores inmóviles, exhala y eleva la banda de resistencia hacia los hombros. Haz una breve pausa arriba, apretando los bíceps. Inhala y baja lentamente la banda de resistencia a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1391",
+      "name": "Press de gemelos en trineo de prensa de piernas",
+      "category": "Piernas",
+      "equipment": "Máquina de trineo",
+      "target": "gemelos",
+      "secondaryMuscles": [
+        "Isquiotibiales",
+        "Cuádriceps"
+      ],
+      "instructions": "Ajusta el asiento de la máquina de prensa de piernas para que las rodillas queden ligeramente flexionadas cuando los pies estén en el trineo. Coloca los pies separados a la anchura de los hombros sobre el trineo, con los dedos apuntando hacia delante. Retira las manijas de seguridad y empuja el trineo alejándolo de ti extendiendo las rodillas y los tobillos. Haz una breve pausa en lo alto del movimiento, luego baja lentamente el trineo flexionando las rodillas y los tobillos. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0346",
+      "name": "Extensión de tríceps tumbado a un brazo con mancuerna y agarre supinado",
+      "category": "Brazos",
+      "equipment": "Mancuerna",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Antebrazos"
+      ],
+      "instructions": "Acuéstate boca arriba en un banco con la espalda y la cabeza apoyadas, y los pies apoyados en el suelo. Sostén una mancuerna en una mano con un agarre por debajo y extiende el brazo recto por encima del hombro. Manteniendo el brazo superior inmóvil, baja lentamente la mancuerna por detrás de la cabeza flexionando el codo. Haz una breve pausa abajo, luego extiende el brazo de vuelta a la posición inicial. Repite el número deseado de repeticiones, luego cambia de brazo.",
+      "untranslated": []
+    },
+    {
+      "id": "0114",
+      "name": "Subida a escalón con barra",
+      "category": "Piernas",
+      "equipment": "Barra",
+      "target": "glúteos",
+      "secondaryMuscles": [
+        "Cuádriceps",
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Párate delante de un banco o escalón con una barra apoyada en la parte alta de la espalda. Coloca un pie sobre el banco o escalón, asegurándote de que todo el pie esté en contacto con la superficie. Empuja con el talón y sube al banco o escalón, extendiendo por completo la cadera y la rodilla. Haz una breve pausa arriba, luego baja de vuelta a la posición inicial. Repite con la pierna opuesta. Continúa alternando piernas el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3541",
+      "name": "Elevación en Y en banco inclinado con mancuernas",
+      "category": "Espalda",
+      "equipment": "Mancuerna",
+      "target": "espalda alta",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Deltoides"
+      ],
+      "instructions": "Coloca un banco inclinado a un ángulo de 45 grados y siéntate en él con una mancuerna en cada mano, con las palmas mirando hacia dentro. Inclínate ligeramente hacia delante y deja que los brazos cuelguen rectos, manteniendo una ligera flexión en los codos. Levanta los brazos hacia los lados y hacia arriba en forma de Y hasta que estén paralelos al suelo. Haz una breve pausa arriba, luego baja lentamente los brazos a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0986",
+      "name": "Curl de bíceps a un brazo por encima de la cabeza con banda",
+      "category": "Brazos",
+      "equipment": "Banda",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos",
+        "Deltoides"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y coloca un extremo de la banda debajo de tu pie. Sostén el otro extremo con el brazo completamente extendido por encima de la cabeza, con la palma mirando hacia delante. Manteniendo el brazo superior inmóvil, eleva el antebrazo hacia el hombro apretando los bíceps. Haz una breve pausa arriba, luego baja lentamente el antebrazo a la posición inicial. Repite el número deseado de repeticiones, luego cambia de brazo.",
+      "untranslated": []
+    },
+    {
+      "id": "0168",
+      "name": "Aducción de cadera en cable",
+      "category": "Piernas",
+      "equipment": "Cable",
+      "target": "aductores",
+      "secondaryMuscles": [
+        "Glúteos",
+        "Cuádriceps"
+      ],
+      "instructions": "Coloca la tobillera en el tobillo y párate de cara a la máquina de cable. Colócate lo suficientemente lejos de la máquina para que haya tensión en el cable. Apoya las manos en la máquina para mantener el equilibrio. Manteniendo la pierna recta, muévela lentamente hacia el centro de tu cuerpo cruzándola por delante. Haz una breve pausa al final del movimiento, luego vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0406",
+      "name": "Encogimiento de hombros con mancuernas",
+      "category": "Espalda",
+      "equipment": "Mancuerna",
+      "target": "trapecio",
+      "secondaryMuscles": [
+        "Deltoides"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en cada mano, con las palmas mirando hacia el cuerpo. Mantén los brazos rectos y deja que las mancuernas cuelguen a los costados. Eleva los hombros lo más alto posible, como si intentaras tocarte las orejas con los hombros. Mantén la contracción durante un segundo, luego baja lentamente los hombros a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0545",
+      "name": "Flexión pliométrica con kettlebells",
+      "category": "Pecho",
+      "equipment": "Kettlebell",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoides",
+        "Abdominales"
+      ],
+      "instructions": "Empieza en posición de plancha alta con las manos sobre las kettlebells, separadas a la anchura de los hombros. Baja el pecho hacia el suelo, manteniendo los codos cerca del cuerpo. Empuja con las manos de forma explosiva, levantando las manos de las kettlebells y extendiendo los brazos por completo. Aterra suavemente sobre las kettlebells y baja de inmediato el pecho para la siguiente repetición. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1287",
+      "name": "Press de pecho declinado a un brazo con mancuerna",
+      "category": "Pecho",
+      "equipment": "Mancuerna",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoides"
+      ],
+      "instructions": "Acuéstate en un banco declinado con una mancuerna en una mano, apoyada en el pecho. Coloca los pies apoyados en el suelo y mantén la espalda pegada al banco. Extiende el brazo y empuja la mancuerna hacia el techo, extendiendo el codo por completo. Haz una breve pausa arriba, luego baja lentamente la mancuerna a la posición inicial. Repite el número deseado de repeticiones, luego cambia al otro brazo.",
+      "untranslated": []
+    },
+    {
+      "id": "0662",
+      "name": "Flexión",
+      "category": "Pecho",
+      "equipment": "Peso corporal",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoides",
+        "Abdominales"
+      ],
+      "instructions": "Empieza en posición de plancha alta con las manos ligeramente más separadas que los hombros y los pies juntos. Activa el core y baja el cuerpo hacia el suelo flexionando los codos, manteniendo el cuerpo en línea recta. Haz una breve pausa cuando el pecho esté justo por encima del suelo, luego empuja de vuelta a la posición inicial estirando los brazos. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0640",
+      "name": "Lanzamiento contra el suelo a un brazo con balón medicinal",
+      "category": "Core",
+      "equipment": "Balón medicinal",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Espalda alta"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sosteniendo el balón medicinal con una mano delante de la cintura. Flexiona ligeramente las rodillas y activa el core. Levanta el balón medicinal por encima de la cabeza, extendiendo el brazo por completo. Golpea con fuerza el balón medicinal contra el suelo, usando el core y los hombros para generar potencia. Recoge el balón medicinal en el rebote y repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0856",
+      "name": "Press Svend con peso",
+      "category": "Pecho",
+      "equipment": "Con peso",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Tríceps"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sostén un disco de peso delante del pecho con ambas manos. Mantén los codos ligeramente flexionados y las palmas mirándose entre sí. Empuja el disco de peso recto hacia delante, extendiendo los brazos por completo. Haz una breve pausa al final del movimiento, luego vuelve lentamente con el disco de peso a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1439",
+      "name": "Encogimiento de hombros sin agarre en máquina de palanca V. 2",
+      "category": "Espalda",
+      "equipment": "Máquina de palanca",
+      "target": "trapecio",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Antebrazos"
+      ],
+      "instructions": "Ajusta la altura del asiento y colócate en la máquina con la espalda apoyada en la almohadilla. Agarra las manijas o las barras con un agarre por encima, manteniendo los brazos rectos. Manteniendo la espalda recta, eleva los hombros hacia las orejas lo más alto posible. Mantén la contracción un momento, luego baja lentamente los hombros a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3124",
+      "name": "Press de pecho sentado con banda de resistencia",
+      "category": "Pecho",
+      "equipment": "Banda de resistencia",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Tríceps"
+      ],
+      "instructions": "Siéntate en una silla o banco con la espalda recta y los pies apoyados en el suelo. Sostén las manijas de la banda de resistencia en cada mano, con las palmas mirando hacia abajo y los codos flexionados a un ángulo de 90 grados. Extiende los brazos hacia delante, empujando la banda de resistencia alejándola del pecho. Haz una breve pausa al final del movimiento, luego vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0580",
+      "name": "Encogimiento de hombros sin agarre en máquina de palanca",
+      "category": "Espalda",
+      "equipment": "Máquina de palanca",
+      "target": "trapecio",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Antebrazos"
+      ],
+      "instructions": "Ajusta la altura del asiento y colócate en la máquina de palanca. Agarra las manijas con las palmas mirando hacia dentro y los brazos completamente extendidos. Manteniendo la espalda recta, exhala y eleva los hombros lo más alto posible. Mantén la contracción durante un breve momento, luego inhala y baja lentamente los hombros a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1685",
+      "name": "Sentadilla con alcance por encima de la cabeza",
+      "category": "Piernas",
+      "equipment": "Peso corporal",
+      "target": "cuádriceps",
+      "secondaryMuscles": [
+        "Glúteos",
+        "Isquiotibiales",
+        "Abdominales"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y los dedos ligeramente hacia fuera. Baja el cuerpo a una posición de sentadilla flexionando las rodillas y empujando las caderas hacia atrás. Al subir de la sentadilla, extiende los brazos por encima de la cabeza, alcanzando el techo. Vuelve a la posición inicial bajando los brazos y flexionando de nuevo las rodillas para hacer la sentadilla. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1716",
+      "name": "Estiramiento asistido del pectoral mayor sentado con balón de estabilidad",
+      "category": "Pecho",
+      "equipment": "Asistido",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Deltoides",
+        "Tríceps"
+      ],
+      "instructions": "Siéntate en un balón de estabilidad con los pies apoyados en el suelo y la espalda recta. Sostén un balón de estabilidad con ambas manos y extiende los brazos rectos delante de ti. Baja lentamente el balón de estabilidad hacia el pecho, sintiendo un estiramiento en los músculos pectorales. Mantén el estiramiento durante unos segundos, luego vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0850",
+      "name": "Inclinación lateral con peso sobre balón de estabilidad",
+      "category": "Core",
+      "equipment": "Con peso",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Oblicuos",
+        "Espalda baja"
+      ],
+      "instructions": "Siéntate en un balón de estabilidad con los pies separados a la anchura de los hombros y apoyados en el suelo. Sostén un peso en una mano y coloca la otra mano en la cadera. Activa el core e inclínate lentamente hacia el lado del peso, manteniendo la espalda recta. Haz una breve pausa abajo, luego vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones, luego cambia de lado.",
+      "untranslated": []
+    },
+    {
+      "id": "0423",
+      "name": "Extensión de tríceps de pie a un brazo con mancuerna",
+      "category": "Brazos",
+      "equipment": "Mancuerna",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Deltoides"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en una mano. Levanta la mancuerna por encima de la cabeza, extendiendo el brazo por completo. Mantén el brazo superior cerca de la cabeza y perpendicular al suelo. Baja lentamente la mancuerna por detrás de la cabeza flexionando el codo. Haz una breve pausa, luego vuelve a subir la mancuerna a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1722",
+      "name": "Extensión de tríceps por encima de la cabeza en polea alta de cable",
+      "category": "Brazos",
+      "equipment": "Cable",
+      "target": "tríceps",
+      "secondaryMuscles": [
+        "Deltoides"
+      ],
+      "instructions": "Coloca una cuerda en una polea alta y párate de espaldas a la máquina. Agarra la cuerda con ambas manos y extiende los brazos por encima de la cabeza. Mantén los codos cerca de la cabeza y los brazos superiores inmóviles. Baja lentamente la cuerda por detrás de la cabeza flexionando los codos. Haz una breve pausa, luego extiende los brazos de vuelta a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0221",
+      "name": "Crunch de inclinación lateral en cable (pelota Bosu)",
+      "category": "Core",
+      "equipment": "Cable",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Oblicuos"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sosteniendo una manija del cable en una mano. Coloca la otra mano en la cadera. Activa el core e inclínate lentamente hacia el lado de la mano que sostiene el cable, manteniendo la espalda recta. Haz una breve pausa al final del movimiento, luego vuelve lentamente a la posición inicial. Repite el número deseado de repeticiones, luego cambia de lado.",
+      "untranslated": []
+    },
+    {
+      "id": "0277",
+      "name": "Crunch declinado",
+      "category": "Core",
+      "equipment": "Peso corporal",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Flexores de cadera"
+      ],
+      "instructions": "Acuéstate en un banco declinado con los pies sujetos y las rodillas flexionadas a un ángulo de 90 grados. Coloca las manos detrás de la cabeza o cruzadas sobre el pecho. Activa los abdominales y levanta la parte superior del cuerpo hacia las rodillas, flexionando el torso. Haz una breve pausa arriba, luego baja lentamente la parte superior del cuerpo a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "5201",
+      "name": "Curl de bíceps tipo camarero con mancuernas",
+      "category": "Brazos",
+      "equipment": "Mancuerna",
+      "target": "bíceps",
+      "secondaryMuscles": [
+        "Antebrazos",
+        "Deltoides"
+      ],
+      "instructions": "Párate derecho con una mancuerna en cada mano, con las palmas mirando hacia delante. Mantén los brazos superiores cerca del cuerpo y los codos recogidos. Eleva lentamente las mancuernas hacia los hombros, manteniendo las muñecas rectas. Haz una breve pausa arriba, luego baja lentamente las mancuernas a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0011",
+      "name": "Elevación de rodillas colgado con asistencia",
+      "category": "Core",
+      "equipment": "Asistido",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Flexores de cadera"
+      ],
+      "instructions": "Cuélgate de una barra de dominadas con los brazos completamente extendidos y las palmas alejadas de ti. Activa los músculos del core y levanta las rodillas hacia el pecho, flexionando las caderas y las rodillas. Haz una breve pausa en lo alto del movimiento, apretando los abdominales. Baja lentamente las piernas a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1377",
+      "name": "Estiramiento de gemelos con las manos contra la pared",
+      "category": "Piernas",
+      "equipment": "Peso corporal",
+      "target": "gemelos",
+      "secondaryMuscles": [
+        "Isquiotibiales"
+      ],
+      "instructions": "Párate de cara a una pared con los pies separados a la anchura de las caderas. Apoya las manos en la pared a la altura de los hombros. Da un paso atrás con el pie derecho, manteniendo el talón en el suelo y la pierna recta. Flexiona la rodilla izquierda e inclínate hacia delante, manteniendo la pierna trasera recta y el talón en el suelo. Mantén el estiramiento durante 20-30 segundos. Cambia de pierna y repite el estiramiento.",
+      "untranslated": []
+    },
+    {
+      "id": "2364",
+      "name": "Fondos de pecho con agarre ancho asistidos (de rodillas)",
+      "category": "Pecho",
+      "equipment": "Máquina de palanca",
+      "target": "pectorales",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoides"
+      ],
+      "instructions": "Ajusta la máquina a la altura deseada y asegura las rodillas en la almohadilla. Agarra las manijas con un agarre ancho y mantén los codos ligeramente flexionados. Baja el cuerpo flexionando los codos hasta que los brazos superiores estén paralelos al suelo. Empuja de vuelta a la posición inicial extendiendo los brazos. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1016",
+      "name": "Curl de muñeca con banda",
+      "category": "Brazos",
+      "equipment": "Banda",
+      "target": "antebrazos",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Tríceps"
+      ],
+      "instructions": "Siéntate en un banco o silla con los pies apoyados en el suelo. Sostén la banda con ambas manos, con las palmas mirando hacia arriba, y apoya los antebrazos en los muslos. Eleva lentamente las muñecas hacia arriba, apretando los antebrazos. Haz una breve pausa arriba, luego baja lentamente las muñecas a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0807",
+      "name": "Crunch inverso suspendido",
+      "category": "Core",
+      "equipment": "Peso corporal",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Flexores de cadera"
+      ],
+      "instructions": "Cuélgate de una barra de dominadas con los brazos completamente extendidos y las palmas alejadas de ti. Activa el core y levanta las rodillas hacia el pecho, llevando la pelvis hacia la caja torácica. Haz una breve pausa arriba, luego baja lentamente las rodillas a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "3679",
+      "name": "Elevación de torso con los brazos sobre el pecho",
+      "category": "Core",
+      "equipment": "Peso corporal",
+      "target": "abdominales",
+      "secondaryMuscles": [
+        "Flexores de cadera"
+      ],
+      "instructions": "Acuéstate boca arriba con las rodillas flexionadas y los pies apoyados en el suelo. Cruza los brazos sobre el pecho. Activando los abdominales, levanta la parte superior del cuerpo del suelo hacia las rodillas. Haz una breve pausa arriba, luego baja lentamente la parte superior del cuerpo a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "0414",
+      "name": "Press por encima de la cabeza alterno de pie con mancuernas",
+      "category": "Hombros",
+      "equipment": "Mancuerna",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Abdominales"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y con una mancuerna en cada mano a la altura de los hombros, con las palmas mirando hacia delante. Empuja una mancuerna por encima de la cabeza, extendiendo el brazo por completo. Baja la mancuerna de vuelta a la altura de los hombros. Repite con el otro brazo. Continúa alternando brazos el número deseado de repeticiones.",
+      "untranslated": []
+    },
+    {
+      "id": "1548",
+      "name": "Estiramiento de pierna extendida en silla",
+      "category": "Piernas",
+      "equipment": "Peso corporal",
+      "target": "cuádriceps",
+      "secondaryMuscles": [
+        "Isquiotibiales",
+        "Gemelos"
+      ],
+      "instructions": "Siéntate en el borde de una silla con la espalda recta y los pies apoyados en el suelo. Extiende una pierna recta hacia delante, manteniendo el talón en el suelo. Inclínate ligeramente hacia delante, sintiendo un estiramiento en los cuádriceps. Mantén esta posición durante 20-30 segundos. Cambia de pierna y repite el estiramiento.",
+      "untranslated": []
+    },
+    {
+      "id": "0105",
+      "name": "Press Bradford de pie con barra",
+      "category": "Hombros",
+      "equipment": "Barra",
+      "target": "deltoides",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Espalda alta"
+      ],
+      "instructions": "Párate con los pies separados a la anchura de los hombros y sostén la barra delante de los hombros con un agarre por encima. Empuja la barra por encima de la cabeza, extendiendo los brazos por completo. Baja la barra de vuelta a la posición inicial. Repite el número deseado de repeticiones.",
+      "untranslated": []
+    }
+  ]
+}

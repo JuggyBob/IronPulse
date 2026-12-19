@@ -82,6 +82,7 @@
     <string name="profile_accent_subtitle" translatable="true">先选择色相，再调整饱和度和亮度。</string>
     <string name="profile_accent_close_content_desc" translatable="true">关闭</string>
     <string name="profile_accent_live_preview" translatable="true">实时预览</string>
+    <string name="profile_accent_adjusted_note">已自动调整，以在当前主题下保持可读对比度。</string>
     <string name="profile_accent_hex_label" translatable="false">HEX</string>
     <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
     <string name="profile_accent_hex_error" translatable="true">请输入六位 HEX 颜色值，例如 #3985E8。</string>

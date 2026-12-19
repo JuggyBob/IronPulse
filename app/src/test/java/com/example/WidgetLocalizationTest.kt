@@ -4,6 +4,7 @@
  */
 package com.example
 
+import com.example.data.locale.AppLanguage
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -147,7 +148,7 @@ class WidgetLocalizationTest {
     }
 
     @Test
-    fun `widget weekday labels follow a non-English default locale`() = runBlocking {
+    fun `widget weekday labels follow the persisted German app language`() = runBlocking {
         val previous = Locale.getDefault()
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
@@ -156,6 +157,8 @@ class WidgetLocalizationTest {
             Locale.setDefault(Locale.GERMANY)
             context.userDataStore.edit { it.clear() }
             val prefs = UserPreferencesRepository(context)
+            // Widget labels follow the persisted app language (37-006), not the process default.
+            prefs.setLanguageTag(AppLanguage.GERMAN.tag)
             val now = System.currentTimeMillis()
             val snapshot = WorkoutWidgetDataSource.load(context, db, prefs, now)
 

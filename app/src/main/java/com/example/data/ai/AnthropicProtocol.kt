@@ -17,9 +17,18 @@ object AnthropicProtocol {
 
     fun buildMessagesRequest(request: AiRequest, includeTools: Boolean): JSONObject = JSONObject().apply {
         put("model", request.model)
-        put("max_tokens", request.generation.maxOutputTokens ?: DEFAULT_MAX_TOKENS)
-        put("temperature", request.generation.temperature)
-        put("top_p", request.generation.topP)
+        // max_tokens is mandatory here. Non-positive values fall back to the default (15-008);
+        // a catalog-derived limit needs model caps on AiRequest, outside this protocol object.
+        val catalogMax = request.modelMaxOutputTokens?.takeIf { it > 0 }
+        val wantedMax = request.generation.maxOutputTokens?.takeIf { it > 0 } ?: catalogMax ?: DEFAULT_MAX_TOKENS
+        put("max_tokens", if (catalogMax != null) minOf(wantedMax, catalogMax) else wantedMax)
+        // Non-finite/out-of-range values are dropped or clamped (15-008).
+        request.generation.temperature.takeIf { it.isFinite() }?.let {
+            put("temperature", it.coerceIn(0.0, 1.0))
+        }
+        request.generation.topP.takeIf { it.isFinite() }?.let {
+            put("top_p", it.coerceIn(0.0, 1.0))
+        }
         if (request.systemInstruction.isNotBlank()) put("system", request.systemInstruction)
         put(
             "messages",
@@ -55,25 +64,30 @@ object AnthropicProtocol {
                 AiRole.USER -> append("user", textBlock(message.text))
                 AiRole.ASSISTANT -> {
                     if (compatibility) {
-                        val text = message.text.ifBlank {
-                            if (message.toolCalls.isEmpty()) "" else
-                                JSONObject().put(
-                                    "tool_calls",
-                                    JSONArray().apply {
-                                        message.toolCalls.forEach { call ->
-                                            put(
-                                                JSONObject().apply {
-                                                    put("name", call.name)
-                                                    put(
-                                                        "arguments",
-                                                        runCatching { JSONObject(call.argumentsJson) }
-                                                            .getOrElse { JSONObject() }
-                                                    )
-                                                }
-                                            )
-                                        }
+                        val envelope = if (message.toolCalls.isEmpty()) "" else
+                            JSONObject().put(
+                                "tool_calls",
+                                JSONArray().apply {
+                                    message.toolCalls.forEach { call ->
+                                        put(
+                                            JSONObject().apply {
+                                                put("name", call.name)
+                                                put(
+                                                    "arguments",
+                                                    OpenAiProtocol.compatEnvelopeArguments(call.argumentsJson)
+                                                )
+                                            }
+                                        )
                                     }
-                                ).toString()
+                                }
+                            ).toString()
+                        // Pure compatibility text already is the envelope; mixed native turns
+                        // need it appended so their calls are not dropped (15-007).
+                        val text = when {
+                            message.text.isBlank() -> envelope
+                            envelope.isBlank() -> message.text
+                            AiCompatibilityProtocol.looksLikeToolRequest(message.text) -> message.text
+                            else -> message.text + "\n" + envelope
                         }
                         if (text.isNotBlank()) append("assistant", textBlock(text))
                     } else {
@@ -85,8 +99,11 @@ object AnthropicProtocol {
                                     put("type", "tool_use")
                                     put("id", call.id)
                                     put("name", call.name)
+                                    // Malformed arguments are flagged, not silently {} (15-005).
                                     put("input", runCatching { JSONObject(call.argumentsJson) }
-                                        .getOrElse { JSONObject() })
+                                        .getOrElse {
+                                            JSONObject().put("_invalid_arguments", call.argumentsJson)
+                                        })
                                 }
                             )
                         }
@@ -138,6 +155,12 @@ object AnthropicProtocol {
             }
         }
 
+        // Anthropic requires the first message to be a user turn (15-002); stored history
+        // can start with the seeded assistant welcome, so leading assistant turns drop.
+        while (pending.isNotEmpty() && pending.first().role != "user") {
+            pending.removeAt(0)
+        }
+
         return JSONArray().apply {
             pending.forEach { turn ->
                 put(
@@ -170,6 +193,28 @@ object AnthropicProtocol {
     }
 
     fun parseMessagesResponse(json: JSONObject): AiResponse {
+        // Error envelopes can arrive inside HTTP 200 (15-004); surface them typed instead
+        // of a generic "no content blocks" parse failure.
+        json.optJSONObject("error")?.let { error ->
+            val type = error.optString("type").lowercase()
+            val kind = when {
+                "authentication" in type -> AiErrorKind.AUTHENTICATION
+                "permission" in type -> AiErrorKind.PERMISSION
+                "rate_limit" in type -> AiErrorKind.RATE_LIMIT
+                "not_found" in type -> AiErrorKind.MODEL_NOT_FOUND
+                "overloaded" in type || "api_error" in type || "server" in type -> AiErrorKind.SERVER
+                else -> AiErrorKind.INVALID_REQUEST
+            }
+            val safe = AiHttp.sanitizeErrorMessage(error.optString("message"))
+            throw AiException(kind, safe.ifBlank { "The AI provider returned an error." })
+        }
+        if (json.optString("type") == "error") {
+            val safe = AiHttp.sanitizeErrorMessage(json.optString("message"))
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                safe.ifBlank { "The AI provider returned an error." }
+            )
+        }
         val content = json.optJSONArray("content")
             ?: throw AiException(AiErrorKind.PARSE, "The AI provider returned no content blocks.")
         val text = StringBuilder()
@@ -205,6 +250,12 @@ object AnthropicProtocol {
             "max_tokens" -> AiFinishReason.LENGTH
             "refusal" -> AiFinishReason.CONTENT_FILTER
             else -> if (calls.isEmpty()) AiFinishReason.UNKNOWN else AiFinishReason.TOOL_CALLS
+        }
+        if (finish == AiFinishReason.CONTENT_FILTER && text.isEmpty() && calls.isEmpty()) {
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                "The AI provider filtered this response for safety. Try rephrasing the request."
+            )
         }
         return AiResponse(
             text = text.toString(),

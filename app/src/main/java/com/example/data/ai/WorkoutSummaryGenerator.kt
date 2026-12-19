@@ -225,15 +225,20 @@ class WorkoutSummaryGenerator(
         appendLine("weekday: ${weekdayName(session.startTime)}")
         appendLine("durationMinutes: ${((session.endTime - session.startTime).coerceAtLeast(0L) / 60_000L)}")
         appendLine("notes: ${session.notes.take(500).ifBlank { "(none)" }}")
-        val sets = wrapper.sets.filter { it.isCompleted }.take(MAX_SETS)
-        appendLine("completedSets: ${sets.size}")
-        appendLine("warmupSets: ${sets.count { it.isWarmup }}")
-        appendLine("dropSets: ${sets.count { it.isDropSet }}")
-        appendLine("workingSets: ${sets.count { !it.isWarmup && !it.isDropSet }}")
+        val completedSets = wrapper.sets.filter { it.isCompleted }
+        val sets = completedSets.take(MAX_SETS)
+        // Counts are totals over the full session, not the displayed slice (17-005).
+        appendLine(
+            "completedSets: ${completedSets.size}" +
+                if (completedSets.size > MAX_SETS) " (showing first $MAX_SETS)" else ""
+        )
+        appendLine("warmupSets: ${completedSets.count { it.isWarmup }}")
+        appendLine("dropSets: ${completedSets.count { it.isDropSet }}")
+        appendLine("workingSets: ${completedSets.count { !it.isWarmup && !it.isDropSet }}")
         for (set in sets) {
             appendLine(set.promptLine())
         }
-        if (wrapper.sets.count { it.isCompleted } > MAX_SETS) {
+        if (completedSets.size > MAX_SETS) {
             appendLine("note: additional sets were omitted to keep the context bounded.")
         }
     }

@@ -1,5 +1,10 @@
 package com.example.ui.screens
+import com.example.ui.components.ExpressiveProgressBar
 
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.lazy.LazyListState
+import com.example.ui.theme.ThemeRuntime
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -147,7 +152,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.BuildConfig
 import com.example.R
 import com.example.data.backup.BackupOperation
 import com.example.data.backup.BackupPreview
@@ -203,6 +207,20 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
+import com.example.ui.components.dialogs.ApiKeyHelpDialog
+import com.example.ui.components.dialogs.aiKeyHelp
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
+import com.example.ui.components.dialogs.DeleteAllDataDialog
+import com.example.ui.components.dialogs.EndpointConsentDialog
+import com.example.ui.components.dialogs.FontPickerDialog
+import com.example.ui.components.dialogs.LanguagePickerDialog
+import com.example.ui.components.dialogs.RestoreWidgetsDialog
+import com.example.ui.components.dialogs.RevertCatalogDialog
+import com.example.ui.components.dialogs.SettingsInstallPermissionDialog
+import com.example.ui.components.dialogs.AiWorkoutAccessInfoDialog
+import com.example.ui.components.dialogs.ImportDataConfirmationDialog
 
 /** The destinations in the reorganised Settings hub. */
 private enum class SettingsPage(val titleRes: Int, val subtitleRes: Int, val depth: Int) {
@@ -239,6 +257,8 @@ fun SettingsScreen(
     // toggle in the IronPulse card, and both have to see the same settings.
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val dataTransferState by viewModel.dataTransferState.collectAsStateWithLifecycle()
+    val isDataTransferBusy = dataTransferState is DataTransferState.Running ||
+        dataTransferState is DataTransferState.ReadyToImport
     val cloudBackupState by viewModel.cloudBackupState.collectAsStateWithLifecycle()
     val aiWorkoutDataAccess by viewModel.aiWorkoutDataAccess.collectAsStateWithLifecycle()
     val postWorkoutAiSummaries by viewModel.postWorkoutAiSummaries.collectAsStateWithLifecycle()
@@ -254,14 +274,16 @@ fun SettingsScreen(
     val activeRoutine by viewModel.activeRoutine.collectAsStateWithLifecycle()
     val activeRoutineDays by viewModel.activeRoutineDays.collectAsStateWithLifecycle()
     val fullscreenEnabled by viewModel.fullscreenEnabled.collectAsStateWithLifecycle()
-    var showWidgetManager by remember { mutableStateOf(false) }
+    var showWidgetManager by rememberSaveable { mutableStateOf(false) }
     val widgetPhotoPicker = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri -> if (uri != null) viewModel.importWidgetPhoto(uri) }
 
-    var settingsPage by remember { mutableStateOf(SettingsPage.HUB) }
-    val hubListState = rememberLazyListState()
-    val subListState = rememberLazyListState()
+    var settingsPage by rememberSaveable(
+        stateSaver = listSaver(save = { listOf(it.ordinal) }, restore = { SettingsPage.entries.getOrNull(it[0] as Int) ?: SettingsPage.HUB })
+    ) { mutableStateOf(SettingsPage.HUB) }
+    val hubListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    val subListState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
     LaunchedEffect(settingsPage) {
         if (settingsPage != SettingsPage.HUB) subListState.scrollToItem(0)
     }
@@ -279,11 +301,11 @@ fun SettingsScreen(
     }
     BackHandler(enabled = settingsPage != SettingsPage.HUB) { goBack() }
 
-    var showAiAccessInfoDialog by remember { mutableStateOf(false) }
-    var showClearDataDialog by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
-    var showRestoreWidgetsDialog by remember { mutableStateOf(false) }
-    var showAccentColorPicker by remember { mutableStateOf(false) }
+    var showAiAccessInfoDialog by rememberSaveable { mutableStateOf(false) }
+    var showClearDataDialog by rememberSaveable { mutableStateOf(false) }
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
+    var showRestoreWidgetsDialog by rememberSaveable { mutableStateOf(false) }
+    var showAccentColorPicker by rememberSaveable { mutableStateOf(false) }
     var widgetsRestored by remember { mutableStateOf(false) }
     var widgetsRestoreFailed by remember { mutableStateOf(false) }
     var launcherIconNotice by remember { mutableStateOf<LauncherIconOption?>(null) }
@@ -305,12 +327,31 @@ fun SettingsScreen(
     }
 
     // The update checker and the About sheet.
-    var showUpdateDialog by remember { mutableStateOf(false) }
-    var showAboutDialog by remember { mutableStateOf(false) }
+    var showUpdateDialog by rememberSaveable { mutableStateOf(false) }
+    var showAboutDialog by rememberSaveable { mutableStateOf(false) }
     // The downloaded update that is waiting to be installed, if there is one.
-    var pendingInstall by remember { mutableStateOf<java.io.File?>(null) }
+    // 23-010: the pending install survives process death as a path, not an in-memory File,
+    // so returning from the system settings screen can still launch the installer.
+    var pendingInstallPath by rememberSaveable { mutableStateOf<String?>(null) }
+    val revertReport by viewModel.revertReport.collectAsStateWithLifecycle()
+    var revertRunning by remember { mutableStateOf(false) }
+    var revertFeedbackText by remember { mutableStateOf<String?>(null) }
+    var revertFeedbackFailed by remember { mutableStateOf(false) }
+    val revertDoneText = stringResource(R.string.settings_revert_done)
+    val revertFailedText = stringResource(R.string.settings_revert_failed)
+    LaunchedEffect(revertReport) {
+        val report = revertReport ?: return@LaunchedEffect
+        revertRunning = false
+        revertFeedbackFailed = report.failed
+        revertFeedbackText = if (report.failed) {
+            revertFailedText
+        } else {
+            revertDoneText.format(report.libraryRestored, report.removedUserCreated, report.removedAiCreated)
+        }
+        viewModel.consumeRevertReport()
+    }
     // Shown when Android will not let the app install a package yet.
-    var installPermissionNeeded by remember { mutableStateOf(false) }
+    var installPermissionNeeded by rememberSaveable { mutableStateOf(false) }
 
     // AI provider, key, endpoint and model configuration
     val activeAiProvider by viewModel.activeAiProvider.collectAsStateWithLifecycle()
@@ -318,27 +359,31 @@ fun SettingsScreen(
     val availableModels by viewModel.availableModels.collectAsStateWithLifecycle()
     val isLoadingModels by viewModel.isLoadingModels.collectAsStateWithLifecycle()
     val modelDiscoveryError by viewModel.modelDiscoveryError.collectAsStateWithLifecycle()
-    var customApiKeyInput by remember { mutableStateOf("") }
-    var customBaseUrlInput by remember { mutableStateOf("") }
+    var customApiKeyInput by rememberSaveable { mutableStateOf("") }
+    var customBaseUrlInput by rememberSaveable { mutableStateOf("") }
+    var isApiKeyDirty by remember { mutableStateOf(false) }
+    var isBaseUrlDirty by remember { mutableStateOf(false) }
     var showApiKeyConfirmedBadge by remember { mutableStateOf(false) }
     var showApiKeyValue by remember { mutableStateOf(false) }
 
-    var showModelConfigDialog by remember { mutableStateOf(false) }
-    var showApiKeyHelpDialog by remember { mutableStateOf(false) }
+    var showModelConfigDialog by rememberSaveable { mutableStateOf(false) }
+    var showApiKeyHelpDialog by rememberSaveable { mutableStateOf(false) }
     var showModelsListDropdown by remember { mutableStateOf(false) }
-    var modelInputText by remember { mutableStateOf("") }
+    var modelInputText by rememberSaveable { mutableStateOf("") }
     var isValidatingModel by remember { mutableStateOf(false) }
     var modelValidationErrorMessage by remember { mutableStateOf<String?>(null) }
     var isTestingConnection by remember { mutableStateOf(false) }
     var connectionTestMessage by remember { mutableStateOf<String?>(null) }
     var connectionTestSucceeded by remember { mutableStateOf(false) }
-    var showEndpointConsentDialog by remember { mutableStateOf(false) }
+    var showEndpointConsentDialog by rememberSaveable { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
     // Switching provider must never leave another provider's key or endpoint in the fields.
     LaunchedEffect(activeAiProvider) {
         customApiKeyInput = ""
         customBaseUrlInput = ""
+        isApiKeyDirty = false
+        isBaseUrlDirty = false
         modelInputText = ""
         showApiKeyConfirmedBadge = false
         showApiKeyValue = false
@@ -347,10 +392,20 @@ fun SettingsScreen(
     }
 
     LaunchedEffect(aiConfiguration) {
-        customApiKeyInput = aiConfiguration.apiKey
-        customBaseUrlInput = aiConfiguration.baseUrl
+        if (!isApiKeyDirty) {
+            customApiKeyInput = aiConfiguration.apiKey
+        }
+        if (!isBaseUrlDirty) {
+            customBaseUrlInput = aiConfiguration.baseUrl
+        }
         if (aiConfiguration.apiKey.isBlank()) {
             showApiKeyConfirmedBadge = false
+        }
+    }
+
+    LaunchedEffect(settingsPage) {
+        if (settingsPage != SettingsPage.API_KEY_SETUP) {
+            showApiKeyValue = false
         }
     }
 
@@ -432,10 +487,10 @@ fun SettingsScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
-        val file = pendingInstall
+        val file = pendingInstallPath?.let { java.io.File(it) }
         if (file == null) return@rememberLauncherForActivityResult
         if (ApkInstaller.canRequestPackageInstalls(context)) {
-            pendingInstall = null
+            pendingInstallPath = null
             launchInstaller(file)
         } else {
             installPermissionNeeded = true
@@ -453,11 +508,11 @@ fun SettingsScreen(
                 launchInstaller(file)
             } else {
                 // Android 8 and later need the permission before an app may install a package.
-                pendingInstall = file
+                pendingInstallPath = file.absolutePath
                 try {
                     permissionLauncher.launch(ApkInstaller.installPermissionIntent(context))
                 } catch (_: Exception) {
-                    pendingInstall = null
+                    pendingInstallPath = null
                     installPermissionNeeded = true
                 }
             }
@@ -846,6 +901,7 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = provider == activeAiProvider,
                                 onClick = { viewModel.selectAiProvider(provider) },
+                                enabled = !isTestingConnection,
                                 label = {
                                     Text(provider.displayName, fontSize = 11.sp)
                                 },
@@ -902,10 +958,7 @@ fun SettingsScreen(
                         }
                     }
 
-                    val hasBuiltinKey = activeAiProvider == AiProviderId.GOOGLE &&
-                        BuildConfig.GEMINI_API_KEY.isNotBlank() &&
-                        BuildConfig.GEMINI_API_KEY != "MY_GEMINI_API_KEY"
-                    val isKeyConfirmed = aiConfiguration.apiKey.isNotBlank() || hasBuiltinKey
+                    val isKeyConfirmed = aiConfiguration.apiKey.isNotBlank()
                     val statusText = when {
                         activeAiProvider.isCustomEndpoint && aiConfiguration.baseUrl.isBlank() ->
                             stringResource(R.string.settings_status_endpoint_not_configured)
@@ -946,8 +999,12 @@ fun SettingsScreen(
                         value = customApiKeyInput,
                         onValueChange = {
                             customApiKeyInput = it
+                            isApiKeyDirty = it != aiConfiguration.apiKey
+                            showApiKeyConfirmedBadge = false
                             connectionTestMessage = null
                         },
+                        enabled = !isTestingConnection,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         placeholder = {
                             Text(
                                 when {
@@ -989,8 +1046,11 @@ fun SettingsScreen(
                             value = customBaseUrlInput,
                             onValueChange = {
                                 customBaseUrlInput = it
+                                isBaseUrlDirty = it != aiConfiguration.baseUrl
                                 connectionTestMessage = null
                             },
+                            enabled = !isTestingConnection,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                             label = { Text(stringResource(R.string.settings_endpoint_base_url_label)) },
                             placeholder = { Text(stringResource(R.string.settings_endpoint_placeholder), color = TextMuted) },
                             modifier = Modifier
@@ -1055,6 +1115,7 @@ fun SettingsScreen(
                                     )
                                     TextButton(
                                         onClick = { showEndpointConsentDialog = true },
+                                        enabled = !isTestingConnection,
                                         modifier = Modifier.testTag("ai_custom_endpoint_warning")
                                     ) {
                                         Text(
@@ -1071,11 +1132,12 @@ fun SettingsScreen(
                         OutlinedButton(
                             onClick = {
                                 viewModel.saveAiBaseUrl(customBaseUrlInput, acknowledge = false)
+                                isBaseUrlDirty = false
                                 connectionTestSucceeded = false
                                 connectionTestMessage =
                                     context.getString(R.string.settings_endpoint_saved_confirm_privacy)
                             },
-                            enabled = endpoint != null,
+                            enabled = endpoint != null && !isTestingConnection,
                             modifier = Modifier.testTag("save_ai_endpoint_button")
                         ) {
                             Text(
@@ -1095,8 +1157,14 @@ fun SettingsScreen(
                         Button(
                             onClick = {
                                 viewModel.saveAiApiKey(customApiKeyInput)
-                                showApiKeyConfirmedBadge = true
+                                if (customApiKeyInput.isNotBlank()) {
+                                    isApiKeyDirty = false
+                                    showApiKeyConfirmedBadge = true
+                                } else {
+                                    showApiKeyConfirmedBadge = false
+                                }
                             },
+                            enabled = !isTestingConnection,
                             colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.testTag("save_api_key_button")
@@ -1110,23 +1178,37 @@ fun SettingsScreen(
 
                         OutlinedButton(
                             onClick = {
+                                val testProvider = activeAiProvider
+                                val testApiKey = customApiKeyInput
+                                val testBaseUrl = if (testProvider.isCustomEndpoint) customBaseUrlInput else null
+                                val testModel = aiConfiguration.model
+                                val validatedTypedEndpoint = testBaseUrl?.let {
+                                    AiEndpointValidator.validateCustomBaseUrl(it).getOrNull()?.baseUrl
+                                }
+                                val testAcknowledge = testProvider.isCustomEndpoint &&
+                                    validatedTypedEndpoint != null &&
+                                    validatedTypedEndpoint == aiConfiguration.acknowledgedEndpoint
                                 coroutineScope.launch {
                                     isTestingConnection = true
                                     connectionTestMessage = null
                                     val result = viewModel.saveAndTestAiConnection(
-                                        apiKey = customApiKeyInput,
-                                        baseUrl = if (activeAiProvider.isCustomEndpoint) customBaseUrlInput else null,
-                                        acknowledgeEndpoint = activeAiProvider.isCustomEndpoint &&
-                                            aiConfiguration.isEndpointAcknowledged()
+                                        apiKey = testApiKey,
+                                        baseUrl = testBaseUrl,
+                                        acknowledgeEndpoint = testAcknowledge
                                     )
                                     isTestingConnection = false
                                     connectionTestSucceeded = result.isSuccess
+                                    if (result.isSuccess) {
+                                        isApiKeyDirty = false
+                                        isBaseUrlDirty = false
+                                        showApiKeyConfirmedBadge = testApiKey.isNotBlank()
+                                    }
                                     connectionTestMessage = result.fold(
                                         onSuccess = {
                                             context.getString(
                                                 R.string.settings_connection_success,
-                                                activeAiProvider.displayName,
-                                                aiConfiguration.model.ifBlank {
+                                                testProvider.displayName,
+                                                testModel.ifBlank {
                                                     context.getString(R.string.settings_the_selected_model)
                                                 }
                                             )
@@ -1137,7 +1219,9 @@ fun SettingsScreen(
                                     )
                                 }
                             },
-                            enabled = !isTestingConnection,
+                            enabled = !isTestingConnection &&
+                                (!activeAiProvider.isCustomEndpoint ||
+                                    AiEndpointValidator.validateCustomBaseUrl(customBaseUrlInput).isSuccess),
                             modifier = Modifier.testTag("test_ai_connection_button")
                         ) {
                             if (isTestingConnection) {
@@ -1195,7 +1279,7 @@ fun SettingsScreen(
                     }
 
                     AnimatedVisibility(
-                        visible = showApiKeyConfirmedBadge || isKeyConfirmed,
+                        visible = (showApiKeyConfirmedBadge || isKeyConfirmed) && !isApiKeyDirty,
                         enter = fadeIn() + scaleIn(),
                         exit = fadeOut()
                     ) {
@@ -1357,7 +1441,15 @@ fun SettingsScreen(
         // Revert the exercise catalog Card
         if (page == SettingsPage.EXERCISE_DATABASE) item {
             RevertCatalogCard(
-                onRevert = { keepUser, keepAi -> viewModel.revertCatalogToDatabase(keepUser, keepAi) }
+                onRevert = { keepUser, keepAi ->
+                    revertRunning = true
+                    revertFeedbackText = null
+                    viewModel.revertCatalogToDatabase(keepUser, keepAi)
+                },
+                busy = revertRunning,
+                feedbackText = revertFeedbackText,
+                feedbackFailed = revertFeedbackFailed,
+                enabled = !isDataTransferBusy
             )
         }
 
@@ -1399,6 +1491,7 @@ fun SettingsScreen(
 
                     OutlinedButton(
                         onClick = { showRestoreWidgetsDialog = true },
+                        enabled = !isDataTransferBusy,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = GoldenAmber),
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -1607,15 +1700,15 @@ fun SettingsScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.height(7.dp))
-                            LinearProgressIndicator(
-                                progress = { transfer.progress.fraction },
+                            ExpressiveProgressBar(
+                                progress = transfer.progress.fraction,
+                                expressive = appSettings.materialExpressive3,
+                                color = if (transfer.operation == BackupOperation.EXPORT) ElectricCyan else MintGreen,
+                                trackColor = DarkSurfaceVariant,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(5.dp)
-                                    .clip(RoundedCornerShape(3.dp))
                                     .testTag("data_transfer_progress"),
-                                color = if (transfer.operation == BackupOperation.EXPORT) ElectricCyan else MintGreen,
-                                trackColor = DarkSurfaceVariant
+                                height = 5.dp
                             )
                             if (transfer.operation == BackupOperation.EXPORT) {
                                 TextButton(
@@ -1717,7 +1810,8 @@ fun SettingsScreen(
                 onDisconnect = { viewModel.disconnectCloudBackup() },
                 onToggleAuto = { viewModel.setCloudBackupAutoEnabled(it) },
                 onBackupNow = { viewModel.backupNow() },
-                onDismissMessage = { viewModel.dismissCloudBackupMessage() }
+                onDismissMessage = { viewModel.dismissCloudBackupMessage() },
+                expressive = appSettings.materialExpressive3
             )
         }
 
@@ -1762,6 +1856,7 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(14.dp))
                     Button(
                         onClick = { showClearDataDialog = true },
+                        enabled = !isDataTransferBusy,
                         colors = ButtonDefaults.buttonColors(containerColor = FireRed.copy(alpha = 0.15f)),
                         border = androidx.compose.foundation.BorderStroke(1.dp, FireRed.copy(alpha = 0.7f)),
                         shape = RoundedCornerShape(10.dp),
@@ -1842,12 +1937,19 @@ fun SettingsScreen(
             releasesPageUrl = viewModel.releasesPageUrl(),
             onCheck = { viewModel.checkForUpdates() },
             onDownload = { viewModel.downloadUpdate() },
+            onCancelDownload = { viewModel.cancelUpdate() },
             onInstall = { startInstall() },
             onOpenReleasePage = { url -> openExternalUrl(url) },
             onDismiss = {
                 showUpdateDialog = false
-                viewModel.dismissUpdate()
-            }
+                if (updateState !is com.example.data.model.UpdateState.Checking &&
+                    updateState !is com.example.data.model.UpdateState.Downloading &&
+                    updateState !is com.example.data.model.UpdateState.ReadyToInstall
+                ) {
+                    viewModel.dismissUpdate()
+                }
+            },
+            expressive = appSettings.materialExpressive3
         )
     }
 
@@ -1867,233 +1969,120 @@ fun SettingsScreen(
 
     // Android will not install a package until the person allows this app to do so.
     if (installPermissionNeeded) {
-        AlertDialog(
-            onDismissRequest = { installPermissionNeeded = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.settings_allow_installation_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.settings_allow_installation_body),
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        installPermissionNeeded = false
-                        try {
-                            permissionLauncher.launch(ApkInstaller.installPermissionIntent(context))
-                        } catch (_: Exception) {
-                            // The settings screen is not there either, so there is nothing to do.
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.settings_open_settings),
-                        color = OnAccent,
-                        fontWeight = FontWeight.Bold
-                    )
+        SettingsInstallPermissionDialog(
+            onOpenSettings = {
+                installPermissionNeeded = false
+                try {
+                    permissionLauncher.launch(ApkInstaller.installPermissionIntent(context))
+                } catch (_: Exception) {
+                    // The settings screen is not there either, so there is nothing to do.
                 }
             },
-            dismissButton = {
-                TextButton(onClick = { installPermissionNeeded = false }) {
-                    Text(stringResource(R.string.settings_not_now), color = TextMuted)
-                }
-            }
+            onDismiss = { installPermissionNeeded = false }
         )
     }
 
     // Restore Default Home Widgets confirmation.
     if (showRestoreWidgetsDialog) {
-        AlertDialog(
-            onDismissRequest = { showRestoreWidgetsDialog = false },
-            containerColor = DarkSurface,
-            modifier = Modifier.testTag("restore_widgets_dialog"),
-            title = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Warning,
-                        contentDescription = null,
-                        tint = FireRed,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_restore_widgets_dialog_title),
-                        color = TextWhite,
-                        fontWeight = FontWeight.Bold
-                    )
+        RestoreWidgetsDialog(
+            onConfirm = {
+                showRestoreWidgetsDialog = false
+                widgetsRestoreFailed = false
+                viewModel.restoreDefaultHomeWidgets { success ->
+                    widgetsRestored = success
+                    widgetsRestoreFailed = !success
                 }
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_restore_widgets_dialog_intro),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextWhite,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_restore_widgets_dialog_items),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted,
-                        lineHeight = 18.sp
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_restore_widgets_dialog_untouched),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MintGreen
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_cannot_be_undone),
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = FireRed
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showRestoreWidgetsDialog = false
-                        widgetsRestoreFailed = false
-                        viewModel.restoreDefaultHomeWidgets { success ->
-                            widgetsRestored = success
-                            widgetsRestoreFailed = !success
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.testTag("confirm_restore_widgets")
-                ) {
-                    Text(
-                        stringResource(R.string.settings_restore_defaults),
-                        color = OnDanger,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showRestoreWidgetsDialog = false },
-                    modifier = Modifier.testTag("cancel_restore_widgets")
-                ) {
-                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showRestoreWidgetsDialog = false }
         )
     }
 
     // Delete All App Data Confirmation Dialog
     if (showClearDataDialog) {
-        AlertDialog(
-            onDismissRequest = { showClearDataDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Warning,
-                        contentDescription = null,
-                        tint = FireRed,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.settings_delete_all_dialog_title),
-                        color = TextWhite,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+        DeleteAllDataDialog(
+            onConfirm = {
+                viewModel.deleteAllAppData()
+                showClearDataDialog = false
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_delete_all_dialog_intro),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextWhite,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.settings_delete_all_dialog_items),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextMuted,
-                            lineHeight = 18.sp
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.settings_delete_all_dialog_kept),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MintGreen
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_cannot_be_undone),
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = FireRed
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        viewModel.deleteAllAppData()
-                        showClearDataDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.settings_delete_app_data),
-                        color = OnDanger,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearDataDialog = false }) {
-                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showClearDataDialog = false }
         )
     }
     // Provider-aware guide: each service issues keys in its own console, and a custom endpoint
     // may not need a key at all.
+    
+
     if (showApiKeyHelpDialog) {
-        val help = aiKeyHelp(activeAiProvider)
-        AlertDialog(
-            onDismissRequest = { showApiKeyHelpDialog = false },
-            containerColor = DarkSurface,
-            shape = RoundedCornerShape(16.dp),
-            title = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .background(MintGreen.copy(alpha = 0.15f), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_help_question_mark),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MintGreen
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = stringResource(R.string.settings_api_key_help_title),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
+        ApiKeyHelpDialog(
+            help = aiKeyHelp(activeAiProvider),
+            onOpenUrl = { openExternalUrl(it) },
+            onDismiss = { showApiKeyHelpDialog = false }
+        )
+    }
+    if (showModelConfigDialog) {
+        IronPulseDialog(
+        title = stringResource(R.string.settings_model_settings_title),
+        icon = Icons.Default.Info,
+        iconTint = ElectricCyan,
+        onDismiss = {
+            if (!isValidatingModel) {
+                showModelConfigDialog = false
+                modelValidationErrorMessage = null
+            }
+        },
+        leftButton = IronDialogButton(
+            text = stringResource(R.string.settings_cancel),
+            role = IronDialogButtonRole.NEUTRAL,
+            testTag = "cancel_model_button",
+            enabled = !isValidatingModel,
+            onClick = {
+                showModelConfigDialog = false
+                modelValidationErrorMessage = null
+            }
+        ),
+        rightButton = IronDialogButton(
+            text = stringResource(R.string.settings_save_model),
+            role = IronDialogButtonRole.CONFIRM,
+            testTag = "save_model_button",
+            enabled = !isValidatingModel &&
+                (modelInputText.isNotBlank() || activeAiProvider == AiProviderId.GOOGLE),
+            onClick = {
+                viewModel.saveAiModel(modelInputText)
+                showModelConfigDialog = false
+                modelValidationErrorMessage = null
+            }
+        ),
+        bottomButton = IronDialogButton(
+            text = stringResource(R.string.settings_test_and_save),
+            role = IronDialogButtonRole.NEUTRAL,
+            testTag = "test_model_button",
+            enabled = !isValidatingModel &&
+                (modelInputText.isNotBlank() || activeAiProvider == AiProviderId.GOOGLE),
+            onClick = {
+                val modelSnapshot = modelInputText
+                val apiKeySnapshot = customApiKeyInput
+                val baseUrlSnapshot = if (activeAiProvider.isCustomEndpoint) customBaseUrlInput else null
+                coroutineScope.launch {
+                    isValidatingModel = true
+                    modelValidationErrorMessage = null
+                    val result = viewModel.validateAndSaveAiModel(
+                        modelSnapshot,
+                        apiKey = apiKeySnapshot,
+                        baseUrl = baseUrlSnapshot
                     )
+                    isValidatingModel = false
+                    if (result.isSuccess) {
+                        showModelConfigDialog = false
+                        modelValidationErrorMessage = null
+                    } else {
+                        modelValidationErrorMessage = result.exceptionOrNull()?.message
+                            ?: context.getString(R.string.settings_model_verify_failed)
+                    }
                 }
-            },
-            text = {
+            }
+        ),
+        content = {
+                // 23-013: height-capped scroll so confirm/cancel stay reachable at large text
+                // scales and short landscape heights (AlertDialog text slot does not scroll).
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -2101,138 +2090,6 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text(
-                        text = help.intro,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-
-                    // Step 1 - the link opens in the default browser, never inside the app
-                    ApiKeyHelpStep(number = 1, text = help.firstStep)
-                    if (help.consoleUrl != null) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(ElectricCyan.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
-                                .border(1.dp, ElectricCyan.copy(alpha = 0.45f), RoundedCornerShape(8.dp))
-                                .clickable { openExternalUrl(help.consoleUrl) }
-                                .padding(horizontal = 10.dp, vertical = 8.dp)
-                                .testTag("ai_provider_key_link"),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = help.consoleName ?: help.consoleUrl,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    textDecoration = TextDecoration.Underline
-                                ),
-                                color = ElectricCyan
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_opens_in_browser),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted
-                            )
-                        }
-                    }
-
-                    help.steps.forEachIndexed { index, step ->
-                        ApiKeyHelpStep(number = index + 2, text = step)
-                    }
-
-                    if (help.warningTitle != null && help.warningBody != null) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(GoldenAmber.copy(alpha = 0.14f), RoundedCornerShape(10.dp))
-                                .border(1.dp, GoldenAmber.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
-                                .padding(10.dp)
-                                .testTag("api_key_verified_phone_warning"),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Warning,
-                                contentDescription = stringResource(R.string.settings_important_content_description),
-                                tint = GoldenAmber,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = help.warningTitle,
-                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                    color = GoldenAmber
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = help.warningBody,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = TextWhite,
-                                    lineHeight = 16.sp
-                                )
-                            }
-                        }
-                    }
-
-                    Text(
-                        text = help.storageNote,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MintGreen
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { showApiKeyHelpDialog = false },
-                    modifier = Modifier.testTag("close_api_key_help_button")
-                ) {
-                    Text(
-                        stringResource(R.string.settings_got_it),
-                        color = ElectricCyan,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = null
-        )
-    }
-
-    if (showModelConfigDialog) {
-        AlertDialog(
-            onDismissRequest = {
-                if (!isValidatingModel) {
-                    showModelConfigDialog = false
-                    modelValidationErrorMessage = null
-                }
-            },
-            containerColor = DarkSurface,
-            shape = RoundedCornerShape(16.dp),
-            title = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Info,
-                            contentDescription = null,
-                            tint = ElectricCyan,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = stringResource(R.string.settings_model_settings_title),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                }
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         text = stringResource(
                             R.string.settings_provider_model_note,
@@ -2318,6 +2175,8 @@ fun SettingsScreen(
                             modelInputText = it
                             modelValidationErrorMessage = null
                         },
+                        enabled = !isValidatingModel,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                         label = { Text(stringResource(R.string.settings_model_id_label)) },
                         placeholder = {
                             Text(
@@ -2345,6 +2204,7 @@ fun SettingsScreen(
                                         viewModel.loadAvailableModels()
                                     }
                                 },
+                                enabled = !isValidatingModel,
                                 modifier = Modifier
                                     .size(28.dp)
                                     .testTag("show_available_models_button")
@@ -2407,6 +2267,7 @@ fun SettingsScreen(
                                     } else {
                                         TextButton(
                                             onClick = { viewModel.loadAvailableModels() },
+                                            enabled = !isValidatingModel,
                                             modifier = Modifier.testTag("refresh_models_button")
                                         ) {
                                             Text(
@@ -2461,7 +2322,7 @@ fun SettingsScreen(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(8.dp))
-                                                .clickable {
+                                                .clickable(enabled = !isValidatingModel) {
                                                     modelInputText = model.id
                                                     showModelsListDropdown = false
                                                     modelValidationErrorMessage = null
@@ -2554,6 +2415,7 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = aiConfiguration.toolMode == mode,
                                 onClick = { viewModel.saveAiToolMode(mode) },
+                                enabled = !isValidatingModel,
                                 label = {
                                     Text(
                                         stringResource(
@@ -2639,152 +2501,23 @@ fun SettingsScreen(
                     }
                 }
             },
-            confirmButton = {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TextButton(
-                        onClick = {
-                            showModelConfigDialog = false
-                            modelValidationErrorMessage = null
-                        },
-                        enabled = !isValidatingModel,
-                        modifier = Modifier.testTag("cancel_model_button")
-                    ) {
-                        Text(
-                            stringResource(R.string.settings_cancel),
-                            color = TextMuted,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(
-                            onClick = {
-                                coroutineScope.launch {
-                                    isValidatingModel = true
-                                    modelValidationErrorMessage = null
-                                    val result = viewModel.validateAndSaveAiModel(modelInputText)
-                                    isValidatingModel = false
-                                    if (result.isSuccess) {
-                                        showModelConfigDialog = false
-                                        modelValidationErrorMessage = null
-                                    } else {
-                                        modelValidationErrorMessage = result.exceptionOrNull()?.message
-                                            ?: context.getString(R.string.settings_model_verify_failed)
-                                    }
-                                }
-                            },
-                            enabled = !isValidatingModel,
-                            modifier = Modifier.testTag("test_model_button")
-                        ) {
-                            Text(
-                                stringResource(R.string.settings_test_and_save),
-                                color = ElectricCyan,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-
-                        Button(
-                            onClick = {
-                                viewModel.saveAiModel(modelInputText)
-                                showModelConfigDialog = false
-                                modelValidationErrorMessage = null
-                            },
-                            enabled = !isValidatingModel &&
-                                (modelInputText.isNotBlank() || activeAiProvider == AiProviderId.GOOGLE),
-                            colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.testTag("save_model_button")
-                        ) {
-                            Text(
-                                stringResource(R.string.settings_save_model),
-                                color = OnAccent,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            },
-            dismissButton = null
+    
         )
     }
 
     if (showEndpointConsentDialog) {
         val endpoint = AiEndpointValidator.validateCustomBaseUrl(customBaseUrlInput).getOrNull()
-        AlertDialog(
-            onDismissRequest = { showEndpointConsentDialog = false },
-            containerColor = DarkSurface,
-            shape = RoundedCornerShape(16.dp),
-            title = {
-                Text(
-                    text = stringResource(R.string.settings_endpoint_warning_title),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
+        EndpointConsentDialog(
+            endpointUrl = endpoint?.baseUrl ?: customBaseUrlInput,
+            isHttps = endpoint?.isHttps ?: true,
+            onConfirm = {
+                viewModel.saveAiBaseUrl(customBaseUrlInput, acknowledge = true)
+                showEndpointConsentDialog = false
+                connectionTestSucceeded = false
+                connectionTestMessage =
+                    context.getString(R.string.settings_endpoint_confirmed_message)
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_endpoint_send_data_to),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                    Text(
-                        text = endpoint?.baseUrl ?: customBaseUrlInput,
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = ElectricCyan
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_endpoint_consent_items),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextWhite,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp
-                    )
-                    if (endpoint != null && !endpoint.isHttps) {
-                        Text(
-                            text = stringResource(R.string.settings_endpoint_http_warning),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = GoldenAmber,
-                            lineHeight = 15.sp
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.settings_endpoint_trust_warning),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = GoldenAmber
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.saveAiBaseUrl(customBaseUrlInput, acknowledge = true)
-                        showEndpointConsentDialog = false
-                        connectionTestSucceeded = false
-                        connectionTestMessage =
-                            context.getString(R.string.settings_endpoint_confirmed_message)
-                    },
-                    modifier = Modifier.testTag("confirm_custom_endpoint")
-                ) {
-                    Text(
-                        stringResource(R.string.settings_endpoint_understand),
-                        color = GoldenAmber,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showEndpointConsentDialog = false },
-                    modifier = Modifier.testTag("cancel_custom_endpoint")
-                ) {
-                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showEndpointConsentDialog = false }
         )
     }
 
@@ -3484,61 +3217,13 @@ internal fun LanguageSettingsRow(
     }
 
     if (showLanguageDialog) {
-        AlertDialog(
-            onDismissRequest = { showLanguageDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.language_settings_dialog_title),
-                    color = TextWhite
-                )
+        LanguagePickerDialog(
+            currentTag = currentLanguage.tag,
+            onSelect = { tag ->
+                onSelect(tag)
+                showLanguageDialog = false
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    AppLanguage.entries.forEach { language ->
-                        val isSelected = language.tag == currentLanguage.tag
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    if (isSelected) ElectricCyan.copy(alpha = 0.15f) else Color.Transparent,
-                                    RoundedCornerShape(8.dp)
-                                )
-                                .clickable {
-                                    onSelect(language.tag)
-                                    showLanguageDialog = false
-                                }
-                                .padding(horizontal = 10.dp, vertical = 9.dp)
-                                .testTag("settings_language_${language.tag}")
-                                .semantics { selected = isSelected },
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(text = language.flagEmoji, fontSize = 20.sp)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = language.nativeName,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                ),
-                                color = if (isSelected) ElectricCyan else TextWhite,
-                                modifier = Modifier.weight(1f)
-                            )
-                            if (isSelected) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = stringResource(R.string.language_settings_dialog_selected),
-                                    tint = ElectricCyan
-                                )
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
-                    Text(stringResource(R.string.language_settings_dialog_cancel))
-                }
-            }
+            onDismiss = { showLanguageDialog = false }
         )
     }
 }
@@ -3848,6 +3533,70 @@ private fun UserPreferencesSettingsCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             SettingSwitchRow(
+                title = stringResource(R.string.settings_auto_pause_close_title),
+                subtitle = stringResource(R.string.settings_auto_pause_close_subtitle),
+                checked = appSettings.autoPauseWorkoutOnClose,
+                onCheckedChange = { viewModel.setAutoPauseWorkoutOnClose(it) },
+                tag = "settings_auto_pause_close"
+            )
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_auto_pause_inactivity_title),
+                subtitle = stringResource(R.string.settings_auto_pause_inactivity_subtitle),
+                checked = appSettings.autoPauseWorkoutInactivityEnabled,
+                onCheckedChange = { viewModel.setAutoPauseWorkoutInactivityEnabled(it) },
+                tag = "settings_auto_pause_inactivity"
+            )
+            if (appSettings.autoPauseWorkoutInactivityEnabled) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.settings_auto_pause_timeout_title),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = TextWhite
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(DarkBg, RoundedCornerShape(10.dp))
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    UserPreferencesRepository.WORKOUT_INACTIVITY_TIMEOUT_OPTIONS.forEach { seconds ->
+                        val isSelected = appSettings.workoutInactivityTimeoutSeconds == seconds
+                        val label = if (seconds < 60) {
+                            stringResource(R.string.settings_autosave_seconds, seconds)
+                        } else {
+                            stringResource(R.string.settings_autosave_minutes, seconds / 60)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .background(
+                                    if (isSelected) ElectricCyan else Color.Transparent,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable { viewModel.setWorkoutInactivityTimeoutSeconds(seconds) }
+                                .padding(vertical = 10.dp)
+                                .testTag("settings_inactivity_" + seconds + "s"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                ),
+                                color = if (isSelected) OnAccent else TextMuted
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = DarkBorder)
+            Spacer(modifier = Modifier.height(2.dp))
+
+            SettingSwitchRow(
                 title = stringResource(R.string.settings_rest_vibration_title),
                 subtitle = stringResource(R.string.settings_rest_vibration_subtitle),
                 checked = appSettings.restTimerVibration,
@@ -3904,137 +3653,10 @@ private fun updateStatusText(
 /**
  * One numbered line of the "How to get an API key" guide.
  */
-/**
- * Provider-specific key instructions.
- *
- * The app has one AI layer, but the places that issue keys are genuinely different, so the help
- * dialog follows the active provider instead of pretending every service works like Google.
- */
-private data class AiKeyHelp(
-    val intro: String,
-    val firstStep: String,
-    val consoleName: String? = null,
-    val consoleUrl: String? = null,
-    val steps: List<String> = emptyList(),
-    val warningTitle: String? = null,
-    val warningBody: String? = null,
-    val storageNote: String = ""
-)
 
-@Composable
-private fun aiKeyHelp(provider: AiProviderId): AiKeyHelp = when (provider) {
-    AiProviderId.GOOGLE -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_google_intro),
-        firstStep = stringResource(R.string.settings_key_help_google_first_step),
-        consoleName = stringResource(R.string.settings_key_help_google_console),
-        consoleUrl = "https://aistudio.google.com/apikey",
-        steps = listOf(
-            stringResource(R.string.settings_key_help_google_step1),
-            stringResource(R.string.settings_key_help_google_step2),
-            stringResource(R.string.settings_key_help_google_step3),
-            stringResource(R.string.settings_key_help_google_step4)
-        ),
-        warningTitle = stringResource(R.string.settings_key_help_google_warning_title),
-        warningBody = stringResource(R.string.settings_key_help_google_warning_body),
-        storageNote = stringResource(R.string.settings_key_storage_default)
-    )
 
-    AiProviderId.OPENAI -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_openai_intro),
-        firstStep = stringResource(R.string.settings_key_help_openai_first_step),
-        consoleName = stringResource(R.string.settings_key_help_openai_console),
-        consoleUrl = "https://platform.openai.com/api-keys",
-        steps = listOf(
-            stringResource(R.string.settings_key_help_openai_step1),
-            stringResource(R.string.settings_key_help_openai_step2),
-            stringResource(R.string.settings_key_help_openai_step3),
-            stringResource(R.string.settings_key_help_openai_step4)
-        ),
-        storageNote = stringResource(R.string.settings_key_help_openai_storage)
-    )
 
-    AiProviderId.ANTHROPIC -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_anthropic_intro),
-        firstStep = stringResource(R.string.settings_key_help_anthropic_first_step),
-        consoleName = stringResource(R.string.settings_key_help_anthropic_console),
-        consoleUrl = "https://console.anthropic.com/settings/keys",
-        steps = listOf(
-            stringResource(R.string.settings_key_help_anthropic_step1),
-            stringResource(R.string.settings_key_help_anthropic_step2),
-            stringResource(R.string.settings_key_help_anthropic_step3),
-            stringResource(R.string.settings_key_help_anthropic_step4)
-        ),
-        storageNote = stringResource(R.string.settings_key_help_anthropic_storage)
-    )
 
-    AiProviderId.OPENROUTER -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_openrouter_intro),
-        firstStep = stringResource(R.string.settings_key_help_openrouter_first_step),
-        consoleName = stringResource(R.string.settings_key_help_openrouter_console),
-        consoleUrl = "https://openrouter.ai/keys",
-        steps = listOf(
-            stringResource(R.string.settings_key_help_openrouter_step1),
-            stringResource(R.string.settings_key_help_openrouter_step2),
-            stringResource(R.string.settings_key_help_openrouter_step3),
-            stringResource(R.string.settings_key_help_openrouter_step4)
-        ),
-        storageNote = stringResource(R.string.settings_key_help_openrouter_storage)
-    )
-
-    AiProviderId.XAI -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_xai_intro),
-        firstStep = stringResource(R.string.settings_key_help_xai_first_step),
-        consoleName = stringResource(R.string.settings_key_help_xai_console),
-        consoleUrl = "https://console.x.ai/",
-        steps = listOf(
-            stringResource(R.string.settings_key_help_xai_step1),
-            stringResource(R.string.settings_key_help_xai_step2),
-            stringResource(R.string.settings_key_help_xai_step3),
-            stringResource(R.string.settings_key_help_xai_step4)
-        ),
-        storageNote = stringResource(R.string.settings_key_help_xai_storage)
-    )
-
-    AiProviderId.CUSTOM_OPENAI -> AiKeyHelp(
-        intro = stringResource(R.string.settings_key_help_custom_intro),
-        firstStep = stringResource(R.string.settings_key_help_custom_first_step),
-        steps = listOf(
-            stringResource(R.string.settings_key_help_custom_step1),
-            stringResource(R.string.settings_key_help_custom_step2),
-            stringResource(R.string.settings_key_help_custom_step3),
-            stringResource(R.string.settings_key_help_custom_step4)
-        ),
-        storageNote = stringResource(R.string.settings_key_help_custom_storage)
-    )
-}
-
-@Composable
-private fun ApiKeyHelpStep(number: Int, text: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.Top
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "$number",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = ElectricCyan
-            )
-        }
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodySmall,
-            color = TextWhite,
-            lineHeight = 17.sp
-        )
-    }
-}
 
 /**
  * The theme picker.
@@ -4205,65 +3827,32 @@ private fun FontSelector(
                 )
             }
         }
+        // 35-004: disclose the two-face limitation instead of silently approximating weights.
+        if (!selected.isSystemDefault) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.settings_font_two_weights_note),
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted
+            )
+        }
     }
 
     if (showFontDialog) {
-        // Keep the dialog inside the screen at any accessibility text scale. The title, the preview
-        // label and the Cancel button all grow with fontScale, so the list budget must shrink with
-        // it; capping against the screen height also protects short devices at scale 1.0.
-        val density = LocalDensity.current
-        val maxListHeight = minOf(
-            440f / density.fontScale.coerceAtLeast(1f),
-            LocalConfiguration.current.screenHeightDp * 0.5f
-        ).dp
-        AlertDialog(
-            onDismissRequest = { showFontDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.settings_font_dialog_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = TextWhite
-                )
+        FontPickerDialog(
+            selected = selected,
+            onSelect = { font ->
+                onSelect(font)
+                showFontDialog = false
             },
-            text = {
-                Column {
-                    Text(
-                        text = stringResource(R.string.settings_font_preview_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = maxListHeight),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        items(items = AppFont.entries, key = { it.storageKey }) { font ->
-                            FontChoiceRow(
-                                font = font,
-                                isSelected = font == selected,
-                                onSelect = {
-                                    onSelect(font)
-                                    showFontDialog = false
-                                }
-                            )
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showFontDialog = false }) {
-                    Text(stringResource(R.string.settings_font_dialog_cancel))
-                }
-            }
+            onDismiss = { showFontDialog = false }
         )
     }
 }
 
 /** One selectable family: the brand name, a sample in that face, and a check when selected. */
 @Composable
-private fun FontChoiceRow(
+internal fun FontChoiceRow(
     font: AppFont,
     isSelected: Boolean,
     onSelect: () -> Unit
@@ -4370,7 +3959,7 @@ private fun AccentColorSelector(
                     val swatchColor = if (preset.isDefault) {
                         defaultColor
                     } else {
-                        AccentColors.parseHex(preset.hex) ?: defaultColor
+                        AccentColors.adjustForTheme(AccentColors.parseHex(preset.hex) ?: defaultColor, ThemeRuntime.palette)
                     }
                     AccentSwatch(
                         preset = preset,
@@ -4413,7 +4002,7 @@ private fun AccentColorSelector(
                 modifier = Modifier
                     .size(30.dp)
                     .clip(CircleShape)
-                    .background(currentColor)
+                    .background(AccentColors.adjustForTheme(currentColor, ThemeRuntime.palette))
                     .border(
                         width = 1.dp,
                         color = TextWhite.copy(alpha = 0.28f),
@@ -4560,7 +4149,11 @@ private fun SettingSwitchRow(
  */
 @Composable
 private fun RevertCatalogCard(
-    onRevert: (keepUserCreated: Boolean, keepAiCreated: Boolean) -> Unit
+    onRevert: (keepUserCreated: Boolean, keepAiCreated: Boolean) -> Unit,
+    enabled: Boolean = true,
+    busy: Boolean = false,
+    feedbackText: String? = null,
+    feedbackFailed: Boolean = false
 ) {
     var keepUserCreated by remember { mutableStateOf(true) }
     var keepAiCreated by remember { mutableStateOf(true) }
@@ -4638,6 +4231,7 @@ private fun RevertCatalogCard(
 
             Button(
                 onClick = { showConfirm = true },
+                enabled = enabled && !busy,
                 colors = ButtonDefaults.buttonColors(containerColor = GoldenAmber.copy(alpha = 0.15f)),
                 border = androidx.compose.foundation.BorderStroke(1.dp, GoldenAmber.copy(alpha = 0.7f)),
                 shape = RoundedCornerShape(10.dp),
@@ -4658,299 +4252,55 @@ private fun RevertCatalogCard(
                     fontWeight = FontWeight.Bold
                 )
             }
+
+            // 23-008: progress + outcome, consumed from the VM report flow.
+            if (busy) {
+                Spacer(modifier = Modifier.height(12.dp))
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = GoldenAmber,
+                    trackColor = DarkSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.settings_revert_running),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
+            if (feedbackText != null) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = feedbackText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (feedbackFailed) FireRed else MintGreen
+                )
+            }
         }
     }
 
     if (showConfirm) {
-        AlertDialog(
-            onDismissRequest = { showConfirm = false },
-            containerColor = DarkSurface,
-            shape = RoundedCornerShape(20.dp),
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = FireRed,
-                    modifier = Modifier.size(26.dp)
-                )
+        RevertCatalogDialog(
+            keepUserCreated = keepUserCreated,
+            keepAiCreated = keepAiCreated,
+            onConfirm = {
+                showConfirm = false
+                onRevert(keepUserCreated, keepAiCreated)
             },
-            title = {
-                Text(
-                    stringResource(R.string.settings_revert_dialog_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_revert_dialog_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextWhite
-                    )
-                    BulletLine(
-                        stringResource(R.string.settings_revert_dialog_untouched),
-                        MintGreen
-                    )
-                    BulletLine(
-                        stringResource(
-                            if (keepUserCreated) {
-                                R.string.settings_custom_exercises_kept
-                            } else {
-                                R.string.settings_custom_exercises_deleted
-                            }
-                        ),
-                        if (keepUserCreated) MintGreen else FireRed
-                    )
-                    BulletLine(
-                        stringResource(
-                            if (keepAiCreated) {
-                                R.string.settings_ai_exercises_kept
-                            } else {
-                                R.string.settings_ai_exercises_deleted
-                            }
-                        ),
-                        if (keepAiCreated) MintGreen else FireRed
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showConfirm = false
-                        onRevert(keepUserCreated, keepAiCreated)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = GoldenAmber, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.testTag("confirm_revert_catalog_button")
-                ) {
-                    Text(stringResource(R.string.settings_revert), color = OnAccent, fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showConfirm = false },
-                    modifier = Modifier.testTag("cancel_revert_catalog_button")
-                ) {
-                    Text(stringResource(R.string.settings_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showConfirm = false }
         )
     }
 }
 
-@Composable
-private fun AiWorkoutAccessInfoDialog(onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.testTag("ai_workout_access_info_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Info,
-                    contentDescription = null,
-                    tint = ElectricCyan,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.settings_ai_coach_access_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_athlete_data_section),
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = GoldenAmber
-                )
-                BulletLine(stringResource(R.string.settings_athlete_data_bullet1), TextMuted)
-                BulletLine(stringResource(R.string.settings_athlete_data_bullet2), TextMuted)
-                BulletLine(stringResource(R.string.settings_athlete_data_bullet3), TextMuted)
-                BulletLine(stringResource(R.string.settings_athlete_data_bullet4), TextMuted)
 
-                Text(
-                    text = stringResource(R.string.settings_coach_can_retrieve_section),
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MintGreen
-                )
-                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet1), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet2), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet3), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet4), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_retrieve_bullet5), TextMuted)
 
-                Text(
-                    text = stringResource(R.string.settings_coach_cannot_section),
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = FireRed
-                )
-                BulletLine(stringResource(R.string.settings_coach_cannot_bullet1), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_cannot_bullet2), TextMuted)
-                BulletLine(stringResource(R.string.settings_coach_cannot_bullet3), TextMuted)
 
-                Text(
-                    text = stringResource(R.string.settings_permitted_changes_section),
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = GoldenAmber
-                )
-                BulletLine(stringResource(R.string.settings_permitted_changes_bullet1), TextMuted)
-                BulletLine(stringResource(R.string.settings_permitted_changes_bullet2), TextMuted)
-                BulletLine(stringResource(R.string.settings_permitted_changes_bullet3), TextMuted)
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("close_ai_workout_access_info")
-            ) {
-                Text(stringResource(R.string.settings_got_it), color = ElectricCyan, fontWeight = FontWeight.Bold)
-            }
-        }
-    )
-}
 
-/**
- * The destructive confirmation for import.
- *
- * It spells out the replacement semantics before the athlete can proceed: this is not a merge, the
- * destination's local credentials and profile picture are kept, and the excluded exercise media
- * will not come back with the backup.
- */
-@Composable
-internal fun ImportDataConfirmationDialog(
-    preview: BackupPreview,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        modifier = Modifier.testTag("import_confirmation_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = FireRed,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    stringResource(R.string.settings_import_dialog_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    text = stringResource(R.string.settings_import_dialog_intro),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextWhite
-                )
-                val workoutCount = preview.sectionCounts["workouts"] ?: 0
-                val routineCount = preview.sectionCounts["routines"] ?: 0
-                val exerciseCount = preview.sectionCounts["exercises"] ?: 0
-                val aiCount = preview.sectionCounts["ai"] ?: 0
-                val progressCount = preview.sectionCounts["progress"] ?: 0
-                Text(
-                    text = stringResource(
-                        R.string.settings_import_backup_details,
-                        preview.fileName ?: stringResource(R.string.settings_selected_file),
-                        formatBackupDate(context, preview.exportedAtEpochMillis),
-                        preview.appVersionName,
-                        preview.appVersionCode,
-                        formatBackupBytes(context, preview.archiveSizeBytes)
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                    lineHeight = 17.sp
-                )
-                Text(
-                    text = stringResource(
-                        R.string.settings_import_contents,
-                        pluralStringResource(
-                            R.plurals.settings_import_workout_records, workoutCount, workoutCount
-                        ),
-                        pluralStringResource(
-                            R.plurals.settings_import_routine_records, routineCount, routineCount
-                        ),
-                        pluralStringResource(
-                            R.plurals.settings_import_exercise_records, exerciseCount, exerciseCount
-                        ),
-                        pluralStringResource(
-                            R.plurals.settings_import_ai_records, aiCount, aiCount
-                        ),
-                        pluralStringResource(
-                            R.plurals.settings_import_progress_records, progressCount, progressCount
-                        )
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MintGreen,
-                    lineHeight = 17.sp
-                )
-                Text(
-                    text = stringResource(R.string.settings_import_kept_note),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                    lineHeight = 17.sp
-                )
-                Text(
-                    text = stringResource(R.string.settings_cannot_be_undone),
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = FireRed
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("confirm_import_data")
-            ) {
-                Text(stringResource(R.string.settings_replace_my_data), color = OnDanger, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("cancel_import_data")
-            ) {
-                Text(stringResource(R.string.settings_cancel), color = TextMuted)
-            }
-        }
-    )
-}
 
-private fun formatBackupBytes(context: Context, bytes: Long): String {
-    if (bytes < 1024L) return context.getString(R.string.settings_backup_size_bytes, bytes)
-    val kb = bytes / 1024.0
-    if (kb < 1024.0) {
-        return String.format(Locale.US, context.getString(R.string.settings_backup_size_kb), kb)
-    }
-    return String.format(Locale.US, context.getString(R.string.settings_backup_size_mb), kb / 1024.0)
-}
 
-private fun formatBackupDate(context: Context, epochMillis: Long): String =
-    SimpleDateFormat(
-        context.getString(R.string.settings_backup_date_pattern),
-        Locale.getDefault()
-    ).format(Date(epochMillis))
 
 @Composable
-private fun BulletLine(text: String, color: Color) {
+internal fun BulletLine(text: String, color: Color) {
     Row(verticalAlignment = Alignment.Top) {
         Box(
             modifier = Modifier

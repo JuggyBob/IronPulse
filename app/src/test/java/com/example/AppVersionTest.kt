@@ -85,10 +85,10 @@ class AppVersionTest {
     }
 
     @Test
-    fun `a build number after a plus is a prerelease marker too`() {
+    fun `a build number after a plus is build metadata, not a prerelease`() {
         val version = AppVersion.parse("2.0.1+build.7")!!
         assertEquals(listOf(2, 0, 1), version.numbers)
-        assertEquals("build.7", version.prerelease)
+        assertNull(version.prerelease)
     }
 
     @Test

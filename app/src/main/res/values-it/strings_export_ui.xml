@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format">Scegli un formato. L\'anteprima usa gli stessi dati del file salvato.</string>
     <string name="export_ui_preparing">Preparazione di %1$s…</string>
     <string name="export_ui_format_preview">Anteprima %1$s</string>
+    <string name="export_ui_pdf_preview_limited">L\'anteprima mostra le prime %1$d di %2$d pagine.</string>
+    <string name="export_ui_pdf_preview_unavailable">Anteprima PDF non disponibile — il file è stato creato correttamente.</string>
     <string name="export_ui_pdf_page">Pagina PDF %1$d</string>
     <string name="export_ui_export">Esporta</string>
     <string name="export_ui_cancel">Annulla</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc">Valori separati da virgole</string>
     <string name="export_ui_format_xlsx_desc">Foglio di calcolo Excel</string>
     <string name="export_ui_no_rows">Nessuna riga da mostrare in anteprima.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d pagine aggiuntive</string>
 </resources>

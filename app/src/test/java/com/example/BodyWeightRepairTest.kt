@@ -168,12 +168,12 @@ class BodyWeightRepairTest {
     }
 
     @Test
-    fun `75 kg is the final fallback when nothing else exists`() = runBlocking {
+    fun `rows stay unrecorded when no weigh-in or profile source exists`() = runBlocking {
         val sessionId = session()
         set(sessionId)
 
         db.workoutDao().repairMissingBodyWeights(null)
-        assertEquals(75.0, snapshot(sessionId), 0.001)
+        assertEquals(0.0, snapshot(sessionId), 0.001)
     }
 
     @Test
@@ -182,7 +182,7 @@ class BodyWeightRepairTest {
         set(sessionId)
 
         db.workoutDao().repairMissingBodyWeights(0.0)
-        assertEquals(75.0, snapshot(sessionId), 0.001)
+        assertEquals(0.0, snapshot(sessionId), 0.001)
     }
 
     @Test
@@ -220,6 +220,56 @@ class BodyWeightRepairTest {
         val afterSecond = db.workoutDao().getAllSets().associateBy { it.exerciseName }
         assertEquals(81.5, afterSecond.getValue("Push-Up").bodyWeightKg, 0.001)
         assertEquals(80.0, afterSecond.getValue("Pull-Up").bodyWeightKg, 0.001)
+    }
+
+    @Test
+    fun `an in progress session with no end time falls back to the earliest weigh-in`() = runBlocking {
+        // 39-016: endTime = 0 (session still running). The repair cutoff is the session
+        // end, and no weigh-in is at or before 0, so the latest-weigh-in branch finds
+        // nothing and the earliest positive weigh-in applies instead.
+        val sessionId = session(endTime = 0)
+        set(sessionId, timestamp = 1_500)
+        weight(timestamp = 900, weightKg = 81.5)
+        weight(timestamp = 2_500, weightKg = 84.0)
+
+        db.workoutDao().repairMissingBodyWeights(null)
+        assertEquals(81.5, snapshot(sessionId), 0.001)
+    }
+
+    @Test
+    fun `zero and negative weigh-in rows are never used as a repair source`() = runBlocking {
+        val sessionId = session(endTime = 2_000)
+        set(sessionId, timestamp = 1_500)
+        weight(timestamp = 900, weightKg = 0.0)
+        weight(timestamp = 1_000, weightKg = -5.0)
+        weight(timestamp = 1_100, weightKg = 82.0)
+
+        db.workoutDao().repairMissingBodyWeights(null)
+        assertEquals(82.0, snapshot(sessionId), 0.001)
+    }
+
+    @Test
+    fun `only unusable weigh-ins leave the row unrecorded`() = runBlocking {
+        val sessionId = session(endTime = 2_000)
+        set(sessionId, timestamp = 1_500)
+        weight(timestamp = 900, weightKg = 0.0)
+        weight(timestamp = 1_000, weightKg = -2.0)
+
+        db.workoutDao().repairMissingBodyWeights(null)
+        assertEquals(0.0, snapshot(sessionId), 0.001)
+    }
+
+    @Test
+    fun `a passed zero profile weight does not block the earliest weigh-in fallback`() = runBlocking {
+        // The session ended before the only weigh-in, and the caller passes 0.0 (no live
+        // profile weight). NULLIF turns the 0.0 into no-source, and the earliest weigh-in
+        // branch, which precedes the profile branches, still applies.
+        val sessionId = session(endTime = 2_000)
+        set(sessionId, timestamp = 1_500)
+        weight(timestamp = 2_500, weightKg = 84.0)
+
+        db.workoutDao().repairMissingBodyWeights(0.0)
+        assertEquals(84.0, snapshot(sessionId), 0.001)
     }
 
     // === Retagging custom bodyweight exercises ===

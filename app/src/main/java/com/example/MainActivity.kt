@@ -1,7 +1,12 @@
 package com.example
+import kotlinx.coroutines.flow.map
 
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withTimeoutOrNull
+import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.graphics.RectF
 import android.os.Build
@@ -85,7 +90,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import android.os.SystemClock
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -112,6 +119,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -176,10 +184,14 @@ import com.example.util.LauncherIcons
 import com.example.util.PerfTrace
 import java.io.File
 import kotlin.math.abs
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.example.ui.components.dialogs.PendingWorkoutDraftDialog
+import com.example.ui.components.dialogs.InstallPermissionDialog
+import android.net.Uri
 
 sealed class Screen(val route: String, val titleRes: Int, val icon: ImageVector, val tag: String) {
     object LogWorkout : Screen("log_workout", R.string.main_nav_exercises, Icons.Default.FitnessCenter, "nav_log_workout")
@@ -195,11 +207,15 @@ sealed class Screen(val route: String, val titleRes: Int, val icon: ImageVector,
         "nav_widget_appearance"
     )
     object WorkoutHistory : Screen(
-        "workout_history",
+        "workout_history?exercise={exercise}",
         R.string.main_nav_workout_history,
         Icons.Default.History,
         "nav_workout_history"
-    )
+    ) {
+        fun route(exercise: String?): String =
+            if (exercise.isNullOrBlank()) "workout_history"
+            else "workout_history?exercise=" + Uri.encode(exercise)
+    }
     object WorkoutDetail : Screen(
         "workout_detail/{sessionId}",
         R.string.main_nav_workout_detail,
@@ -241,7 +257,9 @@ class MainActivity : ComponentActivity() {
      * `Locale.getDefault()` display formatters follow the choice.
      */
     override fun attachBaseContext(newBase: Context) {
-        languageAtAttach = AppLanguage.fromTag(AppLocale.persistedTagBlocking(newBase))
+        languageAtAttach = runCatching {
+            AppLanguage.fromTag(AppLocale.persistedTagBlocking(newBase))
+        }.getOrDefault(AppLanguage.DEFAULT)
         AppLocale.setProcessDefault(languageAtAttach)
         val base = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             newBase
@@ -275,6 +293,32 @@ class MainActivity : ComponentActivity() {
 
     private fun consumeWidgetNavigation(id: Long) {
         if (widgetNavigation.value?.id == id) widgetNavigation.value = null
+        clearWidgetIntent()
+    }
+
+    /**
+     * Strips the widget action from this activity's intent once it has been handed to the
+     * widget-navigation flow, so recreation or process restore cannot replay it as a fresh
+     * request (ACTION_START_TODAY would otherwise replace a live workout). Only the widget
+     * extra/action is removed; the launch component and flags are kept.
+     */
+    private fun clearWidgetIntent() {
+        val current = intent ?: return
+        val widgetActions = setOf(
+            com.example.widget.WidgetNavigation.ACTION_OPEN_STREAK,
+            com.example.widget.WidgetNavigation.ACTION_START_TODAY,
+            com.example.widget.WidgetNavigation.ACTION_SAVED_ROUTINES,
+            com.example.widget.WidgetNavigation.ACTION_OPEN_PROFILE
+        )
+        if (!current.hasExtra(com.example.widget.WidgetNavigation.EXTRA_ACTION) &&
+            current.action !in widgetActions
+        ) {
+            return
+        }
+        setIntent(Intent(current).apply {
+            removeExtra(com.example.widget.WidgetNavigation.EXTRA_ACTION)
+            if (action in widgetActions) action = null
+        })
     }
 
     /**
@@ -318,17 +362,36 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setFullscreenMode(true)
+        // Rest-timer notifications need the runtime permission on API 33+; request it once at
+        // startup with no extra UI. Denial leaves sound/vibration and the in-app timer intact.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                1001
+            )
+        }
         handleWidgetIntent(intent)
+        clearWidgetIntent()
         // Cold start: make the persisted tag the platform locale (API 33+) and adopt a locale
         // chosen in system settings when nothing has ever been selected in the app.
         lifecycleScope.launch(Dispatchers.IO) {
-            val resolved = AppLocale.reconcileOnStartup(applicationContext)
-            withContext(Dispatchers.Main) {
-                // Pre-33 resources came from attachBaseContext; recreate only if reconciliation
-                // changed the answer. API 33+ platform writes recreate the activity themselves.
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && resolved != languageAtAttach) {
-                    recreate()
+            try {
+                val resolved = AppLocale.reconcileOnStartup(applicationContext)
+                withContext(Dispatchers.Main) {
+                    // Pre-33 resources came from attachBaseContext; recreate only if reconciliation
+                    // changed the answer. API 33+ platform writes recreate the activity themselves.
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && resolved != languageAtAttach) {
+                        recreate()
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Corrupt/unreadable preferences must never crash cold start; attachBaseContext
+                // already applied the persisted (or default) tag for this process.
             }
         }
         setContent {
@@ -345,6 +408,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleWidgetIntent(intent)
+        clearWidgetIntent()
     }
 
     override fun onResume() {
@@ -523,6 +587,18 @@ private fun IronPulseAppContent(
 ) {
     var navigationGeneration by rememberSaveable { mutableIntStateOf(0) }
     val navController = key(navigationGeneration) { rememberNavController() }
+    // Rapid repeat taps on a leaving screen's back arrow used to pop twice: the second pop
+    // landed on the destination underneath while its exit transition was still composing,
+    // flashing a fully blank (black/white) frame. One pop per source route per 700ms.
+    var lastPopRoute by remember { mutableStateOf<String?>(null) }
+    var lastPopAt by remember { mutableLongStateOf(0L) }
+    fun popBackOnce(fromRoute: String) {
+        val now = SystemClock.uptimeMillis()
+        if (fromRoute == lastPopRoute && now - lastPopAt < 700L) return
+        lastPopRoute = fromRoute
+        lastPopAt = now
+        navController.popBackStack()
+    }
     val reducedMotion = rememberReducedMotion()
     val baseTransitionMs = if (reducedMotion) 0 else 300
     var wasOnboarding by remember { mutableStateOf(!onboardingCompleted) }
@@ -543,6 +619,11 @@ private fun IronPulseAppContent(
     }
     val widgetRequest by navigationState.collectAsStateWithLifecycle()
 
+    val activeRoutineWorkout by viewModel.activeRoutineWorkout.collectAsStateWithLifecycle()
+    val activeSession by viewModel.activeSession.collectAsStateWithLifecycle()
+    // A workout that was in progress when the app was closed, waiting for the athlete to decide.
+    val pendingDraft by viewModel.pendingWorkoutDraft.collectAsStateWithLifecycle()
+
     LaunchedEffect(widgetRequest?.id) {
         if (!onboardingCompleted) return@LaunchedEffect
         val request = widgetRequest ?: return@LaunchedEffect
@@ -560,7 +641,11 @@ private fun IronPulseAppContent(
             }
             com.example.widget.WidgetNavigation.ACTION_START_TODAY -> {
                 navigateHome()
-                viewModel.startTodayWorkoutFromWidget()
+                // Never replace a live workout: a routine already covers the screen, and a
+                // quick session or pending draft is offered for resume instead of being lost.
+                if (activeRoutineWorkout == null && activeSession == null && pendingDraft == null) {
+                    viewModel.startTodayWorkoutFromWidget()
+                }
             }
             com.example.widget.WidgetNavigation.ACTION_SAVED_ROUTINES -> {
                 navController.navigate(Screen.Plan.route) {
@@ -577,16 +662,11 @@ private fun IronPulseAppContent(
         }
         onWidgetNavigationHandled(request.id)
     }
-    val activeRoutineWorkout by viewModel.activeRoutineWorkout.collectAsStateWithLifecycle()
-    val activeSession by viewModel.activeSession.collectAsStateWithLifecycle()
     val allSessions by viewModel.allSessions.collectAsStateWithLifecycle()
     val workoutSummaryState by viewModel.workoutSummaryState.collectAsStateWithLifecycle()
     // Gate rather than a route: the landing pages are a modal flow with no back navigation, and
     // showing the tab bar behind them would let the athlete wander into another tab mid form.
     // `onboardingCompleted` is collected above the NavController so a wipe can reset it.
-
-    // A workout that was in progress when the app was closed, waiting for the athlete to decide.
-    val pendingDraft by viewModel.pendingWorkoutDraft.collectAsStateWithLifecycle()
 
     // The release the automatic startup check found, and the download state of its prompt.
     val startupUpdate by viewModel.startupUpdate.collectAsStateWithLifecycle()
@@ -641,7 +721,9 @@ private fun IronPulseAppContent(
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
-                viewModel.saveActiveWorkoutDraftNow()
+                lifecycleOwner.lifecycleScope.launch(NonCancellable) {
+                    withTimeoutOrNull(5_000) { viewModel.saveActiveWorkoutDraftNow() }
+                }
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -661,74 +743,40 @@ private fun IronPulseAppContent(
     // puts the athlete straight back into their session, and discarding leaves them on a clean
     // start. Nothing is restored until they choose.
     if (pendingDraft != null) {
-        AlertDialog(
-            // Tapping outside the dialog, or pressing back, does nothing at all.
-            //
-            // The dialog is the only thing standing between the athlete and a workout they have
-            // already done, so an accidental tap outside it must not throw that away. It is
-            // answered with Continue or Discard, and nothing else closes it.
-            onDismissRequest = { },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.main_unfinished_workout_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
+        PendingWorkoutDraftDialog(
+            detailText = if (pendingDraft!!.isRoutine) {
+                stringResource(
+                    R.string.main_draft_routine_message,
+                    pendingDraft!!.title,
+                    pluralStringResource(
+                        R.plurals.main_draft_routine_sets_saved,
+                        pendingDraft!!.sets.size,
+                        pendingDraft!!.sets.size
+                    ),
+                    pluralStringResource(
+                        R.plurals.main_draft_routine_exercises_on_plan,
+                        pendingDraft!!.routineItems.size,
+                        pendingDraft!!.routineItems.size
+                    )
+                )
+            } else {
+                stringResource(
+                    R.string.main_draft_quick_message,
+                    pendingDraft!!.title,
+                    pluralStringResource(
+                        R.plurals.main_draft_quick_sets,
+                        pendingDraft!!.sets.size,
+                        pendingDraft!!.sets.size
+                    ),
+                    pluralStringResource(
+                        R.plurals.main_draft_quick_exercises_saved,
+                        pendingDraft!!.exerciseIds.size,
+                        pendingDraft!!.exerciseIds.size
+                    )
                 )
             },
-            text = {
-                Column {
-                    Text(
-                        text = stringResource(R.string.main_unfinished_workout_body),
-                        color = TextWhite
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = if (pendingDraft!!.isRoutine) {
-                            stringResource(
-                                R.string.main_draft_routine_message,
-                                pendingDraft!!.title,
-                                pluralStringResource(
-                                    R.plurals.main_draft_routine_sets_saved,
-                                    pendingDraft!!.sets.size,
-                                    pendingDraft!!.sets.size
-                                ),
-                                pluralStringResource(
-                                    R.plurals.main_draft_routine_exercises_on_plan,
-                                    pendingDraft!!.routineItems.size,
-                                    pendingDraft!!.routineItems.size
-                                )
-                            )
-                        } else {
-                            stringResource(
-                                R.string.main_draft_quick_message,
-                                pendingDraft!!.title,
-                                pluralStringResource(
-                                    R.plurals.main_draft_quick_sets,
-                                    pendingDraft!!.sets.size,
-                                    pendingDraft!!.sets.size
-                                ),
-                                pluralStringResource(
-                                    R.plurals.main_draft_quick_exercises_saved,
-                                    pendingDraft!!.exerciseIds.size,
-                                    pendingDraft!!.exerciseIds.size
-                                )
-                            )
-                        },
-                        color = TextMuted
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.restorePendingWorkoutDraft() }) {
-                    Text(stringResource(R.string.main_continue), color = ElectricCyan, fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.discardPendingWorkoutDraft() }) {
-                    Text(stringResource(R.string.main_discard), color = TextMuted)
-                }
-            }
+            onContinue = { viewModel.restorePendingWorkoutDraft() },
+            onDiscard = { viewModel.discardPendingWorkoutDraft() }
         )
     }
 
@@ -738,6 +786,7 @@ private fun IronPulseAppContent(
     val showingStartupUpdate =
         startupUpdate != null && pendingDraft == null && activeRoutineWorkout == null &&
             activeSession == null
+    val startupExpressive by viewModel.appSettings.map { it.materialExpressive3 }.collectAsStateWithLifecycle(initialValue = false)
     if (showingStartupUpdate) {
         StartupUpdateDialog(
             release = startupUpdate!!,
@@ -746,52 +795,26 @@ private fun IronPulseAppContent(
             onDownload = { viewModel.downloadUpdate() },
             onInstall = startInstall,
             onClose = { viewModel.closeStartupUpdatePrompt(dontShowAgain = false) },
-            onDontShowAgain = { viewModel.closeStartupUpdatePrompt(dontShowAgain = true) }
+            onDontShowAgain = { viewModel.closeStartupUpdatePrompt(dontShowAgain = true) },
+            expressive = startupExpressive
         )
     }
 
     // Android does not let an app install a package until the athlete allows it in the system
     // settings. The prompt explains that instead of failing silently.
     if (installPermissionNeeded) {
-        AlertDialog(
-            onDismissRequest = { installPermissionNeeded = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.main_install_permission_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.main_install_permission_body),
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        installPermissionNeeded = false
-                        try {
-                            installPermissionLauncher.launch(
-                                ApkInstaller.installPermissionIntent(context)
-                            )
-                        } catch (_: Exception) {
-                            // No settings screen to open: there is nothing else to try.
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(stringResource(R.string.main_open_settings), color = OnAccent, fontWeight = FontWeight.Bold)
+        InstallPermissionDialog(
+            onOpenSettings = {
+                installPermissionNeeded = false
+                try {
+                    installPermissionLauncher.launch(
+                        ApkInstaller.installPermissionIntent(context)
+                    )
+                } catch (_: Exception) {
+                    // No settings screen to open: there is nothing else to try.
                 }
             },
-            dismissButton = {
-                TextButton(onClick = { installPermissionNeeded = false }) {
-                    Text(stringResource(R.string.main_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { installPermissionNeeded = false }
         )
     }
 
@@ -992,8 +1015,8 @@ private fun IronPulseAppContent(
                 composable(Screen.Progress.route) {
                     ProgressScreen(
                         viewModel = viewModel,
-                        onOpenWorkoutHistory = {
-                            navController.navigate(Screen.WorkoutHistory.route) {
+                        onOpenWorkoutHistory = { exercise ->
+                            navController.navigate(Screen.WorkoutHistory.route(exercise)) {
                                 launchSingleTop = true
                             }
                         }
@@ -1001,6 +1024,7 @@ private fun IronPulseAppContent(
                 }
                 composable(
                     route = Screen.WorkoutHistory.route,
+                    arguments = listOf(navArgument("exercise") { type = NavType.StringType; nullable = true; defaultValue = null }),
                     enterTransition = {
                         slideInHorizontally(
                             animationSpec = tween(baseTransitionMs, easing = FastOutSlowInEasing),
@@ -1025,10 +1049,11 @@ private fun IronPulseAppContent(
                             targetOffsetX = { it / 5 }
                         ) + fadeOut(tween(if (reducedMotion) 0 else 160))
                     }
-                ) {
+                ) { entry ->
                     WorkoutHistoryScreen(
                         viewModel = viewModel,
-                        onBack = { navController.popBackStack() },
+                        initialExerciseFilter = entry.arguments?.getString("exercise"),
+                        onBack = { popBackOnce(Screen.WorkoutHistory.route) },
                         onOpenSession = { sessionId ->
                             navController.navigate(Screen.WorkoutDetail.route(sessionId)) {
                                 launchSingleTop = true
@@ -1060,7 +1085,7 @@ private fun IronPulseAppContent(
                     WorkoutDayDetailScreen(
                         viewModel = viewModel,
                         sessionId = sessionId,
-                        onBack = { navController.popBackStack() }
+                        onBack = { popBackOnce(Screen.WorkoutDetail.route) }
                     )
                 }
                 composable(Screen.Plan.route) {
@@ -1080,7 +1105,7 @@ private fun IronPulseAppContent(
                 composable(Screen.Settings.route) {
                     SettingsScreen(
                         viewModel = viewModel,
-                        onBack = { navController.popBackStack() },
+                        onBack = { popBackOnce(Screen.Settings.route) },
                         onOpenWidgetAppearance = {
                             navController.navigate(Screen.WidgetAppearance.route) {
                                 launchSingleTop = true
@@ -1091,7 +1116,7 @@ private fun IronPulseAppContent(
                 composable(Screen.WidgetAppearance.route) {
                     WidgetAppearanceScreen(
                         viewModel = viewModel,
-                        onBack = { navController.popBackStack() }
+                        onBack = { popBackOnce(Screen.WidgetAppearance.route) }
                     )
                 }
                 composable(Screen.Home.route) {

@@ -11,8 +11,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseType
@@ -35,6 +42,12 @@ import org.robolectric.annotation.GraphicsMode
  * the images stay blank here; what these renders verify is the layout contract: the animation
  * block reserves its space, the attribution is rendered, and an exercise with no media falls back
  * to the placeholder instead of collapsing the row.
+ *
+ * Every screenshot is paired with semantic assertions on the production test tags and
+ * strings (39-007) so the contract does not depend on golden-rendering mode alone: in
+ * record mode the pixels cannot fail, so attribution visibility, the placeholder, and the
+ * paused play affordance are pinned here directly. The suite is pinned to en-US, so the
+ * asserted strings are the English resource values.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = ScreenshotLocale.QUALIFIER_PREFIX + RobolectricDeviceQualifiers.Pixel7)
@@ -109,6 +122,12 @@ class ExerciseMediaScreenshotTest {
                 }
             }
         }
+        // Semantic contract: two media blocks, attribution on the dataset block only, and
+        // the no-animation placeholder on the custom block.
+        composeTestRule.onAllNodesWithTag("exercise_gif").assertCountEquals(2)
+        composeTestRule.onAllNodesWithTag("exercise_gif_attribution").assertCountEquals(1)
+        composeTestRule.onNodeWithTag("exercise_gif_attribution").assertIsDisplayed()
+        composeTestRule.onNodeWithText("No animation").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/exercise_media_detail.png")
     }
 
@@ -138,7 +157,16 @@ class ExerciseMediaScreenshotTest {
                 }
             }
         }
+        // Semantic contract: paused media shows a real, tappable play affordance (clicking
+        // it starts playback, which removes the overlay), and attribution stays visible.
+        composeTestRule.onNodeWithTag("exercise_gif_attribution").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Play").assertIsDisplayed()
+        composeTestRule.onNode(hasClickAction()).assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/exercise_media_paused.png")
+        // After the golden is captured, prove the affordance is a real tap target: clicking
+        // it starts playback and the overlay leaves the tree.
+        composeTestRule.onNode(hasClickAction()).performClick()
+        composeTestRule.onNodeWithText("Play").assertDoesNotExist()
     }
 
     @Test
@@ -166,6 +194,10 @@ class ExerciseMediaScreenshotTest {
                 }
             }
         }
+        // Semantic contract: exactly two thumbnail slots (media and no-media rows keep the
+        // same footprint), and thumbnails never carry attribution.
+        composeTestRule.onAllNodesWithTag("exercise_gif_thumbnail").assertCountEquals(2)
+        composeTestRule.onAllNodesWithTag("exercise_gif_attribution").assertCountEquals(0)
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/exercise_media_thumbnails.png")
     }
 }

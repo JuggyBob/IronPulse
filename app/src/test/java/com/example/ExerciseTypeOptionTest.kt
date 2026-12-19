@@ -1,11 +1,19 @@
 package com.example
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import com.example.R
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseField
+import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.ExerciseType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * The exercise editor has to offer every type the app can actually log.
@@ -15,36 +23,58 @@ import org.junit.Test
  * ones the AI parser registered were typed as weight exercises, so logging a run asked for barbell
  * weight and reps.
  *
- * The option list is private, so it is asserted through the thing the athlete sees: the labels and
- * accents a card renders. Keeping the check at that level means it fails if the type is added to the
- * data but not to the UI, which is exactly the class of bug this existed for.
+ * These assertions read the production sources the editor consumes: [ExerciseType.ALL] is the list
+ * ExerciseEditorDialog iterates, the label strings are the resources its label mapping resolves, and
+ * [ExerciseFieldCatalog.defaultsForType] is the field set a chosen type starts from. The previous
+ * version asserted a test-local mirror of the editor list, so removing CARDIO from production left
+ * the suite green (39-001).
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class ExerciseTypeOptionTest {
-
-    /** Mirrors the editor's list. Kept in step by the assertion below, not the other way round. */
-    private val editorOptions = listOf(
-        ExerciseType.STANDARD_WEIGHT to "Standard Weight",
-        ExerciseType.ADDED_WEIGHT to "Added Weight",
-        ExerciseType.PURE_BODYWEIGHT to "Bodyweight",
-        ExerciseType.CARDIO to "Cardio"
-    )
 
     @Test
     fun `every loggable type is offered by the editor`() {
-        // These are the four types the app writes sets for. Anything missing from the editor means
-        // the athlete is stuck with the wrong fields for that movement.
-        val offered = editorOptions.map { it.first }.toSet()
-
+        // ExerciseEditorDialog renders one row per entry in ExerciseType.ALL, and the custom
+        // exercise dialog's private option list is the same four values. Anything missing from
+        // ALL means the athlete is stuck with the wrong fields for that movement.
         assertEquals(
-            "the editor must offer every type the app can log",
             setOf(
                 ExerciseType.STANDARD_WEIGHT,
                 ExerciseType.ADDED_WEIGHT,
                 ExerciseType.PURE_BODYWEIGHT,
                 ExerciseType.CARDIO
             ),
-            offered
+            ExerciseType.ALL.toSet()
         )
+        assertEquals(ExerciseType.ALL.size, ExerciseType.ALL.distinct().size)
+    }
+
+    @Test
+    fun `each editor type has a distinct non-blank label`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        // The resources ExerciseEditorDialog.exerciseTypeLabel and the custom dialog's label
+        // mapping resolve for each type.
+        val editorLabels = listOf(
+            ExerciseType.STANDARD_WEIGHT to R.string.routine_editor_type_standard_weight,
+            ExerciseType.ADDED_WEIGHT to R.string.routine_editor_type_added_weight,
+            ExerciseType.PURE_BODYWEIGHT to R.string.routine_editor_type_bodyweight,
+            ExerciseType.CARDIO to R.string.routine_editor_type_cardio
+        ).map { (type, resId) ->
+            val label = context.getString(resId)
+            assertTrue("a blank editor label for $type would render an unreadable row", label.isNotBlank())
+            label
+        }
+        assertEquals("every type must read differently in the editor", 4, editorLabels.distinct().size)
+
+        val customLabels = listOf(
+            R.string.routine_custom_type_standard_weight,
+            R.string.routine_custom_type_added_weight,
+            R.string.routine_custom_type_bodyweight,
+            R.string.routine_custom_type_cardio
+        ).map { resId -> context.getString(resId) }
+        assertTrue(customLabels.all { it.isNotBlank() })
+        assertEquals(4, customLabels.distinct().size)
     }
 
     @Test
@@ -55,12 +85,17 @@ class ExerciseTypeOptionTest {
             "cardio has to log distance, not load",
             ExerciseType.DISTANCE_BASED.contains(ExerciseType.CARDIO)
         )
-    }
-
-    @Test
-    fun `each type has a label for the editor to show`() {
-        for ((type, label) in editorOptions) {
-            assertTrue("a blank label for $type would render an unreadable row", label.isNotBlank())
+        assertEquals(setOf(ExerciseType.CARDIO), ExerciseType.DISTANCE_BASED)
+        // Selecting cardio in the editor must start from time + distance, never load/reps.
+        assertEquals(
+            listOf(ExerciseField.TIME_SECONDS, ExerciseField.DISTANCE_KM),
+            ExerciseFieldCatalog.defaultsForType(ExerciseType.CARDIO)
+        )
+        for (type in ExerciseType.ALL) {
+            assertTrue(
+                "defaults for $type must be a valid field configuration",
+                ExerciseFieldCatalog.defaultsForType(type).isNotEmpty()
+            )
         }
     }
 

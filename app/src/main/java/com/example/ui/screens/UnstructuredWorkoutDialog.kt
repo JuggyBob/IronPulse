@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkAdded
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,6 +54,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,7 +75,6 @@ import com.example.data.model.SavedRoutine
 import com.example.data.model.RoutineParser
 import com.example.data.model.UnstructuredParseState
 import com.example.ui.components.RoutineExerciseListDisplay
-import com.example.ui.components.SelectRoutineDayDialog
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
@@ -84,6 +87,39 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.ThemeRuntime
 import com.example.ui.theme.OnAccent
 import com.example.ui.viewmodel.MainViewModel
+import com.example.ui.components.dialogs.SelectRoutineDayDialog
+
+/** Lets the start-day picker survive recreation instead of silently vanishing on rotation. */
+private val unstructuredSavedRoutineSaver = listSaver<SavedRoutine?, Any>(
+    save = { routine ->
+        if (routine == null) {
+            emptyList()
+        } else {
+            listOf<Any>(
+                routine.id, routine.name, routine.description, routine.daysPerWeek,
+                routine.goal, routine.exercisesJson, routine.createdAt,
+                routine.scheduleVersion, routine.modelVersion
+            )
+        }
+    },
+    restore = { saved ->
+        if (saved.isEmpty()) {
+            null
+        } else {
+            SavedRoutine(
+                id = saved[0] as Long,
+                name = saved[1] as String,
+                description = saved[2] as String,
+                daysPerWeek = saved[3] as Int,
+                goal = saved[4] as String,
+                exercisesJson = saved[5] as String,
+                createdAt = saved[6] as Long,
+                scheduleVersion = saved[7] as Int,
+                modelVersion = saved[8] as Int
+            )
+        }
+    }
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -95,9 +131,12 @@ fun UnstructuredWorkoutDialog(
 ) {
     val parseState by viewModel.unstructuredParseState.collectAsStateWithLifecycle()
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
-    var routineNameInput by remember { mutableStateOf("") }
-    var workoutTextInput by remember { mutableStateOf("") }
-    var showDayPickerForRoutine by remember { mutableStateOf<SavedRoutine?>(null) }
+    var routineNameInput by rememberSaveable { mutableStateOf("") }
+    var workoutTextInput by rememberSaveable { mutableStateOf("") }
+    var parseSaveInFlight by remember { mutableStateOf(false) }
+    var showDayPickerForRoutine by rememberSaveable(stateSaver = unstructuredSavedRoutineSaver) {
+        mutableStateOf<SavedRoutine?>(null)
+    }
 
     val exampleSnippets = listOf(
         stringResource(R.string.plan_example_snippet_bench),
@@ -255,7 +294,14 @@ fun UnstructuredWorkoutDialog(
                         // Routine Name (Optional)
                         OutlinedTextField(
                             value = routineNameInput,
-                            onValueChange = { routineNameInput = it },
+                            onValueChange = {
+                                routineNameInput = it
+                                if (parseState is UnstructuredParseState.Success ||
+                                    parseState is UnstructuredParseState.Error
+                                ) {
+                                    viewModel.resetUnstructuredParseState()
+                                }
+                            },
                             label = { Text(stringResource(R.string.plan_routine_name_optional)) },
                             placeholder = { Text(stringResource(R.string.plan_unstructured_name_hint)) },
                             singleLine = true,
@@ -287,7 +333,9 @@ fun UnstructuredWorkoutDialog(
                                 value = workoutTextInput,
                                 onValueChange = {
                                     workoutTextInput = it
-                                    if (parseState is UnstructuredParseState.Error) {
+                                    if (parseState is UnstructuredParseState.Success ||
+                                        parseState is UnstructuredParseState.Error
+                                    ) {
                                         viewModel.resetUnstructuredParseState()
                                     }
                                 },
@@ -383,32 +431,94 @@ fun UnstructuredWorkoutDialog(
                                     border = androidx.compose.foundation.BorderStroke(1.dp, MintGreen)
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(
-                                                imageVector = Icons.Default.CheckCircle,
-                                                contentDescription = null,
-                                                tint = MintGreen,
-                                                modifier = Modifier.size(22.dp)
-                                            )
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.weight(1f, fill = false),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.CheckCircle,
+                                                    contentDescription = null,
+                                                    tint = MintGreen,
+                                                    modifier = Modifier.size(22.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    text = stringResource(R.string.plan_parse_success_title),
+                                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                                    color = MintGreen,
+                                                    maxLines = 1,
+                                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                                )
+                                            }
                                             Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = stringResource(R.string.plan_parse_success_title),
-                                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = MintGreen
-                                            )
+                                            Button(
+                                                onClick = {
+                                                    if (!parseSaveInFlight) {
+                                                        parseSaveInFlight = true
+                                                        viewModel.saveUnstructuredParseRoutine(successState.routine) {
+                                                            parseSaveInFlight = false
+                                                        }
+                                                    }
+                                                },
+                                                enabled = !successState.isSaved && !parseSaveInFlight,
+                                                colors = ButtonDefaults.buttonColors(
+                                                    containerColor = if (successState.isSaved) DarkSurfaceVariant else MintGreen,
+                                                    contentColor = if (successState.isSaved) MintGreen else OnAccent,
+                                                    disabledContainerColor = DarkSurfaceVariant,
+                                                    disabledContentColor = MintGreen
+                                                ),
+                                                shape = RoundedCornerShape(8.dp),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                                                modifier = Modifier.testTag("save_parsed_routine_button")
+                                            ) {
+                                                Icon(
+                                                    imageVector = if (successState.isSaved) Icons.Default.BookmarkAdded else Icons.Default.Bookmark,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(4.dp))
+                                                Text(
+                                                    text = stringResource(
+                                                        if (successState.isSaved) R.string.plan_action_saved else R.string.plan_action_save
+                                                    ),
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 12.sp,
+                                                    maxLines = 1,
+                                                    softWrap = false
+                                                )
+                                            }
                                         }
 
                                         Spacer(modifier = Modifier.height(6.dp))
-                                        Text(
-                                            text = pluralStringResource(
-                                                R.plurals.plan_parse_saved_message,
-                                                successState.exerciseCount,
-                                                successState.routine.name,
-                                                successState.exerciseCount
-                                            ),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = TextWhite
-                                        )
+                                        if (successState.isSaved) {
+                                            Text(
+                                                text = pluralStringResource(
+                                                    R.plurals.plan_parse_saved_message,
+                                                    successState.exerciseCount,
+                                                    successState.routine.name,
+                                                    successState.exerciseCount
+                                                ),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = TextWhite
+                                            )
+                                        } else {
+                                            Text(
+                                                text = pluralStringResource(
+                                                    R.plurals.plan_prompt_success_summary,
+                                                    successState.routine.daysPerWeek,
+                                                    successState.routine.name,
+                                                    successState.exerciseCount,
+                                                    successState.routine.daysPerWeek
+                                                ),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = TextWhite
+                                            )
+                                        }
 
                                         // If new exercises were added to the database:
                                         if (successState.newExercisesCreated.isNotEmpty()) {
@@ -453,12 +563,14 @@ fun UnstructuredWorkoutDialog(
                                                         )
                                                     }
                                                     Spacer(modifier = Modifier.height(4.dp))
-                                                    Text(
-                                                        text = stringResource(R.string.plan_parse_new_exercises_note),
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        color = TextMuted,
-                                                        fontSize = 10.sp
-                                                    )
+                                                    if (successState.isSaved) {
+                                                        Text(
+                                                            text = stringResource(R.string.plan_parse_new_exercises_note),
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = TextMuted,
+                                                            fontSize = 10.sp
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }
@@ -480,7 +592,25 @@ fun UnstructuredWorkoutDialog(
                                         // Action Buttons: Start Workout directly OR View in Saved Routines
                                         Button(
                                             onClick = {
-                                                if (parsedDays.size > 1) {
+                                                if (parseSaveInFlight) {
+                                                    // A save is already running; starting here would enqueue a second routine.
+                                                } else if (!successState.isSaved) {
+                                                    parseSaveInFlight = true
+                                                    viewModel.saveUnstructuredParseRoutine(
+                                                        successState.routine,
+                                                        onSaved = { savedId ->
+                                                            parseSaveInFlight = false
+                                                            val savedRoutine = successState.routine.copy(id = savedId)
+                                                            if (parsedDays.size > 1) {
+                                                                showDayPickerForRoutine = savedRoutine
+                                                            } else {
+                                                                viewModel.startRoutineWorkout(savedRoutine)
+                                                                onStartWorkoutDirectly()
+                                                            }
+                                                        },
+                                                        onFailed = { parseSaveInFlight = false }
+                                                    )
+                                                } else if (parsedDays.size > 1) {
                                                     showDayPickerForRoutine = successState.routine
                                                 } else {
                                                     viewModel.startRoutineWorkout(successState.routine)
@@ -508,6 +638,7 @@ fun UnstructuredWorkoutDialog(
                                             )
                                         }
 
+                                        if (successState.isSaved) {
                                         Spacer(modifier = Modifier.height(8.dp))
 
                                         OutlinedButton(
@@ -525,6 +656,7 @@ fun UnstructuredWorkoutDialog(
                                                 color = ElectricCyan,
                                                 fontWeight = FontWeight.SemiBold
                                             )
+                                        }
                                         }
                                     }
                                 }

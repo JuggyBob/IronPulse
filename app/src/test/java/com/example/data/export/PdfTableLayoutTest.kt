@@ -13,13 +13,18 @@ class PdfTableLayoutTest {
 
     @Test
     fun `cell baselines advance exactly one line height`() {
+        // Concrete expected baselines for the production tableCellBaseline: the caller adds
+        // the top padding once, then advances y by one lineHeight per line.
         val baselines = mutableListOf<Float>()
         var y = startY + rowPadding
         repeat(lineCount) {
             baselines += tableCellBaseline(y, lineHeight)
             y += lineHeight
         }
-        assertEquals(startY + rowPadding + lineHeight - 1f, baselines.first(), 0.0001f)
+        assertEquals(
+            listOf(113.5f, 125f, 136.5f, 148f, 159.5f, 171f),
+            baselines
+        )
         for (i in 1 until baselines.size) {
             assertEquals(lineHeight, baselines[i] - baselines[i - 1], 0.0001f)
         }
@@ -27,7 +32,9 @@ class PdfTableLayoutTest {
 
     @Test
     fun `last baseline stays inside the row height`() {
+        // The row is exactly lineCount lines plus top and bottom padding.
         val rowHeight = lineCount * lineHeight + rowPadding * 2
+        assertEquals(175f, startY + rowHeight, 0.0001f)
         var y = startY + rowPadding
         var lastBaseline = 0f
         repeat(lineCount) {
@@ -36,17 +43,11 @@ class PdfTableLayoutTest {
         }
         y += rowPadding
         assertEquals(startY + rowHeight, y, 0.0001f)
+        // Exact production value, inside the reserved row: 171 < 175. (The previous version
+        // additionally asserted a property of a hardcoded "buggy" formula written in the
+        // test itself, which no production change could ever break.)
+        assertEquals(171f, lastBaseline, 0.0001f)
         assertTrue(lastBaseline < startY + rowHeight)
-
-        // The old index-multiplied formula advanced y AND multiplied the offset, pushing the
-        // last line far below the row and into the following row.
-        var buggyY = startY + rowPadding
-        var buggyLastBaseline = 0f
-        repeat(lineCount) { index ->
-            buggyLastBaseline = buggyY + lineHeight * (index + 1) - 1f
-            buggyY += lineHeight
-        }
-        assertTrue(buggyLastBaseline > startY + rowHeight)
     }
 
     @Test
@@ -63,5 +64,6 @@ class PdfTableLayoutTest {
             tableCellBaseline(resetY + rowPadding, lineHeight),
             0.0001f
         )
+        assertEquals(73.5f, tableCellBaseline(resetY + rowPadding, lineHeight), 0.0001f)
     }
 }

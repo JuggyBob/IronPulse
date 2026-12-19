@@ -1,0 +1,80 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_notifications.xml",
+  "entry_count": 6,
+  "entries": [
+    {
+      "key": "notification_rest_body",
+      "en": "%1$s is complete. Ready for your next set!",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "notification_rest_channel_description",
+      "en": "Alerts when your rest timer finishes",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "notification_rest_channel_id_base",
+      "en": "fitpulse_rest_timer_channel",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Identifier fragment, not display text. Kept stable and never translated."
+      ]
+    },
+    {
+      "key": "notification_rest_channel_name",
+      "en": "Workout Rest Timer",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: name/description match the language in which it was first created."
+      ]
+    },
+    {
+      "key": "notification_rest_timer_default_name",
+      "en": "Rest Timer",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "notification_rest_title",
+      "en": "Rest Finished! 📳",
+      "feature_file": "strings_notifications.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 📳 - preserve code points"
+      ]
+    }
+  ]
+}

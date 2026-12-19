@@ -22,6 +22,7 @@
     <string name="update_install_update" translatable="true">安装更新</string>
     <string name="update_try_again" translatable="true">重试</string>
     <string name="update_cancelled" translatable="true">检查已取消。</string>
+    <string name="update_cancel_download">取消下载</string>
     <string name="update_check_again" translatable="true">再次检查</string>
     <string name="update_close" translatable="true">关闭</string>
 

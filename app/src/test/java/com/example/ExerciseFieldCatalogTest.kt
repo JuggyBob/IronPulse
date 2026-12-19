@@ -105,14 +105,10 @@ class ExerciseFieldCatalogTest {
 
     @Test
     fun `unknown identifiers are ignored rather than crashing an old row`() {
-        assertEquals(
-            listOf(ExerciseField.REPS, ExerciseField.REPS, ExerciseField.WEIGHT),
-            listOf(
-                ExerciseField.REPS,
-                ExerciseField.fromId("futureField") ?: ExerciseField.REPS,
-                ExerciseField.WEIGHT
-            )
-        )
+        // Production lookup: an unknown stored id resolves to null (not to a fallback the
+        // test invents), and parseStored drops it while keeping the known fields in order.
+        assertEquals(null, ExerciseField.fromId("futureField"))
+        assertEquals(ExerciseField.REPS, ExerciseField.fromId(" reps "))
         assertEquals(
             listOf(ExerciseField.REPS, ExerciseField.WEIGHT),
             ExerciseFieldCatalog.parseStored("reps,futureField,weight")
@@ -147,9 +143,9 @@ class ExerciseFieldCatalogTest {
     }
 
     @Test
-    fun `invalid save input falls back to the classification defaults`() {
+    fun `invalid save input is repaired field by field, empty falls back to defaults`() {
         assertEquals(
-            listOf(ExerciseField.REPS, ExerciseField.HOLD_SECONDS),
+            listOf(ExerciseField.WEIGHT),
             ExerciseFieldCatalog.safeExplicit(
                 listOf(ExerciseField.WEIGHT, ExerciseField.ADDED_WEIGHT),
                 ExerciseType.PURE_BODYWEIGHT

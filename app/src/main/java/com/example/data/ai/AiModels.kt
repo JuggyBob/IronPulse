@@ -146,7 +146,9 @@ data class AiRequest(
     val messages: List<AiMessage>,
     val tools: List<AiToolDefinition> = emptyList(),
     val toolMode: AiToolMode = AiToolMode.AUTO,
-    val generation: AiGenerationConfig = AiGenerationConfig()
+    val generation: AiGenerationConfig = AiGenerationConfig(),
+    /** Catalog cap for the selected model when known; adapters clamp generation to it. */
+    val modelMaxOutputTokens: Int? = null
 )
 
 /** Why a request stopped, normalized where possible. */

@@ -1,6 +1,7 @@
 package com.example.data.seed
 
 import android.content.Context
+import android.util.Log
 
 /**
  * Remembers which shipped library exercises the athlete has edited.
@@ -22,13 +23,18 @@ object LibraryEditTracker {
 
     private const val PREFS = "ironpulse_library_edits"
     private const val KEY_EDITED_IDS = "edited_exercise_ids"
+    private const val TAG = "LibraryEditTracker"
+
+    // 13-008: record/clear are read-modify-writes on one preference key; concurrent saves on
+    // Dispatchers.IO must not lose each other's ids.
+    private val lock = Any()
 
     /** The ids of library rows the athlete has edited. */
-    fun editedIds(context: Context): Set<Long> {
+    fun editedIds(context: Context): Set<Long> = synchronized(lock) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_EDITED_IDS, "").orEmpty()
-        if (raw.isBlank()) return emptySet()
-        return raw.split(',')
+        if (raw.isBlank()) return@synchronized emptySet()
+        raw.split(',')
             .mapNotNull { it.trim().toLongOrNull() }
             .toSet()
     }
@@ -36,13 +42,18 @@ object LibraryEditTracker {
     /** Records that a library row was edited, so the reseed leaves it alone. */
     fun recordEdit(context: Context, exerciseId: Long) {
         if (exerciseId <= 0L) return
-        val current = editedIds(context)
-        if (exerciseId in current) return
-        val updated = (current + exerciseId).joinToString(",")
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_EDITED_IDS, updated)
-            .apply()
+        synchronized(lock) {
+            val current = editedIds(context)
+            if (exerciseId in current) return@synchronized
+            val updated = (current + exerciseId).joinToString(",")
+            // 13-008: commit (not apply) so the entry survives a kill right after the save,
+            // matching BackupPreferencesStore's durable write of this same file.
+            val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_EDITED_IDS, updated)
+                .commit()
+            if (!saved) Log.e(TAG, "edited-id write failed for exercise $exerciseId")
+        }
     }
 
     /**
@@ -52,9 +63,11 @@ object LibraryEditTracker {
      * values rather than being undone by the next database open.
      */
     fun clearAll(context: Context) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .remove(KEY_EDITED_IDS)
-            .apply()
+        synchronized(lock) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .remove(KEY_EDITED_IDS)
+                .commit()
+        }
     }
 }

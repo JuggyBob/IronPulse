@@ -307,6 +307,7 @@
     <!-- App font picker. Family names are brand names and stay untranslated. -->
     <string name="settings_font_title" translatable="true">Fuente</string>
     <string name="settings_font_subtitle" translatable="true">Elige la tipografía usada en toda IronPulse.</string>
+    <string name="settings_font_two_weights_note">Las fuentes incluidas traen caras Regular y Bold; Medium y SemiBold usan la cara disponible más cercana.</string>
     <string name="settings_font_current" translatable="true">Actual: %1$s</string>
     <string name="settings_font_default_name" translatable="true">Predeterminada del sistema</string>
     <string name="settings_font_dialog_title" translatable="true">Fuente de la app</string>
@@ -358,6 +359,9 @@
 
     <!-- Revert to original database card and confirmation. -->
     <string name="settings_revert_catalog_title" translatable="true">Revertir a la base de datos original</string>
+    <string name="settings_revert_failed">La reversión no terminó. Revisa la biblioteca de ejercicios.</string>
+    <string name="settings_revert_done">Catálogo revertido: %1$d restaurados, %2$d creados por el usuario eliminados, %3$d creados por la IA eliminados.</string>
+    <string name="settings_revert_running">Revirtiendo el catálogo…</string>
     <string name="settings_revert_catalog_description" translatable="true">Restaura cada ejercicio de la biblioteca de IronPulse a los valores con los que se entregó, deshaciendo cualquier modificación. Usa esta opción si una edición salió mal.</string>
     <string name="settings_keep_after_reverting" translatable="true">CONSERVAR TRAS REVERTIR</string>
     <string name="settings_keep_my_exercises_title" translatable="true">Mis ejercicios personalizados</string>

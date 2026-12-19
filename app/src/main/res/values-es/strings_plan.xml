@@ -160,6 +160,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">Entrenamiento independiente</string>
     <string name="plan_routine_back_a11y" translatable="true">Atrás</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">Cambios sin guardar</string>
+    <string name="plan_routine_unsaved_message" translatable="true">¿Guardar los cambios antes de salir de esta rutina? Si los descartas, se mantiene la última versión guardada.</string>
+    <string name="plan_routine_save_changes" translatable="true">Guardar cambios</string>
+    <string name="plan_routine_discard_changes" translatable="true">Descartar cambios</string>
+    <string name="plan_routine_keep_editing" translatable="true">Seguir editando</string>
+    <string name="plan_routine_save_failed_title" translatable="true">No se pudo guardar la rutina</string>
+    <string name="plan_routine_save_failed" translatable="true">No se pudo guardar la rutina. Tus cambios siguen aquí — inténtalo de nuevo.</string>
     <string name="plan_create_new_routine" translatable="true">Crear nueva rutina</string>
     <string name="plan_edit_routine" translatable="true">Editar rutina</string>
     <string name="plan_routine_details_header" translatable="true">DETALLES DE LA RUTINA</string>

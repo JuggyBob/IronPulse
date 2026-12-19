@@ -1,0 +1,167 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_about.xml",
+  "entry_count": 14,
+  "entries": [
+    {
+      "key": "about_app_name",
+      "en": "IronPulse",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "about_cached_release_notice",
+      "en": "Saved copy, shown because GitHub could not be reached",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_close",
+      "en": "Close",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_installed_version",
+      "en": "Installed version %1$s",
+      "feature_file": "strings_about.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_latest_release_label",
+      "en": "LATEST RELEASE",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "about_latest_version_unavailable",
+      "en": "Could not be read",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_open_release_page",
+      "en": "Open the release page",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_published_on",
+      "en": "Published %1$s",
+      "feature_file": "strings_about.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_release_date_pattern",
+      "en": "d MMMM yyyy",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: SimpleDateFormat pattern: the letters are pattern codes, not words; month names come from Locale."
+      ]
+    },
+    {
+      "key": "about_release_notes_missing",
+      "en": "The release notes could not be found. The official release page has everything that changed.",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "about_try_again",
+      "en": "Try again",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_update_available",
+      "en": "Update available",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "about_whats_new",
+      "en": "WHAT\\'S NEW",
+      "feature_file": "strings_about.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "app_version_footer_label",
+      "en": "IronPulse %1$s",
+      "feature_file": "strings_about.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

@@ -61,7 +61,7 @@ class ExerciseTranslationTest {
     private fun openWithMigration20to21(): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME)
             .allowMainThreadQueries()
-            .addMigrations(AppDatabase.MIGRATION_20_21)
+            .addMigrations(*TestMigrations.from(20))
             .build()
             .also { opened += it }
 

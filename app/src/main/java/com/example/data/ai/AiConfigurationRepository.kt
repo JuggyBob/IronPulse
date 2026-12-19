@@ -67,9 +67,9 @@ class AiConfigurationRepository(private val context: Context) {
 
     fun configurationFlow(provider: AiProviderId): Flow<AiProviderConfiguration> =
         context.userDataStore.data.map { prefs ->
-            val newKey = prefs[apiKeyKey(provider)].orEmpty()
+            val newKey = ApiKeyCipher.decrypt(prefs[apiKeyKey(provider)].orEmpty())
             val legacyKey = if (provider == AiProviderId.GOOGLE) {
-                prefs[UserPreferencesRepository.GEMINI_API_KEY].orEmpty()
+                ApiKeyCipher.decrypt(prefs[UserPreferencesRepository.GEMINI_API_KEY].orEmpty())
             } else {
                 ""
             }
@@ -103,10 +103,11 @@ class AiConfigurationRepository(private val context: Context) {
 
     suspend fun saveApiKey(provider: AiProviderId, apiKey: String) {
         val clean = apiKey.trim()
+        val stored = ApiKeyCipher.encrypt(clean)
         context.userDataStore.edit { prefs ->
-            prefs[apiKeyKey(provider)] = clean
+            prefs[apiKeyKey(provider)] = stored
             if (provider == AiProviderId.GOOGLE) {
-                prefs[UserPreferencesRepository.GEMINI_API_KEY] = clean
+                prefs[UserPreferencesRepository.GEMINI_API_KEY] = stored
             }
         }
     }

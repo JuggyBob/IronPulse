@@ -42,9 +42,17 @@ object AiEndpointValidator {
                 )
             )
         }
-        if (parsed.fragment?.isNotBlank() == true) {
+        if (parsed.fragment != null) {
             return Result.failure(
                 AiException(AiErrorKind.CONFIGURATION, "The endpoint URL must not contain a fragment.")
+            )
+        }
+        if (parsed.query != null) {
+            return Result.failure(
+                AiException(
+                    AiErrorKind.CONFIGURATION,
+                    "The endpoint URL must not contain a query string. Do not put credentials in the URL."
+                )
             )
         }
         val isHttps = parsed.isHttps

@@ -88,7 +88,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import com.example.ui.components.AppVersionFooter
 import com.example.ui.components.AvatarCropper
@@ -139,6 +141,10 @@ import java.util.Date
 import java.util.Locale
 
 import androidx.compose.material.icons.filled.Settings
+import com.example.ui.components.dialogs.AvatarActionsDialog
+import com.example.ui.components.dialogs.AvatarImportFailedDialog
+import com.example.ui.components.dialogs.ProfileLogWeightDialog
+import com.example.ui.components.dialogs.EditProfileDialog
 
 /**
  * Profile tab: the athlete's own metrics, the body weight timeline and the benchmark records.
@@ -171,6 +177,7 @@ fun ProfileScreen(
     var pendingAvatarCrop by remember { mutableStateOf<Bitmap?>(null) }
 
     val context = LocalContext.current
+    val avatarScope = rememberCoroutineScope()
     val avatarPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
         onResult = { uri ->
@@ -179,23 +186,31 @@ fun ProfileScreen(
             // shown in a circle, so what is kept is the square the athlete chose, not the whole
             // photo. The bytes are copied into the app's own storage afterwards, because the
             // picker's grant is revoked as soon as the picker closes.
-            val decoded = ImageCropper.decode(context, uri)
-            if (decoded != null) {
-                pendingAvatarCrop = decoded
-            } else {
-                avatarImportFailed = true
+            avatarScope.launch {
+                val decoded = withContext(Dispatchers.IO) {
+                    runCatching { ImageCropper.decode(context, uri) }.getOrNull()
+                }
+                if (decoded != null) {
+                    pendingAvatarCrop = decoded
+                } else {
+                    avatarImportFailed = true
+                }
             }
         }
     )
 
     // Takes the framed picture and stores it.
     fun acceptCrop(bitmap: Bitmap) {
-        val localPath = ProfileMediaStore.write(context, bitmap)
-        pendingAvatarCrop = null
-        if (localPath != null) {
-            viewModel.setProfileAvatar(localPath)
-        } else {
-            avatarImportFailed = true
+        avatarScope.launch {
+            val localPath = withContext(Dispatchers.IO) {
+                runCatching { ProfileMediaStore.write(context, bitmap) }.getOrNull()
+            }
+            pendingAvatarCrop = null
+            if (localPath != null) {
+                viewModel.setProfileAvatar(localPath)
+            } else {
+                avatarImportFailed = true
+            }
         }
     }
 
@@ -423,58 +438,20 @@ fun ProfileScreen(
     // easy to miss. Tapping the picture itself is the way in, and it asks what the athlete wants
     // to do rather than guessing.
     if (showAvatarActionsDialog) {
-        AlertDialog(
-            onDismissRequest = { showAvatarActionsDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.profile_picture),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
+        AvatarActionsDialog(
+            onChangePicture = {
+                showAvatarActionsDialog = false
+                avatarPicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                 )
             },
-            text = {
-                Text(
-                    stringResource(R.string.profile_avatar_dialog_body),
-                    color = TextMuted,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+            onRemovePicture = {
+                showAvatarActionsDialog = false
+                viewModel.clearProfileAvatar()
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showAvatarActionsDialog = false
-                        avatarPicker.launch(
-                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                        )
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.testTag("change_avatar_button")
-                ) {
-                    Text(
-                        stringResource(R.string.profile_change_picture),
-                        color = OnAccent,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                Row {
-                    TextButton(
-                        onClick = {
-                            showAvatarActionsDialog = false
-                            viewModel.clearProfileAvatar()
-                        },
-                        modifier = Modifier.testTag("remove_avatar_button")
-                    ) {
-                        Text(stringResource(R.string.profile_remove), color = FireRed)
-                    }
-                    TextButton(onClick = { showAvatarActionsDialog = false }) {
-                        Text(stringResource(R.string.profile_cancel), color = TextMuted)
-                    }
-                }
-            }
+            onDismiss = { showAvatarActionsDialog = false },
+            changeTestTag = "change_avatar_button",
+            removeTestTag = "remove_avatar_button"
         )
     }
 
@@ -489,263 +466,41 @@ fun ProfileScreen(
 
     // The picture could not be copied out of the gallery.
     if (avatarImportFailed) {
-        AlertDialog(
-            onDismissRequest = { avatarImportFailed = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.profile_avatar_import_failed_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("avatar_import_failed_title")
-                )
-            },
-            text = {
-                Text(
-                    stringResource(R.string.profile_avatar_import_failed_body),
-                    color = TextMuted,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { avatarImportFailed = false }) {
-                    Text(stringResource(R.string.profile_ok), color = ElectricCyan)
-                }
-            }
+        AvatarImportFailedDialog(
+            onDismiss = { avatarImportFailed = false },
+            titleTestTag = "avatar_import_failed_title"
         )
     }
 
     // Log Today Weight Dialog
     if (showLogWeightDialog) {
-        AlertDialog(
-            onDismissRequest = { showLogWeightDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.profile_log_weight_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Column {
-                    Text(
-                        stringResource(R.string.profile_enter_weigh_in),
-                        color = TextMuted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = newWeightInput,
-                        onValueChange = { newWeightInput = it },
-                        placeholder = {
-                            Text(stringResource(R.string.profile_weight_example), color = TextMuted)
-                        },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = profileFieldColors(),
-                        singleLine = true
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    OutlinedTextField(
-                        value = weightNoteInput,
-                        onValueChange = { weightNoteInput = it },
-                        placeholder = {
-                            Text(stringResource(R.string.profile_weight_note_example), color = TextMuted)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = profileFieldColors(),
-                        singleLine = true
-                    )
+        ProfileLogWeightDialog(
+            weightInput = newWeightInput,
+            onWeightChange = { newWeightInput = it },
+            noteInput = weightNoteInput,
+            onNoteChange = { weightNoteInput = it },
+            onSaveClick = {
+                // Typed in the athlete unit, stored as kilograms
+                val parsed = WeightConversion.parseToKg(newWeightInput, weightUnit)
+                if (parsed != null) {
+                    viewModel.addWeightLog(parsed, weightNoteInput)
                 }
+                showLogWeightDialog = false
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        // Typed in the athlete's unit, stored as kilograms
-                        val parsed = WeightConversion.parseToKg(newWeightInput, weightUnit)
-                        if (parsed != null) {
-                            viewModel.addWeightLog(parsed, weightNoteInput)
-                        }
-                        showLogWeightDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.profile_save_weigh_in),
-                        color = OnAccent,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showLogWeightDialog = false }) {
-                    Text(stringResource(R.string.profile_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showLogWeightDialog = false }
         )
     }
 
     // Edit Profile Dialog
     if (showEditProfileDialog) {
-        var nameInput by remember { mutableStateOf(userProfile.name) }
-        var heightInput by remember { mutableStateOf(userProfile.heightCm.toInt().toString()) }
-        var currentWeightInput by remember {
-            mutableStateOf(WeightConversion.format(userProfile.currentWeightKg, weightUnit, withUnit = false))
-        }
-        var targetWeightInput by remember {
-            mutableStateOf(WeightConversion.format(userProfile.targetWeightKg, weightUnit, withUnit = false))
-        }
-        var ageInput by remember { mutableStateOf(userProfile.age.toString()) }
-        var levelInput by remember { mutableStateOf(userProfile.fitnessLevel) }
-        var unitInput by remember { mutableStateOf(userProfile.preferredUnit) }
-
-        AlertDialog(
-            onDismissRequest = { showEditProfileDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.profile_edit_title),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = nameInput,
-                        onValueChange = { input ->
-                            // Hard limit: the athlete name can never exceed 15 characters
-                            if (input.length <= MainViewModel.MAX_NAME_LENGTH) nameInput = input
-                        },
-                        label = {
-                            Text(
-                                stringResource(
-                                    R.string.profile_name_label,
-                                    MainViewModel.MAX_NAME_LENGTH
-                                )
-                            )
-                        },
-                        supportingText = {
-                            Text(
-                                text = "${nameInput.length}/${MainViewModel.MAX_NAME_LENGTH}",
-                                color = TextMuted
-                            )
-                        },
-                        isError = nameInput.length >= MainViewModel.MAX_NAME_LENGTH,
-                        colors = profileFieldColors(),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = heightInput,
-                            onValueChange = { heightInput = it },
-                            label = { Text(stringResource(R.string.profile_height_label)) },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            colors = profileFieldColors(),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f)
-                        )
-                        OutlinedTextField(
-                            value = ageInput,
-                            onValueChange = { ageInput = it },
-                            label = { Text(stringResource(R.string.profile_age_label)) },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            colors = profileFieldColors(),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = currentWeightInput,
-                            onValueChange = { currentWeightInput = it },
-                            label = { Text(stringResource(R.string.profile_current_wt_label)) },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            colors = profileFieldColors(),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f)
-                        )
-                        OutlinedTextField(
-                            value = targetWeightInput,
-                            onValueChange = { targetWeightInput = it },
-                            label = { Text(stringResource(R.string.profile_target_wt_label)) },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            colors = profileFieldColors(),
-                            singleLine = true,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    // Fitness level selector chips
-                    Text(
-                        stringResource(R.string.profile_fitness_level_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        // Stored values stay in English so saved profiles keep matching; only the
-                        // labels the athlete reads are localized.
-                        val storedLevels = listOf("Beginner", "Intermediate", "Advanced")
-                        val displayedLevels = listOf(
-                            stringResource(R.string.profile_fitness_beginner),
-                            stringResource(R.string.profile_fitness_intermediate),
-                            stringResource(R.string.profile_fitness_advanced)
-                        )
-                        storedLevels.forEachIndexed { index, lvl ->
-                            FilterChip(
-                                selected = levelInput == lvl,
-                                onClick = { levelInput = lvl },
-                                label = { Text(displayedLevels[index], fontSize = 11.sp) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = ElectricCyan,
-                                    selectedLabelColor = OnAccent,
-                                    containerColor = DarkSurfaceVariant,
-                                    labelColor = TextWhite
-                                )
-                            )
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val h = heightInput.toDoubleOrNull() ?: userProfile.heightCm
-                        // What was typed is in the athlete's unit and is stored as kilograms
-                        val cw = WeightConversion.parseToKg(currentWeightInput, weightUnit)
-                            ?: userProfile.currentWeightKg
-                        val tw = WeightConversion.parseToKg(targetWeightInput, weightUnit)
-                            ?: userProfile.targetWeightKg
-                        val age = ageInput.toIntOrNull() ?: userProfile.age
-                        viewModel.updateProfile(
-                            userProfile.copy(
-                                name = nameInput.trim().take(MainViewModel.MAX_NAME_LENGTH),
-                                heightCm = h,
-                                currentWeightKg = cw,
-                                targetWeightKg = tw,
-                                age = age,
-                                fitnessLevel = levelInput,
-                                preferredUnit = unitInput
-                            )
-                        )
-                        showEditProfileDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.profile_save_changes),
-                        color = OnAccent,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showEditProfileDialog = false }) {
-                    Text(stringResource(R.string.profile_cancel), color = TextMuted)
-                }
+        EditProfileDialog(
+            userProfile = userProfile,
+            weightUnit = weightUnit,
+            markNameFullAsError = true,
+            onDismiss = { showEditProfileDialog = false },
+            onSave = { updated ->
+                viewModel.updateProfile(updated)
+                showEditProfileDialog = false
             }
         )
     }

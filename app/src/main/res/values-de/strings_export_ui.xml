@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">Wählen Sie ein Format. Die Vorschau verwendet dieselben Daten wie die gespeicherte Datei.</string>
     <string name="export_ui_preparing" translatable="true">%1$s wird vorbereitet…</string>
     <string name="export_ui_format_preview" translatable="true">%1$s-Vorschau</string>
+    <string name="export_ui_pdf_preview_limited">Vorschau zeigt die ersten %1$d von %2$d Seiten.</string>
+    <string name="export_ui_pdf_preview_unavailable">PDF-Vorschau nicht verfügbar — die Datei wurde erfolgreich erstellt.</string>
     <string name="export_ui_pdf_page" translatable="true">PDF-Seite %1$d</string>
     <string name="export_ui_export" translatable="true">Export</string>
     <string name="export_ui_cancel" translatable="true">Abbrechen</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">Komma-getrennte Werte</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Excel-Arbeitsmappe</string>
     <string name="export_ui_no_rows" translatable="true">Keine Zeilen für die Vorschau vorhanden.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d weitere Seiten</string>
 </resources>

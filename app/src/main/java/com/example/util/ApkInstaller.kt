@@ -200,7 +200,15 @@ object ApkInstaller {
             .ifBlank { "update.apk" }
         val candidate = File(directory, safeName)
         val root = directory.canonicalFile
-        return if (candidate.canonicalFile.parentFile == root) candidate else File(directory, "update.apk")
+        val resolved = if (candidate.canonicalFile.parentFile == root) candidate else File(directory, "update.apk")
+        // Called when a new download starts: drop every superseded download so the updates
+        // directory never accumulates one stale APK per version.
+        runCatching {
+            directory.listFiles()?.forEach { other ->
+                if (other.isFile && other.name != resolved.name) other.delete()
+            }
+        }
+        return resolved
     }
 
     /**

@@ -22,6 +22,7 @@
     <string name="update_install_update">Installa l\'aggiornamento</string>
     <string name="update_try_again">Riprova</string>
     <string name="update_cancelled">Il controllo è stato annullato.</string>
+    <string name="update_cancel_download">Annulla download</string>
     <string name="update_check_again">Controlla di nuovo</string>
     <string name="update_close">Chiudi</string>
 

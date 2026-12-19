@@ -5,7 +5,9 @@
  * This is new code authored after the repository's 3.0.0 licensing boundary.
  */
 package com.example.ui.screens
+import com.example.ui.components.AnimatedCounterText
 
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
@@ -96,9 +98,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -117,6 +122,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -177,9 +183,12 @@ import com.example.ui.theme.TextWhite
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.example.ui.components.dialogs.BodyPartsTrainedDialog
+import com.example.ui.components.dialogs.SupersetDialog
 
 /**
  * Completion of one body part across the whole workout.
@@ -259,6 +268,8 @@ fun ActiveWorkoutInterface(
     /** Removes an exercise from this session and returns what Undo must restore. */
     onRemoveExercise: (Long) -> RemovedActiveExercise? = { null },
     onRestoreExercise: (RemovedActiveExercise) -> Unit = {},
+    /** Undo (27-005): restores sets removed through the row trash buttons. */
+    onRestoreSets: (List<LoggedSet>) -> Unit = {},
     /** Reorders the live session; the routine host also persists routine-origin order. */
     onMoveExercise: (Int, Int) -> Unit = { _, _ -> },
     focusExerciseId: Long = 0L,
@@ -291,11 +302,11 @@ fun ActiveWorkoutInterface(
         // At the ends there is only one valid direction: act immediately instead of opening a
         // one-option dialog. A linked exercise still opens the dialog so it can be unlinked.
         if (!linked && index == 0) {
-            onLinkSuperset(exercise.id, 1)
+            if (!onLinkSuperset(exercise.id, 1)) supersetDialogExerciseId = exercise.id
             return
         }
         if (!linked && index == exercises.lastIndex) {
-            onLinkSuperset(exercise.id, -1)
+            if (!onLinkSuperset(exercise.id, -1)) supersetDialogExerciseId = exercise.id
             return
         }
         supersetDialogExerciseId = exercise.id
@@ -308,6 +319,9 @@ fun ActiveWorkoutInterface(
     val undoLabel = stringResource(R.string.workout_undo)
     var undoSnapshot by remember { mutableStateOf<RemovedActiveExercise?>(null) }
     var undoJob by remember { mutableStateOf<Job?>(null) }
+    val setDeletedLabel = stringResource(R.string.workout_set_deleted)
+    var setUndoSnapshot by remember { mutableStateOf<List<LoggedSet>?>(null) }
+    var setUndoJob by remember { mutableStateOf<Job?>(null) }
 
     val currentSelectedId = selectedExerciseId ?: internalSelectedExerciseId
     val reducedMotion = rememberReducedMotion()
@@ -322,16 +336,41 @@ fun ActiveWorkoutInterface(
         undoSnapshot = snapshot
         undoJob?.cancel()
         undoJob = scope.launch {
-            val result = snackbarHostState.showSnackbar(
-                message = message,
-                actionLabel = undoLabel,
-                withDismissAction = false,
-                duration = SnackbarDuration.Long
-            )
-            if (result == SnackbarResult.ActionPerformed) {
-                undoSnapshot?.let(onRestoreExercise)
+            try {
+                val result = snackbarHostState.showSnackbar(
+                    message = message,
+                    actionLabel = undoLabel,
+                    withDismissAction = false,
+                    duration = SnackbarDuration.Long
+                )
+                if (result == SnackbarResult.ActionPerformed) {
+                    undoSnapshot?.let(onRestoreExercise)
+                }
+            } finally {
+                // Only clear our own snapshot: a second removal may already have replaced it.
+                if (undoSnapshot === snapshot) undoSnapshot = null
             }
-            undoSnapshot = null
+        }
+    }
+
+    fun requestSetUndo(removed: List<LoggedSet>) {
+        if (removed.isEmpty()) return
+        setUndoSnapshot = removed
+        setUndoJob?.cancel()
+        setUndoJob = scope.launch {
+            try {
+                val result = snackbarHostState.showSnackbar(
+                    message = setDeletedLabel,
+                    actionLabel = undoLabel,
+                    withDismissAction = false,
+                    duration = SnackbarDuration.Long
+                )
+                if (result == SnackbarResult.ActionPerformed) {
+                    setUndoSnapshot?.let(onRestoreSets)
+                }
+            } finally {
+                if (setUndoSnapshot === removed) setUndoSnapshot = null
+            }
         }
     }
 
@@ -349,10 +388,6 @@ fun ActiveWorkoutInterface(
     // expanded state leak into the next exercise.
     LaunchedEffect(currentSelectedId) {
         expandedSetKey = null
-    }
-    // A deleted exercise must not keep the picker or a stale undo action alive.
-    LaunchedEffect(exercises.map { it.id }) {
-        if (exercises.isEmpty()) undoJob?.cancel()
     }
 
     val selectedExercise = exercises.firstOrNull { it.id == currentSelectedId }
@@ -505,6 +540,7 @@ fun ActiveWorkoutInterface(
                         },
                         onUpdateSet = onUpdateSet,
                         onDeleteSet = onDeleteSet,
+                        onDeleteWithUndo = { removed -> requestSetUndo(removed) },
                         onAddSet = onAddSet,
                         onAddDropSet = onAddDropSet,
                         onToggleComplete = onToggleSetComplete,
@@ -531,19 +567,20 @@ fun ActiveWorkoutInterface(
                     sets = exerciseSets,
                     routineItem = exerciseRoutineItem,
                     unit = unit,
-                    expandedSetKey = expandedSetKey,
-                    onToggleExpanded = { key ->
-                        expandedSetKey = if (expandedSetKey == key) null else key
-                    },
                     onUpdateSet = onUpdateSet,
                     onDeleteSet = onDeleteSet,
+                    onDeleteWithUndo = { removed -> requestSetUndo(removed) },
                     onAddSet = onAddSet,
                     onAddDropSet = onAddDropSet,
                     onToggleComplete = onToggleSetComplete,
                     onDeleteExercise = { requestExerciseRemoval(exercise, removalMessage) },
                     bottomPadding = bottomPadding,
                     reducedMotion = reducedMotion,
-                    effortDisplay = effortDisplay
+                    effortDisplay = effortDisplay,
+                    expandedSetKey = expandedSetKey,
+                    onToggleExpanded = { key ->
+                        expandedSetKey = if (expandedSetKey == key) null else key
+                    }
                 )
             }
         }
@@ -638,138 +675,9 @@ fun ActiveWorkoutInterface(
     }
 }
 
-@Composable
-private fun SupersetDialog(
-    exerciseId: Long,
-    exercises: List<Exercise>,
-    sets: List<LoggedSet>,
-    routineItems: List<RoutineExerciseItem>,
-    onLink: (Long, Int) -> Unit,
-    onUnlink: (Long) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val index = exercises.indexOfFirst { it.id == exerciseId }
-    if (index < 0) return
-    val linked = SupersetRules.groupIdForExercise(sets, exerciseId) != null
-    val parallelItems = routineItems.size == exercises.size
-    val canLinkPrevious = if (index <= 0) false else if (parallelItems) {
-        SupersetRules.canLink(routineItems, index, -1)
-    } else {
-        SupersetRules.canLinkSets(sets, exerciseId, exercises[index - 1].id)
-    }
-    val canLinkNext = if (index >= exercises.lastIndex) false else if (parallelItems) {
-        SupersetRules.canLink(routineItems, index, 1)
-    } else {
-        SupersetRules.canLinkSets(sets, exerciseId, exercises[index + 1].id)
-    }
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            color = DarkSurface,
-            shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, DarkBorder)
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.workout_superset_title),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        Text(
-                            text = stringResource(R.string.workout_superset_description),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextMuted
-                        )
-                    }
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.workout_close_superset_a11y),
-                            tint = TextMuted,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(14.dp))
-                if (canLinkPrevious && canLinkNext) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        SupersetAction(
-                            stringResource(R.string.workout_link_previous),
-                            modifier = Modifier.weight(1f)
-                        ) { onLink(exerciseId, -1) }
-                        SupersetAction(
-                            stringResource(R.string.workout_link_following),
-                            modifier = Modifier.weight(1f)
-                        ) { onLink(exerciseId, 1) }
-                    }
-                } else {
-                    if (canLinkPrevious) {
-                        SupersetAction(
-                            stringResource(R.string.workout_link_previous),
-                            modifier = Modifier.fillMaxWidth()
-                        ) { onLink(exerciseId, -1) }
-                    }
-                    if (canLinkNext) {
-                        SupersetAction(
-                            stringResource(R.string.workout_link_following),
-                            modifier = Modifier.fillMaxWidth()
-                        ) { onLink(exerciseId, 1) }
-                    }
-                }
-                if (linked) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    SupersetAction(
-                        stringResource(R.string.workout_unlink_superset),
-                        modifier = Modifier.fillMaxWidth(),
-                        accent = CoralOrange
-                    ) {
-                        onUnlink(exerciseId)
-                    }
-                }
-            }
-        }
-    }
-}
 
-@Composable
-private fun SupersetAction(
-    label: String,
-    modifier: Modifier = Modifier,
-    accent: Color = ElectricCyan,
-    onClick: () -> Unit
-) {
-    Surface(
-        modifier = modifier,
-        color = accent.copy(alpha = 0.12f),
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.55f))
-    ) {
-        Box(
-            modifier = Modifier
-                .clickable(onClick = onClick)
-                .padding(horizontal = 10.dp, vertical = 12.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = accent,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
+
+
 
 /** Stable Compose key. A drop set shares its parent's set number, so the UID is the identity. */
 private fun setRowKey(set: LoggedSet): String =
@@ -965,6 +873,7 @@ private fun AddExerciseCircleButton(
     val addExerciseDescription = stringResource(R.string.workout_add_exercise_a11y)
     Box(
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .size(36.dp)
             .clip(CircleShape)
             .background(DarkSurface)
@@ -1040,6 +949,9 @@ private fun ExerciseNumberChip(
         stringResource(R.string.workout_exercise_number_a11y, number)
     }
     val numberStateDescription = when {
+        completed && selected ->
+            stringResource(R.string.workout_completed_state) + ", " +
+                stringResource(R.string.workout_selected_state)
         completed -> stringResource(R.string.workout_completed_state)
         selected -> stringResource(R.string.workout_selected_state)
         else -> stringResource(R.string.workout_not_selected_state)
@@ -1137,7 +1049,7 @@ private fun ExerciseOverview(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(if (compact) 8.dp else 10.dp),
+                .padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // No reserved square when the exercise has no image: the text starts at the left edge.
@@ -1146,7 +1058,7 @@ private fun ExerciseOverview(
                     localUri = exercise.customMediaUri,
                     localIsVideo = exercise.customMediaIsVideo,
                     mediaPath = exercise.mediaPath,
-                    modifier = Modifier.size(if (compact) 44.dp else 56.dp)
+                    modifier = Modifier.size(if (compact) 40.dp else 44.dp)
                 )
                 Spacer(modifier = Modifier.width(if (compact) 8.dp else 10.dp))
             }
@@ -1154,7 +1066,7 @@ private fun ExerciseOverview(
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.Top
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = display.name,
@@ -1173,19 +1085,16 @@ private fun ExerciseOverview(
                             .padding(vertical = 1.dp)
                             .testTag("active_exercise_name_${exercise.id}")
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (showSupersetAction) {
-                            SupersetIconButton(
-                                linked = isSuperset,
-                                onClick = onSupersetClick,
-                                testTag = "active_superset_${exercise.id}"
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                        }
-                        ExerciseTypeTag(
-                            exerciseType = exercise.exerciseType,
-                            modifier = Modifier.widthIn(max = if (compact) 100.dp else 124.dp)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    // The type tag sits on the name line, to the right of the exercise name
+                    // (the athlete's expected layout); the name ellipsizes around it when long.
+                    ExerciseTypeTag(exerciseType = exercise.exerciseType)
+                    if (showSupersetAction) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        SupersetIconButton(
+                            linked = isSuperset,
+                            onClick = onSupersetClick,
+                            testTag = "active_superset_${exercise.id}"
                         )
                     }
                 }
@@ -1195,8 +1104,9 @@ private fun ExerciseOverview(
                         text = metadata,
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
                 if (prescription.isNotBlank()) {
@@ -1205,7 +1115,7 @@ private fun ExerciseOverview(
                         text = stringResource(R.string.workout_target_prescription, prescription),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = GoldenAmber,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -1351,21 +1261,41 @@ private fun ActiveWorkoutSetRow(
     dropContent: (@Composable () -> Unit)? = null
 ) {
     val key = setTestKey(set)
+    val context = LocalContext.current
     // A working copy prevents a fast second keystroke from writing back a stale sibling field.
     var working by remember(key) { mutableStateOf(set) }
+    // 27-009: sync every user-editable canonical field, not just flags, so a host
+    // normalisation (or a sibling-driven change such as a drop child completing its
+    // parent) is reflected in this row instead of leaving a stale working copy.
     LaunchedEffect(
+        set.exerciseId,
+        set.setNumber,
+        set.reps,
+        set.weight,
+        set.addedWeight,
+        set.holdDurationSeconds,
+        set.distanceKm,
+        set.effortRpe,
+        set.supersetGroupId,
         set.isWarmup,
         set.restSecondsOverride,
         set.isCompleted,
-        set.setNumber,
         set.dropIndex,
         set.parentSetUid
     ) {
         working = working.copy(
+            exerciseId = set.exerciseId,
+            setNumber = set.setNumber,
+            reps = set.reps,
+            weight = set.weight,
+            addedWeight = set.addedWeight,
+            holdDurationSeconds = set.holdDurationSeconds,
+            distanceKm = set.distanceKm,
+            effortRpe = set.effortRpe,
+            supersetGroupId = set.supersetGroupId,
             isWarmup = set.isWarmup,
             restSecondsOverride = set.restSecondsOverride,
             isCompleted = set.isCompleted,
-            setNumber = set.setNumber,
             dropIndex = set.dropIndex,
             parentSetUid = set.parentSetUid
         )
@@ -1383,6 +1313,35 @@ private fun ActiveWorkoutSetRow(
     }
     var restText by remember(key) {
         mutableStateOf((working.restSecondsOverride ?: inheritedRest).toString())
+    }
+    var restFocused by remember(key) { mutableStateOf(false) }
+    // 27-008: while the rest field is not being edited, its text always derives from
+    // the stored override (or the inherited rest), so external changes, clamping and
+    // clearing-to-inherited can never leave the textbox showing a different value.
+    LaunchedEffect(working.restSecondsOverride, inheritedRest, restFocused) {
+        if (!restFocused) {
+            restText = (working.restSecondsOverride ?: inheritedRest).toString()
+        }
+    }
+    // 27-009: if the host never echoes a publish (rejected/stale set), roll the working
+    // copy and field texts back to the host values instead of showing phantom values.
+    // A successful echo arrives synchronously, well inside the delay, so this is a no-op
+    // for accepted edits; invalid intermediate text never publishes, so it is kept.
+    val currentSet by rememberUpdatedState(set)
+    LaunchedEffect(working, set) {
+        if (working != set) {
+            delay(350)
+            val hostSet = currentSet
+            if (working != hostSet) {
+                working = hostSet
+                fields.forEach { field ->
+                    fieldTexts[field.id] = fieldText(hostSet, field, unit)
+                }
+                if (!restFocused) {
+                    restText = (hostSet.restSecondsOverride ?: inheritedRest).toString()
+                }
+            }
+        }
     }
 
     val rotation by animateFloatAsState(
@@ -1506,7 +1465,6 @@ private fun ActiveWorkoutSetRow(
                         style = if (isDrop) {
                             MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp
                             )
                         } else {
                             MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
@@ -1524,15 +1482,15 @@ private fun ActiveWorkoutSetRow(
                             valueText = fieldTexts[field.id].orEmpty(),
                             keyboardType = keyboardForField(field),
                             testTag = "active_set_${fieldTestName(field)}_$key",
+                            label = ExerciseFieldCatalog.label(context, field, unit),
                             onValueChange = { input ->
                                 fieldTexts[field.id] = input
-                                publish(
-                                    ExerciseFieldValues.write(
-                                        working,
-                                        field,
-                                        parseFieldText(input, field, unit)
-                                    )
-                                )
+                                // 27-007: blank/invalid intermediate text is held locally
+                                // only; publishing it would overwrite the stored value with 0.
+                                val parsed = parseFieldTextOrNull(input, field, unit)
+                                if (parsed != null) {
+                                    publish(ExerciseFieldValues.write(working, field, parsed))
+                                }
                             },
                             onStep = { direction ->
                                 val current = ExerciseFieldValues.read(working, field)
@@ -1596,13 +1554,12 @@ private fun ActiveWorkoutSetRow(
                             keySuffix = key,
                             onTextChange = { field, input ->
                                 fieldTexts[field.id] = input
-                                publish(
-                                    ExerciseFieldValues.write(
-                                        working,
-                                        field,
-                                        parseFieldText(input, field, unit)
-                                    )
-                                )
+                                // 27-007: blank/invalid intermediate text is held locally
+                                // only; publishing it would overwrite the stored value with 0.
+                                val parsed = parseFieldTextOrNull(input, field, unit)
+                                if (parsed != null) {
+                                    publish(ExerciseFieldValues.write(working, field, parsed))
+                                }
                             },
                             onStep = { field, direction ->
                                 val current = ExerciseFieldValues.read(working, field)
@@ -1623,13 +1580,20 @@ private fun ActiveWorkoutSetRow(
                         restText = restText,
                         onRestTextChange = { input ->
                             val digits = input.filter { it.isDigit() }.take(4)
-                            restText = digits
-                            publish(
-                                working.copy(
-                                    restSecondsOverride = digits.toIntOrNull()?.coerceIn(0, 3600)
-                                )
-                            )
+                            val parsed = digits.toIntOrNull()
+                            if (parsed == null) {
+                                // Empty while editing: locally blank, stored as inherited;
+                                // the sync effect refills the inherited value on blur.
+                                restText = digits
+                                publish(working.copy(restSecondsOverride = null))
+                            } else {
+                                // 27-008: the displayed text is clamped with the stored value.
+                                val clamped = parsed.coerceIn(0, 3600)
+                                restText = clamped.toString()
+                                publish(working.copy(restSecondsOverride = clamped))
+                            }
                         },
+                        onRestFocusChanged = { focused -> restFocused = focused },
                         onRestStep = { direction ->
                             val base = (working.restSecondsOverride ?: inheritedRest).coerceAtLeast(0)
                             val next = (base + direction * 15).coerceIn(0, 3600)
@@ -1651,7 +1615,6 @@ private fun ActiveWorkoutSetRow(
                     )
                 }
             }
-
             dropContent?.invoke()
         }
     }
@@ -1688,7 +1651,7 @@ private fun SetDetailFieldsPanel(
                     ExerciseFieldCatalog.label(context, field, unit),
                     style = MaterialTheme.typography.labelMedium,
                     color = TextMuted,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(0.8f)
                 )
@@ -1696,6 +1659,7 @@ private fun SetDetailFieldsPanel(
                     valueText = texts[field.id].orEmpty(),
                     keyboardType = keyboardForField(field),
                     testTag = "active_set_detail_${fieldTestName(field)}_$keySuffix",
+                    label = ExerciseFieldCatalog.label(context, field, unit),
                     onValueChange = { input -> onTextChange(field, input) },
                     onStep = { direction -> onStep(field, direction) },
                     modifier = Modifier.weight(1.4f)
@@ -1713,21 +1677,31 @@ private fun fieldText(set: LoggedSet, field: ExerciseField, unit: WeightUnit): S
         ExerciseField.HOLD_SECONDS -> set.holdDurationSeconds.toString()
         ExerciseField.TIME_SECONDS -> {
             val minutes = set.holdDurationSeconds / 60.0
-            if (minutes % 1.0 == 0.0) minutes.toInt().toString() else "%.1f".format(minutes)
+            // 27-006: explicit locale so display and parsing below agree in every locale.
+            if (minutes % 1.0 == 0.0) minutes.toInt().toString()
+            else String.format(Locale.US, "%.1f", minutes)
         }
         ExerciseField.DISTANCE_KM -> DistanceFormat.format(set.distanceKm, unit)
     }
 
-private fun parseFieldText(input: String, field: ExerciseField, unit: WeightUnit): Double =
+/** Null for blank/invalid intermediate text: callers must not publish that as 0 (27-007). */
+private fun parseFieldTextOrNull(input: String, field: ExerciseField, unit: WeightUnit): Double? =
     when (field) {
-        ExerciseField.REPS -> input.toIntOrNull()?.coerceAtLeast(0)?.toDouble() ?: 0.0
-        ExerciseField.WEIGHT -> WeightConversion.parseToKg(input, unit) ?: 0.0
-        ExerciseField.ADDED_WEIGHT -> WeightConversion.parseToKg(input, unit) ?: 0.0
-        ExerciseField.HOLD_SECONDS -> input.toIntOrNull()?.coerceAtLeast(0)?.toDouble() ?: 0.0
+        ExerciseField.REPS -> input.trim().toIntOrNull()?.coerceAtLeast(0)?.toDouble()
+        ExerciseField.WEIGHT -> WeightConversion.parseToKg(input, unit)
+        ExerciseField.ADDED_WEIGHT -> WeightConversion.parseToKg(input, unit)
+        ExerciseField.HOLD_SECONDS -> input.trim().toIntOrNull()?.coerceAtLeast(0)?.toDouble()
+        // 27-006: comma-decimal locales type "1,5"; normalise like distance/weight parsing.
         ExerciseField.TIME_SECONDS ->
-            (input.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0) * 60.0
-        ExerciseField.DISTANCE_KM -> DistanceFormat.toKm(input, unit)
+            input.trim().replace(',', '.').toDoubleOrNull()?.coerceAtLeast(0.0)?.times(60.0)
+        ExerciseField.DISTANCE_KM -> {
+            val parsed = input.trim().replace(',', '.').toDoubleOrNull()
+            if (parsed == null || parsed <= 0.0) null else DistanceFormat.toKm(input, unit)
+        }
     }
+
+private fun parseFieldText(input: String, field: ExerciseField, unit: WeightUnit): Double =
+    parseFieldTextOrNull(input, field, unit) ?: 0.0
 
 private fun stepFieldValue(
     current: Double,
@@ -1751,7 +1725,8 @@ private fun stepFieldValue(
 private fun keyboardForField(field: ExerciseField): KeyboardType = when (field) {
     ExerciseField.WEIGHT,
     ExerciseField.ADDED_WEIGHT,
-    ExerciseField.DISTANCE_KM -> KeyboardType.Decimal
+    ExerciseField.DISTANCE_KM,
+    ExerciseField.TIME_SECONDS -> KeyboardType.Decimal
     else -> KeyboardType.Number
 }
 
@@ -1770,6 +1745,7 @@ private fun SetOptionsPanel(
     inheritedRest: Int,
     restText: String,
     onRestTextChange: (String) -> Unit,
+    onRestFocusChanged: (Boolean) -> Unit,
     onRestStep: (Int) -> Unit,
     onResetRest: () -> Unit,
     onWarmupToggle: () -> Unit,
@@ -1783,13 +1759,15 @@ private fun SetOptionsPanel(
             .padding(12.dp)
             .testTag("active_set_options_${set.exerciseId}_${set.setNumber}")
     ) {
-        val stack = maxWidth < 330.dp
+        // 27-014: stack by width relative to font scale so large-font devices stack too.
+        val stack = maxWidth < 330.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
         val restControl: @Composable (Modifier) -> Unit = { modifier ->
             RestForSetControl(
                 set = set,
                 inheritedRest = inheritedRest,
                 restText = restText,
                 onRestTextChange = onRestTextChange,
+                onRestFocusChanged = onRestFocusChanged,
                 onRestStep = onRestStep,
                 onResetRest = onResetRest,
                 modifier = modifier
@@ -1835,12 +1813,18 @@ private fun EffortForSetControl(
     onChange: (Double?) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val effortDecreaseDescription =
+        stringResource(R.string.workout_effort_for_set) + ", " +
+            stringResource(R.string.workout_decrease_value_a11y)
+    val effortIncreaseDescription =
+        stringResource(R.string.workout_effort_for_set) + ", " +
+            stringResource(R.string.workout_increase_value_a11y)
     Column(modifier = modifier.testTag("active_set_effort_control")) {
         Text(
             text = stringResource(R.string.workout_effort_for_set),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = TextWhite,
-            maxLines = 1,
+            maxLines = 2,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -1848,7 +1832,7 @@ private fun EffortForSetControl(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(42.dp)
+                .heightIn(min = 42.dp)
                 .background(DarkBg, RoundedCornerShape(9.dp))
                 .border(1.dp, DarkBorder, RoundedCornerShape(9.dp))
                 .padding(horizontal = 8.dp),
@@ -1864,6 +1848,7 @@ private fun EffortForSetControl(
                     .clickable {
                         onChange(EffortScale.step(rpe, display, repetitionBased, -1))
                     }
+                    .semantics { contentDescription = effortDecreaseDescription }
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             )
             Text(
@@ -1882,6 +1867,7 @@ private fun EffortForSetControl(
                     .clickable {
                         onChange(EffortScale.step(rpe, display, repetitionBased, 1))
                     }
+                    .semantics { contentDescription = effortIncreaseDescription }
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             )
         }
@@ -1907,6 +1893,7 @@ private fun RestForSetControl(
     inheritedRest: Int,
     restText: String,
     onRestTextChange: (String) -> Unit,
+    onRestFocusChanged: (Boolean) -> Unit,
     onRestStep: (Int) -> Unit,
     onResetRest: () -> Unit,
     modifier: Modifier = Modifier
@@ -1917,7 +1904,6 @@ private fun RestForSetControl(
                 text = stringResource(R.string.workout_rest_for_set),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = TextWhite,
-                maxLines = 1,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1958,6 +1944,8 @@ private fun RestForSetControl(
             suffix = stringResource(R.string.workout_rest_seconds_suffix),
             testTag = "active_set_rest_input",
             onStep = onRestStep,
+            label = stringResource(R.string.workout_rest_for_set),
+            onFocusChanged = onRestFocusChanged,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -1969,7 +1957,6 @@ private fun RestForSetControl(
             },
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
-            maxLines = 1,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -2007,7 +1994,6 @@ private fun WarmupToggle(
             text = stringResource(R.string.workout_set_type),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = if (checked) accent else TextWhite,
-            maxLines = 1,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -2015,7 +2001,7 @@ private fun WarmupToggle(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(42.dp)
+                .heightIn(min = 42.dp)
                 .clip(RoundedCornerShape(9.dp))
                 .toggleable(
                     value = checked,
@@ -2072,7 +2058,7 @@ private fun WarmupToggle(
                     ),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = if (checked) accent else TextWhite,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
@@ -2083,7 +2069,6 @@ private fun WarmupToggle(
             text = stringResource(R.string.workout_volume_not_a_pr),
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
-            maxLines = 1,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -2097,7 +2082,8 @@ private fun StepperField(
     testTag: String,
     onValueChange: (String) -> Unit,
     onStep: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    label: String? = null
 ) {
     StepperBox(
         valueText = valueText,
@@ -2105,6 +2091,7 @@ private fun StepperField(
         keyboardType = keyboardType,
         testTag = testTag,
         onStep = onStep,
+        label = label,
         modifier = modifier
     )
 }
@@ -2118,11 +2105,18 @@ private fun StepperBox(
     testTag: String,
     onStep: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    suffix: String? = null
+    suffix: String? = null,
+    label: String? = null,
+    onFocusChanged: (Boolean) -> Unit = {}
 ) {
+    // 27-013: field-specific stepper/input descriptions instead of one generic label.
+    val decreaseDescription = stringResource(R.string.workout_decrease_value_a11y)
+    val increaseDescription = stringResource(R.string.workout_increase_value_a11y)
+    val decreaseLabel = if (label != null) "$label, $decreaseDescription" else decreaseDescription
+    val increaseLabel = if (label != null) "$label, $increaseDescription" else increaseDescription
     Row(
         modifier = modifier
-            .height(42.dp)
+            .heightIn(min = 42.dp)
             .background(DarkBg, RoundedCornerShape(9.dp))
             .border(1.dp, DarkBorder, RoundedCornerShape(9.dp))
             .padding(horizontal = 2.dp),
@@ -2130,7 +2124,7 @@ private fun StepperBox(
     ) {
         StepButton(
             icon = Icons.Default.Remove,
-            description = stringResource(R.string.workout_decrease_value_a11y),
+            description = decreaseLabel,
             onClick = { onStep(-1) },
             testTag = "${testTag}_minus"
         )
@@ -2146,7 +2140,15 @@ private fun StepperBox(
             ),
             modifier = Modifier
                 .weight(1f)
-                .height(36.dp)
+                .heightIn(min = 36.dp)
+                .then(
+                    if (label != null) {
+                        Modifier.semantics { contentDescription = label.orEmpty() }
+                    } else {
+                        Modifier
+                    }
+                )
+                .onFocusChanged { onFocusChanged(it.isFocused) }
                 .testTag(testTag),
             decorationBox = { inner ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -2164,7 +2166,7 @@ private fun StepperBox(
         }
         StepButton(
             icon = Icons.Default.Add,
-            description = stringResource(R.string.workout_increase_value_a11y),
+            description = increaseLabel,
             onClick = { onStep(1) },
             testTag = "${testTag}_plus"
         )
@@ -2197,6 +2199,9 @@ private fun StepButton(
 }
 
 @Composable
+// No minimum-interactive wrapper on the set-row actions: a forced 48dp layout on every
+// action starves the weighted stepper values between them (they clipped to invisibility
+// once the tune button joined the row). The visual 32dp button is the touch target.
 private fun SquareActionButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     description: String,
@@ -2253,6 +2258,9 @@ private fun AnimatedCheckActionButton(
         animationSpec = tween(240),
         label = "check_draw_$testTag"
     )
+    val checkStateDescription = stringResource(
+        if (checked) R.string.workout_completed_state else R.string.workout_not_selected_state
+    )
     Box(
         modifier = Modifier
             .size(32.dp)
@@ -2260,7 +2268,10 @@ private fun AnimatedCheckActionButton(
             .background(background)
             .border(1.dp, border, RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
-            .semantics { contentDescription = description }
+            .semantics {
+                contentDescription = description
+                stateDescription = checkStateDescription
+            }
             .testTag(testTag),
         contentAlignment = Alignment.Center
     ) {
@@ -2306,6 +2317,8 @@ private fun ExerciseSetRows(
     onToggleExpanded: (String) -> Unit,
     onUpdateSet: (LoggedSet, LoggedSet) -> Unit,
     onDeleteSet: (LoggedSet) -> Unit,
+    /** Called after the exit animation commits a deletion, with the removed branch (27-005). */
+    onDeleteWithUndo: (List<LoggedSet>) -> Unit = {},
     onAddSet: (Exercise) -> Unit,
     onAddDropSet: (LoggedSet) -> Unit,
     onToggleComplete: (LoggedSet, Boolean) -> Unit,
@@ -2317,6 +2330,15 @@ private fun ExerciseSetRows(
     val rows = remember(sets) { orderedSetRows(sets) }
     val scope = rememberCoroutineScope()
     var removingKeys by remember(exercise.id) { mutableStateOf<Set<String>>(emptySet()) }
+    // 27-004: deletions already tapped but not yet committed (exit animation). Flushed
+    // on dispose so recreation/exercise-switch cannot silently resurrect the row.
+    val pendingDeletions = remember(exercise.id) { mutableStateListOf<LoggedSet>() }
+    DisposableEffect(exercise.id) {
+        onDispose {
+            pendingDeletions.forEach(onDeleteSet)
+            pendingDeletions.clear()
+        }
+    }
     // Keys that already existed when this exercise first appeared. A key that is not in this set
     // is a set or drop set added while the exercise is open, so only that row runs the entrance
     // transition.
@@ -2332,10 +2354,19 @@ private fun ExerciseSetRows(
             row.set.setUid == target.setUid ||
                 (!target.isDropSet && row.set.parentSetUid == target.setUid)
         }.map { setRowKey(it.set) }.toSet()
+        val removedSets = rows.filter { setRowKey(it.set) in affected }.map { it.set }
+        // Already exiting: a second tap must not queue a duplicate host delete.
+        if (affected.any { it in removingKeys }) return
         removingKeys = removingKeys + affected
+        pendingDeletions.add(target)
         scope.launch {
             delay(210)
-            onDeleteSet(target)
+            val pendingIndex = pendingDeletions.indexOfFirst { it === target }
+            if (pendingIndex >= 0) {
+                pendingDeletions.removeAt(pendingIndex)
+                onDeleteSet(target)
+                onDeleteWithUndo(removedSets)
+            }
             removingKeys = removingKeys - affected
             knownKeys.removeAll(affected.toSet())
         }
@@ -2384,6 +2415,7 @@ private fun ExerciseSetRows(
                 val stableKey = setRowKey(main)
                 val added = stableKey == enteringKey || knownKeys.add(stableKey)
                 val visible = stableKey !in removingKeys
+                val mainRemoving = stableKey in removingKeys
                 val children = rows.filter {
                     it.isDrop && it.set.parentSetUid == main.setUid
                 }
@@ -2404,9 +2436,13 @@ private fun ExerciseSetRows(
                                 effortRepBased = EffortScale.supportsRir(exercise),
                                 expanded = expandedSetKey == stableKey,
                                 isDrop = false,
-                                onToggleExpanded = { onToggleExpanded(stableKey) },
-                                onUpdate = { updated -> onUpdateSet(main, updated) },
-                                onToggleComplete = { completed -> onToggleComplete(main, completed) },
+                                onToggleExpanded = { if (!mainRemoving) onToggleExpanded(stableKey) },
+                                onUpdate = { updated ->
+                                    if (!mainRemoving) onUpdateSet(main, updated)
+                                },
+                                onToggleComplete = { completed ->
+                                    if (!mainRemoving) onToggleComplete(main, completed)
+                                },
                                 onDelete = { removeAnimated(main) },
                                 dropContent = {
                                     if (children.isNotEmpty()) {
@@ -2421,6 +2457,7 @@ private fun ExerciseSetRows(
                                             val childAdded = childKey == enteringKey ||
                                                 knownKeys.add(childKey)
                                             val childVisible = childKey !in removingKeys
+                                            val childRemoving = childKey in removingKeys
                                             key("drop-$childKey") {
                                                 // A Box overlay, not IntrinsicSize: the child
                                                 // contains AnimatedVisibility, and a subcompose
@@ -2483,13 +2520,13 @@ private fun ExerciseSetRows(
                                                                 expanded = expandedSetKey == childKey,
                                                                 isDrop = true,
                                                                 onToggleExpanded = {
-                                                                    onToggleExpanded(childKey)
+                                                                    if (!childRemoving) onToggleExpanded(childKey)
                                                                 },
                                                                 onUpdate = { updated ->
-                                                                    onUpdateSet(child, updated)
+                                                                    if (!childRemoving) onUpdateSet(child, updated)
                                                                 },
                                                                 onToggleComplete = { completed ->
-                                                                    onToggleComplete(child, completed)
+                                                                    if (!childRemoving) onToggleComplete(child, completed)
                                                                 },
                                                                 onDelete = { removeAnimated(child) }
                                                             )
@@ -2517,7 +2554,9 @@ private fun ExerciseSetRows(
             }
         }
 
-        Spacer(modifier = Modifier.height(2.dp))
+        // After an empty exercise the placeholder card needs clear air before Add Set;
+        // after real set cards the last group already ends with a 10dp spacer.
+        Spacer(modifier = Modifier.height(if (rows.isEmpty()) 10.dp else 2.dp))
         AddSetButton(
             exerciseId = exercise.id,
             onClick = {
@@ -2571,6 +2610,8 @@ private fun SetColumnHeader(labels: List<String>) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        // Mirrors the set row's number layout exactly (36dp circle, no minimum wrapper),
+        // so this header centres over the circle.
         Text(
             text = stringResource(R.string.workout_set_column_header),
             style = MaterialTheme.typography.labelSmall,
@@ -2588,12 +2629,15 @@ private fun SetColumnHeader(labels: List<String>) {
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
             }
         }
+        // Trailing actions in the set row at their exact layout widths: check 32dp + gap,
+        // delete 32dp. Any other width here shifts every field header away from the stepper
+        // it labels.
         Spacer(modifier = Modifier.width(72.dp))
     }
 }
@@ -2611,123 +2655,9 @@ private fun distanceStepKm(unit: WeightUnit): Double = when (unit) {
     else -> 0.1
 }
 
-@Composable
-private fun BodyPartsTrainedDialog(
-    progress: List<BodyPartProgress>,
-    materialExpressive3: Boolean,
-    onDismiss: () -> Unit
-) {
-    val progressMap = remember(progress) { progress.associate { it.part to it.fraction } }
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth(0.92f)
-                .heightIn(max = 620.dp)
-                .testTag("body_parts_trained_dialog"),
-            color = DarkSurface,
-            shape = RoundedCornerShape(20.dp),
-            border = BorderStroke(1.dp, DarkBorder),
-            shadowElevation = 18.dp
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.workout_body_parts_title),
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        Text(
-                            stringResource(R.string.workout_body_parts_subtitle),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = TextMuted
-                        )
-                    }
-                    IconButton(onClick = onDismiss) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.workout_close_a11y),
-                            tint = TextMuted
-                        )
-                    }
-                }
 
-                Spacer(modifier = Modifier.height(8.dp))
 
-                if (progress.isEmpty()) {
-                    Text(
-                        stringResource(R.string.workout_no_muscle_data),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted,
-                        modifier = Modifier.padding(vertical = 16.dp)
-                    )
-                } else {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f, fill = false)
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        MuscleBodyMap(
-                            highlighted = null,
-                            onSelect = null,
-                            maxFigureHeight = 160.dp,
-                            progress = progressMap,
-                            compact = false
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-                        progress.forEach { item ->
-                            BodyPartProgressRow(
-                                item = item,
-                                materialExpressive3 = materialExpressive3
-                            )
-                            Spacer(modifier = Modifier.height(9.dp))
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
-@Composable
-private fun BodyPartProgressRow(
-    item: BodyPartProgress,
-    materialExpressive3: Boolean
-) {
-    Column(modifier = Modifier.testTag("body_part_progress_${item.part.name}")) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = item.part.label,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = TextWhite,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = stringResource(
-                    R.string.workout_body_part_sets_completed,
-                    item.completed,
-                    item.total
-                ),
-                style = MaterialTheme.typography.labelSmall,
-                color = if (item.completed == item.total) MintGreen else TextMuted
-            )
-        }
-        Spacer(modifier = Modifier.height(4.dp))
-        WorkoutProgressBar(
-            progress = item.fraction,
-            expressive = materialExpressive3
-        )
-    }
-}
 
 /**
  * Normal Material progress unless the athlete enabled the existing Material Expressive 3 setting,
@@ -2735,7 +2665,7 @@ private fun BodyPartProgressRow(
  * on a continuous phase, so recomposition does not restart it.
  */
 @Composable
-private fun WorkoutProgressBar(
+internal fun WorkoutProgressBar(
     progress: Float,
     expressive: Boolean
 ) {

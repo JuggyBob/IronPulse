@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import com.example.R
 
@@ -109,22 +110,42 @@ enum class AppFont(
 }
 
 /**
+ * Languages whose script no bundled family covers (35-001): the platform font, with its
+ * matching CJK faces, must render the UI there instead of a Latin-only bundled face.
+ */
+private val CJK_FALLBACK_LANGUAGES = setOf("ja", "zh", "ko")
+
+/**
  * Resolves the bundled family for a selection, or null for [AppFont.DEFAULT].
  *
  * Constructed in a composable and remembered so font resources are only loaded once per selection.
- * Returning null for the sentinel keeps `FontFamily.Default` (and therefore the platform's own
- * scaling and fallback behaviour) completely untouched.
+ * Returning null for the sentinel - and for the CJK locales above (35-001) - keeps
+ * FontFamily.Default (and therefore the platform's own scaling and fallback behaviour) in
+ * charge, so Japanese/Chinese/Korean text gets a system CJK-capable face rather than missing
+ * glyphs in a bundled Latin face.
  */
 @Composable
-fun AppFont.rememberFontFamily(): FontFamily? = remember(this) {
-    val regular = regularRes
-    val bold = boldRes
-    if (regular == null || bold == null) {
-        null
-    } else {
-        FontFamily(
-            Font(regular, FontWeight.Normal),
-            Font(bold, FontWeight.Bold)
-        )
+fun AppFont.rememberFontFamily(): FontFamily? {
+    val language = LocalConfiguration.current.locales.get(0)?.language
+    return remember(this, language) {
+        val regular = regularRes
+        val bold = boldRes
+        if (regular == null || bold == null ||
+            (language != null && language in CJK_FALLBACK_LANGUAGES)
+        ) {
+            null
+        } else {
+            // 35-004 (partial): only Regular/Bold files exist, so intermediate weights are
+            // registered against the nearest real face. This makes Medium/SemiBold/ExtraBold
+            // resolution deterministic instead of resolver-dependent; true faces would
+            // need additional bundled files.
+            FontFamily(
+                Font(regular, FontWeight.Normal),
+                Font(regular, FontWeight.Medium),
+                Font(bold, FontWeight.SemiBold),
+                Font(bold, FontWeight.Bold),
+                Font(bold, FontWeight.ExtraBold)
+            )
+        }
     }
 }

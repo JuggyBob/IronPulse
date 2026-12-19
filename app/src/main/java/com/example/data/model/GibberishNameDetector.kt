@@ -47,6 +47,14 @@ object GibberishNameDetector {
         val value = normalize(text)
         if (value.isEmpty()) return true
 
+        // 11-003: Latin mash heuristics (vowels, keyboard rows) do not apply to non-Latin
+        // scripts. Accept any plausible non-Latin name (conservative, as documented above);
+        // only a lone character or a pure repetition is rejected.
+        if (value.any { it.isLetter() && it !in 'a'..'z' }) {
+            val letters = value.filter { it.isLetterOrDigit() }
+            return letters.length < 2 || letters.all { it == letters.first() }
+        }
+
         // Any readable exercise term is enough to accept the text
         if (EXERCISE_TERMS.any { value.contains(it) }) return false
 
@@ -104,6 +112,7 @@ object GibberishNameDetector {
                 "Check the spelling, or add the exercise yourself with the + button."
     }
 
-    private fun normalize(text: String): String =
-        text.trim().lowercase().replace(Regex("[^a-z0-9\\-\\+\\s]"), " ").replace(Regex("\\s+"), " ").trim()
+    // 11-003/11-005: Unicode-aware folding via ExerciseSearch (Locale.ROOT, accents folded,
+    // CJK/Cyrillic/etc. letters preserved) instead of ASCII-only stripping + default locale.
+    private fun normalize(text: String): String = ExerciseSearch.normalize(text)
 }

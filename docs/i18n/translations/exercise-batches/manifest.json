@@ -1,0 +1,106 @@
+{
+  "schema": "ironpulse.exercise-batch-manifest/v1",
+  "generated_for": "Seven-language i18n mission (source artifacts, not translated)",
+  "source": {
+    "csv": "docs/i18n/audit/exercises.csv",
+    "origin_asset": "app/src/main/assets/exercises.json",
+    "sha256": "04101b1bd1fc8459d85ecbd89e253b9a3babda1a54853f081ce94feb41930767"
+  },
+  "algorithm": {
+    "method": "LPT bin packing on instruction character count",
+    "batch_count": 10,
+    "sort_key": "(-len(instructions), id ascending)",
+    "bin_key": "(current instruction chars, record count, bin index)"
+  },
+  "definitions": {
+    "characters": "Sum of len() over all translatable source fields: name, category, equipment, target, secondaryMuscles (joined with '; '), instructions",
+    "instruction_characters": "Sum of len(instructions) only",
+    "sha256": "SHA-256 of the exact UTF-8 bytes of the batch JSON file"
+  },
+  "batch_count": 10,
+  "total_records": 1334,
+  "total_characters": 694452,
+  "total_instruction_characters": 608727,
+  "batches": [
+    {
+      "file": "batch-01.json",
+      "record_count": 132,
+      "characters": 69593,
+      "instruction_characters": 60932,
+      "file_bytes": 123427,
+      "sha256": "e178eca59d0ab618225c81e36ee1e7249799e920d5447d2dcbffe77212654066"
+    },
+    {
+      "file": "batch-02.json",
+      "record_count": 132,
+      "characters": 69497,
+      "instruction_characters": 60912,
+      "file_bytes": 123539,
+      "sha256": "a50b8b63a2954f40781d6709cb468e80208282704980875ea715543394e8eb83"
+    },
+    {
+      "file": "batch-03.json",
+      "record_count": 132,
+      "characters": 69256,
+      "instruction_characters": 60918,
+      "file_bytes": 123108,
+      "sha256": "ae44a454298ad1c84f7211f1025c1af98d4f40515f9ee4c9c301b43d992e3138"
+    },
+    {
+      "file": "batch-04.json",
+      "record_count": 132,
+      "characters": 69500,
+      "instruction_characters": 60893,
+      "file_bytes": 123037,
+      "sha256": "6be7a8e096660b7e7ad9eca168a2db26b72aebc5e0b445f6f9ce3626a8455d4b"
+    },
+    {
+      "file": "batch-05.json",
+      "record_count": 132,
+      "characters": 69504,
+      "instruction_characters": 60943,
+      "file_bytes": 123358,
+      "sha256": "f7365b4de61df2eb5fe9e081755b7794e0523425525691efbaba3c61c579ad27"
+    },
+    {
+      "file": "batch-06.json",
+      "record_count": 132,
+      "characters": 69361,
+      "instruction_characters": 60886,
+      "file_bytes": 123062,
+      "sha256": "2e7563ff93c3933a209f3d296fcbc9909f5fd5b1f53c8a236dfa3623d618b400"
+    },
+    {
+      "file": "batch-07.json",
+      "record_count": 132,
+      "characters": 69341,
+      "instruction_characters": 60951,
+      "file_bytes": 123056,
+      "sha256": "90906c82512b226de72038952998c676f9de61317b5e1c5a3cbeb259fbcc0b1a"
+    },
+    {
+      "file": "batch-08.json",
+      "record_count": 139,
+      "characters": 69605,
+      "instruction_characters": 60683,
+      "file_bytes": 125718,
+      "sha256": "40799cd99f793baf6d9032b49b85ff8a6fc02defcee12a26f964cbe723fadc5d"
+    },
+    {
+      "file": "batch-09.json",
+      "record_count": 132,
+      "characters": 69372,
+      "instruction_characters": 60926,
+      "file_bytes": 123117,
+      "sha256": "b741b9848feab5f5427e3aea71872c7cf79b7838bbbb44ce4d8089a4eb70c3fc"
+    },
+    {
+      "file": "batch-10.json",
+      "record_count": 139,
+      "characters": 69423,
+      "instruction_characters": 60683,
+      "file_bytes": 125737,
+      "sha256": "1d2c61e6309d03d83aa4882f2c3ab484e712eb98e06f4a714f5b91e5ce7e658c"
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "schema": "ironpulse.exercise-translations/v1",
+  "locale": "fr",
+  "batch_id": "batch-05-b",
+  "source_file": "docs/i18n/translations/exercise-batches/split/batch-05-b.json",
+  "source_sha256": "87cc8bd02b633c1a5447f14815ed5b8af77867acf7a194aa2033d6360bbd613c",
+  "translation_version": 1,
+  "record_count": 66,
+  "records": [
+    {
+      "id": "1743",
+      "name": "Développé couché avec haltères et rotation des poignets",
+      "category": "Bras",
+      "equipment": "Haltère",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Pectoraux",
+        "Deltoïdes"
+      ],
+      "instructions": "Allongez-vous à plat sur un banc, les pieds à plat au sol et le dos pressé contre le banc. Tenez un haltère dans chaque main avec une prise en pronation, les paumes tournées vers l'extérieur. Tendez les bras vers le haut au-dessus de votre poitrine, en gardant une légère flexion des coudes. Descendez les haltères vers votre poitrine, les coudes près du corps. Pendant la descente, faites pivoter les poignets pour que les paumes se tournent vers vous au bas du mouvement. Marquez une pause en bas, puis inversez le mouvement en repoussant les haltères vers la position de départ. Pendant la montée, faites pivoter les poignets pour revenir à la position de départ, les paumes tournées vers l'extérieur. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0154",
+      "name": "Écarté inverse au câble (cross-over)",
+      "category": "Épaules",
+      "equipment": "Câble",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Rhomboïdes",
+        "Trapèze"
+      ],
+      "instructions": "Fixez une poignée en D à chaque câble de poulie basse et tenez-vous au centre de l'appareil à câbles croisés. Saisissez les poignées avec une prise en pronation, les paumes vers le bas, et faites un pas en avant en plaçant les pieds écartés de la largeur des épaules. Pliez légèrement les genoux et penchez-vous au niveau de la taille, le dos droit et les abdominaux contractés. Les bras étendus sur les côtés et légèrement pliés au niveau des coudes, expirez et rapprochez les omoplates en tirant les câbles vers l'arrière et vers le haut dans un mouvement d'écarté inverse. Marquez une pause au sommet de la contraction, puis inspirez et revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0295",
+      "name": "Épaulé avec haltères",
+      "category": "Jambes",
+      "equipment": "Haltère",
+      "target": "fessiers",
+      "secondaryMuscles": [
+        "Ischio-jambiers",
+        "Quadriceps",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main avec une prise en pronation. Pliez les genoux et descendez les hanches en position de squat, le dos droit et la poitrine relevée. Étendez les hanches et les genoux de façon explosive en poussant sur les talons pour sauter. Pendant le saut, haussez les épaules et ramenez les haltères vers vos épaules, en les gardant près du corps. Attrapez les haltères à hauteur des épaules, les coudes pointés vers l'avant et les paumes vers le haut. Redescendez les haltères vers la position de départ en inversant le mouvement. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0536",
+      "name": "Fente avec passage de kettlebell sous la cuisse",
+      "category": "Jambes",
+      "equipment": "Kettlebell",
+      "target": "fessiers",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un kettlebell devant la poitrine, tenu à deux mains. Faites un pas en avant avec le pied droit en descendant le corps en position de fente. Pendant la fente, faites passer le kettlebell sous votre cuisse droite et transférez-le dans votre main gauche. Poussez sur le pied droit pour revenir à la position de départ, tout en repassant le kettlebell dans la main droite. Répétez la fente du côté opposé, en faisant passer le kettlebell sous la cuisse gauche. Continuez à alterner les fentes et à passer le kettlebell d'une main à l'autre pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1757",
+      "name": "Soulevé de terre à une jambe avec haltère",
+      "category": "Jambes",
+      "equipment": "Haltère",
+      "target": "fessiers",
+      "secondaryMuscles": [
+        "Ischio-jambiers",
+        "Bas du dos"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des hanches, un haltère dans la main droite. Reportez votre poids sur la jambe gauche et soulevez légèrement le pied droit du sol. Le dos bien droit, penchez-vous au niveau des hanches et descendez l'haltère vers le sol. En même temps, tendez la jambe droite vers l'arrière, en gardant une légère flexion du genou gauche. Descendez l'haltère jusqu'à ce que votre torse et votre jambe droite soient parallèles au sol. Marquez une pause, puis contractez les fessiers et les ischio-jambiers pour revenir à la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de côté.",
+      "untranslated": []
+    },
+    {
+      "id": "3327",
+      "name": "Pompes en planche complète",
+      "category": "Poitrine",
+      "equipment": "Poids du corps",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Triceps",
+        "Abdominaux"
+      ],
+      "instructions": "Commencez en position de pompes, les mains légèrement plus écartées que les épaules. Contractez les abdominaux et descendez le corps vers le sol, les coudes près du corps. Pendant la descente, penchez le corps vers l'avant et soulevez les pieds du sol, en vous équilibrant sur les mains. Continuez à descendre jusqu'à ce que votre poitrine soit juste au-dessus du sol. Poussez sur les mains et tendez les bras pour revenir à la position de départ. Maintenez une ligne droite de la tête aux talons tout au long du mouvement. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1630",
+      "name": "Curl à prise serrée au câble",
+      "category": "Bras",
+      "equipment": "Câble",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Fixez une barre droite à un appareil à câbles avec poulie basse. Tenez-vous face à l'appareil, les pieds écartés de la largeur des épaules et les genoux légèrement pliés. Saisissez la barre avec une prise en supination, les mains écartées de la largeur des épaules. Gardez les coudes près du corps et les bras supérieurs immobiles tout au long de l'exercice. Expirez et ramenez la barre vers vos épaules en contractant les biceps. Marquez une pause en haut du mouvement en pressant les biceps. Inspirez et redescendez lentement la barre vers la position de départ en étendant complètement les bras. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0558",
+      "name": "Muscle-up avec élan (kipping)",
+      "category": "Dos",
+      "equipment": "Poids du corps",
+      "target": "grand dorsal",
+      "secondaryMuscles": [
+        "Biceps",
+        "Triceps",
+        "Deltoïdes",
+        "Abdominaux"
+      ],
+      "instructions": "Commencez suspendu à une barre de tractions avec une prise en pronation, les mains légèrement plus écartées que les épaules. Contractez les abdominaux et utilisez un mouvement de balancier pour générer de l'élan. Pendant que vous vous balancez vers l'avant, ramenez votre poitrine vers la barre en utilisant le grand dorsal et les biceps pour initier le mouvement. Continuez le mouvement vers le haut jusqu'à ce que votre poitrine atteigne la barre, puis passez en position d'appui en poussant sur la barre et en étendant les bras. Redescendez vers la position de départ en pliant les bras et en contrôlant la descente. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0410",
+      "name": "Squat fendu à une jambe avec haltères",
+      "category": "Jambes",
+      "equipment": "Haltère",
+      "target": "quadriceps",
+      "secondaryMuscles": [
+        "Fessiers",
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main. Faites un pas en avant avec un pied et placez vos pieds de sorte que le pied avant soit à plat au sol et le pied arrière surélevé sur un banc ou une marche. Descendez le corps en pliant le genou et la hanche avant, en gardant le genou arrière légèrement plié et le talon arrière décollé du sol. Continuez à descendre jusqu'à ce que votre cuisse avant soit parallèle au sol, puis poussez sur le talon avant pour revenir à la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de jambe et répétez.",
+      "untranslated": []
+    },
+    {
+      "id": "2141",
+      "name": "Marche sur appareil elliptique",
+      "category": "Calisthénie",
+      "equipment": "Appareil elliptique",
+      "target": "système cardiovasculaire",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Fessiers",
+        "Mollets"
+      ],
+      "instructions": "Réglez le niveau de résistance et l'inclinaison de l'appareil elliptique selon vos préférences. Montez sur les pédales de l'appareil et saisissez les poignées légèrement. Commencez par pousser avec les pieds et à tirer les poignées vers votre corps. Continuez ce mouvement en alternant poussée et traction, pour simuler une marche ou une course. Maintenez un rythme régulier et gardez les abdominaux contractés tout au long de l'exercice. Continuez pendant la durée souhaitée de votre séance de cardio. Diminuez progressivement l'intensité et la vitesse de l'appareil avant de descendre.",
+      "untranslated": []
+    },
+    {
+      "id": "0097",
+      "name": "Squat fendu latéral à la barre V. 2",
+      "category": "Jambes",
+      "equipment": "Barre",
+      "target": "quadriceps",
+      "secondaryMuscles": [
+        "Fessiers",
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous debout, les pieds plus écartés que les épaules, les orteils légèrement tournés vers l'extérieur. Tenez une barre sur le haut du dos, posée sur vos épaules. Faites un grand pas sur le côté avec le pied droit, en gardant le pied gauche ancré au sol. Pliez le genou droit et descendez le corps en position de squat, la poitrine relevée et le dos droit. Poussez sur le talon droit pour revenir à la position de départ. Répétez de l'autre côté en sortant le pied gauche. Continuez à alterner les côtés pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "2187",
+      "name": "Développé couché à la barre, prise serrée inversée",
+      "category": "Bras",
+      "equipment": "Barre",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Pectoraux",
+        "Deltoïdes"
+      ],
+      "instructions": "Allongez-vous à plat sur un banc, les pieds à plat au sol et le dos pressé contre le banc. Saisissez la barre avec une prise inversée, les mains écartées de la largeur des épaules. Retirez la barre du support et tenez-la directement au-dessus de votre poitrine, les bras complètement tendus. Descendez lentement la barre vers votre poitrine, les coudes près du corps. Marquez une pause lorsque la barre est juste au-dessus de votre poitrine. Repoussez la barre vers la position de départ en étendant complètement les bras. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1349",
+      "name": "Tirage inversé en T sur appareil à levier",
+      "category": "Dos",
+      "equipment": "Appareil à levier",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Biceps",
+        "Avant-bras"
+      ],
+      "instructions": "Réglez la hauteur du siège et la position du repose-pieds sur l'appareil à levier. Asseyez-vous sur l'appareil, la poitrine contre le coussinet et les pieds à plat sur le repose-pieds. Saisissez les poignées avec une prise en pronation, légèrement plus écartées que les épaules. Gardez le dos droit et contractez les abdominaux. Tirez les poignées vers votre poitrine en rapprochant les omoplates. Marquez une pause en haut du mouvement, puis relâchez lentement et étendez les bras vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1312",
+      "name": "Poussée du ballon médicinal avec lâcher en course",
+      "category": "Poitrine",
+      "equipment": "Ballon médicinal",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Triceps",
+        "Deltoïdes",
+        "Abdominaux"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un ballon médicinal à hauteur de poitrine. Avancez le pied droit et poussez simultanément le ballon médicinal vers l'avant en étendant complètement les bras. Pendant que vous poussez le ballon vers l'avant, lâchez-le et laissez-le rouler. Courez rapidement vers l'avant et attrapez le ballon avant qu'il ne touche le sol. Une fois le ballon attrapé, ramenez-le à votre poitrine et répétez le mouvement avec le pied gauche en avant. Continuez à alterner les jambes et à répéter l'exercice pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1330",
+      "name": "Tirage à un bras sur banc incliné avec haltère, prise inversée",
+      "category": "Dos",
+      "equipment": "Haltère",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Biceps",
+        "Deltoïdes"
+      ],
+      "instructions": "Réglez un banc incliné à un angle de 45 degrés. Posez un haltère sur le sol à côté du banc. Tenez-vous face au banc, les pieds écartés de la largeur des épaules. Penchez-vous au niveau de la taille et posez votre genou gauche et votre main gauche sur le banc pour vous soutenir. Ramassez l'haltère de la main droite avec une prise inversée, la paume vers le bas. Gardez le dos droit et les abdominaux contractés. Tirez l'haltère vers votre poitrine, le coude près du corps. Contractez les muscles du dos en haut du mouvement. Redescendez l'haltère vers la position de départ de façon contrôlée. Répétez pour le nombre de répétitions souhaité. Changez de côté et répétez l'exercice avec le bras gauche.",
+      "untranslated": []
+    },
+    {
+      "id": "0031",
+      "name": "Curl à la barre",
+      "category": "Bras",
+      "equipment": "Barre",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Tenez-vous bien droit, les pieds écartés de la largeur des épaules, et saisissez une barre avec une prise en supination, les paumes vers l'avant. Gardez les coudes près du torse et expirez en fléchissant les bras tout en contractant les biceps. Continuez à lever la barre jusqu'à ce que les biceps soient complètement contractés et que la barre soit à hauteur des épaules. Maintenez la position contractée un bref instant en pressant les biceps. Inspirez et commencez lentement à redescendre la barre vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0195",
+      "name": "Curl au pupitre au câble",
+      "category": "Bras",
+      "equipment": "Câble",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Réglez l'appareil à câbles de sorte que le coussinet du curl au pupitre soit à hauteur de poitrine. Asseyez-vous sur le banc de curl au pupitre et posez vos bras supérieurs sur le coussinet, en saisissant la poignée du câble avec une prise en supination. Gardez le dos droit et les coudes rentrés sur les côtés. Fléchissez lentement la poignée du câble vers vos épaules en pressant les biceps en haut du mouvement. Marquez une pause, puis redescendez lentement la poignée vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3638",
+      "name": "Pompes en course",
+      "category": "Calisthénie",
+      "equipment": "Poids du corps",
+      "target": "système cardiovasculaire",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Commencez en position de pompes, les mains écartées de la largeur des épaules et le corps bien droit. Descendez la poitrine vers le sol en pliant les coudes, en gardant le corps droit. Poussez sur les mains pour tendre les bras et revenir à la position de départ. Ramenez rapidement un genou vers votre poitrine, puis changez rapidement et amenez l'autre genou vers votre poitrine. Continuez à alterner les genoux aussi vite que possible en gardant une bonne technique. Continuez pendant la durée souhaitée ou pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1344",
+      "name": "Tirage penché à la barre EZ, prise inversée",
+      "category": "Dos",
+      "equipment": "Barre EZ",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Biceps",
+        "Avant-bras"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules et les genoux légèrement pliés. Saisissez la barre EZ avec une prise en supination, les paumes vers le haut et les mains écartées de la largeur des épaules. Penchez-vous au niveau des hanches, le dos droit et la poitrine relevée, jusqu'à ce que votre torse soit presque parallèle au sol. Tirez la barre EZ vers le bas de votre poitrine en rapprochant les omoplates. Marquez une pause en haut, puis redescendez lentement la barre EZ vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0127",
+      "name": "Squat Zercher à la barre",
+      "category": "Jambes",
+      "equipment": "Barre",
+      "target": "fessiers",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Mollets",
+        "Abdominaux"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules et les orteils légèrement tournés vers l'extérieur. Tenez la barre dans le creux des coudes, les mains agrippant la barre pour plus de stabilité. Contractez les abdominaux et gardez la poitrine relevée pendant que vous descendez les hanches vers l'arrière et vers le bas en position de squat. Gardez les genoux alignés avec les orteils et le poids sur les talons. Marquez une pause en bas du squat, puis poussez sur les talons pour revenir à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0400",
+      "name": "Élévation des mollets assis à une jambe avec haltère",
+      "category": "Jambes",
+      "equipment": "Haltère",
+      "target": "mollets",
+      "secondaryMuscles": [
+        "Ischio-jambiers",
+        "Fessiers"
+      ],
+      "instructions": "Asseyez-vous sur un banc ou une chaise, les pieds à plat au sol et un haltère posé sur votre cuisse droite. Tendez la jambe gauche vers l'avant, le pied fléchi. Placez l'avant du pied droit sur une surface surélevée, comme une marche ou un disque de poids. En utilisant les muscles des mollets, levez le talon droit aussi haut que possible. Marquez une pause en haut, puis redescendez lentement le talon vers la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de jambe.",
+      "untranslated": []
+    },
+    {
+      "id": "0237",
+      "name": "Tirage vers le bas à bras tendus au câble (avec corde)",
+      "category": "Dos",
+      "equipment": "Câble",
+      "target": "grand dorsal",
+      "secondaryMuscles": [
+        "Biceps",
+        "Avant-bras"
+      ],
+      "instructions": "Fixez une corde à l'appareil à câbles au réglage le plus haut. Tenez-vous face à l'appareil, les pieds écartés de la largeur des épaules. Saisissez la corde à deux mains, les paumes vers le bas. Tendez complètement les bras devant vous, en gardant les coudes légèrement pliés. Contractez le grand dorsal et tirez lentement la corde vers vos cuisses, les bras tendus. Marquez une pause en bas, puis relâchez lentement la tension et revenez à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0378",
+      "name": "Écarté arrière avec haltères",
+      "category": "Épaules",
+      "equipment": "Haltère",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Trapèze",
+        "Rhomboïdes"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main. Pliez légèrement les genoux et penchez-vous au niveau des hanches, le dos droit. Tendez les bras vers le sol, les paumes l'une vers l'autre. En gardant une légère flexion des coudes, levez les bras sur les côtés et rapprochez les omoplates. Marquez une pause en haut, puis redescendez lentement les bras vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3361",
+      "name": "Sauts du patineur",
+      "category": "Calisthénie",
+      "equipment": "Poids du corps",
+      "target": "système cardiovasculaire",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Fessiers",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules. Pliez légèrement les genoux et sautez vers la droite, en atterrissant sur le pied droit. Pendant l'atterrissage, balancez la jambe gauche derrière la jambe droite et touchez le sol avec les orteils gauches. Sautez immédiatement vers la gauche, en atterrissant sur le pied gauche. Pendant l'atterrissage, balancez la jambe droite derrière la jambe gauche et touchez le sol avec les orteils droits. Continuez à alterner les côtés, en sautant et en touchant le sol avec chaque jambe. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0601",
+      "name": "Écarté inverse assis sur appareil à levier (prise parallèle)",
+      "category": "Épaules",
+      "equipment": "Appareil à levier",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Trapèze",
+        "Rhomboïdes"
+      ],
+      "instructions": "Réglez la hauteur du siège et installez-vous sur l'appareil, la poitrine contre le coussinet et les pieds à plat sur le sol. Saisissez les poignées avec une prise parallèle, les paumes l'une vers l'autre, et gardez les bras légèrement pliés. Expirez et rapprochez les omoplates en tirant les poignées vers l'arrière et vers l'extérieur, loin du corps. Marquez une pause au sommet de la contraction, puis inspirez et revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0609",
+      "name": "Pont de Londres",
+      "category": "Dos",
+      "equipment": "Corde",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Biceps",
+        "Avant-bras"
+      ],
+      "instructions": "Fixez la corde à un point d'ancrage élevé. Tenez-vous le dos tourné au point d'ancrage, les pieds écartés de la largeur des épaules. Saisissez la corde avec une prise en pronation, les paumes vers le bas. Penchez-vous légèrement vers l'avant, le dos droit et les abdominaux contractés. Tirez la corde vers votre corps en rapprochant les omoplates. Marquez une pause au sommet du mouvement, puis relâchez lentement la tension et revenez à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0591",
+      "name": "Dips des triceps à prise en pronation sur appareil à levier",
+      "category": "Bras",
+      "equipment": "Appareil à levier",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Pectoraux",
+        "Deltoïdes"
+      ],
+      "instructions": "Réglez l'appareil à la hauteur appropriée et stabilisez votre corps en position. Saisissez les poignées avec une prise en pronation et placez votre corps de sorte que vos bras soient complètement tendus. Descendez le corps en pliant les coudes, en gardant les bras supérieurs près du corps. Continuez à descendre jusqu'à ce que vos bras supérieurs soient parallèles au sol. Marquez une pause, puis repoussez-vous vers la position de départ en étendant les coudes. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0180",
+      "name": "Tirage assis bas au câble",
+      "category": "Dos",
+      "equipment": "Câble",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Biceps",
+        "Avant-bras"
+      ],
+      "instructions": "Asseyez-vous sur l'appareil, les pieds à plat sur les repose-pieds et les genoux légèrement pliés. Saisissez les poignées avec une prise en pronation, les paumes vers le bas. Gardez le dos droit et penchez-vous légèrement vers l'avant, en gardant une légère flexion des coudes. Tirez les poignées vers votre corps en rapprochant les omoplates. Marquez une pause au sommet du mouvement, puis relâchez lentement les poignées vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0437",
+      "name": "Tirage vertical avec haltères",
+      "category": "Épaules",
+      "equipment": "Haltère",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Trapèze",
+        "Biceps"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main avec une prise en pronation. Laissez les haltères pendre devant vos cuisses, les bras complètement tendus. Le dos droit et les abdominaux contractés, expirez et levez les haltères vers votre menton en menant le mouvement avec les coudes. Marquez une pause en haut, puis inspirez et redescendez lentement les haltères vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1160",
+      "name": "Burpee au poids du corps",
+      "category": "Calisthénie",
+      "equipment": "Poids du corps",
+      "target": "système cardiovasculaire",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Mollets",
+        "Deltoïdes",
+        "Pectoraux"
+      ],
+      "instructions": "Commencez en position debout, les pieds écartés de la largeur des épaules. Descendez le corps en position de squat en pliant les genoux et en posant les mains sur le sol devant vous. Lancez les pieds vers l'arrière en position de pompes. Effectuez une pompe en gardant le corps bien droit. Ramenez les pieds en position de squat. Sautez vers le haut de façon explosive en levant les bras au-dessus de la tête. Atterrissez souplement et redescendez immédiatement en position de squat pour commencer la répétition suivante.",
+      "untranslated": []
+    },
+    {
+      "id": "1719",
+      "name": "Développé couché incliné à la barre, prise serrée",
+      "category": "Bras",
+      "equipment": "Barre",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Pectoraux",
+        "Deltoïdes"
+      ],
+      "instructions": "Réglez un banc incliné à un angle de 45 degrés. Allongez-vous sur le banc, les pieds à plat au sol. Saisissez la barre avec une prise serrée, légèrement plus étroite que les épaules. Retirez la barre du support et descendez-la lentement vers votre poitrine, les coudes près du corps. Marquez une pause lorsque la barre touche votre poitrine. Repoussez la barre vers la position de départ en étendant complètement les bras. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "2294",
+      "name": "Curl au pupitre Zottman avec haltères",
+      "category": "Bras",
+      "equipment": "Haltère",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Asseyez-vous sur un banc de curl au pupitre, un haltère dans chaque main, les paumes vers le haut et les coudes posés sur le coussinet. Fléchissez les haltères vers vos épaules, les bras supérieurs immobiles et les paumes vers le haut. En haut du mouvement, faites pivoter les poignets pour que les paumes soient tournées vers le bas. Redescendez lentement les haltères vers la position de départ, en ramenant les poignets à leur position initiale. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3305",
+      "name": "Thruster à la barre",
+      "category": "Épaules",
+      "equipment": "Barre",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Fessiers",
+        "Ischio-jambiers",
+        "Abdominaux"
+      ],
+      "instructions": "Commencez debout, les pieds écartés de la largeur des épaules, une barre à hauteur des épaules tenue en pronation. Descendez en position de squat en pliant les genoux et en repoussant les hanches vers l'arrière. Au bas du squat, poussez sur les talons de façon explosive pour vous relever, tout en poussant la barre au-dessus de la tête. Redescendez la barre à hauteur des épaules pendant que vous redescendez en position de squat. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3123",
+      "name": "Curl des biceps assis avec bande de résistance",
+      "category": "Bras",
+      "equipment": "Bande de résistance",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Asseyez-vous sur une chaise ou un banc, le dos droit et les pieds à plat au sol. Tenez la bande de résistance avec une prise en supination, les paumes vers le haut et les bras tendus le long du corps. Les bras supérieurs immobiles, expirez et fléchissez la bande de résistance vers vos épaules. Marquez une pause en haut en pressant les biceps. Inspirez et redescendez lentement la bande de résistance vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1391",
+      "name": "Presse des mollets sur presse à cuisses avec traîneau",
+      "category": "Jambes",
+      "equipment": "Appareil traîneau",
+      "target": "mollets",
+      "secondaryMuscles": [
+        "Ischio-jambiers",
+        "Quadriceps"
+      ],
+      "instructions": "Réglez le siège de la presse à cuisses de sorte que vos genoux soient légèrement pliés lorsque vos pieds sont sur le traîneau. Placez les pieds écartés de la largeur des épaules sur le traîneau, les orteils vers l'avant. Déverrouillez les poignées de sécurité et poussez le traîneau loin de vous en étendant les genoux et les chevilles. Marquez une pause en haut du mouvement, puis redescendez lentement le traîneau en pliant les genoux et les chevilles. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0346",
+      "name": "Extension des triceps à un bras couchée avec haltère, prise en supination",
+      "category": "Bras",
+      "equipment": "Haltère",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Avant-bras"
+      ],
+      "instructions": "Allongez-vous à plat sur un banc, le dos et la tête soutenus, et les pieds à plat au sol. Tenez un haltère d'une main avec une prise en supination et tendez le bras vers le haut au-dessus de votre épaule. En gardant le bras supérieur immobile, redescendez lentement l'haltère derrière votre tête en pliant le coude. Marquez une pause en bas, puis tendez le bras vers le haut pour revenir à la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de bras.",
+      "untranslated": []
+    },
+    {
+      "id": "0114",
+      "name": "Montée sur banc avec barre",
+      "category": "Jambes",
+      "equipment": "Barre",
+      "target": "fessiers",
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Tenez-vous devant un banc ou une marche, une barre posée sur le haut du dos. Placez un pied sur le banc ou la marche, en veillant à ce que tout le pied soit en contact avec la surface. Poussez sur le talon et montez sur le banc ou la marche en étendant complètement la hanche et le genou. Marquez une brève pause en haut, puis redescendez vers la position de départ. Répétez avec l'autre jambe. Continuez à alterner les jambes pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3541",
+      "name": "Élévation des bras en Y sur banc incliné avec haltères",
+      "category": "Dos",
+      "equipment": "Haltère",
+      "target": "haut du dos",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Deltoïdes postérieurs"
+      ],
+      "instructions": "Réglez un banc incliné à un angle de 45 degrés et asseyez-vous dessus, un haltère dans chaque main, les paumes vers l'intérieur. Penchez-vous légèrement vers l'avant et laissez vos bras pendre vers le bas, en gardant une légère flexion des coudes. Levez les bras sur les côtés et vers le haut en formant un Y jusqu'à ce qu'ils soient parallèles au sol. Marquez une pause en haut, puis redescendez lentement les bras vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0986",
+      "name": "Curl des biceps au-dessus de la tête à un bras avec bande",
+      "category": "Bras",
+      "equipment": "Bande",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras",
+        "Deltoïdes"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, et placez une extrémité de la bande sous votre pied. Tenez l'autre extrémité de la bande, le bras complètement tendu au-dessus de la tête, la paume vers l'avant. Le bras supérieur immobile, fléchissez l'avant-bras vers votre épaule en pressant les biceps. Marquez une pause en haut, puis redescendez lentement l'avant-bras vers la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de bras.",
+      "untranslated": []
+    },
+    {
+      "id": "0168",
+      "name": "Adduction de la hanche au câble",
+      "category": "Jambes",
+      "equipment": "Câble",
+      "target": "adducteurs",
+      "secondaryMuscles": [
+        "Fessiers",
+        "Quadriceps"
+      ],
+      "instructions": "Fixez un bracelet de cheville à votre cheville et tenez-vous face à l'appareil à câbles. Placez-vous assez loin de l'appareil pour que le câble soit tendu. Posez les mains sur l'appareil pour vous soutenir. La jambe tendue, déplacez lentement la jambe vers la ligne médiane du corps. Marquez une pause à la fin du mouvement, puis revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0406",
+      "name": "Haussement d'épaules avec haltères",
+      "category": "Dos",
+      "equipment": "Haltère",
+      "target": "trapèze",
+      "secondaryMuscles": [
+        "Deltoïdes"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main, les paumes tournées vers le corps. Gardez les bras tendus et laissez les haltères pendre le long du corps. Levez les épaules aussi haut que possible, comme si vous vouliez toucher vos oreilles avec les épaules. Maintenez la contraction une seconde, puis redescendez lentement les épaules vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0545",
+      "name": "Pompes pliométriques sur kettlebells",
+      "category": "Poitrine",
+      "equipment": "Kettlebell",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Triceps",
+        "Deltoïdes",
+        "Abdominaux"
+      ],
+      "instructions": "Commencez en position de planche haute, les mains sur les kettlebells, écartées de la largeur des épaules. Descendez la poitrine vers le sol, les coudes près du corps. Poussez sur les mains de façon explosive, en soulevant les mains des kettlebells et en étendant complètement les bras. Retombez souplement sur les kettlebells et redescendez immédiatement la poitrine pour la répétition suivante. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1287",
+      "name": "Développé couché décliné à un bras avec haltère",
+      "category": "Poitrine",
+      "equipment": "Haltère",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Triceps",
+        "Deltoïdes"
+      ],
+      "instructions": "Allongez-vous sur un banc décliné, un haltère dans une main, posé sur votre poitrine. Placez les pieds à plat au sol et gardez le dos pressé contre le banc. Tendez le bras et poussez l'haltère vers le haut, en étendant complètement le coude. Marquez une pause en haut, puis redescendez lentement l'haltère vers la position de départ. Répétez pour le nombre de répétitions souhaité, puis passez à l'autre bras.",
+      "untranslated": []
+    },
+    {
+      "id": "0662",
+      "name": "Pompes",
+      "category": "Poitrine",
+      "equipment": "Poids du corps",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Triceps",
+        "Deltoïdes",
+        "Abdominaux"
+      ],
+      "instructions": "Commencez en position de planche haute, les mains légèrement plus écartées que les épaules et les pieds joints. Contractez les abdominaux et descendez le corps vers le sol en pliant les coudes, en gardant le corps bien droit. Marquez une pause lorsque votre poitrine est juste au-dessus du sol, puis repoussez-vous vers la position de départ en tendant les bras. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0640",
+      "name": "Slam à un bras (avec ballon médicinal)",
+      "category": "Core",
+      "equipment": "Ballon médicinal",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Haut du dos"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, le ballon médicinal dans une main devant votre taille. Pliez légèrement les genoux et contractez les abdominaux. Levez le ballon médicinal au-dessus de votre tête, le bras complètement tendu. Frappez le sol avec le ballon médicinal de toute votre force, en utilisant les abdominaux et les épaules pour générer la puissance. Attrapez le ballon médicinal au rebond et répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0856",
+      "name": "Presse Svend avec charge",
+      "category": "Poitrine",
+      "equipment": "Lesté",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Triceps"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, et tenez un disque de poids devant votre poitrine à deux mains. Gardez les coudes légèrement pliés et les paumes l'une vers l'autre. Poussez le disque de poids droit devant vous, en étendant complètement les bras. Marquez une pause à la fin du mouvement, puis ramenez lentement le disque de poids vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1439",
+      "name": "Haussement d'épaules sans prise sur appareil à levier V. 2",
+      "category": "Dos",
+      "equipment": "Appareil à levier",
+      "target": "trapèze",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Avant-bras"
+      ],
+      "instructions": "Réglez la hauteur du siège et installez-vous sur l'appareil, le dos contre le coussinet. Saisissez les poignées ou les barres avec une prise en pronation, les bras tendus. Le dos bien droit, levez les épaules vers vos oreilles aussi haut que possible. Maintenez la contraction un instant, puis redescendez lentement les épaules vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3124",
+      "name": "Développé couché assis avec bande de résistance",
+      "category": "Poitrine",
+      "equipment": "Bande de résistance",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Triceps"
+      ],
+      "instructions": "Asseyez-vous sur une chaise ou un banc, le dos droit et les pieds à plat au sol. Tenez les poignées de la bande de résistance dans chaque main, les paumes vers le bas et les coudes pliés à un angle de 90 degrés. Tendez les bras vers l'avant, en poussant la bande de résistance loin de votre poitrine. Marquez une pause à la fin du mouvement, puis revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0580",
+      "name": "Haussement d'épaules sans prise sur appareil à levier",
+      "category": "Dos",
+      "equipment": "Appareil à levier",
+      "target": "trapèze",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Avant-bras"
+      ],
+      "instructions": "Réglez la hauteur du siège et installez-vous sur l'appareil à levier. Saisissez les poignées, les paumes vers l'intérieur et les bras complètement tendus. Le dos bien droit, expirez et levez les épaules aussi haut que possible. Maintenez la contraction un bref instant, puis inspirez et redescendez lentement les épaules vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1685",
+      "name": "Squat avec étirement au-dessus de la tête",
+      "category": "Jambes",
+      "equipment": "Poids du corps",
+      "target": "quadriceps",
+      "secondaryMuscles": [
+        "Fessiers",
+        "Ischio-jambiers",
+        "Abdominaux"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules et les orteils légèrement tournés vers l'extérieur. Descendez le corps en position de squat en pliant les genoux et en repoussant les hanches vers l'arrière. Pendant que vous vous relevez, tendez les bras au-dessus de la tête vers le plafond. Revenez à la position de départ en redescendant les bras et en pliant à nouveau les genoux pour vous accroupir. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1716",
+      "name": "Étirement assisté du grand pectoral assis avec ballon de stabilité",
+      "category": "Poitrine",
+      "equipment": "Assisté",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Deltoïdes",
+        "Triceps"
+      ],
+      "instructions": "Asseyez-vous sur un ballon de stabilité, les pieds à plat au sol et le dos droit. Tenez un ballon de stabilité à deux mains et tendez les bras devant vous. Descendez lentement le ballon de stabilité vers votre poitrine, en ressentant un étirement des muscles pectoraux. Maintenez l'étirement pendant quelques secondes, puis revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0850",
+      "name": "Inclinaison latérale lestée (sur ballon de stabilité)",
+      "category": "Core",
+      "equipment": "Lesté",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Obliques",
+        "Bas du dos"
+      ],
+      "instructions": "Asseyez-vous sur un ballon de stabilité, les pieds écartés de la largeur des épaules et à plat au sol. Tenez un poids dans une main et posez l'autre main sur votre hanche. Contractez les abdominaux et penchez-vous lentement sur le côté du poids, le dos bien droit. Marquez une pause en bas, puis revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de côté.",
+      "untranslated": []
+    },
+    {
+      "id": "0423",
+      "name": "Extension des triceps à un bras debout avec haltère",
+      "category": "Bras",
+      "equipment": "Haltère",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Deltoïdes"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans une main. Levez l'haltère au-dessus de la tête, le bras complètement tendu. Gardez le bras supérieur près de votre tête et perpendiculaire au sol. Redescendez lentement l'haltère derrière votre tête en pliant le coude. Marquez une pause, puis remontez l'haltère vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1722",
+      "name": "Extension des triceps au-dessus de la tête à la poulie haute au câble",
+      "category": "Bras",
+      "equipment": "Câble",
+      "target": "triceps",
+      "secondaryMuscles": [
+        "Deltoïdes"
+      ],
+      "instructions": "Fixez une corde à une poulie haute et tenez-vous dos à l'appareil. Saisissez la corde à deux mains et tendez les bras au-dessus de la tête. Gardez les coudes près de votre tête et les bras supérieurs immobiles. Redescendez lentement la corde derrière votre tête en pliant les coudes. Marquez une pause, puis tendez les bras vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0221",
+      "name": "Crunch latéral au câble (balle Bosu)",
+      "category": "Core",
+      "equipment": "Câble",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Obliques"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, une poignée de câble dans une main. Posez l'autre main sur votre hanche. Contractez les abdominaux et penchez-vous lentement sur le côté vers la main qui tient le câble, le dos bien droit. Marquez une pause au bas du mouvement, puis revenez lentement à la position de départ. Répétez pour le nombre de répétitions souhaité, puis changez de côté.",
+      "untranslated": []
+    },
+    {
+      "id": "0277",
+      "name": "Crunch sur banc décliné",
+      "category": "Core",
+      "equipment": "Poids du corps",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Fléchisseurs de la hanche"
+      ],
+      "instructions": "Allongez-vous sur un banc décliné, les pieds fixés et les genoux pliés à un angle de 90 degrés. Placez les mains derrière votre tête ou croisées sur votre poitrine. Contractez les abdominaux et levez le haut du corps vers vos genoux en enroulant le torse. Marquez une pause en haut, puis redescendez lentement le haut du corps vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "5201",
+      "name": "Curl des biceps en position de serveur avec haltères",
+      "category": "Bras",
+      "equipment": "Haltère",
+      "target": "biceps",
+      "secondaryMuscles": [
+        "Avant-bras",
+        "Deltoïdes"
+      ],
+      "instructions": "Tenez-vous bien droit, un haltère dans chaque main, les paumes vers l'avant. Gardez les bras supérieurs près du corps et les coudes rentrés. Fléchissez lentement les haltères vers vos épaules, les poignets bien droits. Marquez une pause en haut, puis redescendez lentement les haltères vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0011",
+      "name": "Levée des genoux suspendue assistée",
+      "category": "Core",
+      "equipment": "Assisté",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Fléchisseurs de la hanche"
+      ],
+      "instructions": "Suspendez-vous à une barre de tractions, les bras complètement tendus et les paumes tournées vers l'extérieur. Contractez les muscles abdominaux et levez les genoux vers votre poitrine, en pliant les hanches et les genoux. Marquez une pause en haut du mouvement en pressant les abdominaux. Redescendez lentement les jambes vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1377",
+      "name": "Étirement des mollets les mains contre un mur",
+      "category": "Jambes",
+      "equipment": "Poids du corps",
+      "target": "mollets",
+      "secondaryMuscles": [
+        "Ischio-jambiers"
+      ],
+      "instructions": "Tenez-vous face à un mur, les pieds écartés de la largeur des hanches. Posez les mains contre le mur à hauteur des épaules. Reculez le pied droit, le talon au sol et la jambe tendue. Pliez le genou gauche et penchez-vous vers l'avant, en gardant la jambe arrière tendue et le talon au sol. Maintenez l'étirement pendant 20 à 30 secondes. Changez de jambe et répétez l'étirement.",
+      "untranslated": []
+    },
+    {
+      "id": "2364",
+      "name": "Dips de poitrine à prise large assisté (à genoux)",
+      "category": "Poitrine",
+      "equipment": "Appareil à levier",
+      "target": "pectoraux",
+      "secondaryMuscles": [
+        "Triceps",
+        "Deltoïdes"
+      ],
+      "instructions": "Réglez l'appareil à la hauteur souhaitée et stabilisez vos genoux sur le coussinet. Saisissez les poignées avec une prise large et gardez les coudes légèrement pliés. Descendez le corps en pliant les coudes jusqu'à ce que vos bras supérieurs soient parallèles au sol. Repoussez-vous vers la position de départ en étendant les bras. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1016",
+      "name": "Curl des poignets avec bande",
+      "category": "Bras",
+      "equipment": "Bande",
+      "target": "avant-bras",
+      "secondaryMuscles": [
+        "Biceps",
+        "Triceps"
+      ],
+      "instructions": "Asseyez-vous sur un banc ou une chaise, les pieds à plat au sol. Tenez la bande à deux mains, les paumes vers le haut, et posez vos avant-bras sur vos cuisses. Fléchissez lentement les poignets vers le haut en pressant les avant-bras. Marquez une pause en haut, puis redescendez lentement les poignets vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0807",
+      "name": "Crunch inverse suspendu",
+      "category": "Core",
+      "equipment": "Poids du corps",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Fléchisseurs de la hanche"
+      ],
+      "instructions": "Suspendez-vous à une barre de tractions, les bras complètement tendus et les paumes tournées vers l'extérieur. Contractez les abdominaux et levez les genoux vers votre poitrine, en enroulant le bassin vers la cage thoracique. Marquez une pause en haut, puis redescendez lentement les genoux vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "3679",
+      "name": "Redressement assis les bras croisés sur la poitrine",
+      "category": "Core",
+      "equipment": "Poids du corps",
+      "target": "abdominaux",
+      "secondaryMuscles": [
+        "Fléchisseurs de la hanche"
+      ],
+      "instructions": "Allongez-vous sur le dos, les genoux pliés et les pieds à plat au sol. Croisez les bras sur votre poitrine. En contractant les abdominaux, soulevez le haut du corps du sol vers vos genoux. Marquez une pause en haut, puis redescendez lentement le haut du corps vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "0414",
+      "name": "Développé au-dessus de la tête en alternance debout avec haltères",
+      "category": "Épaules",
+      "equipment": "Haltère",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Triceps",
+        "Abdominaux"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, un haltère dans chaque main à hauteur des épaules, les paumes vers l'avant. Poussez un haltère au-dessus de la tête, le bras complètement tendu. Redescendez l'haltère à hauteur des épaules. Répétez avec l'autre bras. Continuez à alterner les bras pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    },
+    {
+      "id": "1548",
+      "name": "Étirement de la jambe tendue sur chaise",
+      "category": "Jambes",
+      "equipment": "Poids du corps",
+      "target": "quadriceps",
+      "secondaryMuscles": [
+        "Ischio-jambiers",
+        "Mollets"
+      ],
+      "instructions": "Asseyez-vous sur le bord d'une chaise, le dos droit et les pieds à plat au sol. Tendez une jambe devant vous, le talon au sol. Penchez-vous légèrement vers l'avant, en ressentant un étirement des quadriceps. Maintenez cette position pendant 20 à 30 secondes. Changez de jambe et répétez l'étirement.",
+      "untranslated": []
+    },
+    {
+      "id": "0105",
+      "name": "Développé Bradford debout à la barre",
+      "category": "Épaules",
+      "equipment": "Barre",
+      "target": "deltoïdes",
+      "secondaryMuscles": [
+        "Triceps",
+        "Haut du dos"
+      ],
+      "instructions": "Tenez-vous debout, les pieds écartés de la largeur des épaules, et tenez la barre devant vos épaules avec une prise en pronation. Poussez la barre au-dessus de la tête, les bras complètement tendus. Redescendez la barre vers la position de départ. Répétez pour le nombre de répétitions souhaité.",
+      "untranslated": []
+    }
+  ]
+}

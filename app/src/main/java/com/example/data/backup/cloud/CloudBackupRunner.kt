@@ -23,8 +23,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -72,40 +72,45 @@ class CloudBackupRunner(
         reason: CloudBackupReason,
         onProgress: (CloudBackupProgress) -> Unit = {}
     ): CloudBackupOutcome = withContext(Dispatchers.IO) {
-        backupMutex.withLock {
+        // 19-008: never queue indefinitely behind another run; skip so the worker is not
+        // killed at the WorkManager cap while still waiting for the lock.
+        if (!backupMutex.tryLock()) {
+            return@withContext CloudBackupOutcome.Skipped("A cloud backup is already running.")
+        }
+        try {
             val config = preferences.config.value
             val now = System.currentTimeMillis()
             if (!config.isConfigured) {
-                return@withLock CloudBackupOutcome.Failed(
+                return@withContext CloudBackupOutcome.Failed(
                     "Choose a backup folder first.",
                     CloudBackupErrorCode.NOT_CONFIGURED,
                     retryable = false
                 )
             }
             if (!hasFinishedSetup()) {
-                return@withLock CloudBackupOutcome.Skipped(
+                return@withContext CloudBackupOutcome.Skipped(
                     "Finish setting up your profile before IronPulse creates a cloud backup."
                 )
             }
             if (reason.isAutomatic && !config.autoBackupEnabled) {
-                return@withLock CloudBackupOutcome.Skipped("Automatic backups are off.")
+                return@withContext CloudBackupOutcome.Skipped("Automatic backups are off.")
             }
             if (reason.isAutomatic &&
                 config.lastSuccessEpochMillis > 0L &&
                 now - config.lastSuccessEpochMillis < CloudBackupNaming.MIN_AUTO_INTERVAL_MS
             ) {
-                return@withLock CloudBackupOutcome.Skipped("A backup was already saved recently.")
+                return@withContext CloudBackupOutcome.Skipped("A backup was already saved recently.")
             }
 
             val treeUri = runCatching { Uri.parse(config.folderUri) }.getOrNull()
-                ?: return@withLock fail(
+                ?: return@withContext fail(
                     now,
                     "The saved backup folder is not valid. Choose it again.",
                     CloudBackupErrorCode.FOLDER_UNAVAILABLE,
                     retryable = false
                 )
             if (!CloudBackupPermissions.hasPersistedWrite(context, treeUri)) {
-                return@withLock fail(
+                return@withContext fail(
                     now,
                     "IronPulse no longer has permission to write to this folder. Choose it again or pick another folder.",
                     CloudBackupErrorCode.PERMISSION_LOST,
@@ -115,7 +120,7 @@ class CloudBackupRunner(
 
             onProgress(CloudBackupProgress("Opening folder", 0.02f))
             val parent = runCatching { DocumentFile.fromTreeUri(context, treeUri) }.getOrNull()
-                ?: return@withLock fail(
+                ?: return@withContext fail(
                     now,
                     "The selected folder is no longer available. Choose another folder.",
                     CloudBackupErrorCode.FOLDER_UNAVAILABLE,
@@ -125,7 +130,7 @@ class CloudBackupRunner(
                 parent.exists() && parent.isDirectory && parent.canWrite()
             }.getOrDefault(false)
             if (!usable) {
-                return@withLock fail(
+                return@withContext fail(
                     now,
                     "The selected folder is no longer available. Choose another folder.",
                     CloudBackupErrorCode.FOLDER_UNAVAILABLE,
@@ -136,7 +141,7 @@ class CloudBackupRunner(
             val temp = try {
                 File.createTempFile("ironpulse-cloud-", ".ironpulse", context.cacheDir)
             } catch (e: Exception) {
-                return@withLock fail(
+                return@withContext fail(
                     now,
                     "IronPulse could not prepare the backup. Your existing data was not changed.",
                     CloudBackupErrorCode.EXPORT_FAILED,
@@ -160,14 +165,14 @@ class CloudBackupRunner(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: BackupException) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         e.message ?: "IronPulse could not prepare the backup. Your existing data was not changed.",
                         CloudBackupErrorCode.EXPORT_FAILED,
                         retryable = e.code == BackupErrorCode.IO_ERROR
                     )
                 } catch (e: Exception) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "IronPulse could not prepare the backup. Your existing data was not changed.",
                         CloudBackupErrorCode.EXPORT_FAILED,
@@ -176,7 +181,7 @@ class CloudBackupRunner(
                 }
 
                 if (summary.sizeBytes <= 0L || !temp.isFile || temp.length() != summary.sizeBytes) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "The backup was not created correctly. Your existing data was not changed.",
                         CloudBackupErrorCode.EXPORT_FAILED,
@@ -188,7 +193,7 @@ class CloudBackupRunner(
                 val sourceHash = try {
                     sha256(temp)
                 } catch (e: Exception) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "IronPulse could not verify the backup before writing it.",
                         CloudBackupErrorCode.EXPORT_FAILED,
@@ -207,7 +212,7 @@ class CloudBackupRunner(
                     parent.createFile(BackupFormat.MIME_TYPE, partialName)
                 }.getOrNull()
                 if (partial == null) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "The backup could not be created in the selected folder. Your previous backup was kept.",
                         CloudBackupErrorCode.WRITE_FAILED,
@@ -247,28 +252,28 @@ class CloudBackupRunner(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: CloudBackupFailure) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         e.message ?: "The backup could not be finalized. Your previous backup was kept.",
                         e.code,
                         e.retryable
                     )
                 } catch (e: SecurityException) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "IronPulse lost permission to write to this folder. Your previous backup was kept.",
                         CloudBackupErrorCode.PERMISSION_LOST,
                         retryable = false
                     )
                 } catch (e: IOException) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "The backup could not be written to the selected folder. Your previous backup was kept.",
                         CloudBackupErrorCode.WRITE_FAILED,
                         retryable = true
                     )
                 } catch (e: Exception) {
-                    return@withLock fail(
+                    return@withContext fail(
                         now,
                         "The backup could not be saved to the selected folder. Your previous backup was kept.",
                         CloudBackupErrorCode.WRITE_FAILED,
@@ -280,7 +285,7 @@ class CloudBackupRunner(
                 if (!preferences.recordSuccess(completedAt, finalName)) {
                     val message = "The backup was saved, but IronPulse could not update its status."
                     preferences.recordFailure(completedAt, message)
-                    return@withLock CloudBackupOutcome.Failed(
+                    return@withContext CloudBackupOutcome.Failed(
                         message,
                         CloudBackupErrorCode.UNKNOWN,
                         retryable = false
@@ -310,6 +315,8 @@ class CloudBackupRunner(
                 }
                 temp.delete()
             }
+        } finally {
+            backupMutex.unlock()
         }
     }
 
@@ -320,8 +327,10 @@ class CloudBackupRunner(
      */
     private suspend fun hasFinishedSetup(): Boolean {
         val preferences = UserPreferencesRepository(context)
-        return preferences.onboardingCompletedFlow.first() ||
-            preferences.storedProfileWeightKg() != null
+        return withTimeoutOrNull(SETUP_READ_TIMEOUT_MS) {
+            preferences.onboardingCompletedFlow.first() ||
+                preferences.storedProfileWeightKg() != null
+        } ?: false
     }
 
     private fun deleteDocumentQuietly(uri: Uri) {
@@ -449,6 +458,7 @@ class CloudBackupRunner(
     companion object {
         private const val TAG = "CloudBackupRunner"
         private const val PARTIAL_RETENTION_MS = 24L * 60L * 60L * 1000L
+        private const val SETUP_READ_TIMEOUT_MS = 10_000L
 
         /** Shared by the ViewModel's manual attempt and the WorkManager worker. */
         private val backupMutex = Mutex()

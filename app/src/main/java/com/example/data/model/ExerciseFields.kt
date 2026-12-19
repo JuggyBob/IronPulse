@@ -126,11 +126,28 @@ object ExerciseFieldCatalog {
     }
 
     /**
-     * A safe explicit list for persistence. Invalid or empty input falls back to the
-     * classification defaults rather than crashing the editor or storing an unrenderable row.
+     * A safe explicit list for persistence (11-004). Empty input falls back to the
+     * classification defaults; conflicting pairs ([WEIGHT]/[ADDED_WEIGHT],
+     * [HOLD_SECONDS]/[TIME_SECONDS]) are repaired field-by-field keeping the first-selected
+     * field, instead of wholesale replacement with unrelated type defaults. [validate]
+     * remains the strict check for callers that must surface an error.
      */
-    fun safeExplicit(fields: Collection<ExerciseField>, exerciseType: String): List<ExerciseField> =
-        runCatching { validate(fields) }.getOrElse { defaultsForType(exerciseType) }
+    fun safeExplicit(fields: Collection<ExerciseField>, exerciseType: String): List<ExerciseField> {
+        val ordered = fields.distinct()
+        if (ordered.isEmpty()) return defaultsForType(exerciseType)
+        val kept = mutableListOf<ExerciseField>()
+        for (field in ordered) {
+            val conflict = when (field) {
+                ExerciseField.WEIGHT -> ExerciseField.ADDED_WEIGHT
+                ExerciseField.ADDED_WEIGHT -> ExerciseField.WEIGHT
+                ExerciseField.HOLD_SECONDS -> ExerciseField.TIME_SECONDS
+                ExerciseField.TIME_SECONDS -> ExerciseField.HOLD_SECONDS
+                else -> null
+            }
+            if (conflict == null || conflict !in kept) kept.add(field)
+        }
+        return kept.ifEmpty { defaultsForType(exerciseType) }
+    }
 
     /**
      * Canonical, locale-independent label. Display code must use [label] with a [Context]

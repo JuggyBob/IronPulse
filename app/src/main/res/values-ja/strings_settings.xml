@@ -306,6 +306,7 @@
     <!-- アプリフォント選択。フォント名はブランド名のため翻訳しません。 -->
     <string name="settings_font_title" translatable="true">フォント</string>
     <string name="settings_font_subtitle" translatable="true">IronPulse全体で使用するフォントを選択します。</string>
+    <string name="settings_font_two_weights_note">バンドルフォントはRegularとBoldのみで、MediumとSemiBoldは最も近い利用可能なフェースを使用します。</string>
     <string name="settings_font_current" translatable="true">現在: %1$s</string>
     <string name="settings_font_default_name" translatable="true">システム既定</string>
     <string name="settings_font_dialog_title" translatable="true">アプリのフォント</string>
@@ -357,6 +358,9 @@
 
     <!-- オリジナルデータベースへの復元カードと確認。 -->
     <string name="settings_revert_catalog_title" translatable="true">オリジナルのデータベースに戻す</string>
+    <string name="settings_revert_failed">復元が完了しませんでした。エクササイズライブラリを確認してください。</string>
+    <string name="settings_revert_done">カタログを復元しました：%1$d 件復元、%2$d 件のユーザー作成を削除、%3$d 件のAI作成を削除。</string>
+    <string name="settings_revert_running">カタログを復元中…</string>
     <string name="settings_revert_catalog_description" translatable="true">IronPulseライブラリのすべてのエクササイズを出荷時の値に戻し、ライブラリの編集を取り消します。編集を間違えた場合に使用してください。</string>
     <string name="settings_keep_after_reverting" translatable="true">元に戻した後も保持するもの</string>
     <string name="settings_keep_my_exercises_title" translatable="true">カスタムエクササイズ</string>

@@ -1,10 +1,16 @@
 package com.example.ui.components
 
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.graphics.Bitmap
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,10 +28,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,8 +76,13 @@ fun AvatarCropper(
     modifier: Modifier = Modifier
 ) {
     var viewportSize by remember { mutableStateOf(0) }
-    var zoom by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
+    val cropScope = rememberCoroutineScope()
+    var cropping by remember { mutableStateOf(false) }
+    // 34-009: keep framing across configuration changes; Back below cancels the crop.
+    var zoom by rememberSaveable { mutableStateOf(1f) }
+    var offsetX by rememberSaveable { mutableStateOf(0f) }
+    var offsetY by rememberSaveable { mutableStateOf(0f) }
+    BackHandler { onCancel() }
     val density = LocalDensity.current
 
     // The scale at which the picture fills the square, so there are never gaps in the crop.
@@ -104,15 +116,35 @@ fun AvatarCropper(
     val transformState = rememberTransformableState { zoomChange, panChange, _ ->
         val newZoom = (zoom * zoomChange).coerceIn(1f, MAX_ZOOM)
         zoom = newZoom
-        offset = clampOffset(offset + panChange, newZoom)
+        val clamped = clampOffset(Offset(offsetX, offsetY) + panChange, newZoom)
+        offsetX = clamped.x
+        offsetY = clamped.y
     }
 
-    Box(
+    // A restored offset may no longer fit a resized viewport; pull it back inside the frame.
+    LaunchedEffect(viewportSize) {
+        if (viewportSize > 0) {
+            val clamped = clampOffset(Offset(offsetX, offsetY), zoom)
+            offsetX = clamped.x
+            offsetY = clamped.y
+        }
+    }
+
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(DarkBg)
             .testTag("avatar_cropper")
     ) {
+        // 34-005: on tall screens this is exactly the original 300 dp frame; on short panes
+        // (split-screen, large font scale) the frame shrinks so the buttons stay reachable.
+        // The estimate covers the fixed spacers/padding plus the text that scales with fontScale.
+        val fontScale = density.fontScale
+        val nonFrameHeight = 106.dp +
+            (60f * fontScale).dp +
+            maxOf(40f, 48f * fontScale).dp +
+            maxOf(40f, 40f * fontScale).dp
+        val frameSize = (maxHeight - nonFrameHeight).coerceIn(100.dp, 300.dp)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -135,7 +167,7 @@ fun AvatarCropper(
 
             Box(
                 modifier = Modifier
-                    .size(300.dp)
+                    .size(frameSize)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.Black)
                     .border(2.dp, ElectricCyan, RoundedCornerShape(16.dp))
@@ -161,8 +193,8 @@ fun AvatarCropper(
                         .graphicsLayer {
                             scaleX = zoom
                             scaleY = zoom
-                            translationX = offset.x
-                            translationY = offset.y
+                            translationX = offsetX
+                            translationY = offsetY
                         }
                         .transformable(state = transformState)
                 )
@@ -172,17 +204,25 @@ fun AvatarCropper(
 
             Button(
                 onClick = {
-                    onCrop(
-                        ImageCropper.crop(
-                            source = source,
-                            viewportSize = viewportSize,
-                            zoom = zoom,
-                            offsetX = offset.x,
-                            offsetY = offset.y
-                        )
-                    )
+                    if (!cropping) {
+                        cropping = true
+                        // 36-002: cropping allocates a full-size bitmap; keep it off the main thread.
+                        cropScope.launch {
+                            val cropped = withContext(Dispatchers.IO) {
+                                ImageCropper.crop(
+                                    source = source,
+                                    viewportSize = viewportSize,
+                                    zoom = zoom,
+                                    offsetX = offsetX,
+                                    offsetY = offsetY
+                                )
+                            }
+                            cropping = false
+                            onCrop(cropped)
+                        }
+                    }
                 },
-                enabled = viewportSize > 0,
+                enabled = viewportSize > 0 && !cropping,
                 colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier

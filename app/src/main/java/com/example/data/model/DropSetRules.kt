@@ -21,9 +21,12 @@ object DropSetRules {
     fun mainSetsFor(sets: List<LoggedSet>, exerciseId: Long): List<LoggedSet> =
         sets.filter { it.exerciseId == exerciseId && !it.isDropSet }.sortedBy { it.setNumber }
 
-    fun childrenOf(sets: List<LoggedSet>, parentUid: String): List<LoggedSet> =
-        sets.filter { it.parentSetUid == parentUid }
+    fun childrenOf(sets: List<LoggedSet>, parentUid: String): List<LoggedSet> {
+        // A blank parent uid matches no real parent; legacy rows carry "" on main sets.
+        if (parentUid.isBlank()) return emptyList()
+        return sets.filter { it.parentSetUid == parentUid }
             .sortedWith(compareBy({ it.dropIndex }, { it.timestamp }))
+    }
 
     /**
      * Gives every old row a UID and drops parent links that do not point at a main set of the same
@@ -31,8 +34,16 @@ object DropSetRules {
      * an orphan that history cannot place.
      */
     fun normalize(sets: List<LoggedSet>): List<LoggedSet> {
+        // Keep the first row carrying each uid; later duplicates get a fresh uid so uid-keyed
+        // lookups (toggle, delete, renumber) can never hit or overwrite the wrong row. Children
+        // of a duplicated uid keep pointing at the kept first row.
+        val seenUids = HashSet<String>()
         val withUids = sets.map { set ->
-            if (set.setUid.isNotBlank()) set else set.copy(setUid = LoggedSet.newUid())
+            when {
+                set.setUid.isBlank() -> set.copy(setUid = LoggedSet.newUid())
+                seenUids.add(set.setUid) -> set
+                else -> set.copy(setUid = LoggedSet.newUid())
+            }
         }
         val mainUidsByExercise = withUids
             .filter { !it.isDropSet }
@@ -106,9 +117,11 @@ object DropSetRules {
         targetUid: String,
         completed: Boolean
     ): List<LoggedSet> {
-        val target = sets.firstOrNull { it.setUid == targetUid } ?: return sets
+        if (targetUid.isBlank()) return sets
+        val normalized = normalize(sets)
+        val target = normalized.firstOrNull { it.setUid == targetUid } ?: return sets
         val parentUid = target.parentSetUid
-        return sets.map { set ->
+        return normalized.map { set ->
             when {
                 set.setUid == targetUid -> set.copy(isCompleted = completed)
                 completed && parentUid != null && set.setUid == parentUid ->
@@ -122,11 +135,13 @@ object DropSetRules {
 
     /** Removing a main set removes its children; removing a child touches no sibling. */
     fun removeSet(sets: List<LoggedSet>, targetUid: String): List<LoggedSet> {
-        val target = sets.firstOrNull { it.setUid == targetUid } ?: return sets
+        if (targetUid.isBlank()) return sets
+        val normalized = normalize(sets)
+        val target = normalized.firstOrNull { it.setUid == targetUid } ?: return sets
         val remaining = if (target.isDropSet) {
-            sets.filterNot { it.setUid == targetUid }
+            normalized.filterNot { it.setUid == targetUid }
         } else {
-            sets.filterNot { it.setUid == targetUid || it.parentSetUid == target.setUid }
+            normalized.filterNot { it.setUid == targetUid || it.parentSetUid == target.setUid }
         }
         return renumberExerciseSets(remaining, target.exerciseId)
     }

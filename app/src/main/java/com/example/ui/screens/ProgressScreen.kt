@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.draw.rotate
 import androidx.compose.animation.expandVertically
@@ -94,8 +95,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.example.R
+import com.example.data.localization.LocalExerciseLocale
+import com.example.data.localization.LocalExerciseTranslations
 import com.example.data.localization.localized
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseDisplay
 import com.example.ui.components.AppVersionFooter
 import com.example.ui.components.DropSetBranchConnector
 import com.example.ui.components.orderedSetRows
@@ -147,13 +151,21 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.VioletPurple
 import com.example.ui.theme.ThemeRuntime
 import com.example.ui.theme.OnAccent
+import com.example.ui.theme.OnDanger
 import com.example.data.model.EffortDisplay
 import com.example.data.model.EffortScale
 import com.example.ui.viewmodel.MainViewModel
 import com.example.ui.viewmodel.ProgressMetric
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.ui.components.dialogs.DeleteDaySetsConfirmationDialog
+import com.example.ui.components.dialogs.DeleteSetConfirmationDialog
+import com.example.ui.components.dialogs.GeminiSummaryDialog
+import com.example.ui.components.dialogs.GeminiSummaryLoadingDialog
+import com.example.ui.components.dialogs.SavedSummariesDialog
 
 /**
  * The unit label for whichever progress metric is selected.
@@ -161,15 +173,6 @@ import java.util.Locale
  * One-rep-max and total volume are kilogram values, so they follow the athlete's unit. Max reps is a
  * count and has no mass unit at all, so it says "reps".
  */
-/** Display-only name for a logged exercise identifier, which stays canonical in history. */
-@Composable
-private fun localizedExerciseName(name: String, allExercises: List<Exercise>): String {
-    val exercise = remember(name, allExercises) {
-        allExercises.firstOrNull { it.name.equals(name, ignoreCase = true) }
-    }
-    return if (exercise != null) exercise.localized().name else name
-}
-
 @Composable
 private fun progressUnitLabel(metric: ProgressMetric, unit: String): String {
     val repsLabel = stringResource(R.string.progress_unit_reps)
@@ -181,7 +184,7 @@ private fun progressUnitLabel(metric: ProgressMetric, unit: String): String {
 }
 
 
-private fun formatWeightDisplay(weight: Double): String {
+internal fun formatWeightDisplay(weight: Double): String {
     return if (weight % 1.0 == 0.0) {
         weight.toInt().toString()
     } else {
@@ -193,8 +196,12 @@ private fun formatWeightDisplay(weight: Double): String {
 fun ProgressScreen(
     viewModel: MainViewModel,
     modifier: Modifier = Modifier,
-    onOpenWorkoutHistory: () -> Unit = {}
+    onOpenWorkoutHistory: (String?) -> Unit = {}
 ) {
+    // 05-011: history subscriptions live only while Progress is on screen.
+    LaunchedEffect(Unit) { viewModel.setProgressVisible(true) }
+    DisposableEffect(Unit) { onDispose { viewModel.setProgressVisible(false) } }
+
     val distinctExercises by viewModel.distinctLoggedExercises.collectAsStateWithLifecycle()
     val selectedExercise by viewModel.selectedExerciseForProgress.collectAsStateWithLifecycle()
     val selectedMetric by viewModel.selectedMetric.collectAsStateWithLifecycle()
@@ -216,15 +223,19 @@ fun ProgressScreen(
         .map { it.effortDisplay }
         .collectAsStateWithLifecycle(initialValue = EffortDisplay.RIR)
     val unit = weightUnit.suffix
-    // Converted once, so the chart, the peak and the latest value all speak the athlete's unit
-    val chartPoints = remember(chartPointsKg, weightUnit) {
-        chartPointsKg.map { point -> point.copy(value = WeightConversion.fromKg(point.value, weightUnit)) }
+    // Converted once, so the chart, the peak and the latest value all speak the athlete's unit.
+    // MAX_REPS values are counts, not kilograms, so they must never be pound-converted (30-001).
+    val chartPoints = remember(chartPointsKg, weightUnit, selectedMetric) {
+        chartPointsKg.map { point ->
+            if (selectedMetric == ProgressMetric.MAX_REPS) point
+            else point.copy(value = WeightConversion.fromKg(point.value, weightUnit))
+        }
     }
 
     var isExerciseSelectorExpanded by remember { mutableStateOf(false) }
     var exerciseSearchQuery by remember { mutableStateOf("") }
-    var showExerciseProgression by remember { mutableStateOf(false) }
-    var historyExpanded by remember { mutableStateOf(false) }
+    var showExerciseProgression by rememberSaveable { mutableStateOf(false) }
+    var historyExpanded by rememberSaveable { mutableStateOf(false) }
     var historySets by remember(selectedExercise) { mutableStateOf<List<LoggedSet>>(emptyList()) }
     var historyLoaded by remember(selectedExercise) { mutableStateOf(false) }
     var historyLoading by remember(selectedExercise) { mutableStateOf(false) }
@@ -232,22 +243,33 @@ fun ProgressScreen(
     var totalHistoryDays by remember(selectedExercise) { mutableIntStateOf(0) }
     var historyHasMore by remember(selectedExercise) { mutableStateOf(false) }
     val historyScope = rememberCoroutineScope()
+    // Stable instance (not keyed on the exercise): a page load started for one exercise can
+    // tell it has been superseded after a switch or a deletion and must not merge (30-005).
+    val historyGeneration = remember { mutableIntStateOf(0) }
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
 
     // Pagination belongs to one exercise. Changing it clears the loaded page immediately.
     LaunchedEffect(selectedExercise) {
+        historyGeneration.intValue++
         historyExpanded = false
     }
-    LaunchedEffect(selectedExercise, historyExpanded) {
+    // historyGeneration is a key so a deletion (which bumps it and clears the loaded flag)
+    // reloads the page in place instead of leaving the expanded section empty.
+    LaunchedEffect(selectedExercise, historyExpanded, historyGeneration.intValue) {
         if (historyExpanded && !historyLoaded && !historyLoading && selectedExercise.isNotBlank()) {
             historyLoading = true
-            val page = viewModel.loadExerciseHistoryPage(selectedExercise, offsetDays = 0)
-            historySets = page.sets
-            loadedHistoryDays = page.loadedDays
-            totalHistoryDays = page.totalDays
-            historyHasMore = page.hasMore
-            historyLoaded = true
-            historyLoading = false
+            // finally (30-005): collapsing mid-load cancels this effect; without it the
+            // spinner would stay on and block every later reload for this exercise.
+            try {
+                val page = viewModel.loadExerciseHistoryPage(selectedExercise, offsetDays = 0)
+                historySets = page.sets
+                loadedHistoryDays = page.loadedDays
+                totalHistoryDays = page.totalDays
+                historyHasMore = page.hasMore
+                historyLoaded = true
+            } finally {
+                historyLoading = false
+            }
         }
     }
 
@@ -274,12 +296,30 @@ fun ProgressScreen(
         }
     }
 
-    val matchingCompletedExercises = remember(distinctExercises, exerciseSearchQuery) {
-        if (exerciseSearchQuery.isBlank()) {
+    // Localized display names keyed by canonical name, so search matches what the athlete
+    // actually sees (30-010) and rows need no per-row rescan of the exercise list (30-011).
+    val exerciseTranslations = LocalExerciseTranslations.current
+    val exerciseLocale = LocalExerciseLocale.current
+    val localizedNameByCanonical = remember(allExercises, exerciseTranslations, exerciseLocale) {
+        allExercises.associate { exercise ->
+            exercise.name.lowercase(Locale.ROOT) to ExerciseDisplay.from(
+                exercise,
+                exerciseTranslations[exercise.sourceId],
+                exerciseLocale
+            ).name
+        }
+    }
+    val matchingCompletedExercises = remember(distinctExercises, exerciseSearchQuery, localizedNameByCanonical) {
+        val query = exerciseSearchQuery.trim()
+        val filtered = if (query.isBlank()) {
             distinctExercises
         } else {
-            distinctExercises.filter { it.contains(exerciseSearchQuery, ignoreCase = true) }
+            distinctExercises.filter { name ->
+                name.contains(query, ignoreCase = true) ||
+                    localizedNameByCanonical[name.lowercase(Locale.ROOT)]?.contains(query, ignoreCase = true) == true
+            }
         }
+        filtered.sortedBy { (localizedNameByCanonical[it.lowercase(Locale.ROOT)] ?: it).lowercase(Locale.ROOT) }
     }
 
     val hasAddedWeight = remember(exerciseHistorySets) {
@@ -288,7 +328,7 @@ fun ProgressScreen(
 
     // Keyed on the current default locale so an app language change rebuilds the formatter.
     val historyDateFormat = remember(Locale.getDefault()) {
-        SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+        DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
     }
     val pagedHistorySets = remember(historySets, selectedAddedWeightFilter, userProfile.currentWeightKg) {
         selectedAddedWeightFilter?.let { tag ->
@@ -414,7 +454,7 @@ fun ProgressScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                     }
                     IconButton(
-                        onClick = onOpenWorkoutHistory,
+                        onClick = { onOpenWorkoutHistory(if (showExerciseProgression) selectedExercise.takeIf { it.isNotBlank() } else null) },
                         modifier = Modifier
                             .size(40.dp)
                             .testTag("workout_history_button")
@@ -640,16 +680,13 @@ fun ProgressScreen(
                                     )
                                 }
                             } else {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(max = 260.dp)
-                                        .verticalScroll(rememberScrollState()),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    matchingCompletedExercises.forEach { exName ->
+                                    LazyColumn(
+                                        modifier = Modifier.fillMaxWidth().heightIn(max = 260.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        items(matchingCompletedExercises, key = { it }) { exName ->
                                         val isSelected = exName == selectedExercise
-                                        val displayName = localizedExerciseName(exName, allExercises)
+                                        val displayName = localizedNameByCanonical[exName.lowercase(Locale.ROOT)] ?: exName
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
@@ -902,9 +939,17 @@ fun ProgressScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        // Hoisted out of the LazyRow: LazyListScope is not a composable scope
-                        val displayWeights = remember(availableAddedWeights, weightUnit) {
-                            availableAddedWeights.map { WeightConversion.fromKg(it, weightUnit) }
+                        // Hoisted out of the LazyRow: LazyListScope is not a composable scope.
+                        // Chips are keyed by the stored kilogram tag itself and conversion is
+                        // display-only (30-002): round-tripping a pound display value back to
+                        // kilograms drifts (60 kg becomes 59.999...), breaking exact filtering.
+                        // The tag sets precompute the chip classification once (30-011) instead
+                        // of rescanning the whole history for every chip on every recomposition.
+                        val addedWeightTagValues = remember(exerciseHistorySets) {
+                            exerciseHistorySets.mapNotNull { it.addedWeight.takeIf { value -> value > 0.0 } }.toSet()
+                        }
+                        val loggedWeightTagValues = remember(exerciseHistorySets) {
+                            exerciseHistorySets.mapNotNull { it.weight.takeIf { value -> value > 0.0 } }.toSet()
                         }
 
                         LazyRow(
@@ -939,32 +984,26 @@ fun ProgressScreen(
                             }
 
                             items(
-                                items = displayWeights,
+                                items = availableAddedWeights,
                                 key = { it },
                                 contentType = { "weight_filter_chip" }
-                            ) { weightVal ->
+                            ) { tagKg ->
+                                val weightVal = WeightConversion.fromKg(tagKg, weightUnit)
                                 val selectedFilterKg = selectedAddedWeightFilter
-                                val isSelected = selectedFilterKg != null &&
-                                    WeightConversion.fromKg(selectedFilterKg, weightUnit) == weightVal
+                                val isSelected = selectedFilterKg != null && selectedFilterKg == tagKg
                                 val formattedNum = formatWeightDisplay(weightVal)
 
                                 // What the value stands for is derived from the logged sets, so a mixed
                                 // "+0 / +20 kg" exercise labels every chip correctly.
                                 val label = when {
-                                    weightVal > 0.0 &&
-                                        exerciseHistorySets.any {
-                                            WeightConversion.fromKg(it.addedWeight, weightUnit) == weightVal
-                                        } -> {
+                                    tagKg in addedWeightTagValues -> {
                                         stringResource(
                                             R.string.progress_weight_filter_added,
                                             formattedNum,
                                             unit
                                         )
                                     }
-                                    weightVal > 0.0 &&
-                                        exerciseHistorySets.any {
-                                            WeightConversion.fromKg(it.weight, weightUnit) == weightVal
-                                        } -> {
+                                    tagKg in loggedWeightTagValues -> {
                                         stringResource(
                                             R.string.progress_weight_filter_logged,
                                             formattedNum,
@@ -983,7 +1022,7 @@ fun ProgressScreen(
 
                                 FilterChip(
                                     selected = isSelected,
-                                    onClick = { viewModel.selectedAddedWeightFilter.value = WeightConversion.toKg(weightVal, weightUnit) },
+                                    onClick = { viewModel.selectedAddedWeightFilter.value = tagKg },
                                     label = { Text(label, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = activeAccent,
@@ -1230,7 +1269,11 @@ fun ProgressScreen(
                             )
                         }
                         else -> {
-                            groupedDates.forEach { dateStr ->
+                            LazyColumn(
+                                modifier = Modifier.fillMaxWidth().heightIn(max = 720.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                items(groupedDates, key = { it }) { dateStr ->
                                 SessionHistoryDayCard(
                                     dateStr = dateStr,
                                     setsOnDate = groupedHistory[dateStr].orEmpty(),
@@ -1245,34 +1288,49 @@ fun ProgressScreen(
                                     },
                                     onDeleteSets = { sets ->
                                         viewModel.deleteSets(sets)
+                                        historyGeneration.intValue++
+                                        historyLoading = false
                                         historyLoaded = false
                                         historySets = emptyList()
-                                        historyExpanded = false
                                     },
                                     onDeleteSet = { set ->
                                         viewModel.deleteLoggedSet(set)
+                                        historyGeneration.intValue++
+                                        historyLoading = false
                                         historyLoaded = false
                                         historySets = emptyList()
-                                        historyExpanded = false
                                     }
                                 )
+                            }
                             }
                             if (historyHasMore) {
                                 OutlinedButton(
                                     onClick = {
                                         if (historyLoading) return@OutlinedButton
                                         historyLoading = true
+                                        val requestedExercise = selectedExercise
+                                        val requestedGeneration = historyGeneration.intValue
+                                        val requestedOffset = loadedHistoryDays
                                         historyScope.launch {
-                                            val page = viewModel.loadExerciseHistoryPage(
-                                                selectedExercise,
-                                                offsetDays = loadedHistoryDays
-                                            )
-                                            historySets = (historySets + page.sets)
-                                                .distinctBy { it.id }
-                                            loadedHistoryDays += page.loadedDays
-                                            totalHistoryDays = page.totalDays
-                                            historyHasMore = page.hasMore
-                                            historyLoading = false
+                                            try {
+                                                val page = viewModel.loadExerciseHistoryPage(
+                                                    requestedExercise,
+                                                    offsetDays = requestedOffset
+                                                )
+                                                // 30-005: merge only if this page still belongs to
+                                                // the current exercise and no deletion superseded it.
+                                                if (historyGeneration.intValue == requestedGeneration) {
+                                                    historySets = (historySets + page.sets)
+                                                        .distinctBy { it.id }
+                                                    loadedHistoryDays = requestedOffset + page.loadedDays
+                                                    totalHistoryDays = page.totalDays
+                                                    historyHasMore = page.hasMore
+                                                }
+                                            } finally {
+                                                if (historyGeneration.intValue == requestedGeneration) {
+                                                    historyLoading = false
+                                                }
+                                            }
                                         }
                                     },
                                     enabled = !historyLoading,
@@ -1376,442 +1434,24 @@ fun ProgressScreen(
  * [SimpleDateFormat] constant so the current default locale is read every time; a cached instance
  * would keep the locale that was active when the class was first loaded after a language change.
  */
-private fun formatSummaryDate(epochMillis: Long): String =
+internal fun formatSummaryDate(epochMillis: Long): String =
     SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(epochMillis))
 
 /**
  * Shown while Gemini is analysing the monthly data of the selected exercise.
  */
-@Composable
-private fun GeminiSummaryLoadingDialog(
-    exerciseName: String,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        tint = ElectricCyan,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = stringResource(R.string.progress_ai_monthly_summary),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
-        },
-        text = {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                CircularProgressIndicator(
-                    color = ElectricCyan,
-                    strokeWidth = 2.dp,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(14.dp))
-                Text(
-                    text = stringResource(
-                        R.string.progress_analysing_summary,
-                        MonthlyExerciseAnalyzer.WINDOW_DAYS,
-                        exerciseName
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("cancel_monthly_summary_button")
-            ) {
-                Text(stringResource(R.string.progress_cancel), color = TextMuted)
-            }
-        },
-        dismissButton = null
-    )
-}
+
 
 /**
  * Renders Gemini's markdown report with the app's markdown renderer.
  */
-@Composable
-private fun GeminiSummaryDialog(
-    exerciseName: String,
-    windowLabel: String,
-    markdown: String,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.testTag("gemini_summary_dialog"),
-        title = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = null,
-                            tint = ElectricCyan,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = exerciseName,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = stringResource(R.string.progress_ai_analysis, windowLabel),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = ElectricCyan
-                        )
-                    }
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(28.dp)
-                        .testTag("close_monthly_summary_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(R.string.progress_cd_close_summary),
-                        tint = TextMuted,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 460.dp)
-                    .verticalScroll(rememberScrollState())
-                    .testTag("gemini_summary_content")
-            ) {
-                MarkdownView(markdown = markdown)
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("done_monthly_summary_button")
-            ) {
-                Text(stringResource(R.string.progress_done), color = ElectricCyan, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = null
-    )
-}
+
 
 /**
  * Lists every Gemini monthly summary generated so far. Tapping one opens its full report,
  * every entry can be deleted individually.
  */
-@Composable
-private fun SavedSummariesDialog(
-    summaries: List<GeminiSummary>,
-    weightUnit: WeightUnit,
-    onOpenSummary: (GeminiSummary) -> Unit,
-    onDeleteSummary: (GeminiSummary) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val savedSummariesUnit = weightUnit
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(ThemeRuntime.palette.scrim.copy(alpha = 0.7f))
-                .padding(horizontal = 16.dp, vertical = 24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 560.dp)
-                    .fillMaxHeight(0.85f)
-                    .clip(RoundedCornerShape(20.dp))
-                    .border(1.dp, DarkBorder, RoundedCornerShape(20.dp))
-                    .testTag("saved_summaries_dialog"),
-                color = DarkSurface,
-                tonalElevation = 6.dp
-            ) {
-                Column(modifier = Modifier.fillMaxSize()) {
 
-                    // ---------------- Top Bar Header ----------------
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(DarkSurfaceVariant)
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f, fill = false),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = ElectricCyan,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f, fill = false)) {
-                                Text(
-                                    text = stringResource(R.string.progress_saved_monthly_summaries),
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = TextWhite,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = pluralStringResource(
-                                        R.plurals.progress_coach_reports_stored,
-                                        summaries.size,
-                                        summaries.size
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = TextMuted,
-                                    fontSize = 11.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-
-                        IconButton(
-                            onClick = onDismiss,
-                            modifier = Modifier.testTag("close_saved_summaries_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.progress_cd_close_summaries),
-                                tint = TextMuted
-                            )
-                        }
-                    }
-
-                    HorizontalDivider(color = DarkBorder, thickness = 1.dp)
-
-                    // ---------------- Scrollable Body ----------------
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState())
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
-                        // What this feature does
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = DarkBg),
-                            shape = RoundedCornerShape(12.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.3f))
-                        ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Text(
-                                    text = stringResource(R.string.progress_what_is_monthly_summary),
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = ElectricCyan
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = stringResource(
-                                        R.string.progress_what_is_summary_body,
-                                        MonthlyExerciseAnalyzer.WINDOW_DAYS
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = TextMuted,
-                                    lineHeight = 18.sp
-                                )
-                            }
-                        }
-
-                        if (summaries.isEmpty()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 24.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Icon(
-                                        imageVector = Icons.Default.History,
-                                        contentDescription = null,
-                                        tint = TextMuted,
-                                        modifier = Modifier.size(30.dp)
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    Text(
-                                        text = stringResource(R.string.progress_no_saved_summaries),
-                                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = TextWhite
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = stringResource(R.string.progress_pick_exercise_hint),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = TextMuted,
-                                        textAlign = TextAlign.Center
-                                    )
-                                }
-                            }
-                        } else {
-                            Text(
-                                text = stringResource(R.string.progress_tap_report_header),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = TextMuted
-                            )
-
-                            summaries.forEach { summary ->
-                                val trendColor = when {
-                                    summary.trendPercent > 2.0 -> MintGreen
-                                    summary.trendPercent < -2.0 -> FireRed
-                                    else -> TextMuted
-                                }
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(DarkBg, RoundedCornerShape(12.dp))
-                                        .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
-                                        .clickable { onOpenSummary(summary) }
-                                        .padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp)
-                                        .testTag("saved_summary_item_${summary.id}"),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = summary.exerciseName,
-                                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = TextWhite,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = pluralStringResource(
-                                                R.plurals.progress_summary_meta,
-                                                summary.daysLogged,
-                                                formatSummaryDate(summary.createdAt),
-                                                summary.setCount,
-                                                summary.daysLogged
-                                            ),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = TextMuted
-                                        )
-                                        Spacer(modifier = Modifier.height(3.dp))
-                                        Text(
-                                            text = stringResource(
-                                                R.string.progress_summary_trend,
-                                                formatWeightDisplay(
-                                                    WeightConversion.fromKg(summary.bestOneRm, savedSummariesUnit)
-                                                ),
-                                                savedSummariesUnit.suffix,
-                                                (if (summary.trendPercent >= 0) "+" else "") +
-                                                    formatWeightDisplay(summary.trendPercent)
-                                            ),
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                            color = trendColor
-                                        )
-                                    }
-                                    IconButton(
-                                        onClick = { onDeleteSummary(summary) },
-                                        modifier = Modifier
-                                            .size(32.dp)
-                                            .testTag("delete_saved_summary_${summary.id}")
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Delete,
-                                            contentDescription = stringResource(R.string.progress_cd_delete_summary),
-                                            tint = FireRed.copy(alpha = 0.85f),
-                                            modifier = Modifier.size(17.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    HorizontalDivider(color = DarkBorder, thickness = 1.dp)
-
-                    // ---------------- Footer ----------------
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(DarkSurfaceVariant)
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedButton(
-                            onClick = onDismiss,
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(46.dp)
-                                .testTag("done_saved_summaries_button")
-                        ) {
-                            Text(
-                                text = stringResource(R.string.progress_done),
-                                color = ElectricCyan,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
 
 @Composable
@@ -1826,6 +1466,9 @@ private fun SessionHistoryDayCard(
     onDeleteSets: (List<LoggedSet>) -> Unit,
     onDeleteSet: (LoggedSet) -> Unit
 ) {
+    // Deletions ask first (30-004): a mis-tap on these small targets must not lose history.
+    var pendingDeleteSet by remember { mutableStateOf<LoggedSet?>(null) }
+    var showDeleteAllConfirm by remember { mutableStateOf(false) }
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -1901,7 +1544,7 @@ private fun SessionHistoryDayCard(
                             },
                             onClick = {
                                 showDateMenu = false
-                                onDeleteSets(setsOnDate)
+                                showDeleteAllConfirm = true
                             },
                             leadingIcon = {
                                 Icon(
@@ -1940,7 +1583,7 @@ private fun SessionHistoryDayCard(
                         userProfile = userProfile,
                         weightUnit = weightUnit,
                         effortDisplay = effortDisplay,
-                        onDeleteSet = onDeleteSet
+                        onDeleteSet = { pendingDeleteSet = it }
                     )
                 }
                 if (ordered.isDrop) {
@@ -1958,6 +1601,32 @@ private fun SessionHistoryDayCard(
                 }
             }
         }
+    }
+
+    if (showDeleteAllConfirm) {
+        DeleteDaySetsConfirmationDialog(
+            setsCount = setsOnDate.size,
+            onConfirm = {
+                showDeleteAllConfirm = false
+                onDeleteSets(setsOnDate)
+            },
+            onDismiss = { showDeleteAllConfirm = false }
+        )
+    }
+
+    pendingDeleteSet?.let { setToDelete ->
+        DeleteSetConfirmationDialog(
+            historyLine = WorkoutMetrics.historyLine(
+                setToDelete,
+                BodyWeightTimeline.bodyWeightForSet(setToDelete, userProfile.currentWeightKg),
+                weightUnit
+            ),
+            onConfirm = {
+                pendingDeleteSet = null
+                onDeleteSet(setToDelete)
+            },
+            onDismiss = { pendingDeleteSet = null }
+        )
     }
 }
 

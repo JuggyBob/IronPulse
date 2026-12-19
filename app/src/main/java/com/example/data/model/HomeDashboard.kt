@@ -142,7 +142,8 @@ object HomeDashboard {
         bodyWeightForSet: (LoggedSet) -> Double?
     ): WeekTotals {
         val firstDay = startOfWeek(today, weekStartsOnMonday)
-        val lastDay = firstDay + 7 * DAY_MS
+        // 12-001: calendar arithmetic - fixed 24h ms lands at 01:00/23:00 across DST.
+        val lastDay = ActivityHeatmap.addDays(firstDay, 7)
         var workouts = 0
         var minutes = 0
         var volume = 0.0

@@ -1,0 +1,142 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_common.xml",
+  "entry_count": 12,
+  "entries": [
+    {
+      "key": "common_could_not_load_animation",
+      "en": "Could not load animation",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_dismiss",
+      "en": "Dismiss",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Shared operation notice"
+      ]
+    },
+    {
+      "key": "common_exercise_animation_desc",
+      "en": "Animation of this exercise",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_loading_animation",
+      "en": "Loading animation",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_markdown_number",
+      "en": "%1$s.",
+      "feature_file": "strings_common.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Markdown renderer: only the numbering punctuation is owned here; all prose is dynamic."
+      ]
+    },
+    {
+      "key": "common_no_animation",
+      "en": "No animation",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_play",
+      "en": "Play",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_play_your_video",
+      "en": "Play your video",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise media placeholders and accessibility labels"
+      ]
+    },
+    {
+      "key": "common_subscribe_coding_channel",
+      "en": "Subscribe to Coding Channel (@juggycode)",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_subscribe_main_channel",
+      "en": "Subscribe to Main Channel (@juggybob)",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "common_support_description",
+      "en": "Subscribing to my 2 channels would help keep the project going and subscribing is very much appreciated.",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "common_support_project",
+      "en": "Support the Project",
+      "feature_file": "strings_common.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Support the Project card"
+      ]
+    }
+  ]
+}

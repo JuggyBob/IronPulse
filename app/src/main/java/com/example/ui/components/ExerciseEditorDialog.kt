@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import java.util.Locale
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -47,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +69,8 @@ import com.example.data.model.ExerciseSchema
 import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.ExerciseType
+import com.example.data.model.ReservedExerciseNames
+import com.example.ui.viewmodel.MainViewModel
 import com.example.data.seed.toJsonArray
 import com.example.ui.components.AnimatedDropdownField
 import com.example.data.model.MuscleCategory
@@ -87,6 +91,13 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.VioletPurple
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.OnDanger
+import kotlinx.coroutines.delay
+import com.example.ui.components.dialogs.LibraryEditWarningDialog
+import com.example.ui.components.dialogs.RemoveMediaConfirmationDialog
+import com.example.ui.components.dialogs.DiscardChangesConfirmationDialog
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
 
 /**
  * The low level editor for a single exercise.
@@ -115,23 +126,38 @@ fun ExerciseEditorDialog(
     onSave: (Exercise) -> Unit,
     onDismiss: () -> Unit,
     onAttachMedia: (() -> Unit)? = null,
-    onRemoveMedia: (() -> Unit)? = null
+    onRemoveMedia: (() -> Unit)? = null,
+    /** Duplicate check supplied by the caller (the ViewModel finder), excluding this row. */
+    findSimilar: ((name: String, excludeId: Long) -> Exercise?)? = null,
+    /** Async result of the last save request, so "Saved" is only shown once the write landed. */
+    saveResult: MainViewModel.LibraryExerciseResult? = null,
+    onConsumeSaveResult: () -> Unit = {}
 ) {
-    var name by remember { mutableStateOf(exercise.name) }
-    var category by remember { mutableStateOf(exercise.category) }
-    var type by remember { mutableStateOf(exercise.exerciseType) }
-    var supportedFields by remember { mutableStateOf(exercise.exerciseFields) }
+    // Saveable and keyed by exercise id: rotation/process death keeps the typed form, and a
+    // swapped exercise argument can never present the previous row's values (32-005).
+    var name by rememberSaveable(exercise.id) { mutableStateOf(exercise.name) }
+    var category by rememberSaveable(exercise.id) { mutableStateOf(exercise.category) }
+    var type by rememberSaveable(exercise.id) { mutableStateOf(exercise.exerciseType) }
+    var supportedFields by rememberSaveable(exercise.id, stateSaver = exerciseFieldListSaver()) {
+        mutableStateOf(sanitizedExerciseFields(exercise.exerciseFields))
+    }
     // A non-empty stored configuration is an explicit athlete/library choice. Until they touch a
     // field chip, changing the type only changes the suggestion.
-    var fieldsCustomized by remember { mutableStateOf(exercise.supportedFields.isNotBlank()) }
-    var equipment by remember { mutableStateOf(exercise.equipment) }
+    var fieldsCustomized by rememberSaveable(exercise.id) { mutableStateOf(exercise.supportedFields.isNotBlank()) }
+    var equipment by rememberSaveable(exercise.id) { mutableStateOf(canonicalEquipment(exercise.equipment)) }
     // Old library rows can still carry the dataset's lower case spelling until the reseed touches
     // them; canonicalising here means the dropdown shows the selected option even for those rows.
-    var bodyPart by remember { mutableStateOf(ExerciseSchema.canonicalBodyPart(exercise.bodyPart)) }
-    var target by remember { mutableStateOf(ExerciseSchema.canonicalTarget(exercise.target)) }
-    var secondary by remember { mutableStateOf(exercise.secondaryMuscleList) }
-    var secondaryInput by remember { mutableStateOf(exercise.secondaryMuscleList.joinToString(", ")) }
-    var guidance by remember {
+    var bodyPart by rememberSaveable(exercise.id) { mutableStateOf(ExerciseSchema.canonicalBodyPart(exercise.bodyPart)) }
+    var target by rememberSaveable(exercise.id) { mutableStateOf(ExerciseSchema.canonicalTarget(exercise.target)) }
+    var secondary by rememberSaveable(
+        exercise.id,
+        stateSaver = androidx.compose.runtime.saveable.listSaver<List<String>, String>(
+            save = { muscles -> muscles },
+            restore = { muscles -> muscles.toList() }
+        )
+    ) { mutableStateOf(exercise.secondaryMuscleList) }
+    var secondaryInput by rememberSaveable(exercise.id) { mutableStateOf(exercise.secondaryMuscleList.joinToString(", ")) }
+    var guidance by rememberSaveable(exercise.id) {
         mutableStateOf(exercise.instructions.ifBlank { exercise.description })
     }
 
@@ -142,58 +168,114 @@ fun ExerciseEditorDialog(
     val displayName = exercise.localized().name
     // Menu state for the four dropdowns, kept beside the values they drive so the pairing is
     // obvious when reading the editor.
-    var categoryMenuExpanded by remember { mutableStateOf(false) }
-    var equipmentMenuExpanded by remember { mutableStateOf(false) }
-    var bodyPartMenuExpanded by remember { mutableStateOf(false) }
-    var targetMenuExpanded by remember { mutableStateOf(false) }
+    var categoryMenuExpanded by remember(exercise.id) { mutableStateOf(false) }
+    var equipmentMenuExpanded by remember(exercise.id) { mutableStateOf(false) }
+    var bodyPartMenuExpanded by remember(exercise.id) { mutableStateOf(false) }
+    var targetMenuExpanded by remember(exercise.id) { mutableStateOf(false) }
 
 
-    var confirmLibraryEdit by remember { mutableStateOf(false) }
+    var confirmLibraryEdit by remember(exercise.id) { mutableStateOf(false) }
+    var showRemoveMediaConfirmation by remember(exercise.id) { mutableStateOf(false) }
+    var showDiscardConfirmation by remember(exercise.id) { mutableStateOf(false) }
 
-    // Set once the change has been written. The dialog stays open and says so, instead of
-    // vanishing the instant the athlete presses Save: a dialog that disappears gives no proof the
-    // change landed, and this one holds fields the athlete typed.
-    var saved by remember { mutableStateOf(false) }
+    // Shown only when the async write reports Saved; the dialog stays open and says so, instead
+    // of vanishing the instant the athlete presses Save. Never set optimistically on tap.
+    var showSaved by remember(exercise.id) { mutableStateOf(false) }
+    var saveError by remember(exercise.id) { mutableStateOf<String?>(null) }
+    var lastSavedSignature by remember(exercise.id) { mutableStateOf<String?>(null) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(20.dp),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = null,
-                        tint = ElectricCyan,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.routine_editor_title),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        text = if (isLibrary) {
-                            stringResource(R.string.routine_editor_library_subtitle)
-                        } else {
-                            stringResource(R.string.routine_editor_saved_subtitle)
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (isLibrary) FireRed else TextMuted
-                    )
+    // A confirmation belongs to the version that was saved. As soon as any field changes it is
+    // stale, so it goes away instead of claiming the edited form is already on disk. The timeout
+    // is the second half of the same rule: the Save button always comes back, even when the
+    // athlete only reads what they saved.
+    val formSignature = listOf(
+        name,
+        category,
+        type,
+        supportedFields,
+        equipment,
+        bodyPart,
+        target,
+        secondaryInput,
+        guidance
+    ).joinToString("\u0000")
+    LaunchedEffect(formSignature) {
+        if (showSaved) showSaved = false
+        saveError = null
+    }
+    LaunchedEffect(showSaved) {
+        if (showSaved) {
+            delay(2400)
+            showSaved = false
+        }
+    }
+    LaunchedEffect(saveResult) {
+        when (val result = saveResult) {
+            is MainViewModel.LibraryExerciseResult.Saved -> {
+                showSaved = true
+                saveError = null
+                lastSavedSignature = formSignature
+                onConsumeSaveResult()
+            }
+            is MainViewModel.LibraryExerciseResult.Failed -> {
+                saveError = result.reason
+                onConsumeSaveResult()
+            }
+            null -> Unit
+        }
+    }
+
+    // Same reserved/duplicate gate as the create dialog (32-002): a colliding or reserved rename
+    // must not reach the unique-index write at all.
+    val isReservedName = name.isNotBlank() && ReservedExerciseNames.isReserved(name)
+    val duplicate = remember(name, findSimilar) {
+        if (findSimilar == null || name.isBlank()) null else findSimilar(name.trim(), exercise.id)
+    }
+    val canSaveExercise = name.trim().length >= 2 && !isReservedName && duplicate == null
+
+    // Discard guard (32-006): unsaved edits ask first; a form that was just saved does not.
+    val initialSignature = remember(exercise.id) { formSignature }
+    val isDirty = formSignature != initialSignature && formSignature != lastSavedSignature
+    fun requestDismiss() {
+        if (isDirty) showDiscardConfirmation = true else onDismiss()
+    }
+
+    IronPulseDialog(
+        title = stringResource(R.string.routine_editor_title),
+        subtitle = if (isLibrary) {
+            stringResource(R.string.routine_editor_library_subtitle)
+        } else {
+            stringResource(R.string.routine_editor_saved_subtitle)
+        },
+        icon = Icons.Default.Edit,
+        iconTint = ElectricCyan,
+        onDismiss = { requestDismiss() },
+        leftButton = IronDialogButton(
+            text = stringResource(
+                if (showSaved) R.string.routine_close_button else R.string.routine_cancel_button
+            ),
+            role = IronDialogButtonRole.NEUTRAL,
+            onClick = { requestDismiss() }
+        ),
+        rightButton = if (showSaved) null else IronDialogButton(
+            text = stringResource(R.string.routine_save_button),
+            role = if (isLibrary) IronDialogButtonRole.DESTRUCTIVE else IronDialogButtonRole.CONFIRM,
+            testTag = "exercise_editor_save_button",
+            enabled = canSaveExercise,
+            onClick = {
+                // Editing the shipped library is a deliberate act, so it asks first. Everything
+                // else saves straight away: the athlete owns those rows already.
+                if (isLibrary) {
+                    confirmLibraryEdit = true
+                } else {
+                    onSave(buildEditedExercise(
+                        exercise, name, category, type, equipment, bodyPart, target,
+                        secondary, guidance, supportedFields
+                    ))
                 }
             }
-        },
-        text = {
+        ),
+        content = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -201,6 +283,15 @@ fun ExerciseEditorDialog(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                saveError?.let { error ->
+                    Text(
+                        text = error,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = FireRed,
+                        modifier = Modifier.testTag("exercise_editor_save_error")
+                    )
+                }
+
                 // ---------------- Name ----------------
                 EditorField(
                     value = name,
@@ -208,6 +299,58 @@ fun ExerciseEditorDialog(
                     label = stringResource(R.string.routine_editor_name_label),
                     testTag = "exercise_editor_name"
                 )
+
+                if (isReservedName) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(FireRed.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                            .border(1.dp, FireRed.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+                            .padding(10.dp)
+                            .testTag("exercise_editor_reserved_name_warning"),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = stringResource(R.string.routine_custom_reserved_name_content_desc),
+                            tint = FireRed,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = ReservedExerciseNames.explanation(name),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = FireRed
+                        )
+                    }
+                }
+                if (duplicate != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(FireRed.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                            .border(1.dp, FireRed.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+                            .padding(10.dp)
+                            .testTag("exercise_editor_duplicate_warning"),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = stringResource(R.string.routine_custom_duplicate_content_desc),
+                            tint = FireRed,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(
+                                R.string.routine_custom_duplicate_message,
+                                duplicate.localized().name
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = FireRed
+                        )
+                    }
+                }
 
                 // ---------------- Muscle group tag ----------------
                 // A dropdown, like the one on the create and edit screens. The athlete already
@@ -292,10 +435,11 @@ fun ExerciseEditorDialog(
                     selected = supportedFields,
                     onToggle = { field ->
                         fieldsCustomized = true
-                        supportedFields = if (field in supportedFields) {
-                            if (supportedFields.size > 1) supportedFields - field else supportedFields
+                        val currentFields = sanitizedExerciseFields(supportedFields)
+                        supportedFields = if (field in currentFields) {
+                            if (currentFields.size > 1) currentFields - field else currentFields
                         } else {
-                            supportedFields + field
+                            currentFields + field
                         }
                     },
                     onUseTypeDefaults = {
@@ -312,7 +456,7 @@ fun ExerciseEditorDialog(
                     value = equipment,
                     icon = Icons.Default.Build,
                     accent = GoldenAmber,
-                    options = EDITOR_EQUIPMENT,
+                    options = COMMON_EQUIPMENT,
                     expanded = equipmentMenuExpanded,
                     onExpandedChange = { equipmentMenuExpanded = it },
                     onOptionSelected = { equipment = it },
@@ -422,7 +566,7 @@ fun ExerciseEditorDialog(
                         }
                         if (onRemoveMedia != null && exercise.customMediaUri.isNotBlank()) {
                             TextButton(
-                                onClick = onRemoveMedia,
+                                onClick = { showRemoveMediaConfirmation = true },
                                 modifier = Modifier.testTag("exercise_editor_remove_media")
                             ) {
                                 Text(stringResource(R.string.routine_media_remove_button), color = FireRed)
@@ -448,54 +592,8 @@ fun ExerciseEditorDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            if (saved) {
+            if (showSaved) {
                 SaveConfirmation(modifier = Modifier.testTag("exercise_editor_saved_confirmation"))
-            } else {
-                Button(
-                    onClick = {
-                        // Editing the shipped library is a deliberate act, so it asks first. Everything
-                        // else saves straight away: the athlete owns those rows already.
-                        if (isLibrary) {
-                            confirmLibraryEdit = true
-                        } else {
-                            onSave(buildEditedExercise(
-                            exercise, name, category, type, equipment, bodyPart, target,
-                            secondary, guidance, supportedFields
-                        ))
-                            saved = true
-                        }
-                    },
-                    enabled = name.trim().length >= 2,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isLibrary) FireRed else MintGreen,
-                        disabledContainerColor = DarkSurfaceVariant,
-                        disabledContentColor = TextMuted
-                    ),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.testTag("exercise_editor_save_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.routine_save_button),
-                        color = if (name.trim().length >= 2) {
-                            if (isLibrary) OnDanger else OnAccent
-                        } else {
-                            TextMuted
-                        },
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(
-                    stringResource(
-                        if (saved) R.string.routine_close_button else R.string.routine_cancel_button
-                    ),
-                    color = TextMuted
-                )
             }
         }
     )
@@ -511,9 +609,33 @@ fun ExerciseEditorDialog(
                         secondary, guidance, supportedFields
                     )
                 )
-                saved = true
             },
             onDismiss = { confirmLibraryEdit = false }
+        )
+    }
+
+    // Removing attached media deletes the underlying file at once, so it asks first instead of
+    // firing from a single tap next to edits the athlete may still cancel.
+    if (showRemoveMediaConfirmation) {
+        RemoveMediaConfirmationDialog(
+            titleText = stringResource(R.string.routine_media_remove_button),
+            confirmTestTag = "exercise_editor_confirm_remove_media_button",
+            onConfirm = {
+                showRemoveMediaConfirmation = false
+                onRemoveMedia?.invoke()
+            },
+            onDismiss = { showRemoveMediaConfirmation = false }
+        )
+    }
+
+    if (showDiscardConfirmation) {
+        DiscardChangesConfirmationDialog(
+            confirmTestTag = "exercise_editor_discard_confirm_button",
+            onConfirm = {
+                showDiscardConfirmation = false
+                onDismiss()
+            },
+            onDismiss = { showDiscardConfirmation = false }
         )
     }
 }
@@ -583,75 +705,7 @@ private fun SaveConfirmation(modifier: Modifier = Modifier) {
  * with the app. Naming the fields they have changed rather than a generic warning means they can catch
  * a wrong tap before it lands, and the revert in Settings is the way back if they miss it.
  */
-@Composable
-private fun LibraryEditWarningDialog(
-    exerciseName: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(20.dp),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = FireRed,
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = stringResource(R.string.routine_library_edit_title),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
-        },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(R.string.routine_library_edit_message, exerciseName),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextWhite
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                BulletRow(stringResource(R.string.routine_library_edit_bullet_overwrite))
-                BulletRow(stringResource(R.string.routine_library_edit_bullet_logging))
-                BulletRow(stringResource(R.string.routine_library_edit_bullet_history))
-                BulletRow(stringResource(R.string.routine_library_edit_bullet_revert))
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.routine_library_edit_warning),
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = FireRed
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("confirm_library_edit_button")
-            ) {
-                Text(
-                    stringResource(R.string.routine_library_edit_confirm),
-                    color = OnDanger, fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("cancel_library_edit_button")
-            ) {
-                Text(stringResource(R.string.routine_library_edit_dismiss), color = TextMuted)
-            }
-        }
-    )
-}
+
 
 /** Builds the exercise to save, carrying over every field the editor does not expose. */
 private fun buildEditedExercise(
@@ -667,10 +721,11 @@ private fun buildEditedExercise(
     supportedFields: List<ExerciseField>
 ): Exercise = original.copy(
     name = name.trim(),
+    normalizedName = name.trim().lowercase(Locale.ROOT),
     category = category,
     exerciseType = type,
     supportedFields = ExerciseFieldCatalog.serialize(
-        ExerciseFieldCatalog.safeExplicit(supportedFields, type)
+        ExerciseFieldCatalog.safeExplicit(sanitizedExerciseFields(supportedFields), type)
     ),
     equipment = equipment.trim().ifBlank { "Bodyweight" },
     bodyPart = bodyPart.trim(),
@@ -809,15 +864,5 @@ private fun BulletRow(text: String) {
     }
 }
 
-/**
- * The equipment options the editor offers.
- *
- * The same closed list the create screen uses, so the two never disagree.
- */
-private val EDITOR_EQUIPMENT = listOf(
-    "Bodyweight", "Barbell", "Dumbbells", "Kettlebell", "Cable", "Machine",
-    "Lever", "Smith Machine", "E-Z Bar", "Trap Bar", "Band", "Rings",
-    "Pull-up Bar", "Dip Bar", "Bench", "Stability Ball", "Foam Roller", "Mat",
-    "Treadmill", "Stationary Bike", "Elliptical Machine", "Rowing Machine",
-    "Jump Rope", "Sled", "Tire", "Other"
-)
+// Equipment options come from COMMON_EQUIPMENT in CustomExerciseComponents.kt, the single list
+// both editors share (32-013).

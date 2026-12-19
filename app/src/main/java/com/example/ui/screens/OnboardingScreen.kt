@@ -113,6 +113,7 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import com.example.ui.components.dialogs.ImportDataConfirmationDialog
 
 /**
  * First run landing pages.
@@ -136,6 +137,9 @@ private fun OnboardingSurface(content: @Composable () -> Unit) {
 @Composable
 fun OnboardingScreen(viewModel: MainViewModel) {
     val weightUnit by viewModel.weightUnit.collectAsStateWithLifecycle()
+    val transferState by viewModel.dataTransferState.collectAsStateWithLifecycle()
+    val importBusy = transferState is DataTransferState.Running ||
+        transferState is DataTransferState.ReadyToImport
 
     val pagerState = rememberPagerState(pageCount = { OnboardingPage.count })
     val scope = rememberCoroutineScope()
@@ -179,8 +183,8 @@ fun OnboardingScreen(viewModel: MainViewModel) {
     val parsedTarget = WeightConversion.toKg(parsedTargetDisplay, weightUnit)
     val profileComplete = parsedAge in 13..120 &&
         parsedHeight in 50.0..260.0 &&
-        parsedCurrent > 0.0 &&
-        parsedTarget > 0.0
+        parsedCurrent in 20.0..500.0 &&
+        parsedTarget in 20.0..500.0
 
     OnboardingSurface {
         // Keyboard aware, exactly like the rest of the app.
@@ -209,7 +213,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                         color = TextMuted,
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .clickable {
+                            .clickable(enabled = !importBusy) {
                                 scope.launch {
                                     pagerState.animateScrollToPage(profilePageIndex)
                                 }
@@ -225,7 +229,8 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                 modifier = Modifier
                     .weight(1f)
                     .testTag("onboarding_pager"),
-                pageSpacing = 0.dp
+                pageSpacing = 0.dp,
+                userScrollEnabled = !importBusy
             ) { page ->
                 // Each page fades and slides in as it becomes the current one. Keyed on the page so
                 // the animation restarts on arrival instead of running once for the first page and
@@ -305,13 +310,13 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                                 name = name,
                                 age = parsedAge,
                                 heightCm = parsedHeight,
-                                currentWeightKg = parsedCurrent,
-                                targetWeightKg = parsedTarget,
+                                currentWeightKg = parsedCurrentDisplay,
+                                targetWeightKg = parsedTargetDisplay,
                                 fitnessLevel = fitnessLevel,
                                 unit = weightUnit
                             )
                         },
-                        enabled = profileComplete,
+                        enabled = profileComplete && !importBusy,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricCyan,
                             contentColor = OnAccent,
@@ -338,6 +343,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)
                             }
                         },
+                        enabled = !importBusy,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricCyan,
                             contentColor = OnAccent

@@ -47,6 +47,12 @@ class HomeDashboardController(
     val workoutHistory: StateFlow<List<SessionWithSets>> = repository.getAllSessionsWithSets()
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    /** True only after the underlying Room flow has emitted once (24-002): the seeded empty
+     * history above is indistinguishable from confirmed-empty until then. */
+    val historyReady: StateFlow<Boolean> = repository.getAllSessionsWithSets()
+        .map { true }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), false)
+
     val activityDays: StateFlow<List<ActivityDay>> = combine(
         workoutHistory,
         userProfile

@@ -23,6 +23,10 @@ import com.example.data.model.SavedRoutine
 import com.example.data.model.WorkoutSession
 import com.example.data.model.WorkoutStreak
 import com.example.data.repository.FitnessRepository
+import android.util.Log
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,6 +55,9 @@ class RoutineWorkoutSessionController(
     private val stopRestTimer: () -> Unit,
     private val clearQuickWorkout: () -> Unit,
     private val clearWorkoutDraft: () -> Unit,
+    // Defaults to no-op so existing callers/tests compile; MainViewModel wires the real
+    // benchmark refresh (04-001).
+    private val refreshBenchmarks: () -> Unit = {},
     private val refreshWidgets: () -> Unit,
     private val onSessionSaved: (Long) -> Unit
 ) {
@@ -58,7 +65,20 @@ class RoutineWorkoutSessionController(
     val activeRoutineWorkout: StateFlow<ActiveRoutineWorkoutState?> =
         _activeRoutineWorkout.asStateFlow()
 
+    // 04-010: name of a duplicate prescription dropped from this session (template copy
+    // is preserved by persistRoutineOrder); the UI surfaces it instead of only logging.
+    private val _droppedDuplicateExercise = MutableStateFlow<String?>(null)
+    val droppedDuplicateExercise: StateFlow<String?> = _droppedDuplicateExercise.asStateFlow()
+
+    fun consumeDroppedDuplicateExercise() {
+        _droppedDuplicateExercise.value = null
+    }
+
     private val routinePersistMutex = Mutex()
+
+    // 04-003: finish in-flight guard + generation token (mirrors the quick controller).
+    private val finishingSave = AtomicBoolean(false)
+    private val sessionGeneration = AtomicLong(0L)
 
     fun start(
         routine: SavedRoutine,
@@ -67,6 +87,8 @@ class RoutineWorkoutSessionController(
         scheduleGoal: String = "",
         plannedDate: Long = 0L
     ) {
+        sessionGeneration.incrementAndGet()
+        _droppedDuplicateExercise.value = null
         clearQuickWorkout()
 
         val allEx = allExercises()
@@ -86,6 +108,16 @@ class RoutineWorkoutSessionController(
             val found = byId ?: byName ?: RoutineParser.findMatchingExercise(item.exerciseName, exByName.values)
             val exercise = when {
                 found != null && resolvedExercises.none { it.id == found.id } -> found
+                found != null -> {
+                    // 04-010: a repeated prescription stays out of the session (sets are keyed
+                    // by exercise id), but persist below preserves it in the template.
+                    Log.w(
+                        "RoutineWorkoutSessionController",
+                        "Duplicate prescription for '${found.name}' kept once in session; template copy preserved"
+                    )
+                    _droppedDuplicateExercise.value = found.name
+                    null
+                }
                 found == null && item.exerciseName.isNotBlank() -> Exercise(
                     id = if (item.exerciseId > 0) item.exerciseId else ((System.currentTimeMillis() % 1000000) + resolvedExercises.size),
                     name = item.exerciseName,
@@ -336,22 +368,36 @@ class RoutineWorkoutSessionController(
         if (index >= 0) updateSet(index, updated)
     }
 
-    fun toggleSetCompletion(setToUpdate: LoggedSet, completed: Boolean) {
-        val current = _activeRoutineWorkout.value ?: return
+    fun toggleSetCompletion(setToUpdate: LoggedSet, completed: Boolean): Boolean {
+        val current = _activeRoutineWorkout.value ?: return false
         val normalized = DropSetRules.normalize(current.sets)
-        val existing = normalized.firstOrNull { sameSet(it, setToUpdate) } ?: return
+        val existing = normalized.firstOrNull { sameSet(it, setToUpdate) } ?: return false
         _activeRoutineWorkout.value = current.copy(
             sets = DropSetRules.toggleCompletion(normalized, existing.setUid, completed)
         )
+        return true
     }
 
     fun deleteSet(setToDelete: LoggedSet) {
         val current = _activeRoutineWorkout.value ?: return
         val normalized = DropSetRules.normalize(current.sets)
         val existing = normalized.firstOrNull { sameSet(it, setToDelete) } ?: return
-        _activeRoutineWorkout.value = current.copy(
-            sets = DropSetRules.removeSet(normalized, existing.setUid)
-        )
+        val remaining = DropSetRules.removeSet(normalized, existing.setUid)
+        val nextSets = if (remaining.none { it.exerciseId == existing.exerciseId }) {
+            SupersetRules.unlinkSets(remaining, existing.exerciseId)
+        } else {
+            remaining
+        }
+        _activeRoutineWorkout.value = current.copy(sets = nextSets)
+    }
+
+    /** Undo for set deletion (27-005): puts the removed branch back into the session. */
+    fun restoreSets(removedSets: List<LoggedSet>) {
+        val current = _activeRoutineWorkout.value ?: return
+        if (removedSets.isEmpty()) return
+        val removedUids = removedSets.map { it.setUid }.toSet()
+        val merged = current.sets.filterNot { it.setUid in removedUids } + removedSets
+        _activeRoutineWorkout.value = current.copy(sets = DropSetRules.normalize(merged))
     }
 
     fun deleteSet(index: Int) {
@@ -425,7 +471,9 @@ class RoutineWorkoutSessionController(
             sets = nextSets.filterNot { it.exerciseId == exerciseId },
             sessionOnlyExerciseIds = current.sessionOnlyExerciseIds - exerciseId
         )
-        if (!linkedItem?.supersetGroupId.isNullOrBlank()) persistRoutineOrder()
+        // 04-002: removal is session-only and must not persist; persisting here unlinked the
+        // saved template's superset pair. persistRoutineOrder preserves linked DB groups for
+        // session-removed members if a later reorder/link persists.
         return snapshot
     }
 
@@ -551,6 +599,7 @@ class RoutineWorkoutSessionController(
     }
 
     fun stop() {
+        sessionGeneration.incrementAndGet()
         stopRestTimer()
         _activeRoutineWorkout.value = null
         clearQuickWorkout()
@@ -558,17 +607,34 @@ class RoutineWorkoutSessionController(
     }
 
     fun finish(notes: String) {
-        val current = _activeRoutineWorkout.value ?: return
+        // 04-003: ignore repeat finishes while a save is in flight (mirrors quick controller).
+        if (!finishingSave.compareAndSet(false, true)) return
+        val current = _activeRoutineWorkout.value ?: run {
+            finishingSave.set(false)
+            return
+        }
+        val generation = sessionGeneration.get()
         stopRestTimer()
         scope.launch(Dispatchers.IO) {
+          try {
             val savedAt = System.currentTimeMillis()
             val finalBodyWeightKg = resolveBodyWeightKg()
+            // Discarded/superseded during the save window: do not insert the snapshot.
+            if (sessionGeneration.get() != generation) {
+                Log.w("RoutineWorkoutSessionController", "finish aborted: session superseded during save")
+                return@launch
+            }
             val repaired = SupersetRules.normalizeSets(repairCompletedChildren(current.sets))
+            // 04-009: preserve per-set timestamps; only nudge duplicates to keep list order.
+            var lastTimestamp = 0L
             val setsToSave = repaired
                 .filter { it.isCompleted }
-                .mapIndexed { index, set ->
+                .map { set ->
+                    val base = set.timestamp.takeIf { it > 0L } ?: savedAt
+                    val timestamp = maxOf(base, lastTimestamp + 1L)
+                    lastTimestamp = timestamp
                     set.copy(
-                        timestamp = savedAt + index,
+                        timestamp = timestamp,
                         bodyWeightKg = finalBodyWeightKg.takeIf { it > 0.0 } ?: set.bodyWeightKg
                     )
                 }
@@ -585,7 +651,7 @@ class RoutineWorkoutSessionController(
                 val session = WorkoutSession(
                     title = sessionTitle,
                     startTime = current.startTime,
-                    endTime = System.currentTimeMillis(),
+                    endTime = current.startTime + elapsedMillis(current, savedAt),
                     notes = notes.trim(),
                     routineId = current.routineId,
                     routineWeekday = current.weekday ?: 0,
@@ -597,23 +663,40 @@ class RoutineWorkoutSessionController(
                 )
                 val sessionId = repository.insertSessionWithSets(session, setsToSave)
                 savedSessionId = sessionId
+                // 04-001: routine finishes refresh benchmarks like quick finishes do.
+                refreshBenchmarks()
             }
 
             withContext(Dispatchers.Main) {
-                _activeRoutineWorkout.value = null
-                clearQuickWorkout()
+                // Only clear if no new/discarded session superseded this save (04-003).
+                if (sessionGeneration.get() == generation) {
+                    _activeRoutineWorkout.value = null
+                    clearQuickWorkout()
+                }
             }
-            clearWorkoutDraft()
+            if (sessionGeneration.get() == generation) {
+                clearWorkoutDraft()
+            }
             refreshWidgets()
             savedSessionId?.let(onSessionSaved)
+          } catch (e: CancellationException) {
+            throw e
+          } catch (e: Exception) {
+            // 04-004: keep the live session for retry instead of crashing on a storage failure.
+            Log.e("RoutineWorkoutSessionController", "finish failed; session kept for retry", e)
+          } finally {
+            finishingSave.set(false)
+          }
         }
     }
 
     fun clearLiveState() {
+        sessionGeneration.incrementAndGet()
         _activeRoutineWorkout.value = null
     }
 
     fun restore(state: ActiveRoutineWorkoutState) {
+        sessionGeneration.incrementAndGet()
         val exercises = state.exercises
         val items = state.routineItems.toMutableList()
         while (items.size < exercises.size) {
@@ -624,6 +707,37 @@ class RoutineWorkoutSessionController(
             routineItems = SupersetRules.normalize(items),
             sets = SupersetRules.normalizeSets(DropSetRules.normalize(state.sets))
         )
+    }
+
+    fun pauseTimer() {
+        val current = _activeRoutineWorkout.value ?: return
+        if (current.timerPaused) return
+        val segmentStart = current.timerSegmentStartMillis.takeIf { it > 0L } ?: current.startTime
+        _activeRoutineWorkout.value = current.copy(
+            timerAccumulatedMillis = current.timerAccumulatedMillis +
+                (System.currentTimeMillis() - segmentStart).coerceAtLeast(0L),
+            timerPaused = true
+        )
+    }
+
+    fun resumeTimer() {
+        val current = _activeRoutineWorkout.value ?: return
+        if (!current.timerPaused) return
+        _activeRoutineWorkout.value = current.copy(
+            timerSegmentStartMillis = System.currentTimeMillis(),
+            timerPaused = false
+        )
+    }
+
+    fun toggleTimer() {
+        if (_activeRoutineWorkout.value?.timerPaused == true) resumeTimer() else pauseTimer()
+    }
+
+    /** Elapsed milliseconds excluding paused spans, for the saved session end time. */
+    fun elapsedMillis(state: ActiveRoutineWorkoutState, now: Long = System.currentTimeMillis()): Long {
+        if (state.timerPaused) return state.timerAccumulatedMillis
+        val segmentStart = state.timerSegmentStartMillis.takeIf { it > 0L } ?: state.startTime
+        return state.timerAccumulatedMillis + (now - segmentStart).coerceAtLeast(0L)
     }
 
     fun rename(title: String) {
@@ -672,6 +786,7 @@ class RoutineWorkoutSessionController(
         val routineId = _activeRoutineWorkout.value?.routineId ?: return
         if (routineId <= 0L) return
         scope.launch(Dispatchers.IO) {
+          try {
             routinePersistMutex.withLock {
                 val live = _activeRoutineWorkout.value ?: return@withLock
                 if (live.routineId != routineId) return@withLock
@@ -686,25 +801,51 @@ class RoutineWorkoutSessionController(
                         ?: defaultRoutineItem(exercise, live.weekday ?: 0, live.dayTitle.orEmpty())
                     currentItems.add(item)
                 }
-                val currentIds = currentItems.map { it.exerciseId }.toHashSet()
-                val missing = dbItems.filter { it.exerciseId !in currentIds }
-                val merged = currentItems.toMutableList()
-                missing.forEach { item ->
-                    val originalIndex = dbItems.indexOfFirst { it.exerciseId == item.exerciseId }
-                    merged.add(originalIndex.coerceIn(0, merged.size), item)
+                // 04-010: count occurrences, not ids, so a second DB prescription for the same
+                // exercise survives a session that only kept one copy. (No id-based dedupe below.)
+                val liveCounts = currentItems.groupingBy { it.exerciseId }.eachCount()
+                val seenInDb = HashMap<Long, Int>()
+                val missing = mutableListOf<Pair<Int, RoutineExerciseItem>>()
+                dbItems.forEachIndexed { dbIndex, item ->
+                    val occurrence = (seenInDb[item.exerciseId] ?: 0) + 1
+                    seenInDb[item.exerciseId] = occurrence
+                    if (occurrence > (liveCounts[item.exerciseId] ?: 0)) {
+                        missing.add(dbIndex to item)
+                    }
                 }
-                val seen = HashSet<Long>()
-                val deduped = merged.filter { item ->
-                    item.exerciseId <= 0L || seen.add(item.exerciseId)
+                // 04-002: a session-removed superset member is "missing" above; keep its DB group
+                // on the live partner so normalization does not unlink the saved pair.
+                val missingGroupIds = missing.mapNotNull { (_, item) ->
+                    item.supersetGroupId?.takeIf { it.isNotBlank() }
+                }.toHashSet()
+                val preservedItems = currentItems.map { item ->
+                    val dbGroupId = dbById[item.exerciseId]?.supersetGroupId
+                    if (item.supersetGroupId.isNullOrBlank() &&
+                        !dbGroupId.isNullOrBlank() && dbGroupId in missingGroupIds
+                    ) {
+                        item.copy(supersetGroupId = dbGroupId)
+                    } else {
+                        item
+                    }
+                }
+                val merged = preservedItems.toMutableList()
+                missing.forEach { (originalIndex, item) ->
+                    merged.add(originalIndex.coerceIn(0, merged.size), item)
                 }
                 repository.updateSavedRoutine(
                     routine.copy(
                         exercisesJson = RoutineParser.serializeExercises(
-                            SupersetRules.normalize(deduped)
+                            SupersetRules.normalize(merged)
                         )
                     )
                 )
             }
+          } catch (e: CancellationException) {
+            throw e
+          } catch (e: Exception) {
+            // 04-004: a failed reorder persist leaves the template unchanged; log and continue.
+            Log.e("RoutineWorkoutSessionController", "persistRoutineOrder failed", e)
+          }
         }
     }
 

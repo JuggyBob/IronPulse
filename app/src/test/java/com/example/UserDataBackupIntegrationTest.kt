@@ -29,10 +29,12 @@ import com.example.data.model.ExerciseType
 import com.example.data.model.GeminiSummary
 import com.example.data.model.LoggedSet
 import com.example.data.model.SavedRoutine
+import com.example.data.model.RoutineParser
 import com.example.data.model.ScheduledWorkoutDay
 import com.example.data.model.UserProfile
 import com.example.data.model.WorkoutSession
 import com.example.data.preferences.UserPreferencesRepository
+import com.example.ui.theme.ThemeMode
 import com.example.data.preferences.userDataStore
 import com.example.data.repository.FitnessRepository
 import com.example.data.seed.DatasetSeeder
@@ -196,7 +198,6 @@ class UserDataBackupIntegrationTest {
                 age = 25,
                 preferredUnit = "kg",
                 fitnessLevel = "Beginner",
-                customApiKey = destRoomKey
             )
         )
         val destWidget = File(
@@ -251,11 +252,11 @@ class UserDataBackupIntegrationTest {
         assertEquals(setOf(ids.libraryExercise), LibraryEditTracker.editedIds(context))
         assertNull(repository.getExerciseByName("Destination Custom Press"))
 
-        // Credentials survive, including the destination's legacy Room profile key.
+        // Credentials survive in the encrypted DataStore slot (08-007: no Room copy).
         assertEquals("DEST_GOOGLE_KEY", aiConfiguration.configuration(AiProviderId.GOOGLE).apiKey)
         assertEquals("DEST_OPENAI_KEY", aiConfiguration.configuration(AiProviderId.OPENAI).apiKey)
         assertEquals("", aiConfiguration.configuration(AiProviderId.CUSTOM_OPENAI).apiKey)
-        assertEquals("DEST_ROOM_KEY", repository.getUserProfile().first()!!.customApiKey)
+        assertEquals("DEST_GOOGLE_KEY", preferences.geminiApiKeyFlow.first())
         assertEquals("Test Athlete", repository.getUserProfile().first()!!.name)
 
         // The profile picture file and its preference are untouched.
@@ -301,7 +302,7 @@ class UserDataBackupIntegrationTest {
     @Test
     fun `an empty backup category clears the destination category`() = runBlocking {
         // Source contains only a profile and no routines, conversations or summaries.
-        val profile = UserProfile(name = "Only Profile", customApiKey = "")
+        val profile = UserProfile(name = "Only Profile")
         preferences.saveUserProfile(profile)
         repository.saveUserProfile(profile)
         preferences.setOnboardingCompleted()
@@ -325,7 +326,7 @@ class UserDataBackupIntegrationTest {
 
     @Test
     fun `a failure while applying preferences rolls the database back`() = runBlocking {
-        val source = UserProfile(name = "Source Rollback", customApiKey = "")
+        val source = UserProfile(name = "Source Rollback")
         preferences.saveUserProfile(source)
         repository.saveUserProfile(source)
         val sourceSession = repository.insertSession(
@@ -371,6 +372,59 @@ class UserDataBackupIntegrationTest {
     }
 
     @Test
+    fun `a failure after the DataStore edit still rolls preferences and database back`() = runBlocking {
+        // Companion to the preferences-failure test above (19-012): that one
+        // throws BEFORE the DataStore edit lands. This one lets the edit land
+        // (super.apply runs first) and only then fails, so the rollback must
+        // restore the pre-import DataStore snapshot, not just leave it edited.
+        val source = UserProfile(name = "Source Rollback Late")
+        preferences.saveUserProfile(source)
+        repository.saveUserProfile(source)
+        val sourceSession = repository.insertSession(
+            WorkoutSession(title = "Source Late Workout", startTime = 1_760_000_000_000L, endTime = 1_760_000_100_000L)
+        )
+        val archive = temp.newFile("rollback-late-source.ironpulse")
+        manager.exportToFile(archive)
+
+        resetToDestinationState()
+        preferences.setThemeMode(ThemeMode.LIGHT)
+        val destinationTheme = preferences.themeModeFlow.first()
+        val destinationSessions = repository.getAllSessions().first().map { it.id }
+
+        val lateFailingPreferences = object : BackupPreferencesStore(context) {
+            private var failed = false
+            override suspend fun apply(
+                profile: DataStoreProfileV1?,
+                preferences: PreferencesSectionV1,
+                dashboard: DashboardSectionV1,
+                widgetPhotoPath: String?
+            ) {
+                super.apply(profile, preferences, dashboard, widgetPhotoPath)
+                if (!failed) {
+                    failed = true
+                    throw IOException("simulated failure after DataStore edit")
+                }
+            }
+        }
+        val failingManager = UserDataBackupManager(context, db, lateFailingPreferences)
+        val prepared = failingManager.inspectFile(archive, "rollback-late-source.ironpulse")
+        try {
+            failingManager.applyImport(prepared)
+            org.junit.Assert.fail("expected the import to fail")
+        } catch (e: BackupException) {
+            assertEquals(BackupErrorCode.IO_ERROR, e.code)
+            assertTrue(e.dataPreserved)
+        }
+
+        assertEquals(
+            "DataStore must roll back to the pre-import theme",
+            destinationTheme, preferences.themeModeFlow.first()
+        )
+        assertEquals(destinationSessions, repository.getAllSessions().first().map { it.id })
+        assertTrue(repository.getAllSessions().first().none { it.id == sourceSession })
+    }
+
+    @Test
     fun `a corrupt archive never modifies destination data`() = runBlocking {
         resetToDestinationState()
         val destinationSessions = repository.getAllSessions().first().map { it.id }
@@ -388,6 +442,82 @@ class UserDataBackupIntegrationTest {
         assertNotNull(repository.getUserProfile().first())
     }
 
+    @Test
+    fun importRemapsExerciseIdsCollidingWithDestinationLibrary() = runBlocking {
+        val ids = populateSource()
+        val archive = temp.newFile("collision.ironpulse")
+        manager.exportToFile(archive)
+
+        resetToDestinationState()
+
+        // Simulate a destination whose shipped library assigns these ids to different
+        // exercises (dataset renumbering between releases). Before the remap fix, the
+        // collision guard aborted the whole restore with nothing replaced.
+        db.exerciseDao().upsertAll(
+            listOf(
+                Exercise(
+                    id = ids.aiExercise,
+                    name = "Shifted Library Exercise",
+                    category = "Chest",
+                    bodyPart = "Chest",
+                    target = "Pectorals",
+                    exerciseType = ExerciseType.STANDARD_WEIGHT,
+                    equipment = "Barbell",
+                    sourceId = "424242",
+                    isCustom = false,
+                    isAiGenerated = false
+                ),
+                Exercise(
+                    id = ids.libraryExercise,
+                    name = "Other Destination Library Exercise",
+                    category = "Back",
+                    bodyPart = "Back",
+                    target = "Lats",
+                    exerciseType = ExerciseType.STANDARD_WEIGHT,
+                    equipment = "Barbell",
+                    sourceId = "515151",
+                    isCustom = false,
+                    isAiGenerated = false
+                )
+            )
+        )
+
+        val prepared = manager.inspectFile(archive, "collision.ironpulse")
+        manager.applyImport(prepared)
+
+        // The destination library rows were not overwritten by the imported exercises.
+        val aiIdRow = repository.getExerciseById(ids.aiExercise)!!
+        assertFalse(aiIdRow.isCustom)
+        assertFalse(aiIdRow.isAiGenerated)
+        assertNotEquals("AI Sled Push Test", aiIdRow.name)
+        val libraryIdRow = repository.getExerciseById(ids.libraryExercise)!!
+        assertFalse(libraryIdRow.isCustom)
+        assertFalse(libraryIdRow.isAiGenerated)
+        assertNotEquals("Edited Library Test Press", libraryIdRow.name)
+
+        // The imported exercises were remapped to fresh ids, references included.
+        val remappedAi = repository.getExerciseByName("AI Sled Push Test")!!
+        assertNotEquals(ids.aiExercise, remappedAi.id)
+        assertTrue(remappedAi.isAiGenerated)
+        val remappedLibrary = repository.getExerciseByName("Edited Library Test Press")!!
+        assertNotEquals(ids.libraryExercise, remappedLibrary.id)
+        assertEquals("Edited instructions", remappedLibrary.instructions)
+        assertTrue(remappedLibrary.id in LibraryEditTracker.editedIds(context))
+
+        val sets = repository.getAllCompletedSets().first()
+        val aiSets = sets.filter { it.exerciseName == "AI Sled Push Test" }
+        assertTrue(aiSets.isNotEmpty())
+        assertTrue(aiSets.all { it.exerciseId == remappedAi.id })
+        val librarySets = sets.filter { it.exerciseName == "Edited Library Test Press" }
+        assertTrue(librarySets.isNotEmpty())
+        assertTrue(librarySets.all { it.exerciseId == remappedLibrary.id })
+
+        val routineJson = repository.getAllSavedRoutines().first().single().exercisesJson
+        val items = RoutineParser.parseExercises(routineJson, db.exerciseDao().getAllExercisesList())
+        assertTrue(items.any { it.exerciseId == remappedLibrary.id })
+        assertTrue(items.none { it.exerciseId == ids.libraryExercise })
+    }
+
     private suspend fun populateSource(): SourceIds {
         val profile = UserProfile(
             name = "Test Athlete",
@@ -397,7 +527,6 @@ class UserDataBackupIntegrationTest {
             age = 31,
             preferredUnit = "kg",
             fitnessLevel = "Advanced",
-            customApiKey = "SOURCE_ROOM_KEY_SHOULD_NOT_EXPORT"
         )
         preferences.saveUserProfile(profile)
         repository.saveUserProfile(profile)

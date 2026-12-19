@@ -2,6 +2,7 @@ package com.example.data.model
 
 import android.content.Context
 import com.example.R
+import java.util.Locale
 
 /**
  * The closed vocabularies of the exercise catalog.
@@ -115,7 +116,7 @@ object ExerciseSchema {
     )
 
     /** Whether [raw] is one of the dataset's body part keys, ignoring case and surrounding space. */
-    fun isKnownBodyPart(raw: String): Boolean = raw.trim().lowercase() in DATASET_BODY_PARTS
+    fun isKnownBodyPart(raw: String): Boolean = raw.trim().lowercase(Locale.ROOT) in DATASET_BODY_PARTS
 
     /**
      * The display spelling of a body part.
@@ -127,7 +128,7 @@ object ExerciseSchema {
     fun canonicalBodyPart(raw: String): String {
         val clean = raw.trim().replace(Regex("\\s+"), " ")
         if (clean.isEmpty()) return ""
-        BODY_PART_BY_KEY[clean.lowercase()]?.let { return it }
+        BODY_PART_BY_KEY[clean.lowercase(Locale.ROOT)]?.let { return it }
         return titleCase(clean)
     }
 
@@ -142,7 +143,7 @@ object ExerciseSchema {
     fun canonicalTarget(raw: String): String {
         val clean = raw.trim().replace(Regex("\\s+"), " ")
         if (clean.isEmpty()) return ""
-        TARGET_ALIASES[clean.lowercase()]?.let { return it }
+        TARGET_ALIASES[clean.lowercase(Locale.ROOT)]?.let { return it }
         TARGET_MUSCLES.firstOrNull { it.equals(clean, ignoreCase = true) }?.let { return it }
         return titleCase(clean)
     }
@@ -233,7 +234,7 @@ object ExerciseSchema {
 
     /** Resource id for a localized body-part label, or null for a value outside the vocabulary. */
     fun bodyPartLabelResId(stored: String): Int? =
-        BODY_PART_LABEL_RES[canonicalBodyPart(stored).lowercase()]
+        BODY_PART_LABEL_RES[canonicalBodyPart(stored).lowercase(Locale.ROOT)]
 
     /** Localized label for a stored body part, falling back to the canonical value. */
     fun bodyPartLabel(context: Context, stored: String): String =
@@ -245,7 +246,7 @@ object ExerciseSchema {
 
     /** Resource id for a localized target label, or null for a value outside the vocabulary. */
     fun targetLabelResId(stored: String): Int? =
-        TARGET_LABEL_RES[canonicalTarget(stored).lowercase()]
+        TARGET_LABEL_RES[canonicalTarget(stored).lowercase(Locale.ROOT)]
 
     /** Localized label for a stored target, falling back to the canonical value. */
     fun targetLabel(context: Context, stored: String): String =
@@ -257,7 +258,7 @@ object ExerciseSchema {
 
     /** Resource id for a localized muscle-group chip label. */
     fun muscleCategoryLabelResId(category: String): Int? =
-        CATEGORY_LABEL_RES[category.trim().lowercase()]
+        CATEGORY_LABEL_RES[category.trim().lowercase(Locale.ROOT)]
 
     /** Localized label for a stored muscle category, falling back to the canonical value. */
     fun muscleCategoryLabel(context: Context, category: String): String =

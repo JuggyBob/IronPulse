@@ -105,25 +105,15 @@ class RoutineModificationService(private val db: AppDatabase) {
                                 )
                             }
                         }
+                        // Build via toRoutineItem so drop sets/distance survive approval (17-002);
+                        // only catalog identity fields come from the re-read row.
                         items.add(
-                            RoutineExerciseItem(
+                            proposed.toRoutineItem(day.weekday, day.focus, day.note).copy(
                                 exerciseId = exercise.id,
                                 exerciseName = exercise.name,
                                 exerciseType = exercise.exerciseType,
                                 category = exercise.category,
-                                equipment = exercise.equipment,
-                                targetSets = proposed.targetSets,
-                                targetReps = proposed.targetReps,
-                                targetWeight = proposed.targetWeightKg,
-                                targetAddedWeightKg = proposed.targetAddedWeightKg,
-                                targetHoldSeconds = proposed.targetHoldSeconds,
-                                restSeconds = proposed.restSeconds,
-                                prescription = proposed.prescription,
-                                weekday = day.weekday,
-                                dayTitle = day.focus,
-                                dayNote = day.note,
-                                supersetGroupId = proposed.supersetGroupId,
-                                targetEffortRpe = proposed.targetEffortRpe
+                                equipment = exercise.equipment
                             )
                         )
                     }
@@ -224,13 +214,19 @@ class RoutineModificationService(private val db: AppDatabase) {
                             scheduleVersion = 1
                         )
                     )
+                    val verified = db.savedRoutineDao().getRoutineById(routine.id)
+                        ?: error("The routine could not be read after the change.")
+                    if (verified.exercisesJson != json) {
+                        error("The routine change did not persist correctly.")
+                    }
                     approvedMessageId?.let {
                         db.chatDao().updateMessageStatus(it, ChatMessageStatus.APPROVED)
                     }
+                    // Single-workout routines have no weekday: never report the routine name as one (17-003).
                     return@withTransaction RoutineChangeResult(
                         routineId = routine.id,
                         routineName = routine.name,
-                        weekdayName = routine.name,
+                        weekdayName = "this workout",
                         removedExercise = removed.exerciseName,
                         addedExercise = replacementExercise.name,
                         generatedExerciseId = proposal.generatedExercise?.let { replacementExercise.id }
@@ -240,9 +236,13 @@ class RoutineModificationService(private val db: AppDatabase) {
                 val days = RoutineParser.parseWeek(routine.exercisesJson, exercises)
                 val day = days.firstOrNull { it.weekday == proposal.weekday }
                     ?: error("The proposed weekday is no longer in the routine.")
-                val removed = day.exercises.firstOrNull {
+                val removedIndexInDay = day.exercises.indexOfFirst {
                     it.exerciseName.trim().equals(proposal.removeExerciseName, ignoreCase = true)
-                } ?: error("The exercise to remove is no longer in that day.")
+                }
+                if (removedIndexInDay < 0) {
+                    error("The exercise to remove is no longer in that day.")
+                }
+                val removed = day.exercises[removedIndexInDay]
 
                 val replacementExercise: Exercise = when {
                     proposal.replacementExerciseId != null -> {
@@ -262,38 +262,33 @@ class RoutineModificationService(private val db: AppDatabase) {
                     else -> error("The proposal has no replacement exercise.")
                 }
 
-                val replacementItem = RoutineExerciseItem(
+                // removed.copy keeps this slot's prescription, drop sets, distance and main-set
+                // defaults; only the catalog identity changes (17-002).
+                val replacementItem = removed.copy(
                     exerciseId = replacementExercise.id,
                     exerciseName = replacementExercise.name,
                     exerciseType = replacementExercise.exerciseType,
                     category = replacementExercise.category,
                     equipment = replacementExercise.equipment,
-                    // Keep the athlete's prescription and rest default from the slot being replaced.
-                    targetSets = removed.targetSets,
-                    targetReps = removed.targetReps,
-                    targetWeight = removed.targetWeight,
-                    targetAddedWeightKg = removed.targetAddedWeightKg,
-                    targetHoldSeconds = removed.targetHoldSeconds,
-                    restSeconds = removed.restSeconds,
-                    prescription = removed.prescription,
-                    weekday = proposal.weekday,
-                    dayTitle = removed.dayTitle,
-                    dayNote = removed.dayNote,
-                    supersetGroupId = removed.supersetGroupId,
-                    targetEffortRpe = removed.targetEffortRpe
+                    weekday = proposal.weekday
                 )
 
-                val updatedItems = days.flatMap { routineDay ->
-                    routineDay.exercises.map { item ->
-                        if (routineDay.weekday == proposal.weekday &&
-                            item.exerciseName.trim().equals(removed.exerciseName, ignoreCase = true)
-                        ) {
-                            replacementItem
-                        } else {
-                            item
-                        }
+                // Replace exactly one slot (17-003): the first name match on the proposed day,
+                // never every same-named slot.
+                val updatedItems = days.flatMap { it.exercises }.toMutableList()
+                var globalIndex = -1
+                var offset = 0
+                for (routineDay in days) {
+                    if (routineDay.weekday == proposal.weekday) {
+                        globalIndex = offset + removedIndexInDay
+                        break
                     }
+                    offset += routineDay.exercises.size
                 }
+                if (globalIndex !in updatedItems.indices) {
+                    error("The exercise to remove is no longer in that day.")
+                }
+                updatedItems[globalIndex] = replacementItem
                 val updatedJson = RoutineParser.serializeExercises(updatedItems)
                 db.savedRoutineDao().insertRoutine(
                     routine.copy(

@@ -48,6 +48,9 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
 
 /**
  * The post-workout comparison popup.
@@ -65,57 +68,32 @@ fun WorkoutSummaryDialog(
     onRetry: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
+        IronPulseDialog(
+        title = stringResource(R.string.summary_title),
+        subtitle = stringResource(R.string.summary_title_subtitle, workoutTitle, workoutDate),
+        icon = Icons.Default.AutoAwesome,
+        iconTint = ElectricCyan,
+        onDismiss = onDismiss,
+        closeContentDescription = stringResource(R.string.summary_close_a11y),
+        closeTestTag = "close_workout_summary",
         modifier = Modifier.testTag("workout_summary_dialog"),
-        title = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    androidx.compose.foundation.layout.Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .padding(0.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = null,
-                            tint = ElectricCyan,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                    Column(Modifier.padding(start = 6.dp)) {
-                        Text(
-                            stringResource(R.string.summary_title),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        Text(
-                            stringResource(R.string.summary_title_subtitle, workoutTitle, workoutDate),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = TextMuted
-                        )
-                    }
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("close_workout_summary")
-                ) {
-                    Icon(
-                        Icons.Default.Close,
-                        contentDescription = stringResource(R.string.summary_close_a11y),
-                        tint = TextMuted
-                    )
-                }
-            }
-        },
-        text = {
+        leftButton = if (error != null) IronDialogButton(
+            text = stringResource(R.string.summary_close),
+            role = IronDialogButtonRole.NEUTRAL,
+            onClick = onDismiss
+        ) else null,
+        rightButton = if (error != null && onRetry != null) IronDialogButton(
+            text = stringResource(R.string.summary_try_again),
+            role = IronDialogButtonRole.CONFIRM,
+            testTag = "retry_workout_summary",
+            onClick = onRetry
+        ) else IronDialogButton(
+            text = stringResource(R.string.summary_close),
+            role = IronDialogButtonRole.ACCENT,
+            testTag = "dismiss_workout_summary",
+            onClick = onDismiss
+        ),
+        content = {
             when {
                 loading -> Row(
                     modifier = Modifier
@@ -180,36 +158,5 @@ fun WorkoutSummaryDialog(
                 )
             }
         },
-        confirmButton = {
-            if (error != null && onRetry != null) {
-                Button(
-                    onClick = onRetry,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ElectricCyan,
-                        contentColor = OnAccent
-                    ),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.testTag("retry_workout_summary")
-                ) {
-                    Text(stringResource(R.string.summary_try_again), color = OnAccent, fontWeight = FontWeight.Bold)
-                }
-            } else {
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("dismiss_workout_summary")
-                ) {
-                    Text(stringResource(R.string.summary_close), color = ElectricCyan, fontWeight = FontWeight.Bold)
-                }
-            }
-        },
-        dismissButton = if (error != null) {
-            {
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.summary_close), color = TextMuted)
-                }
-            }
-        } else {
-            null
-        }
     )
 }

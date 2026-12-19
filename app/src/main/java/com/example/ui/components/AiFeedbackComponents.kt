@@ -30,6 +30,7 @@ import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.FireRed
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
+import com.example.ui.components.dialogs.IronMessageDialog
 
 /**
  * Single dialog used by every Gemini powered feature (AI coach chat, routine generator,
@@ -44,57 +45,15 @@ fun AiUnavailableDialog(
     message: String,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
+    IronMessageDialog(
+        title = title,
+        message = message,
+        buttonText = stringResource(R.string.ai_error_dialog_confirm),
+        buttonTestTag = "close_ai_unavailable_button",
+        onDismiss = onDismiss,
+        icon = Icons.Default.ErrorOutline,
+        iconTint = FireRed,
         modifier = Modifier.testTag("ai_unavailable_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .background(FireRed.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ErrorOutline,
-                        contentDescription = null,
-                        tint = FireRed,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
-        },
-        text = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.dp, FireRed.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
-                    .padding(12.dp)
-                    .testTag("ai_unavailable_message")
-            ) {
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("close_ai_unavailable_button")
-            ) {
-                Text(stringResource(R.string.ai_error_dialog_confirm), color = com.example.ui.theme.ElectricCyan, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = null
+        descriptionTestTag = "ai_unavailable_message"
     )
 }

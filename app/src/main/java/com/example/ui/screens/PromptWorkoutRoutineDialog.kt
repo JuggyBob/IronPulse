@@ -50,9 +50,12 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,7 +75,6 @@ import com.example.data.model.CustomRoutinePromptState
 import com.example.data.model.RoutineParser
 import com.example.data.model.SavedRoutine
 import com.example.ui.components.RoutineExerciseListDisplay
-import com.example.ui.components.SelectRoutineDayDialog
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
@@ -85,10 +87,43 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.ThemeRuntime
 import com.example.ui.theme.OnAccent
 import com.example.ui.viewmodel.MainViewModel
+import com.example.ui.components.dialogs.SelectRoutineDayDialog
 
 private data class PromptRoutineExample(
     val title: String,
     val prompt: String
+)
+
+/** Lets the start-day picker survive recreation instead of silently vanishing on rotation. */
+private val promptSavedRoutineSaver = listSaver<SavedRoutine?, Any>(
+    save = { routine ->
+        if (routine == null) {
+            emptyList()
+        } else {
+            listOf<Any>(
+                routine.id, routine.name, routine.description, routine.daysPerWeek,
+                routine.goal, routine.exercisesJson, routine.createdAt,
+                routine.scheduleVersion, routine.modelVersion
+            )
+        }
+    },
+    restore = { saved ->
+        if (saved.isEmpty()) {
+            null
+        } else {
+            SavedRoutine(
+                id = saved[0] as Long,
+                name = saved[1] as String,
+                description = saved[2] as String,
+                daysPerWeek = saved[3] as Int,
+                goal = saved[4] as String,
+                exercisesJson = saved[5] as String,
+                createdAt = saved[6] as Long,
+                scheduleVersion = saved[7] as Int,
+                modelVersion = saved[8] as Int
+            )
+        }
+    }
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -101,9 +136,35 @@ fun PromptWorkoutRoutineDialog(
 ) {
     val promptState by viewModel.customRoutinePromptState.collectAsStateWithLifecycle()
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
-    var routineNameInput by remember { mutableStateOf("") }
-    var promptTextInput by remember { mutableStateOf("") }
-    var showDayPickerForRoutine by remember { mutableStateOf<SavedRoutine?>(null) }
+    var routineNameInput by rememberSaveable { mutableStateOf("") }
+    var promptTextInput by rememberSaveable { mutableStateOf("") }
+    var showDayPickerForRoutine by rememberSaveable(stateSaver = promptSavedRoutineSaver) {
+        mutableStateOf<SavedRoutine?>(null)
+    }
+    // Inputs as they were when the last generation was started, and whether its save is
+    // already running: isSaved only flips after the IO transaction lands, so without this a
+    // second tap (or Save then Start) inside that window enqueues a duplicate routine.
+    var promptAtGeneration by rememberSaveable { mutableStateOf("") }
+    var nameAtGeneration by rememberSaveable { mutableStateOf("") }
+    var promptSaveInFlight by remember { mutableStateOf(false) }
+
+    // Abandoning an unsaved generation clears it, so reopening the dialog cannot resurrect a
+    // routine the athlete walked away from as if it were current.
+    fun dismissPromptDialog() {
+        val success = promptState as? CustomRoutinePromptState.Success
+        if (success != null && !success.isSaved) viewModel.resetCustomRoutinePromptState()
+        onDismiss()
+    }
+
+    // Edits made while generation was Loading must not leave a Success card describing the
+    // old inputs once it lands; any later divergence from the generated-for inputs clears it.
+    LaunchedEffect(promptState, promptTextInput, routineNameInput) {
+        if (promptState is CustomRoutinePromptState.Success &&
+            (promptTextInput != promptAtGeneration || routineNameInput != nameAtGeneration)
+        ) {
+            viewModel.resetCustomRoutinePromptState()
+        }
+    }
 
     val examplePrompts = listOf(
         PromptRoutineExample(
@@ -121,7 +182,7 @@ fun PromptWorkoutRoutineDialog(
     )
 
     Dialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { dismissPromptDialog() },
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Box(
@@ -185,7 +246,7 @@ fun PromptWorkoutRoutineDialog(
                         }
 
                         IconButton(
-                            onClick = onDismiss,
+                            onClick = { dismissPromptDialog() },
                             modifier = Modifier.testTag("close_prompt_routine_dialog")
                         ) {
                             Icon(
@@ -266,7 +327,14 @@ fun PromptWorkoutRoutineDialog(
                         // Routine Name (Optional)
                         OutlinedTextField(
                             value = routineNameInput,
-                            onValueChange = { routineNameInput = it },
+                            onValueChange = {
+                                routineNameInput = it
+                                if (promptState is CustomRoutinePromptState.Success ||
+                                    promptState is CustomRoutinePromptState.Error
+                                ) {
+                                    viewModel.resetCustomRoutinePromptState()
+                                }
+                            },
                             label = { Text(stringResource(R.string.plan_routine_name_optional)) },
                             placeholder = { Text(stringResource(R.string.plan_prompt_name_hint)) },
                             singleLine = true,
@@ -298,7 +366,9 @@ fun PromptWorkoutRoutineDialog(
                                 value = promptTextInput,
                                 onValueChange = {
                                     promptTextInput = it
-                                    if (promptState is CustomRoutinePromptState.Error) {
+                                    if (promptState is CustomRoutinePromptState.Success ||
+                                        promptState is CustomRoutinePromptState.Error
+                                    ) {
                                         viewModel.resetCustomRoutinePromptState()
                                     }
                                 },
@@ -424,9 +494,14 @@ fun PromptWorkoutRoutineDialog(
                                             // Save Action Button
                                             Button(
                                                 onClick = {
-                                                    viewModel.saveCustomPromptRoutine(successState.routine)
+                                                    if (!promptSaveInFlight) {
+                                                        promptSaveInFlight = true
+                                                        viewModel.saveCustomPromptRoutine(successState.routine) {
+                                                            promptSaveInFlight = false
+                                                        }
+                                                    }
                                                 },
-                                                enabled = !successState.isSaved,
+                                                enabled = !successState.isSaved && !promptSaveInFlight,
                                                 colors = ButtonDefaults.buttonColors(
                                                     containerColor = if (successState.isSaved) DarkSurfaceVariant else MintGreen,
                                                     contentColor = if (successState.isSaved) MintGreen else OnAccent,
@@ -558,16 +633,25 @@ fun PromptWorkoutRoutineDialog(
                                         // Start Workout Button (1-click launchable)
                                         Button(
                                             onClick = {
-                                                if (!successState.isSaved) {
-                                                    viewModel.saveCustomPromptRoutine(successState.routine) { savedId ->
-                                                        val savedRoutine = successState.routine.copy(id = savedId)
-                                                        if (parsedDays.size > 1) {
-                                                            showDayPickerForRoutine = savedRoutine
-                                                        } else {
-                                                            viewModel.startRoutineWorkout(savedRoutine)
-                                                            onStartWorkoutDirectly()
-                                                        }
-                                                    }
+                                                if (promptSaveInFlight) {
+                                                    // A save is already running; starting from it
+                                                    // here would enqueue a second routine.
+                                                } else if (!successState.isSaved) {
+                                                    promptSaveInFlight = true
+                                                    viewModel.saveCustomPromptRoutine(
+                                                        successState.routine,
+                                                        onSaved = { savedId ->
+                                                            promptSaveInFlight = false
+                                                            val savedRoutine = successState.routine.copy(id = savedId)
+                                                            if (parsedDays.size > 1) {
+                                                                showDayPickerForRoutine = savedRoutine
+                                                            } else {
+                                                                viewModel.startRoutineWorkout(savedRoutine)
+                                                                onStartWorkoutDirectly()
+                                                            }
+                                                        },
+                                                        onFailed = { promptSaveInFlight = false }
+                                                    )
                                                 } else {
                                                     if (parsedDays.size > 1) {
                                                         showDayPickerForRoutine = successState.routine
@@ -635,7 +719,7 @@ fun PromptWorkoutRoutineDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         OutlinedButton(
-                            onClick = onDismiss,
+                            onClick = { dismissPromptDialog() },
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextMuted),
                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                             shape = RoundedCornerShape(10.dp),
@@ -648,6 +732,8 @@ fun PromptWorkoutRoutineDialog(
 
                         Button(
                             onClick = {
+                                promptAtGeneration = promptTextInput
+                                nameAtGeneration = routineNameInput
                                 viewModel.generateRoutineFromCustomPrompt(
                                     userPrompt = promptTextInput,
                                     customName = routineNameInput

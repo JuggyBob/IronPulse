@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "ja",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "両手にダンベルを持ち、手のひらを前に向けてまっすぐ立ちます。上腕を体に近づけ、ひじを寄せたままにします。手首をまっすぐに保ったまま、ダンベルを肩へ向けてゆっくりカールします。最上部で少し停止し、ゆっくりダンベルを開始位置まで下ろします。希望する回数だけ繰り返します。"
     },
     {
-      "id": "5202",
-      "name": "ウエイト付き懸垂",
-      "category": "背中",
-      "equipment": "ディップベルト / 懸垂バー",
-      "target": "広背筋",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "ウエイト付きチンアップ",
       "category": "背中",
@@ -15854,15 +15845,6 @@
       "category": "背中",
       "equipment": "バー & ベスト",
       "target": "上背部",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "ウエイト付きマッスルアップ",
-      "category": "背中",
-      "equipment": "ディップベルト / 懸垂バー",
-      "target": "広背筋",
       "secondaryMuscles": [],
       "instructions": ""
     },

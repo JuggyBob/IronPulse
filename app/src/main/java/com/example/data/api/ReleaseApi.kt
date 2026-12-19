@@ -4,13 +4,20 @@ import android.util.Log
 import com.example.data.model.AppVersion
 import com.example.data.model.GithubRelease
 import com.example.data.model.ReleaseAsset
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
+import java.net.URI
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
@@ -57,7 +64,8 @@ class ReleaseApi(
             // anonymous on purpose: no token is built into the app, and none is read from the
             // device. The connection is TLS, and the answer is only ever used to find out which
             // version exists and where its own file is.
-            httpClient.newCall(request).execute().use { response ->
+            executeValidated(request) { it.scheme == "https" && it.host == "api.github.com" }
+                .use { response ->
                 val body = response.body?.string().orEmpty()
                 if (!response.isSuccessful) {
                     val reason = when (response.code) {
@@ -74,7 +82,12 @@ class ReleaseApi(
                     )
                 Result.success(release)
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: ReleaseApiException) {
+            Result.failure(e)
         } catch (e: Exception) {
+            currentCoroutineContext().ensureActive()
             Log.w(TAG, "Could not read the latest release", e)
             Result.failure(ReleaseApiException("Could not reach GitHub. Check your connection.", null))
         }
@@ -87,9 +100,73 @@ class ReleaseApi(
      * url on this repository's own release download path, which is the only place an update may
      * come from. A release description is text and is never read as a link.
      */
-    fun isOfficialAssetUrl(url: String): Boolean =
-        url.startsWith("https://github.com/$owner/$repository/releases/download/") ||
-            url.startsWith("https://github.com/$owner/$repository/releases/")
+    fun isOfficialAssetUrl(url: String): Boolean {
+        val uri = try {
+            URI(url)
+        } catch (e: Exception) {
+            return false
+        }
+        if (!"https".equals(uri.scheme, ignoreCase = true)) return false
+        if (!"github.com".equals(uri.host, ignoreCase = true)) return false
+        val segments = uri.path?.split('/')?.filter { it.isNotEmpty() } ?: return false
+        // Only this repository's own release-download path: a bare /releases/ prefix would also
+        // admit tag/expanded-assets pages that merely share the prefix.
+        return segments.size >= 5 &&
+            segments[0].equals(owner, ignoreCase = true) &&
+            segments[1].equals(repository, ignoreCase = true) &&
+            segments[2] == "releases" &&
+            segments[3] == "download"
+    }
+
+    /**
+     * Whether [url] is on a GitHub release-asset CDN host. Real asset downloads redirect from
+     * github.com to one of these signed hosts, so following the redirect is required -- but only
+     * to these hosts over https, never to an arbitrary Location.
+     */
+    private fun isAllowedAssetCdnUrl(url: String): Boolean {
+        val uri = try {
+            URI(url)
+        } catch (e: Exception) {
+            return false
+        }
+        return "https".equals(uri.scheme, ignoreCase = true) &&
+            ASSET_CDN_HOSTS.contains(uri.host?.lowercase(java.util.Locale.ROOT))
+    }
+
+    private fun isAllowedDownloadUrl(url: String): Boolean =
+        isOfficialAssetUrl(url) || isAllowedAssetCdnUrl(url)
+
+    /**
+     * Executes [initial] without OkHttp's automatic redirect following, revalidating every
+     * redirect target with [accept] before following it. The OkHttp call is cancelled when the
+     * calling coroutine is cancelled, so dismissal actually stops the blocking request.
+     */
+    private suspend fun executeValidated(initial: Request, accept: (HttpUrl) -> Boolean): okhttp3.Response {
+        val client = httpClient.newBuilder()
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .build()
+        var request = initial
+        var redirects = 0
+        while (true) {
+            val call = client.newCall(request)
+            currentCoroutineContext()[Job]?.invokeOnCompletion { cause ->
+                if (cause is CancellationException) call.cancel()
+            }
+            val response = call.execute()
+            if (response.code !in REDIRECT_CODES) return response
+            val resolved = response.header("Location")?.let { request.url.resolve(it) }
+            runCatching { response.close() }
+            if (resolved == null || redirects >= MAX_REDIRECTS || !accept(resolved)) {
+                throw ReleaseApiException(
+                    "The link redirected somewhere that is not the official release, so it was not used.",
+                    null
+                )
+            }
+            redirects++
+            request = request.newBuilder().url(resolved).build()
+        }
+    }
 
     /**
      * Downloads a release asset into the app's own storage.
@@ -104,7 +181,12 @@ class ReleaseApi(
         destination: File,
         onProgress: (bytesRead: Long, totalBytes: Long) -> Unit = { _, _ -> }
     ): Result<File> = withContext(Dispatchers.IO) {
-        val temporary = File(destination.parentFile, destination.name + ".part")
+        // Unique per attempt: a cancelled download still writing must never share (and truncate
+        // or delete) the part file of the retry that superseded it.
+        val temporary = File(
+            destination.parentFile,
+            destination.name + "." + UUID.randomUUID().toString() + ".part"
+        )
         try {
             if (!isOfficialAssetUrl(asset.downloadUrl)) {
                 return@withContext Result.failure(
@@ -120,7 +202,8 @@ class ReleaseApi(
 
             // The same anonymous TLS call as the metadata above, and the same reason: the
             // download is only ever the official file of an official release.
-            httpClient.newCall(request).execute().use { response ->
+            executeValidated(request) { isAllowedDownloadUrl(it.toString()) }
+                .use { response ->
                 if (!response.isSuccessful) {
                     return@withContext Result.failure(
                         ReleaseApiException("The download failed (${response.code}).", response.code)
@@ -143,8 +226,10 @@ class ReleaseApi(
                         val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                         var written = 0L
                         while (true) {
+                            currentCoroutineContext().ensureActive()
                             val read = input.read(buffer)
                             if (read <= 0) break
+                            currentCoroutineContext().ensureActive()
                             written += read
                             // Never let a hostile or corrupt asset fill the device.
                             if (written > MAX_DOWNLOAD_BYTES) {
@@ -180,9 +265,17 @@ class ReleaseApi(
                 onProgress(destination.length(), destination.length())
                 Result.success(destination)
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "The release download did not finish", e)
+        } catch (e: CancellationException) {
             temporary.delete()
+            throw e
+        } catch (e: ReleaseApiException) {
+            temporary.delete()
+            Result.failure(e)
+        } catch (e: Exception) {
+            temporary.delete()
+            // A cancelled call surfaces here as an IOException; honour the cancellation.
+            currentCoroutineContext().ensureActive()
+            Log.w(TAG, "The release download did not finish", e)
             Result.failure(ReleaseApiException("The download was interrupted.", null))
         }
     }
@@ -199,6 +292,12 @@ class ReleaseApi(
         private const val TAG = "ReleaseApi"
         private const val USER_AGENT = "IronPulse-Android"
         private const val MAX_DOWNLOAD_BYTES = 200L * 1024L * 1024L
+        private const val MAX_REDIRECTS = 5
+        private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
+        private val ASSET_CDN_HOSTS = setOf(
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com"
+        )
 
         /** The GitHub account the IronPulse releases are published under. */
         const val DEFAULT_OWNER = "JuggyBob"

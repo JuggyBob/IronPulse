@@ -217,8 +217,23 @@ object MonthlyExerciseAnalyzer {
 
     const val WINDOW_DAYS = 30
 
-    private val DAY_LABEL = object : ThreadLocal<SimpleDateFormat>() {
-        override fun initialValue() = SimpleDateFormat("MMM d", Locale.getDefault())
+    // 22-004: keyed on the creation locale so Locale.setDefault cannot freeze old-language labels.
+    private val DAY_LABEL = object : ThreadLocal<Pair<Locale, SimpleDateFormat>>() {
+        override fun initialValue(): Pair<Locale, SimpleDateFormat> {
+            val locale = Locale.getDefault()
+            return locale to SimpleDateFormat("MMM d", locale)
+        }
+    }
+
+    private fun dayLabelFormatter(): SimpleDateFormat {
+        val locale = Locale.getDefault()
+        val cached = DAY_LABEL.get()
+        if (cached == null || cached.first != locale) {
+            val created = locale to SimpleDateFormat("MMM d", locale)
+            DAY_LABEL.set(created)
+            return created.second
+        }
+        return cached.second
     }
 
     /** Epley formula, matching ProgressScreen's MAX_REPS / ESTIMATED_1RM metrics. */
@@ -262,7 +277,7 @@ object MonthlyExerciseAnalyzer {
             .filter { it.timestamp >= windowStart && it.timestamp <= nowMillis }
             .sortedWith(compareBy({ it.timestamp }, { it.id }))
 
-        val formatter = DAY_LABEL.get() ?: SimpleDateFormat("MMM d", Locale.getDefault())
+        val formatter = dayLabelFormatter()
 
         val workingSets = WorkoutMetrics.workingSets(windowSets)
         val warmupSets = windowSets.filter { it.isWarmup }

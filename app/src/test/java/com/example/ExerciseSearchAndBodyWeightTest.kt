@@ -133,11 +133,32 @@ class BodyWeightTimelineTest {
 
     @Test
     fun `a profile edit immediately changes the body weight exercises use`() {
-        // The athlete edits the profile popup: the exercises must follow the new stat right away
-        val before = BodyWeightTimeline.currentWeightKg(75.0)
-        val after = BodyWeightTimeline.currentWeightKg(81.0)
-        assertEquals(75.0, before, 0.001)
-        assertEquals(81.0, after, 0.001)
+        // The athlete edits the profile popup. A set that has not been stamped with a
+        // snapshot yet follows the new stat right away, while a stamped historical set
+        // keeps the weight it was logged at: rewriting it would silently change history
+        // every time the athlete weighs in (the original bug). The previous version only
+        // asserted currentWeightKg(x) == x, which cannot distinguish either behaviour.
+        val unstamped = LoggedSet(
+            sessionId = 1L, exerciseId = 1L, exerciseName = "Pull-Up",
+            exerciseType = ExerciseType.PURE_BODYWEIGHT, setNumber = 1, bodyWeightKg = 0.0
+        )
+        assertEquals(75.0, BodyWeightTimeline.bodyWeightForSet(unstamped, 75.0)!!, 0.001)
+        assertEquals(81.0, BodyWeightTimeline.bodyWeightForSet(unstamped, 81.0)!!, 0.001)
+        assertEquals(81.0, BodyWeightTimeline.bodyWeightForSetOrFallback(unstamped, 81.0), 0.001)
+
+        val stamped = unstamped.copy(bodyWeightKg = 70.0)
+        assertEquals(70.0, BodyWeightTimeline.bodyWeightForSet(stamped, 75.0)!!, 0.001)
+        assertEquals(70.0, BodyWeightTimeline.bodyWeightForSet(stamped, 81.0)!!, 0.001)
+    }
+
+    @Test
+    fun `unusable profile weights never become a body weight`() {
+        // Negative and NaN profile stats are not weights: the fallback applies, and the
+        // nullable variant reports unknown instead of inventing a number.
+        assertEquals(BodyWeightTimeline.FALLBACK_KG, BodyWeightTimeline.currentWeightKg(-3.0), 0.001)
+        assertEquals(BodyWeightTimeline.FALLBACK_KG, BodyWeightTimeline.currentWeightKg(Double.NaN), 0.001)
+        assertEquals(null, BodyWeightTimeline.currentWeightOrNull(-3.0))
+        assertEquals(null, BodyWeightTimeline.currentWeightOrNull(Double.NaN))
     }
 
     @Test

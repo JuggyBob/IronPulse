@@ -1,0 +1,860 @@
+{
+  "schema": "ironpulse.exercise-translations/v1",
+  "locale": "pt-BR",
+  "batch_id": "batch-09-b",
+  "source_file": "docs/i18n/translations/exercise-batches/split/batch-09-b.json",
+  "source_sha256": "6b36e5c766f4882c5dc475ab2d1595e7eedd6cdcb4e7cb040e937f794ec6d9ee",
+  "translation_version": 1,
+  "record_count": 66,
+  "records": [
+    {
+      "id": "1396",
+      "name": "Elevação de panturrilha em pé no aparelho Smith",
+      "category": "Pernas",
+      "equipment": "Aparelho Smith",
+      "target": "Panturrilha",
+      "secondaryMuscles": [
+        "Tornozelo",
+        "Canelas"
+      ],
+      "instructions": "Ajuste a altura da barra do aparelho Smith para que você fique confortavelmente em pé com os pés apoiados no chão. Posicione-se sob a barra com os ombros diretamente abaixo dela e os pés na largura dos ombros. Coloque a ponta dos pés sobre uma plataforma elevada ou anilhas, com os calcanhares pendurados na borda. Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros. Contraia o core e mantenha as costas retas durante todo o exercício. Eleve lentamente os calcanhares o mais alto possível, levantando o peso do corpo sobre a ponta dos pés. Faça uma breve pausa no topo e, em seguida, baixe lentamente os calcanhares de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0776",
+      "name": "Puxada de arranco",
+      "category": "Pernas",
+      "equipment": "Barra",
+      "target": "Quadríceps",
+      "secondaryMuscles": [
+        "Isquiotibial",
+        "Glúteo",
+        "Panturrilha"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e a barra no chão à sua frente. Flexione os joelhos e incline o quadril para baixo em uma posição de agachamento, segurando a barra com pegada por cima. Mantenha as costas retas e o peito erguido enquanto empurra pelos calcanhares para levantar a barra do chão, estendendo o quadril e os joelhos. Conforme a barra alcança a altura do quadril, puxe-a para cima de forma explosiva, erguendo os ombros e levando os cotovelos alto e para os lados. Quando a barra atingir seu ponto mais alto, agache-se rapidamente sob ela, descendo para uma posição de agachamento profundo. Segure a barra acima da cabeça com os braços totalmente estendidos e os joelhos flexionados. Levante-se estendendo o quadril e os joelhos, mantendo a barra acima da cabeça. Baixe a barra de volta à posição inicial invertendo o movimento. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0552",
+      "name": "Clean de kettlebell com dois braços",
+      "category": "Ombros",
+      "equipment": "Kettlebell",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Antebraço"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um kettlebell à frente das coxas com as duas mãos, com as palmas voltadas para você. Flexione levemente os joelhos e incline o quadril, baixando o kettlebell em direção ao chão. Estenda o quadril e os joelhos de forma explosiva, usando o impulso para puxar o kettlebell em direção aos ombros. Quando o kettlebell alcançar a altura dos ombros, gire os punhos e segure-o na posição de apoio, com os cotovelos colados ao corpo e o kettlebell apoiado na parte de trás do antebraço. Baixe o kettlebell de volta à posição inicial e repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1416",
+      "name": "Rotação de membro inferior deitado de bruços com uma perna sobre bola de estabilidade",
+      "category": "Pernas",
+      "equipment": "Bola de estabilidade",
+      "target": "Glúteo",
+      "secondaryMuscles": [
+        "Isquiotibial",
+        "Quadríceps",
+        "Abdômen"
+      ],
+      "instructions": "Deite-se de bruços sobre a bola de estabilidade com o quadril apoiado nela e as pernas estendidas para trás. Apoie as mãos no chão à sua frente para dar suporte. Contraia os glúteos e os músculos do core para estabilizar o corpo. Erga lentamente uma perna do chão, mantendo-a reta e paralela ao chão. Gire a perna para fora, afastando-a do corpo, mantendo o quadril e a parte superior do corpo estáveis. Faça uma breve pausa no final da rotação e, em seguida, retorne lentamente a perna à posição inicial. Repita a rotação com a outra perna. Continue alternando as pernas pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "2464",
+      "name": "Remada caiaque Thibaudeau no cabo",
+      "category": "Costas",
+      "equipment": "Cabo",
+      "target": "Latíssimo do dorso",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Romboides",
+        "Deltoide posterior"
+      ],
+      "instructions": "Acoople uma alça a uma polia baixa e sente-se de frente para o aparelho com os pés apoiados no chão. Segure a alça com a mão direita e estenda o braço por completo, mantendo o cotovelo levemente flexionado. Incline-se à frente pelo quadril, mantendo as costas retas e o abdômen contraído. Puxe a alça em direção ao tronco retraindo a escápula e flexionando o cotovelo, mantendo o braço próximo ao corpo. Contraia os músculos das costas no ponto máximo do movimento e, em seguida, retorne lentamente à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de lado e faça com o braço esquerdo.",
+      "untranslated": []
+    },
+    {
+      "id": "0296",
+      "name": "Supino com halteres em pegada fechada",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Peitoral",
+        "Deltoide"
+      ],
+      "instructions": "Sente-se em um banco plano com um halter em cada mão, apoiados sobre as coxas. Usando as coxas para ajudar a erguer os halteres, levante-os um de cada vez para que você possa segurá-los à sua frente na largura dos ombros. Ao chegar à largura dos ombros, gire os punhos para a frente de modo que as palmas das mãos fiquem voltadas para longe de você. Essa será sua posição inicial. Ao inspirar, baixe lentamente os halteres ao lado do corpo até ficarem aproximadamente na altura do peito. Ao expirar, use os tríceps para levantar os halteres de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0353",
+      "name": "Rosca de concentração unilateral com halter (sobre bola de estabilidade)",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Sente-se em uma bola de estabilidade com os pés apoiados no chão e os joelhos flexionados em um ângulo de 90 graus. Segure um halter em uma mão com a palma voltada para cima e o braço estendido para baixo em direção ao chão. Apoie o cotovelo na parte interna da coxa, logo acima do joelho. Mantendo a parte superior do braço imóvel, expire e faça a rosca do halter em direção ao ombro contraindo o bíceps. Faça uma breve pausa no ponto máximo do movimento e, em seguida, inspire e baixe lentamente o halter de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de braço e repita.",
+      "untranslated": []
+    },
+    {
+      "id": "0205",
+      "name": "Puxada alta no cabo",
+      "category": "Costas",
+      "equipment": "Cabo",
+      "target": "Latíssimo do dorso",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Romboides",
+        "Deltoide posterior"
+      ],
+      "instructions": "Ajuste o aparelho de cabos de modo que a polia fique na posição mais alta. Sente-se de frente para o aparelho com os pés apoiados no chão e os joelhos levemente flexionados. Segure a barra do cabo com pegada por cima, com as mãos um pouco mais afastadas que a largura dos ombros. Incline-se levemente para trás, mantendo as costas retas e o peito erguido. Puxe a barra do cabo em direção ao peito, juntando as escápulas. Faça uma breve pausa no ponto mais baixo do movimento e, em seguida, solte lentamente o cabo de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0384",
+      "name": "Rosca reversa no banco de pregador com halteres",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Sente-se em um banco de pregador com a parte superior dos braços apoiada no acolchoado e o peito encostado no apoio. Segure um halter em cada mão com pegada por baixo, palmas voltadas para cima. Mantendo a parte superior dos braços imóvel, expire e faça a rosca dos halteres contraindo os bíceps. Continue erguendo os halteres até os bíceps estarem totalmente contraídos e os halteres estarem na altura dos ombros. Mantenha a posição contraída por uma breve pausa apertando os bíceps. Inspire e baixe lentamente os halteres de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0231",
+      "name": "Extensão de tríceps unilateral em pé no cabo",
+      "category": "Braços",
+      "equipment": "Cabo",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, de frente para o aparelho de cabos. Segure a alça com a mão direita, com a palma voltada para baixo, e posicione o braço totalmente estendido e paralelo ao chão. Mantenha o cotovelo imóvel e próximo ao corpo. Flexione lentamente o cotovelo, baixando a alça em direção à parte de trás da cabeça. Faça uma breve pausa no ponto mais baixo do movimento e, em seguida, estenda o braço de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de lado e faça o exercício com o braço esquerdo.",
+      "untranslated": []
+    },
+    {
+      "id": "0500",
+      "name": "Limpadores isométricos",
+      "category": "Peito",
+      "equipment": "Peso corporal",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tríceps",
+        "Abdômen"
+      ],
+      "instructions": "Comece deitado de costas em um tapete ou banco. Estenda os braços para os lados, perpendiculares ao corpo. Contraia o core e erga as duas pernas do chão, mantendo-as juntas e retas. Baixe lentamente as pernas para um lado, procurando tocar o chão com os pés enquanto mantém o controle. Faça uma breve pausa e, em seguida, use o core para trazer as pernas de volta à posição inicial. Repita o movimento, agora baixando as pernas para o lado oposto. Continue alternando os lados pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1298",
+      "name": "Supino no chão com kettlebell unilateral",
+      "category": "Peito",
+      "equipment": "Kettlebell",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoide"
+      ],
+      "instructions": "Deite-se de costas no chão com os joelhos flexionados e os pés apoiados no chão. Segure o kettlebell em uma mão com a palma voltada para os pés e o braço estendido para cima em direção ao teto. Baixe lentamente o kettlebell em direção ao peito flexionando o cotovelo, mantendo a parte superior do braço próxima ao corpo. Faça uma breve pausa quando o kettlebell estiver logo acima do peito e, em seguida, empurre-o de volta à posição inicial estendendo o cotovelo. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "0124",
+      "name": "Agachamento amplo com barra",
+      "category": "Pernas",
+      "equipment": "Barra",
+      "target": "Quadríceps",
+      "secondaryMuscles": [
+        "Glúteo",
+        "Isquiotibial",
+        "Panturrilha"
+      ],
+      "instructions": "Fique em pé com os pés mais afastados que a largura dos ombros, com os dedos dos pés levemente voltados para fora. Apoie a barra sobre a parte superior das costas, nos trapézios ou nos deltoides posteriores. Contraia o core e mantenha o peito erguido enquanto baixa o corpo em um agachamento, empurrando o quadril para trás e flexionando os joelhos. Desça até as coxas ficarem paralelas ao chão, ou até onde você conseguir descer com conforto. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre pelos calcanhares para voltar à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0055",
+      "name": "Supino deitado com barra em pegada fechada",
+      "category": "Braços",
+      "equipment": "Barra",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Peitoral",
+        "Deltoide"
+      ],
+      "instructions": "Deite-se em um banco com os pés apoiados no chão e as costas pressionadas contra o banco. Segure a barra com pegada fechada, com as mãos na largura dos ombros e as palmas voltadas para os pés. Retire a barra do suporte e segure-a diretamente acima do peito com os braços totalmente estendidos. Baixe lentamente a barra em direção ao peito, mantendo os cotovelos próximos ao corpo. Faça uma breve pausa quando a barra tocar o peito e, em seguida, empurre-a de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0103",
+      "name": "Rolo abdominal em pé com barra",
+      "category": "Core",
+      "equipment": "Barra",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Costas inferiores"
+      ],
+      "instructions": "Fique em pé com o corpo ereto, os pés na largura dos ombros, segurando a barra com as duas mãos à frente das coxas. Contraia o core e role lentamente a barra em direção ao chão, mantendo as costas retas e os braços estendidos. Continue rolando a barra para a frente até o corpo estar totalmente estendido e as mãos estarem diretamente acima da cabeça. Faça uma breve pausa e, em seguida, role lentamente a barra de volta em direção às coxas, mantendo o controle e o core contraído. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0527",
+      "name": "Jerk duplo com kettlebells",
+      "category": "Ombros",
+      "equipment": "Kettlebell",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Abdômen"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um kettlebell em cada mão na altura dos ombros. Flexione levemente os joelhos e contraia o core. Empurre os kettlebells acima da cabeça, estendendo os braços por completo. Flexione os joelhos e entre rapidamente em um agachamento parcial. Estenda o quadril e os joelhos de forma explosiva, levando os kettlebells para cima. Trave os braços e segure os kettlebells acima da cabeça com os joelhos levemente flexionados. Fique em pé e retorne à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0363",
+      "name": "Remada vertical unilateral com halter",
+      "category": "Ombros",
+      "equipment": "Halter",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Bíceps"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um halter em uma mão com pegada por cima. Deixe o halter pendurado com o braço estendido à frente das coxas, com a palma voltada para o corpo. Mantendo as costas retas e o core contraído, expire e erga o halter em linha reta em direção ao queixo, liderando com o cotovelo. Faça uma breve pausa no topo e, em seguida, inspire e baixe lentamente o halter de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "0160",
+      "name": "Remada sentado no chão com pegada aberta no cabo",
+      "category": "Costas",
+      "equipment": "Cabo",
+      "target": "Costas superiores",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebraço"
+      ],
+      "instructions": "Sente-se no chão com as pernas estendidas e as costas retas. Acoople uma alça a uma polia baixa e posicione o aparelho de cabos atrás de você. Segure a alça com pegada por cima aberta, com as palmas voltadas para baixo. Incline-se levemente para trás, mantendo as costas retas e o peito erguido. Puxe a alça em direção à cintura, juntando as escápulas. Faça uma breve pausa no ponto máximo do movimento e, em seguida, solte lentamente a alça de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0317",
+      "name": "Rosca inclinada com halteres v. 2",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Sente-se em um banco inclinado com um halter em cada mão, com as palmas voltadas para a frente e os braços totalmente estendidos. Mantendo a parte superior dos braços imóvel, expire e faça a rosca dos pesos contraindo os bíceps. Continue erguendo os halteres até os bíceps estarem totalmente contraídos e os halteres estarem na altura dos ombros. Mantenha a posição contraída por uma breve pausa apertando os bíceps. Inspire e comece a baixar lentamente os halteres de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0627",
+      "name": "Barra fixa com pegada mista",
+      "category": "Costas",
+      "equipment": "Peso corporal",
+      "target": "Latíssimo do dorso",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebraço"
+      ],
+      "instructions": "Segure a barra de tração com pegada por baixo (palmas voltadas para você) e as mãos um pouco mais afastadas que a largura dos ombros. Fique suspenso na barra com os braços totalmente estendidos e os pés fora do chão. Contraia os músculos das costas e puxe o corpo em direção à barra, levando o peito à frente. Continue puxando até o queixo ficar acima da barra. Faça uma breve pausa no topo e, em seguida, baixe lentamente o corpo de volta à posição inicial com controle. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "3291",
+      "name": "Pressão Stalder",
+      "category": "Braços",
+      "equipment": "Peso corporal",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Abdômen"
+      ],
+      "instructions": "Comece em pé com os pés na largura dos ombros e os braços estendidos acima da cabeça. Flexione levemente os joelhos e contraia o core. Baixe o corpo em uma posição de agachamento mantendo os braços estendidos acima da cabeça. Ao agachar, pressione os braços em direção ao chão, contraindo os tríceps. Faça uma breve pausa no ponto mais baixo do agachamento e, em seguida, empurre pelos calcanhares para ficar de pé novamente, elevando os braços de volta acima da cabeça ao mesmo tempo. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "2293",
+      "name": "Rosca Zottman no banco de pregador com halteres em pé",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Fique em pé com o corpo ereto, segurando um halter em cada mão com as palmas voltadas para a frente. Apoie a parte superior dos braços no banco de pregador e mantenha os cotovelos levemente flexionados. Faça a rosca dos halteres em direção aos ombros mantendo a parte superior dos braços imóvel. No ponto máximo do movimento, gire os punhos de modo que as palmas fiquem voltadas para baixo. Baixe lentamente os halteres de volta à posição inicial, girando os punhos de volta também. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1278",
+      "name": "Abertura de peito inclinada com halteres sobre bola de estabilidade",
+      "category": "Peito",
+      "equipment": "Halter",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Configure um banco inclinado em um ângulo de 45 graus. Sente-se em uma bola de estabilidade e role para a frente até a parte superior das costas ficar apoiada no banco inclinado. Segure um halter em cada mão com as palmas voltadas uma para a outra e os braços estendidos acima do peito. Baixe os halteres para os lados em um arco amplo até sentir um alongamento no peito. Faça uma breve pausa e, em seguida, contraia os músculos do peito para trazer os halteres de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0046",
+      "name": "Agachamento hack com barra",
+      "category": "Pernas",
+      "equipment": "Barra",
+      "target": "Glúteo",
+      "secondaryMuscles": [
+        "Quadríceps",
+        "Isquiotibial",
+        "Panturrilha"
+      ],
+      "instructions": "Comece em pé com os pés na largura dos ombros e os dedos dos pés levemente voltados para fora. Segure a barra atrás das pernas, apoiando-a sobre a parte superior das coxas. Baixe o corpo flexionando os joelhos e o quadril, mantendo as costas retas e o peito erguido. Continue descendo até as coxas ficarem paralelas ao chão, ou até onde você conseguir descer com conforto. Faça uma breve pausa e, em seguida, empurre pelos calcanhares para voltar à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1642",
+      "name": "Rosca de concentração unilateral sentado no cabo",
+      "category": "Braços",
+      "equipment": "Cabo",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Sente-se em um banco com os pés apoiados no chão e as costas retas. Segure uma alça com uma mão e apoie o cotovelo na parte interna da coxa, logo acima do joelho. Mantenha a parte superior do braço imóvel e faça a rosca da alça em direção ao ombro enquanto expira. Faça uma breve pausa no ponto máximo do movimento contraindo os bíceps. Baixe lentamente a alça de volta à posição inicial enquanto inspira. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "0352",
+      "name": "Supino com halteres em pegada neutra",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Peitoral",
+        "Deltoide"
+      ],
+      "instructions": "Deite-se em um banco com os pés apoiados no chão e as costas pressionadas contra o banco. Segure um halter em cada mão com pegada neutra (palmas voltadas uma para a outra) e os braços estendidos para cima sobre o peito. Baixe lentamente os halteres em direção ao peito, mantendo os cotovelos próximos ao corpo. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre os halteres de volta à posição inicial estendendo os braços por completo. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0027",
+      "name": "Remada curvada com barra",
+      "category": "Costas",
+      "equipment": "Barra",
+      "target": "Costas superiores",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Antebraço"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Incline-se à frente pelo quadril mantendo as costas retas e o peito erguido. Segure a barra com pegada por cima, com as mãos um pouco mais afastadas que a largura dos ombros. Puxe a barra em direção à parte inferior do peito retraindo as escápulas e contraindo os músculos das costas. Faça uma breve pausa no topo e, em seguida, baixe lentamente a barra de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1758",
+      "name": "Abdominal assistido",
+      "category": "Core",
+      "equipment": "Assistido",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Flexores do quadril"
+      ],
+      "instructions": "Sente-se na borda de um banco ou peça a alguém para segurar seus pés. Deite-se de costas com os joelhos flexionados e os pés apoiados no chão. Coloque as mãos atrás da cabeça com os cotovelos apontando para fora. Contraindo o abdômen, erga lentamente a parte superior do corpo do chão, curvando-se para a frente até o tronco formar um ângulo de 45 graus com o chão. Faça uma breve pausa no topo e, em seguida, baixe lentamente a parte superior do corpo de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0219",
+      "name": "Desenvolvimento de ombros no cabo",
+      "category": "Ombros",
+      "equipment": "Cabo",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Costas superiores"
+      ],
+      "instructions": "Ajuste o aparelho de cabos de modo que as alças fiquem na altura dos ombros. Fique em pé de costas para o aparelho com os pés na largura dos ombros. Segure as alças com pegada por cima e traga-as até a altura dos ombros, com os cotovelos flexionados e apontando para fora. Empurre as alças para cima até os braços estarem totalmente estendidos acima da cabeça. Faça uma breve pausa no topo e, em seguida, baixe lentamente as alças de volta à altura dos ombros. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0655",
+      "name": "Flexão de braço (sobre bola de estabilidade)",
+      "category": "Peito",
+      "equipment": "Bola de estabilidade",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoide",
+        "Abdômen"
+      ],
+      "instructions": "Coloque a bola de estabilidade no chão e posicione-se de bruços com as mãos sobre a bola, na largura dos ombros. Estenda as pernas para trás, equilibrando-se sobre os dedos dos pés. Contraia o core e baixe o peito em direção à bola flexionando os cotovelos, mantendo o corpo em linha reta. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre-se de volta à posição inicial estendendo os braços. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0386",
+      "name": "Abertura reversa com rotação de halteres",
+      "category": "Ombros",
+      "equipment": "Halter",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Romboides"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e segure um halter em cada mão com as palmas voltadas para dentro. Flexione levemente os joelhos e incline-se à frente pelo quadril, mantendo as costas retas e o peito erguido. Erga os braços para os lados, mantendo os cotovelos levemente flexionados, até ficarem paralelos ao chão. Gire os braços de modo que as palmas fiquem voltadas para baixo. Baixe lentamente os braços de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0774",
+      "name": "Desenvolvimento militar em pé no aparelho Smith",
+      "category": "Ombros",
+      "equipment": "Aparelho Smith",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Costas superiores"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros. Retire a barra do suporte e traga-a até a altura dos ombros, com as palmas voltadas para a frente. Empurre a barra para cima até os braços estarem totalmente estendidos acima da cabeça. Faça uma breve pausa no topo e, em seguida, baixe lentamente a barra de volta à altura dos ombros. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0969",
+      "name": "V-up alternado com faixa",
+      "category": "Core",
+      "equipment": "Faixa",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Flexores do quadril"
+      ],
+      "instructions": "Deite-se de costas com as pernas estendidas e os braços estendidos acima da cabeça, segurando a faixa. Contraia o abdômen e erga as pernas e a parte superior do corpo ao mesmo tempo, levando as mãos em direção aos pés. Ao baixar as pernas e a parte superior do corpo de volta, troque a posição das pernas, cruzando uma sobre a outra. Repita o movimento alternando a posição das pernas a cada repetição. Continue pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0354",
+      "name": "Extensão de tríceps unilateral com halter",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e segure um halter na mão direita. Flexione levemente os joelhos e incline-se à frente pelo quadril, mantendo as costas retas. Traga o cotovelo direito para o lado do corpo, mantendo-o flexionado em um ângulo de 90 graus. Estenda o braço direito para trás, contraindo os tríceps no ponto máximo do movimento. Baixe lentamente o halter de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de lado.",
+      "untranslated": []
+    },
+    {
+      "id": "0746",
+      "name": "Encolhimento de ombros no aparelho Smith",
+      "category": "Costas",
+      "equipment": "Aparelho Smith",
+      "target": "Trapézio",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Segure a barra com pegada por cima, com as mãos um pouco mais afastadas que a largura dos ombros. Mantenha os braços retos e deixe a barra pendurada à frente das coxas. Erga os ombros reto em direção às orelhas, contraindo os trapézios no topo. Mantenha por um momento e, em seguida, baixe os ombros de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0094",
+      "name": "Torção sentado com barra",
+      "category": "Core",
+      "equipment": "Barra",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Oblíquo",
+        "Costas inferiores"
+      ],
+      "instructions": "Sente-se em um banco plano com os pés apoiados no chão e os joelhos flexionados. Segure uma barra com as duas mãos à frente do peito, mantendo os cotovelos levemente flexionados. Contraia o core e gire lentamente o tronco para um lado, mantendo as costas retas. Faça uma breve pausa no final da torção e, em seguida, gire lentamente de volta à posição inicial. Repita a torção para o outro lado. Continue alternando os lados pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "2741",
+      "name": "Rosca de bíceps em pé com pegada aberta na barra EZ",
+      "category": "Braços",
+      "equipment": "Barra EZ",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Fique em pé com o corpo ereto, os pés na largura dos ombros, segurando a barra EZ com pegada por baixo e as mãos mais afastadas que a largura dos ombros. Mantenha os cotovelos próximos ao tronco e a parte superior dos braços imóvel durante todo o movimento. Faça a rosca da barra em direção aos ombros contraindo os bíceps. Faça uma breve pausa no topo e, em seguida, baixe lentamente a barra de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0874",
+      "name": "Abdominal crunch em pé no cabo (com corda)",
+      "category": "Core",
+      "equipment": "Cabo",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Oblíquo"
+      ],
+      "instructions": "Acoople uma corda a um aparelho de cabos na altura do peito. Fique em pé de costas para o aparelho com os pés na largura dos ombros. Segure a corda com as duas mãos e traga-a atrás da cabeça, mantendo os cotovelos flexionados. Contraia o abdômen e faça lentamente um crunch do tronco para a frente, levando os cotovelos em direção aos joelhos. Faça uma breve pausa no ponto máximo do crunch e, em seguida, retorne lentamente à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "3758",
+      "name": "Supino de peito em pé no aparelho de alavanca",
+      "category": "Peito",
+      "equipment": "Aparelho de alavanca",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tríceps"
+      ],
+      "instructions": "Ajuste a altura do assento e posicione-se no aparelho com os pés apoiados no chão. Segure as alças com pegada por cima e posicione as mãos na altura do peito. Empurre as alças para a frente até os braços estarem totalmente estendidos, mantendo os cotovelos levemente flexionados. Faça uma breve pausa e, em seguida, traga lentamente as alças de volta em direção ao peito, mantendo o controle durante todo o movimento. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1587",
+      "name": "Sequência de postura em ângulo amplo sentado",
+      "category": "Pernas",
+      "equipment": "Peso corporal",
+      "target": "Isquiotibial",
+      "secondaryMuscles": [
+        "Quadríceps",
+        "Panturrilha"
+      ],
+      "instructions": "Sente-se no chão com as pernas estendidas em um ângulo amplo. Flexione os pés e contraia os quadríceps. Apoie as mãos no chão atrás de você para dar suporte. Mantendo as costas retas, incline-se à frente pelo quadril. Continue inclinando-se para a frente até sentir um alongamento nos isquiotibiais. Mantenha essa posição por algumas respirações. Solte lentamente o alongamento e retorne à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0075",
+      "name": "Elevação posterior de deltoide com barra",
+      "category": "Ombros",
+      "equipment": "Barra",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Romboides"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e segure uma barra com pegada por cima, palmas voltadas para baixo. Flexione levemente os joelhos e incline-se à frente pelo quadril, mantendo as costas retas. Erga a barra para os lados, mantendo os braços retos, até ficarem paralelos ao chão. Faça uma breve pausa no topo e, em seguida, baixe lentamente a barra de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0129",
+      "name": "Mergulho em banco (joelhos flexionados)",
+      "category": "Braços",
+      "equipment": "Peso corporal",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Peitoral",
+        "Deltoide"
+      ],
+      "instructions": "Sente-se na borda de um banco ou cadeira com as mãos segurando a borda ao lado dos quadris. Deslize o corpo para fora do banco e estenda as pernas à sua frente, mantendo os calcanhares no chão. Flexione os cotovelos e baixe o corpo em direção ao chão, mantendo as costas próximas ao banco. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre-se de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0065",
+      "name": "Supino no chão com barra unilateral",
+      "category": "Braços",
+      "equipment": "Barra",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Peitoral",
+        "Deltoide"
+      ],
+      "instructions": "Deite-se de costas no chão com os joelhos flexionados e os pés apoiados no chão. Segure a barra com uma mão, com a palma voltada para cima, e estenda o braço para cima sobre o peito. Baixe lentamente a barra em direção ao peito, mantendo o cotovelo próximo ao corpo. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre a barra de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "3166",
+      "name": "Remada em pé com peso corporal",
+      "category": "Costas",
+      "equipment": "Peso corporal",
+      "target": "Costas superiores",
+      "secondaryMuscles": [
+        "Bíceps",
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Segure uma barra ou alças com pegada por cima, palmas voltadas para baixo. Mantenha as costas retas e o core contraído. Puxe a barra ou as alças em direção ao corpo, juntando as escápulas. Faça uma breve pausa no ponto máximo do movimento. Solte lentamente e estenda os braços de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0590",
+      "name": "Desenvolvimento de ombros unilateral no aparelho de alavanca",
+      "category": "Ombros",
+      "equipment": "Aparelho de alavanca",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Costas superiores"
+      ],
+      "instructions": "Ajuste a altura do assento e posicione-se no aparelho com as costas apoiadas no encosto. Segure a alça da alavanca com uma mão e posicione o cotovelo em um ângulo de 90 graus. Empurre a alavanca para cima até o braço estar totalmente estendido acima da cabeça. Faça uma breve pausa no topo e, em seguida, baixe lentamente a alavanca de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "0641",
+      "name": "Otis Up",
+      "category": "Core",
+      "equipment": "Com peso",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Flexores do quadril",
+        "Costas inferiores"
+      ],
+      "instructions": "Deite-se de costas com os joelhos flexionados e os pés apoiados no chão. Coloque as mãos atrás da cabeça com os cotovelos apontando para fora. Contraindo o abdômen, erga lentamente a parte superior do corpo do chão, curvando-se para a frente até o tronco formar um ângulo de 45 graus com o chão. Faça uma breve pausa no topo e, em seguida, baixe lentamente a parte superior do corpo de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0311",
+      "name": "Elevação lateral com halteres na pegada polegar para cima",
+      "category": "Ombros",
+      "equipment": "Halter",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Manguito rotador"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um halter em cada mão com as palmas voltadas para o corpo. Mantenha as costas retas e contraia o core. Erga os braços para os lados, mantendo os cotovelos levemente flexionados, até ficarem paralelos ao chão. Faça uma breve pausa no topo e, em seguida, baixe lentamente os braços de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "3670",
+      "name": "Abdominal declinado com peso",
+      "category": "Core",
+      "equipment": "Com peso",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Flexores do quadril",
+        "Costas inferiores"
+      ],
+      "instructions": "Deite-se em um banco declinado com os pés fixados sob os apoios para os pés. Coloque as mãos atrás da cabeça ou cruzadas sobre o peito. Contraia o abdômen e erga lentamente a parte superior do corpo do banco, curvando-se para a frente até o tronco ficar perpendicular ao chão. Faça uma breve pausa no topo e, em seguida, baixe lentamente a parte superior do corpo de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0391",
+      "name": "Rosca de bíceps sentado com halteres",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Bíceps",
+      "secondaryMuscles": [
+        "Antebraço"
+      ],
+      "instructions": "Sente-se em um banco com os pés apoiados no chão e um halter em cada mão, com as palmas voltadas para a frente. Mantenha as costas retas e os cotovelos próximos ao tronco. Expire e faça a rosca dos halteres em direção aos ombros contraindo os bíceps. Faça uma breve pausa no topo e, em seguida, inspire e baixe lentamente os halteres de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0341",
+      "name": "Elevação posterior de deltoide deitado com halter unilateral",
+      "category": "Ombros",
+      "equipment": "Halter",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Trapézio",
+        "Romboides"
+      ],
+      "instructions": "Deite-se de bruços em um banco plano com um halter em uma mão, com a palma voltada para dentro. Estenda o braço reto para baixo em direção ao chão, mantendo-o próximo ao corpo. Erga o braço para cima e para trás, aproximando a escápula da coluna. Faça uma breve pausa no topo e, em seguida, baixe lentamente o braço de volta à posição inicial. Repita pelo número desejado de repetições e, em seguida, troque de braço.",
+      "untranslated": []
+    },
+    {
+      "id": "1739",
+      "name": "Extensão de tríceps alternada em pé com halteres",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um halter em cada mão. Flexione levemente os joelhos e incline-se à frente pelo quadril, mantendo as costas retas. Estenda os braços para trás, mantendo os cotovelos próximos ao corpo. Faça uma breve pausa no topo e, em seguida, baixe lentamente os halteres de volta à posição inicial. Repita com o outro braço, alternando os lados a cada repetição.",
+      "untranslated": []
+    },
+    {
+      "id": "0138",
+      "name": "Bottoms-Up",
+      "category": "Core",
+      "equipment": "Peso corporal",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Oblíquo",
+        "Flexores do quadril"
+      ],
+      "instructions": "Deite-se de costas com as pernas estendidas e os braços ao lado do corpo. Flexione os joelhos e traga-os em direção ao peito, mantendo os pés fora do chão. Contraindo o abdômen, erga o quadril do chão, levando os joelhos em direção à cabeça. Faça uma breve pausa no topo e, em seguida, baixe lentamente o quadril de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1728",
+      "name": "Extensão de tríceps com dois braços no cabo",
+      "category": "Braços",
+      "equipment": "Cabo",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Segure uma alça em cada mão com as palmas voltadas para dentro e os braços flexionados em um ângulo de 90 graus. Mantendo a parte superior dos braços imóvel, estenda os antebraços para trás até os braços estarem totalmente estendidos. Faça uma breve pausa e, em seguida, retorne lentamente à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0777",
+      "name": "Lançador de feitiços",
+      "category": "Core",
+      "equipment": "Halter",
+      "target": "Abdômen",
+      "secondaryMuscles": [
+        "Oblíquo",
+        "Costas inferiores"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e segure um halter em uma mão. Flexione levemente os joelhos e incline-se à frente pela cintura, mantendo as costas retas. Estenda o braço com o halter em direção ao pé oposto, girando o tronco ao fazê-lo. Retorne à posição inicial e repita do outro lado. Continue alternando os lados pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0816",
+      "name": "Pressão de tríceps",
+      "category": "Braços",
+      "equipment": "Peso corporal",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros e os joelhos levemente flexionados. Estenda os braços para a frente, paralelos ao chão. Flexione os cotovelos e baixe o corpo em direção ao chão, mantendo a parte superior dos braços próxima aos lados. Faça uma breve pausa no ponto mais baixo e, em seguida, empurre-se de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "3220",
+      "name": "Saltos com pernas abertas (masculino)",
+      "category": "Calistenia",
+      "equipment": "Peso corporal",
+      "target": "Sistema cardiovascular",
+      "secondaryMuscles": [
+        "Quadríceps",
+        "Isquiotibial",
+        "Panturrilha"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros. Flexione os joelhos e baixe o corpo em uma posição de agachamento. Salte para cima de forma explosiva, estendendo as pernas e os braços. Enquanto estiver no ar, abra as pernas e leve os braços para os lados. Aterre suavemente com os pés na largura dos ombros, flexionando os joelhos para absorver o impacto. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1284",
+      "name": "Pullover deitado com halter sobre bola de estabilidade",
+      "category": "Peito",
+      "equipment": "Halter",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Deltoide",
+        "Costas superiores"
+      ],
+      "instructions": "Sente-se em uma bola de estabilidade e role para a frente até a parte superior das costas ficar apoiada na bola. Segure um halter com as duas mãos e estenda os braços para cima sobre o peito. Baixe lentamente o halter atrás da cabeça mantendo os braços retos. Faça uma breve pausa e, em seguida, erga o halter de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1389",
+      "name": "Alongamento do tibial posterior",
+      "category": "Pernas",
+      "equipment": "Corda",
+      "target": "Panturrilha",
+      "secondaryMuscles": [
+        "Isquiotibial",
+        "Quadríceps"
+      ],
+      "instructions": "Sente-se no chão com as pernas estendidas à sua frente. Passe a corda em volta da ponta do pé e segure as extremidades com as mãos. Puxe suavemente a corda em sua direção, flexionando o pé e alongando os músculos da panturrilha. Mantenha o alongamento por 20-30 segundos. Solte a tensão da corda e relaxe o pé. Repita o alongamento com a outra perna.",
+      "untranslated": []
+    },
+    {
+      "id": "1316",
+      "name": "Pullover com barra e braços flexionados",
+      "category": "Costas",
+      "equipment": "Barra",
+      "target": "Latíssimo do dorso",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Peitoral"
+      ],
+      "instructions": "Deite-se em um banco com a cabeça em uma extremidade e os pés no chão. Segure uma barra com pegada na largura dos ombros e estenda os braços acima do peito. Baixe a barra atrás da cabeça mantendo os braços levemente flexionados. Faça uma breve pausa e, em seguida, erga a barra de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0351",
+      "name": "Extensão de tríceps deitado com halteres",
+      "category": "Braços",
+      "equipment": "Halter",
+      "target": "Tríceps",
+      "secondaryMuscles": [
+        "Deltoide"
+      ],
+      "instructions": "Deite-se em um banco com um halter em cada mão, com as palmas voltadas uma para a outra. Estenda os braços para cima sobre o peito, mantendo os cotovelos próximos ao corpo. Baixe os halteres em direção à testa flexionando os cotovelos. Faça uma breve pausa e, em seguida, estenda os braços de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "1167",
+      "name": "Alongamento dinâmico de peito (masculino)",
+      "category": "Peito",
+      "equipment": "Peso corporal",
+      "target": "Peitoral",
+      "secondaryMuscles": [
+        "Deltoide",
+        "Tríceps"
+      ],
+      "instructions": "Fique em pé com o corpo ereto e os pés na largura dos ombros. Estenda os braços para os lados, paralelos ao chão. Traga lentamente os braços para a frente, cruzando-os diante do corpo. Sinta o alongamento nos músculos do peito. Mantenha o alongamento por 10-30 segundos. Retorne à posição inicial e repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0426",
+      "name": "Desenvolvimento de ombros acima da cabeça em pé com halteres",
+      "category": "Ombros",
+      "equipment": "Halter",
+      "target": "Deltoide",
+      "secondaryMuscles": [
+        "Tríceps",
+        "Costas superiores"
+      ],
+      "instructions": "Fique em pé com os pés na largura dos ombros, segurando um halter em cada mão na altura dos ombros com as palmas voltadas para a frente. Empurre os halteres para cima até os braços estarem totalmente estendidos acima da cabeça. Faça uma breve pausa no topo e, em seguida, baixe lentamente os halteres de volta à altura dos ombros. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "0833",
+      "name": "Elevação de panturrilha tipo burro com peso",
+      "category": "Pernas",
+      "equipment": "Com peso",
+      "target": "Panturrilha",
+      "secondaryMuscles": [
+        "Isquiotibial",
+        "Glúteo"
+      ],
+      "instructions": "Fique em pé sobre uma plataforma elevada com os dedos dos pés na borda e os calcanhares pendurados. Apoie-se em um objeto estável para manter o equilíbrio. Eleve os calcanhares o mais alto possível estendendo os tornozelos. Faça uma breve pausa no topo e, em seguida, baixe lentamente os calcanhares de volta à posição inicial. Repita pelo número desejado de repetições.",
+      "untranslated": []
+    },
+    {
+      "id": "2133",
+      "name": "Caminhada do fazendeiro",
+      "category": "Pernas",
+      "equipment": "Halter",
+      "target": "Quadríceps",
+      "secondaryMuscles": [
+        "Panturrilha",
+        "Antebraço",
+        "Abdômen"
+      ],
+      "instructions": "Fique em pé com o corpo ereto, segurando um halter em cada mão com as palmas voltadas para os lados. Mantenha as costas retas e os ombros para trás. Dê passos pequenos e controlados para a frente, mantendo a postura ereta. Continue caminhando pela distância ou tempo desejado. Para terminar, pare de caminhar e baixe cuidadosamente os halteres ao lado do corpo.",
+      "untranslated": []
+    },
+    {
+      "id": "1710",
+      "name": "Alongamento de glúteo e piriforme deitado assistido",
+      "category": "Pernas",
+      "equipment": "Assistido",
+      "target": "Glúteo",
+      "secondaryMuscles": [
+        "Isquiotibial"
+      ],
+      "instructions": "Deite-se de costas com as pernas estendidas. Flexione o joelho direito e coloque o tornozelo direito sobre a coxa esquerda, logo acima do joelho. Segure a coxa esquerda com as duas mãos e puxe-a suavemente em direção ao peito. Mantenha o alongamento por 20-30 segundos. Solte o alongamento e repita do outro lado.",
+      "untranslated": []
+    },
+    {
+      "id": "1368",
+      "name": "Círculos de tornozelo",
+      "category": "Pernas",
+      "equipment": "Peso corporal",
+      "target": "Panturrilha",
+      "secondaryMuscles": [
+        "Estabilizadores do tornozelo"
+      ],
+      "instructions": "Sente-se no chão com as pernas estendidas à sua frente. Erga uma perna do chão e gire o tornozelo em um movimento circular. Faça o número desejado de círculos em uma direção e, em seguida, mude para a outra direção. Repita com a outra perna.",
+      "untranslated": []
+    }
+  ]
+}

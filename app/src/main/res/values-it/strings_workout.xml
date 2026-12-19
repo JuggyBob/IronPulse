@@ -52,8 +52,14 @@
     <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
     <string name="workout_removed_from_workout">%1$s rimosso da questo allenamento</string>
     <string name="workout_undo">Annulla</string>
+    <string name="workout_duplicate_prescription_warning">%1$s è programmato più di una volta in questa routine — compare una sola volta in questo allenamento; la seconda copia resta nella routine salvata.</string>
+    <string name="workout_stop_timer_a11y">Ferma timer di recupero</string>
+    <string name="workout_restart_timer_a11y">Riavvia timer di recupero</string>
+    <string name="workout_exact_alarm_allow">Consentire sveglie esatte</string>
+    <string name="workout_set_deleted">Serie eliminata</string>
     <string name="workout_no_exercises_yet">Nessun esercizio in questo allenamento.</string>
     <string name="workout_superset_title">Superserie</string>
+    <string name="workout_superset_unavailable" translatable="true">Al momento non è possibile collegare un esercizio adiacente. Ogni esercizio richiede almeno una serie e non deve già far parte di un superset.</string>
     <string name="workout_superset_description">Collega questo esercizio a uno adiacente. Ognuno mantiene le proprie serie.</string>
     <string name="workout_close_superset_a11y">Chiudi la finestra superserie</string>
     <string name="workout_link_previous">Collega al precedente</string>

@@ -263,7 +263,11 @@ object BackupMapper {
         // A pre-drop-set archive has no UID. Deriving it from the stable row id keeps export and
         // import comparable, while every genuinely new set already carries its own UUID.
         setUid = dto.setUid.ifBlank {
-            if (dto.id > 0L) "legacy-${dto.id}" else ""
+            if (dto.id > 0L) {
+                "legacy-${dto.id}"
+            } else {
+                "legacy-${dto.sessionId}-${dto.timestamp}-${dto.exerciseId}-${dto.setNumber}-${dto.dropIndex}"
+            }
         },
         parentSetUid = dto.parentSetUid?.takeIf { it.isNotBlank() },
         dropIndex = dto.dropIndex.coerceAtLeast(0),
@@ -307,7 +311,7 @@ object BackupMapper {
 
     fun scheduleDayFromDto(dto: ScheduledWorkoutDayV1): ScheduledWorkoutDay = ScheduledWorkoutDay(
         dateStart = dto.dateStart,
-        dateKey = dto.dateKey,
+        dateKey = dto.dateKey.takeIf { it != 0L } ?: com.example.data.model.LocalDateKey.keyOf(dto.dateStart),
         routineId = dto.routineId,
         weekday = dto.weekday,
         dayTitle = dto.dayTitle,

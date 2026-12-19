@@ -29,7 +29,7 @@ object XlsxWriter {
             entry(zip, "xl/_rels/workbook.xml.rels", workbookRels(sheets.size))
             entry(zip, "xl/styles.xml", styles())
             sheets.forEachIndexed { index, table ->
-                entry(zip, "xl/worksheets/sheet${index + 1}.xml", sheet(table))
+                entry(zip, "xl/worksheets/sheet${index + 1}.xml") { out -> writeSheet(table, out) }
             }
         }
     }
@@ -37,6 +37,12 @@ object XlsxWriter {
     private fun entry(zip: ZipOutputStream, name: String, content: String) {
         zip.putNextEntry(ZipEntry(name))
         zip.write(content.toByteArray(Charsets.UTF_8))
+        zip.closeEntry()
+    }
+
+    private fun entry(zip: ZipOutputStream, name: String, write: (OutputStream) -> Unit) {
+        zip.putNextEntry(ZipEntry(name))
+        write(zip)
         zip.closeEntry()
     }
 
@@ -89,29 +95,32 @@ object XlsxWriter {
             """<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>""" +
             """</styleSheet>"""
 
-    private fun sheet(table: ExportTable): String = buildString {
-        append("""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""")
-        append("""<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">""")
-        append("<cols>")
+    // Rows stream straight into the zip entry: a large history-export sheet is never built as
+    // one whole String (and then copied again into UTF-8 bytes) in memory.
+    private fun writeSheet(table: ExportTable, output: OutputStream) {
+        fun w(text: String) = output.write(text.toByteArray(Charsets.UTF_8))
+        w("""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""")
+        w("""<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">""")
+        w("<cols>")
         table.columns.forEachIndexed { index, column ->
             val width = (column.length + 4).coerceIn(10, 42)
-            append("""<col min="${index + 1}" max="${index + 1}" width="$width" customWidth="1"/>""")
+            w("""<col min="${index + 1}" max="${index + 1}" width="$width" customWidth="1"/>""")
         }
-        append("</cols><sheetData>")
-        append("<row r=\"1\">")
+        w("</cols><sheetData>")
+        w("<row r=\"1\">")
         table.columns.forEachIndexed { index, column ->
-            append(inlineCell(index, 1, column, style = 1))
+            w(inlineCell(index, 1, column, style = 1))
         }
-        append("</row>")
+        w("</row>")
         table.rows.forEachIndexed { rowIndex, row ->
             val r = rowIndex + 2
-            append("<row r=\"$r\">")
+            w("<row r=\"$r\">")
             table.columns.indices.forEach { columnIndex ->
-                append(inlineCell(columnIndex, r, row.getOrNull(columnIndex), style = 0))
+                w(inlineCell(columnIndex, r, row.getOrNull(columnIndex), style = 0))
             }
-            append("</row>")
+            w("</row>")
         }
-        append("</sheetData></worksheet>")
+        w("</sheetData></worksheet>")
     }
 
     private fun inlineCell(column: Int, row: Int, value: String?, style: Int): String {

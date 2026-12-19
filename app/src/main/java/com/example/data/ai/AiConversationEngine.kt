@@ -114,6 +114,16 @@ class AiConversationEngine(
                     AiCompatibilityProtocol.parseToolCalls(response.text).orEmpty()
                 else -> emptyList()
             }
+            val incompleteFinish = lastFinishReason == AiFinishReason.LENGTH ||
+                lastFinishReason == AiFinishReason.CONTENT_FILTER
+            if (incompleteFinish && requested.isNotEmpty()) {
+                // A truncated/filtered response may carry incomplete arguments: never execute them (15-003).
+                throw AiException(
+                    AiErrorKind.PARSE,
+                    "The AI provider stopped before finishing its response, so no tools were " +
+                        "run. Please try again or ask a narrower question."
+                )
+            }
             requestedCalls += requested.size
             // Native providers may emit an arbitrary number of parallel calls. Keep the transcript
             // valid by executing at most one bounded batch and letting the model continue next turn.
@@ -124,7 +134,9 @@ class AiConversationEngine(
                 // A response that clearly tried to use the text protocol but produced no usable
                 // call is a correctable mistake, not an answer. Send the model its own attempt plus
                 // the exact shape and schemas, then let it try again before failing the athlete.
-                if (enableTools && AiCompatibilityProtocol.looksLikeToolRequest(text)) {
+                // Also when tools are disabled: an envelope must never reach structured-generation
+                // callers as plain text (17-001).
+                if (AiCompatibilityProtocol.looksLikeToolRequest(text)) {
                     if (corrections >= maxCorrections) {
                         throw AiException(
                             AiErrorKind.PARSE,
@@ -150,8 +162,20 @@ class AiConversationEngine(
                         "The AI provider returned an empty answer. Please try again."
                     )
                 }
+                if (incompleteFinish && !enableTools) {
+                    // Never persist a truncated/filtered structured result as if complete (15-003).
+                    throw AiException(
+                        AiErrorKind.PARSE,
+                        "The AI provider stopped before finishing its answer. Please try again."
+                    )
+                }
                 return AiConversationResult(
-                    text = text,
+                    text = if (incompleteFinish) {
+                        text + "\n\n(Note: the provider cut this answer off before it finished, " +
+                            "so it may be incomplete. Please ask again or narrow the question.)"
+                    } else {
+                        text
+                    },
                     rounds = rounds,
                     toolCallsExecuted = executedCalls,
                     usedCompatibilityFallback = usedCompatibility,
@@ -181,7 +205,11 @@ class AiConversationEngine(
                     results.add(budgetResult(call))
                     continue
                 }
-                val key = call.name + "|" + canonicalArguments(call.argumentsJson)
+                // Re-read the policy before any cache lookup and include it in the key (16-003):
+                // revoking mid-loop must not be served a cached personal-data result.
+                val accessForCall = currentAccess()
+                val key = call.name + "|" + canonicalArguments(call.argumentsJson) +
+                    "|" + accessForCall.personalData + "|" + accessForCall.routineModification
                 val cached = cache[key]
                 if (cached != null) {
                     results.add(cached.copy(callId = call.id))
@@ -189,7 +217,7 @@ class AiConversationEngine(
                 }
                 val result = try {
                     withTimeout(toolTimeoutMillis) {
-                        dispatcher.dispatch(call, currentAccess())
+                        dispatcher.dispatch(call, accessForCall)
                     }
                 } catch (timeout: TimeoutCancellationException) {
                     toolTimeouts++
@@ -207,7 +235,8 @@ class AiConversationEngine(
                         isError = true
                     )
                 }
-                cache[key] = result
+                // Errors (incl. permission_denied/timeouts) are not cached: a retry must re-dispatch (16-003).
+                if (!result.isError) cache[key] = result
                 executedCalls++
                 results.add(result)
             }
@@ -228,11 +257,13 @@ class AiConversationEngine(
                 }
                 break
             }
+            // Never surface a tool envelope as the chat text above the approval card (17-001).
+            val proposalText = response.text.trim().takeIf {
+                it.isNotBlank() && !AiCompatibilityProtocol.looksLikeToolRequest(it)
+            }
             if (modification != null) {
                 return AiConversationResult(
-                    text = response.text.trim().ifBlank {
-                        "I prepared a routine change for your approval."
-                    },
+                    text = proposalText ?: "I prepared a routine change for your approval.",
                     rounds = rounds,
                     toolCallsExecuted = executedCalls,
                     usedCompatibilityFallback = usedCompatibility,
@@ -245,9 +276,7 @@ class AiConversationEngine(
             }
             if (newRoutine != null) {
                 return AiConversationResult(
-                    text = response.text.trim().ifBlank {
-                        "I prepared a new routine for your approval."
-                    },
+                    text = proposalText ?: "I prepared a new routine for your approval.",
                     rounds = rounds,
                     toolCallsExecuted = executedCalls,
                     usedCompatibilityFallback = usedCompatibility,
@@ -277,13 +306,17 @@ class AiConversationEngine(
             )
         )
         val finalText = finalResponse.text.trim()
-        val safeText = if (
-            compatibility && AiCompatibilityProtocol.looksLikeToolRequest(finalText)
-        ) {
-            "I gathered the available data but reached the tool limit before I could finish the " +
-                "answer. Please ask a narrower question."
-        } else {
-            finalText
+        // Unconditional (17-001): AUTO may have used the text protocol without setting `compatibility`.
+        val finalIncomplete = finalResponse.finishReason == AiFinishReason.LENGTH ||
+            finalResponse.finishReason == AiFinishReason.CONTENT_FILTER
+        val safeText = when {
+            AiCompatibilityProtocol.looksLikeToolRequest(finalText) ->
+                "I gathered the available data but reached the tool limit before I could finish the " +
+                    "answer. Please ask a narrower question."
+            finalText.isBlank() -> finalText
+            finalIncomplete -> finalText + "\n\n(Note: the provider cut this answer off before it " +
+                "finished, so it may be incomplete. Please ask again or narrow the question.)"
+            else -> finalText
         }
         if (safeText.isBlank()) {
             throw AiException(
@@ -344,7 +377,14 @@ class AiConversationEngine(
             } catch (error: AiException) {
                 last = error
                 if (error.kind.isRetryable() && attempt < attempts - 1) {
-                    delay(if (error.kind == AiErrorKind.RATE_LIMIT) 1_500L else 500L)
+                    val retryDelayMs = when {
+                        error.kind == AiErrorKind.RATE_LIMIT ->
+                            (error.retryAfterSeconds ?: 1).coerceIn(1, 60) * 1000L
+                        error.kind == AiErrorKind.SERVER && error.retryAfterSeconds != null ->
+                            error.retryAfterSeconds!!.coerceIn(1, 60) * 1000L
+                        else -> 500L
+                    }
+                    delay(retryDelayMs)
                 } else {
                     throw error
                 }

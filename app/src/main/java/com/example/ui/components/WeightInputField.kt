@@ -7,6 +7,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,15 +50,23 @@ fun WeightInputField(
     testTag: String? = null,
     allowEmptyAsZero: Boolean = true
 ) {
-    var text by remember(kgValue, unit) {
-        mutableStateOf(
-            if (kgValue == 0.0 && allowEmptyAsZero) {
-                ""
-            } else {
-                WeightConversion.format(kgValue, unit, decimals = if (unit.isPounds) 1 else 1, withUnit = false)
-            }
-        )
+    var text by remember(unit) {
+        mutableStateOf(formatWeightText(kgValue, unit, allowEmptyAsZero))
     }
+    // The kg last sent to (or synced from) the parent. A parent update echoing our own
+    // onKgChanged must not reformat the text mid-typing; only a genuinely external change
+    // (another control, a different loaded value) resyncs the field.
+    var lastSyncedKg by remember(unit) { mutableStateOf(kgValue) }
+    LaunchedEffect(kgValue, unit) {
+        if (kgValue != lastSyncedKg) {
+            lastSyncedKg = kgValue
+            text = formatWeightText(kgValue, unit, allowEmptyAsZero)
+        }
+    }
+    // Unparseable, non-finite or out-of-range text previously left the old parent value in place
+    // with no signal that the visible text and the stored value disagreed.
+    val parsedText = WeightConversion.parseToKg(text, unit)
+    val inputInvalid = text.isNotBlank() && !isAcceptedWeight(parsedText)
 
     Column(modifier = modifier) {
         Text(
@@ -70,12 +79,15 @@ fun WeightInputField(
             onValueChange = { newValue ->
                 text = newValue
                 val parsed = WeightConversion.parseToKg(newValue, unit)
-                if (parsed != null) {
+                if (parsed != null && isAcceptedWeight(parsed)) {
+                    lastSyncedKg = parsed
                     onKgChanged(parsed)
                 } else if (newValue.isBlank() && allowEmptyAsZero) {
+                    lastSyncedKg = 0.0
                     onKgChanged(0.0)
                 }
             },
+            isError = inputInvalid,
             placeholder = { Text(placeholder, color = TextMuted) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
@@ -93,3 +105,17 @@ fun WeightInputField(
         )
     }
 }
+
+private fun formatWeightText(kgValue: Double, unit: WeightUnit, allowEmptyAsZero: Boolean): String =
+    if (kgValue == 0.0 && allowEmptyAsZero) {
+        ""
+    } else {
+        WeightConversion.format(kgValue, unit, decimals = 1, withUnit = false)
+    }
+
+/** parseToKg accepts pasted "NaN"/"Infinity" (NaN <= 0 is false), so finiteness and a sane cap
+ * (the routine weight cap) are enforced here before anything reaches the parent. */
+private fun isAcceptedWeight(kg: Double?): Boolean =
+    kg != null && kg.isFinite() && kg <= MAX_INPUT_WEIGHT_KG
+
+private const val MAX_INPUT_WEIGHT_KG = 1000.0

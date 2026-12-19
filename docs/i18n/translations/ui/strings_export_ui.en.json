@@ -1,0 +1,183 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_export_ui.xml",
+  "entry_count": 16,
+  "entries": [
+    {
+      "key": "export_ui_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_choose_format",
+      "en": "Choose a format. The preview uses the same data as the saved file.",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "export_ui_close",
+      "en": "Close",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_export",
+      "en": "Export",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_failed",
+      "en": "Export failed",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_format_csv_desc",
+      "en": "Comma-separated values",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_format_pdf_desc",
+      "en": "Fixed-page document",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_format_preview",
+      "en": "%1$s preview",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_format_xlsx_desc",
+      "en": "Excel workbook",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_no_rows",
+      "en": "No rows to preview.",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_pdf_page",
+      "en": "PDF page %1$d",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_preparing",
+      "en": "Preparing %1$s…",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: … - preserve code points"
+      ]
+    },
+    {
+      "key": "export_ui_target_routine",
+      "en": "routine",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: The target words are lower case because they are embedded in the title above."
+      ]
+    },
+    {
+      "key": "export_ui_target_schedule",
+      "en": "schedule",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_target_workout",
+      "en": "workout",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "export_ui_title",
+      "en": "Export %1$s",
+      "feature_file": "strings_export_ui.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

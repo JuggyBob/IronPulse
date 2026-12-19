@@ -1,6 +1,9 @@
 package com.example.data.db
 
+import java.util.Locale
+import kotlinx.coroutines.CompletableDeferred
 import android.content.Context
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -24,6 +27,7 @@ import com.example.data.model.Exercise
 import com.example.data.model.ExerciseTranslation
 import com.example.data.model.ExerciseType
 import com.example.data.model.GeminiSummary
+import com.example.data.model.LocalDateKey
 import com.example.data.model.LoggedSet
 import com.example.data.model.SavedRoutine
 import com.example.data.model.ScheduleDaySlot
@@ -35,8 +39,10 @@ import com.example.data.model.WorkoutSession
 import com.example.data.preferences.UserPreferencesRepository
 import com.example.data.seed.DatasetSeeder
 import com.example.util.PerfTrace
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -58,8 +64,8 @@ import kotlinx.coroutines.sync.withLock
         SchedulePlan::class,
         ScheduleDaySlot::class
     ],
-    version = 21,
-    exportSchema = false
+    version = 25,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -78,6 +84,9 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
+
+        /** Completes when the open-time seed/migration pass finishes (06-006). */
+        val initializationComplete = CompletableDeferred<Unit>()
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -109,6 +118,23 @@ abstract class AppDatabase : RoomDatabase() {
 
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
+                // Repoint logged sets at the surviving row first, so deleting a duplicate never
+                // strands history on a deleted exercise id.
+                val hasLoggedSets = db.query(
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'logged_sets'",
+                    emptyArray()
+                ).use { it.moveToFirst() && it.getInt(0) > 0 }
+                if (hasLoggedSets) {
+                    db.execSQL(
+                        """
+                        UPDATE `logged_sets` SET `exerciseId` = (
+                            SELECT MIN(e2.`id`) FROM `exercises` e2
+                            JOIN `exercises` e1 ON e1.`id` = `logged_sets`.`exerciseId`
+                            WHERE LOWER(TRIM(e2.`name`)) = LOWER(TRIM(e1.`name`))
+                        ) WHERE `exerciseId` IN (SELECT `id` FROM `exercises`)
+                        """.trimIndent()
+                    )
+                }
                 // Deduplicate any existing exercise rows by lowercased name before creating unique index
                 db.execSQL("DELETE FROM exercises WHERE id NOT IN (SELECT MIN(id) FROM exercises GROUP BY LOWER(TRIM(name)))")
                 db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_exercises_name` ON `exercises` (`name`)")
@@ -294,11 +320,15 @@ abstract class AppDatabase : RoomDatabase() {
          *
          * The value written is the latest weigh-in at or before that workout finished. If the
          * athlete has no weigh-in that old, the earliest one they do have is the closest record to
-         * the session; the profile weight is the last resort, and 75 kg is only the column default
-         * when even the profile is empty. This is a one time best effort for history that never
-         * stored the number, not a recomputation: once written, the row is stable.
+         * the session; the profile weight is the last resort. When even the profile is empty the
+         * row keeps 0 (not recorded) instead of an invented weight, so a later weigh-in can still
+         * fill it. This is a one time best effort for history that never stored the number, not a
+         * recomputation: once written, the row is stable.
          */
         val MIGRATION_10_11 = object : Migration(10, 11) {            override fun migrate(db: SupportSQLiteDatabase) {
+                // The correlated subqueries below scan body_weight_logs per set; create the
+                // timestamp index here instead of waiting for 11->12 to add it.
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_body_weight_logs_timestamp` ON `body_weight_logs` (`timestamp`)")
                 db.execSQL(
                     """
                     UPDATE `logged_sets`
@@ -312,14 +342,14 @@ abstract class AppDatabase : RoomDatabase() {
                                    WHERE s.`id` = `logged_sets`.`sessionId`),
                                   `logged_sets`.`timestamp`
                               )
-                            ORDER BY w.`timestamp` DESC
+                            ORDER BY w.`timestamp` DESC, w.`id` DESC
                             LIMIT 1
                         ),
                         (
                             SELECT w.`weightKg`
                             FROM `body_weight_logs` w
                             WHERE w.`weightKg` > 0
-                            ORDER BY w.`timestamp` ASC
+                            ORDER BY w.`timestamp` ASC, w.`id` ASC
                             LIMIT 1
                         ),
                         (
@@ -327,7 +357,7 @@ abstract class AppDatabase : RoomDatabase() {
                             FROM `user_profile` p
                             WHERE p.`id` = 1 AND p.`currentWeightKg` > 0
                         ),
-                        75.0
+                        `bodyWeightKg`
                     )
                     WHERE `bodyWeightKg` <= 0
                     """.trimIndent()
@@ -625,6 +655,336 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Moves [ScheduledWorkoutDay]'s primary key from the local-midnight epoch to the
+         * timezone-stable date key, and adds the lookup indexes the entities now declare.
+         *
+         * The schedule table is rebuilt because a primary key cannot be altered in place.
+         * Rows whose key was never written (0) are backfilled from their epoch, and where a
+         * timezone move left two rows for one calendar date only the most recently captured
+         * row survives.
+         */
+        val MIGRATION_21_22 = object : Migration(21, 22) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                fun hasTable(table: String): Boolean = db.query(
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?",
+                    arrayOf(table)
+                ).use { it.moveToFirst() && it.getInt(0) > 0 }
+
+                class DayRow(
+                    val dateStart: Long,
+                    val dateKey: Long,
+                    val routineId: Long,
+                    val weekday: Int,
+                    val dayTitle: String,
+                    val exerciseCount: Int,
+                    val capturedAt: Long
+                )
+
+                val hasScheduleDays = hasTable("scheduled_workout_days")
+                val rowsByKey = linkedMapOf<Long, DayRow>()
+                if (hasScheduleDays) {
+                    db.query(
+                        "SELECT `dateStart`, `dateKey`, `routineId`, `weekday`, `dayTitle`, " +
+                            "`exerciseCount`, `capturedAt` FROM `scheduled_workout_days` " +
+                            "ORDER BY `capturedAt` ASC, `dateStart` ASC",
+                        emptyArray()
+                    ).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            val dateStart = cursor.getLong(0)
+                            val storedKey = cursor.getLong(1)
+                            val dateKey = storedKey.takeIf { it != 0L }
+                                ?: LocalDateKey.keyOf(dateStart)
+                            rowsByKey[dateKey] = DayRow(
+                                dateStart = dateStart,
+                                dateKey = dateKey,
+                                routineId = cursor.getLong(2),
+                                weekday = cursor.getInt(3),
+                                dayTitle = cursor.getString(4) ?: "",
+                                exerciseCount = cursor.getInt(5),
+                                capturedAt = cursor.getLong(6)
+                            )
+                        }
+                    }
+                }
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `scheduled_workout_days_new` (
+                        `dateStart` INTEGER NOT NULL,
+                        `dateKey` INTEGER PRIMARY KEY NOT NULL,
+                        `routineId` INTEGER NOT NULL,
+                        `weekday` INTEGER NOT NULL,
+                        `dayTitle` TEXT NOT NULL,
+                        `exerciseCount` INTEGER NOT NULL,
+                        `capturedAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                if (hasScheduleDays) {
+                    rowsByKey.values.forEach { row ->
+                        db.execSQL(
+                            "INSERT INTO `scheduled_workout_days_new` (`dateStart`, `dateKey`, `routineId`, `weekday`, `dayTitle`, `exerciseCount`, `capturedAt`) " +
+                                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                            arrayOf<Any>(
+                                row.dateStart, row.dateKey, row.routineId, row.weekday,
+                                row.dayTitle, row.exerciseCount, row.capturedAt
+                            )
+                        )
+                    }
+                    db.execSQL("DROP TABLE `scheduled_workout_days`")
+                }
+                db.execSQL("ALTER TABLE `scheduled_workout_days_new` RENAME TO `scheduled_workout_days`")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_scheduled_workout_days_routineId` " +
+                        "ON `scheduled_workout_days` (`routineId`)"
+                )
+                if (hasTable("exercises")) {
+                    db.execSQL(
+                        "CREATE INDEX IF NOT EXISTS `index_exercises_sourceId` ON `exercises` (`sourceId`)"
+                    )
+                }
+                if (hasTable("logged_sets")) {
+                    db.execSQL(
+                        "CREATE INDEX IF NOT EXISTS `index_logged_sets_exerciseId` ON `logged_sets` (`exerciseId`)"
+                    )
+                }
+            }
+        }
+
+        val MIGRATION_24_25 = object : Migration(24, 25) {
+            private fun hasColumn(db: SupportSQLiteDatabase, table: String, column: String): Boolean {
+                db.query("PRAGMA table_info(`$table`)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndex("name")
+                    while (cursor.moveToNext()) {
+                        if (nameIndex >= 0 && cursor.getString(nameIndex) == column) return true
+                    }
+                }
+                return false
+            }
+
+            private fun hasTable(db: SupportSQLiteDatabase, table: String): Boolean = db.query(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?",
+                arrayOf(table)
+            ).use { it.moveToFirst() && it.getInt(0) > 0 }
+
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if (hasTable(db, "exercises")) {
+                    // 08-004: derived partial-unique key for sourceId (see Entities).
+                    if (!hasColumn(db, "exercises", "sourceIdKey")) {
+                        db.execSQL("ALTER TABLE `exercises` ADD COLUMN `sourceIdKey` TEXT")
+                    }
+                    val rows = mutableListOf<Pair<Long, String>>()
+                    db.query(
+                        "SELECT `id`, `sourceId` FROM `exercises` WHERE `sourceId` <> '' ORDER BY `id` ASC",
+                        emptyArray()
+                    ).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            rows += cursor.getLong(0) to (cursor.getString(1) ?: "")
+                        }
+                    }
+                    val hasLoggedSets = hasTable(db, "logged_sets")
+                    for ((_, group) in rows.groupBy { it.second }) {
+                        val survivorId = group.first().first
+                        for ((duplicateId, _) in group.drop(1)) {
+                            if (hasLoggedSets) {
+                                db.execSQL(
+                                    "UPDATE `logged_sets` SET `exerciseId` = ? WHERE `exerciseId` = ?",
+                                    arrayOf<Any>(survivorId, duplicateId)
+                                )
+                            }
+                            db.execSQL("DELETE FROM `exercises` WHERE `id` = ?", arrayOf<Any>(duplicateId))
+                        }
+                    }
+                    db.execSQL("UPDATE `exercises` SET `sourceIdKey` = `sourceId` WHERE `sourceId` <> ''")
+                    // 08-006: sanitize closed vocabularies before adding DB CHECK constraints
+                    // via the table rebuild below. Unknown legacy values fold to the defaults
+                    // the writers already use; valid rows are untouched.
+                    db.execSQL(
+                        "UPDATE `exercises` SET `exerciseType` = 'STANDARD_WEIGHT' " +
+                            "WHERE `exerciseType` NOT IN ('STANDARD_WEIGHT', 'ADDED_WEIGHT', 'PURE_BODYWEIGHT', 'CARDIO')"
+                    )
+                    db.execSQL(
+                        "UPDATE `exercises` SET `category` = 'Calisthenics' " +
+                            "WHERE `category` NOT IN ('Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core', 'Calisthenics')"
+                    )
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `exercises_new` (" +
+                            "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+                            "`category` TEXT NOT NULL CHECK(`category` IN ('Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core', 'Calisthenics')), " +
+                            "`bodyPart` TEXT NOT NULL, `target` TEXT NOT NULL, `secondaryMuscles` TEXT NOT NULL, " +
+                            "`exerciseType` TEXT NOT NULL CHECK(`exerciseType` IN ('STANDARD_WEIGHT', 'ADDED_WEIGHT', 'PURE_BODYWEIGHT', 'CARDIO')), " +
+                            "`instructions` TEXT NOT NULL, `description` TEXT NOT NULL, `equipment` TEXT NOT NULL, " +
+                            "`mediaPath` TEXT NOT NULL DEFAULT '', `customMediaUri` TEXT NOT NULL DEFAULT '', " +
+                            "`customMediaIsVideo` INTEGER NOT NULL DEFAULT 0, `sourceId` TEXT NOT NULL, " +
+                            "`isCustom` INTEGER NOT NULL, `isAiGenerated` INTEGER NOT NULL, " +
+                            "`supportedFields` TEXT NOT NULL DEFAULT '', `normalizedName` TEXT NOT NULL DEFAULT '', " +
+                            "`sourceIdKey` TEXT)"
+                    )
+                    db.execSQL(
+                        "INSERT INTO `exercises_new` " +
+                            "(`id`, `name`, `category`, `bodyPart`, `target`, `secondaryMuscles`, `exerciseType`, " +
+                            "`instructions`, `description`, `equipment`, `mediaPath`, `customMediaUri`, `customMediaIsVideo`, " +
+                            "`sourceId`, `isCustom`, `isAiGenerated`, `supportedFields`, `normalizedName`, `sourceIdKey`) " +
+                            "SELECT `id`, `name`, `category`, `bodyPart`, `target`, `secondaryMuscles`, `exerciseType`, " +
+                            "`instructions`, `description`, `equipment`, `mediaPath`, `customMediaUri`, `customMediaIsVideo`, " +
+                            "`sourceId`, `isCustom`, `isAiGenerated`, `supportedFields`, `normalizedName`, `sourceIdKey` FROM `exercises`"
+                    )
+                    db.execSQL("DROP TABLE `exercises`")
+                    db.execSQL("ALTER TABLE `exercises_new` RENAME TO `exercises`")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_exercises_name` ON `exercises` (`name`)")
+                    db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_exercises_normalizedName` ON `exercises` (`normalizedName`)")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_exercises_sourceId` ON `exercises` (`sourceId`)")
+                    db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_exercises_sourceIdKey` ON `exercises` (`sourceIdKey`)")
+                }
+                if (hasTable(db, "user_profile")) {
+                    db.execSQL("UPDATE `user_profile` SET `preferredUnit` = 'kg' WHERE `preferredUnit` NOT IN ('kg', 'lb')")
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `user_profile_new` (" +
+                            "`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `heightCm` REAL NOT NULL, " +
+                            "`currentWeightKg` REAL NOT NULL, `targetWeightKg` REAL NOT NULL, `age` INTEGER NOT NULL, " +
+                            "`preferredUnit` TEXT NOT NULL CHECK(`preferredUnit` IN ('kg', 'lb')), " +
+                            "`fitnessLevel` TEXT NOT NULL, PRIMARY KEY(`id`))"
+                    )
+                    db.execSQL(
+                        "INSERT INTO `user_profile_new` " +
+                            "(`id`, `name`, `heightCm`, `currentWeightKg`, `targetWeightKg`, `age`, `preferredUnit`, `fitnessLevel`) " +
+                            "SELECT `id`, `name`, `heightCm`, `currentWeightKg`, `targetWeightKg`, `age`, `preferredUnit`, `fitnessLevel` " +
+                            "FROM `user_profile`"
+                    )
+                    db.execSQL("DROP TABLE `user_profile`")
+                    db.execSQL("ALTER TABLE `user_profile_new` RENAME TO `user_profile`")
+                }
+                if (hasTable(db, "chat_messages")) {
+                    db.execSQL("UPDATE `chat_messages` SET `kind` = 'TEXT' WHERE `kind` NOT IN ('TEXT', 'ROUTINE_PROPOSAL', 'NEW_ROUTINE_PROPOSAL')")
+                    db.execSQL("UPDATE `chat_messages` SET `status` = 'NONE' WHERE `status` NOT IN ('NONE', 'PENDING', 'APPROVED', 'REJECTED', 'EXPIRED')")
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `chat_messages_new` (" +
+                            "`id` TEXT NOT NULL, `sessionId` TEXT NOT NULL, `sender` TEXT NOT NULL, `text` TEXT NOT NULL, " +
+                            "`timestamp` INTEGER NOT NULL, " +
+                            "`kind` TEXT NOT NULL DEFAULT 'TEXT' CHECK(`kind` IN ('TEXT', 'ROUTINE_PROPOSAL', 'NEW_ROUTINE_PROPOSAL')), " +
+                            "`payloadJson` TEXT NOT NULL DEFAULT '', " +
+                            "`status` TEXT NOT NULL DEFAULT 'NONE' CHECK(`status` NOT IN ('', 'X') AND `status` IN ('NONE', 'PENDING', 'APPROVED', 'REJECTED', 'EXPIRED')), " +
+                            "PRIMARY KEY(`id`))"
+                    )
+                    db.execSQL(
+                        "INSERT INTO `chat_messages_new` " +
+                            "(`id`, `sessionId`, `sender`, `text`, `timestamp`, `kind`, `payloadJson`, `status`) " +
+                            "SELECT `id`, `sessionId`, `sender`, `text`, `timestamp`, `kind`, `payloadJson`, `status` FROM `chat_messages`"
+                    )
+                    db.execSQL("DROP TABLE `chat_messages`")
+                    db.execSQL("ALTER TABLE `chat_messages_new` RENAME TO `chat_messages`")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_chat_messages_sessionId` ON `chat_messages` (`sessionId`)")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_chat_messages_timestamp` ON `chat_messages` (`timestamp`)")
+                }
+                if (hasTable(db, "scheduled_workout_days")) {
+                    db.execSQL("UPDATE `scheduled_workout_days` SET `weekday` = CASE WHEN `weekday` < 1 THEN 1 WHEN `weekday` > 7 THEN 7 ELSE `weekday` END")
+                    db.execSQL(
+                        "CREATE TABLE IF NOT EXISTS `scheduled_workout_days_new` (" +
+                            "`dateStart` INTEGER NOT NULL, `dateKey` INTEGER NOT NULL, `routineId` INTEGER NOT NULL, " +
+                            "`weekday` INTEGER NOT NULL CHECK(`weekday` BETWEEN 1 AND 7), `dayTitle` TEXT NOT NULL, " +
+                            "`exerciseCount` INTEGER NOT NULL, `capturedAt` INTEGER NOT NULL, PRIMARY KEY(`dateKey`))"
+                    )
+                    db.execSQL(
+                        "INSERT INTO `scheduled_workout_days_new` " +
+                            "(`dateStart`, `dateKey`, `routineId`, `weekday`, `dayTitle`, `exerciseCount`, `capturedAt`) " +
+                            "SELECT `dateStart`, `dateKey`, `routineId`, `weekday`, `dayTitle`, `exerciseCount`, `capturedAt` " +
+                            "FROM `scheduled_workout_days`"
+                    )
+                    db.execSQL("DROP TABLE `scheduled_workout_days`")
+                    db.execSQL("ALTER TABLE `scheduled_workout_days_new` RENAME TO `scheduled_workout_days`")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_scheduled_workout_days_routineId` ON `scheduled_workout_days` (`routineId`)")
+                }
+            }
+        }
+
+        val MIGRATION_23_24 = object : Migration(23, 24) {
+            private fun hasColumn(db: SupportSQLiteDatabase, table: String, column: String): Boolean {
+                db.query("PRAGMA table_info(`$table`)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndex("name")
+                    while (cursor.moveToNext()) {
+                        if (nameIndex >= 0 && cursor.getString(nameIndex) == column) return true
+                    }
+                }
+                return false
+            }
+
+            private fun hasTable(db: SupportSQLiteDatabase, table: String): Boolean = db.query(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?",
+                arrayOf(table)
+            ).use { it.moveToFirst() && it.getInt(0) > 0 }
+
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if (!hasTable(db, "user_profile")) return
+                if (hasColumn(db, "user_profile", "customApiKey")) {
+                    db.execSQL("CREATE TABLE IF NOT EXISTS `legacy_api_key_stash` (`key` TEXT NOT NULL)")
+                    db.execSQL("DELETE FROM `legacy_api_key_stash`")
+                    db.execSQL(
+                        "INSERT INTO `legacy_api_key_stash` (`key`) " +
+                            "SELECT `customApiKey` FROM `user_profile` WHERE `customApiKey` <> ''"
+                    )
+                }
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `user_profile_new` (" +
+                        "`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `heightCm` REAL NOT NULL, " +
+                        "`currentWeightKg` REAL NOT NULL, `targetWeightKg` REAL NOT NULL, " +
+                        "`age` INTEGER NOT NULL, `preferredUnit` TEXT NOT NULL, `fitnessLevel` TEXT NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+                db.execSQL(
+                    "INSERT INTO `user_profile_new` " +
+                        "(`id`, `name`, `heightCm`, `currentWeightKg`, `targetWeightKg`, `age`, `preferredUnit`, `fitnessLevel`) " +
+                        "SELECT `id`, `name`, `heightCm`, `currentWeightKg`, `targetWeightKg`, `age`, `preferredUnit`, `fitnessLevel` " +
+                        "FROM `user_profile`"
+                )
+                db.execSQL("DROP TABLE `user_profile`")
+                db.execSQL("ALTER TABLE `user_profile_new` RENAME TO `user_profile`")
+            }
+        }
+
+        val MIGRATION_22_23 = object : Migration(22, 23) {
+            private fun hasColumn(db: SupportSQLiteDatabase, table: String, column: String): Boolean {
+                db.query("PRAGMA table_info(`$table`)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndex("name")
+                    while (cursor.moveToNext()) {
+                        if (nameIndex >= 0 && cursor.getString(nameIndex) == column) return true
+                    }
+                }
+                return false
+            }
+
+            private fun hasTable(db: SupportSQLiteDatabase, table: String): Boolean = db.query(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?",
+                arrayOf(table)
+            ).use { it.moveToFirst() && it.getInt(0) > 0 }
+
+            override fun migrate(db: SupportSQLiteDatabase) {
+                if (!hasTable(db, "exercises")) return
+                if (!hasColumn(db, "exercises", "normalizedName")) {
+                    db.execSQL("ALTER TABLE `exercises` ADD COLUMN `normalizedName` TEXT NOT NULL DEFAULT ''")
+                }
+                val rows = mutableListOf<Pair<Long, String>>()
+                db.query("SELECT `id`, `name` FROM `exercises` ORDER BY `id` ASC", emptyArray()).use { cursor ->
+                    while (cursor.moveToNext()) {
+                        rows += cursor.getLong(0) to (cursor.getString(1) ?: "")
+                    }
+                }
+                val hasLoggedSets = hasTable(db, "logged_sets")
+                for ((normalized, group) in rows.groupBy { it.second.trim().lowercase(Locale.ROOT) }) {
+                    val survivorId = group.first().first
+                    for ((duplicateId, _) in group.drop(1)) {
+                        if (hasLoggedSets) {
+                            db.execSQL("UPDATE `logged_sets` SET `exerciseId` = ? WHERE `exerciseId` = ?", arrayOf<Any>(survivorId, duplicateId))
+                        }
+                        db.execSQL("DELETE FROM `exercises` WHERE `id` = ?", arrayOf<Any>(duplicateId))
+                    }
+                    db.execSQL("UPDATE `exercises` SET `normalizedName` = ? WHERE `id` = ?", arrayOf<Any>(normalized, survivorId))
+                }
+                db.execSQL("DROP INDEX IF EXISTS `index_exercises_name`")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_exercises_name` ON `exercises` (`name`)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_exercises_normalizedName` ON `exercises` (`normalizedName`)")
+            }
+        }
         val MIGRATION_18_19 = object : Migration(18, 19) {
             private fun hasColumn(db: SupportSQLiteDatabase, table: String, column: String): Boolean {
                 db.query("PRAGMA table_info(`$table`)").use { cursor ->
@@ -716,9 +1076,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Waits for the production open-time pass, but only when this process uses the
+         * production singleton. Callers built on a hand-made database (tests) have no
+         * open-time pass to wait for and must not block on a signal that will never fire.
+         */
+        suspend fun awaitInitialization() {
+            if (INSTANCE == null) return
+            initializationComplete.await()
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
+                val instance = INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "ironpulse_database"
@@ -743,9 +1113,12 @@ abstract class AppDatabase : RoomDatabase() {
                         MIGRATION_17_18,
                         MIGRATION_18_19,
                         MIGRATION_19_20,
-                        MIGRATION_20_21
+                        MIGRATION_20_21,
+                        MIGRATION_21_22,
+                        MIGRATION_22_23,
+                        MIGRATION_23_24,
+                        MIGRATION_24_25
                     )
-                    .fallbackToDestructiveMigrationOnDowngrade()
                     .addCallback(DatabasePrepopulationCallback(context))
                     .build()
                 INSTANCE = instance
@@ -766,18 +1139,54 @@ abstract class AppDatabase : RoomDatabase() {
         private val context: Context
     ) : RoomDatabase.Callback() {
         private val dbInitMutex = Mutex()
+        private val callbackScope = CoroutineScope(
+            SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, throwable ->
+                Log.e("AppDatabase", "Database open work failed", throwable)
+            }
+        )
         @Volatile
         private var freshlyCreated = false
+
+        /**
+         * 08-006 (fresh installs): Room cannot declare CHECK constraints in @Entity, so
+         * fresh databases get BEFORE INSERT/UPDATE triggers enforcing the same closed
+         * vocabularies MIGRATION_24_25 adds as CHECKs on upgraded installs. Triggers are
+         * invisible to Room's TableInfo validation. Writers already sanitize to these sets.
+         */
+        private fun installVocabularyTriggers(db: SupportSQLiteDatabase) {
+            fun trigger(name: String, event: String, table: String, column: String, condition: String) {
+                db.execSQL(
+                    "CREATE TRIGGER IF NOT EXISTS `$name` BEFORE $event ON `$table` " +
+                        "BEGIN SELECT RAISE(ABORT, 'invalid $table.$column') WHERE $condition; END"
+                )
+            }
+            val categories = "('Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core', 'Calisthenics')"
+            val types = "('STANDARD_WEIGHT', 'ADDED_WEIGHT', 'PURE_BODYWEIGHT', 'CARDIO')"
+            trigger("trg_exercises_category_bi", "INSERT", "exercises", "category", "NEW.category NOT IN $categories")
+            trigger("trg_exercises_category_bu", "UPDATE OF category", "exercises", "category", "NEW.category NOT IN $categories")
+            trigger("trg_exercises_type_bi", "INSERT", "exercises", "exerciseType", "NEW.exerciseType NOT IN $types")
+            trigger("trg_exercises_type_bu", "UPDATE OF exerciseType", "exercises", "exerciseType", "NEW.exerciseType NOT IN $types")
+            trigger("trg_profile_unit_bi", "INSERT", "user_profile", "preferredUnit", "NEW.preferredUnit NOT IN ('kg', 'lb')")
+            trigger("trg_profile_unit_bu", "UPDATE OF preferredUnit", "user_profile", "preferredUnit", "NEW.preferredUnit NOT IN ('kg', 'lb')")
+            trigger("trg_chat_kind_bi", "INSERT", "chat_messages", "kind", "NEW.kind NOT IN ('TEXT', 'ROUTINE_PROPOSAL', 'NEW_ROUTINE_PROPOSAL')")
+            trigger("trg_chat_kind_bu", "UPDATE OF kind", "chat_messages", "kind", "NEW.kind NOT IN ('TEXT', 'ROUTINE_PROPOSAL', 'NEW_ROUTINE_PROPOSAL')")
+            trigger("trg_chat_status_bi", "INSERT", "chat_messages", "status", "NEW.status NOT IN ('NONE', 'PENDING', 'APPROVED', 'REJECTED', 'EXPIRED')")
+            trigger("trg_chat_status_bu", "UPDATE OF status", "chat_messages", "status", "NEW.status NOT IN ('NONE', 'PENDING', 'APPROVED', 'REJECTED', 'EXPIRED')")
+            trigger("trg_sched_weekday_bi", "INSERT", "scheduled_workout_days", "weekday", "NEW.weekday NOT BETWEEN 1 AND 7")
+            trigger("trg_sched_weekday_bu", "UPDATE OF weekday", "scheduled_workout_days", "weekday", "NEW.weekday NOT BETWEEN 1 AND 7")
+        }
 
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
             freshlyCreated = true
-            CoroutineScope(Dispatchers.IO).launch {
+            installVocabularyTriggers(db)
+            callbackScope.launch {
                 dbInitMutex.withLock {
                     val database = getInstance(context)
 
                     // 1. Seed the exercise catalog from the bundled dataset asset
                     DatasetSeeder.seedFresh(context, database.exerciseDao())
+                    initializationComplete.complete(Unit)
 
                     // 2. No mock athlete data.
                     //
@@ -796,7 +1205,8 @@ abstract class AppDatabase : RoomDatabase() {
 
         override fun onOpen(db: SupportSQLiteDatabase) {
             super.onOpen(db)
-            CoroutineScope(Dispatchers.IO).launch {
+            installVocabularyTriggers(db)
+            callbackScope.launch {
                 dbInitMutex.withLock {
                     val database = getInstance(context)
                     val exerciseDao = database.exerciseDao()
@@ -875,6 +1285,7 @@ abstract class AppDatabase : RoomDatabase() {
                     RoutineModelMigration.migrate(database)
                     PerfTrace.mark("db.routineModel", phaseStart)
                     PerfTrace.mark("db.open.total", openStart)
+                    initializationComplete.complete(Unit)
                 }
             }
         }
@@ -891,12 +1302,26 @@ private suspend fun migrateRoutineSchedules(database: AppDatabase) {
     val routineDao = database.savedRoutineDao()
     val outdated = routineDao.getRoutinesNeedingScheduleMigration()
     for (routine in outdated) {
-        val migrated = RoutineScheduleMigration.migrate(routine) ?: continue
-        routineDao.updateRoutineSchedule(
-            id = migrated.id,
-            exercisesJson = migrated.exercisesJson,
-            daysPerWeek = migrated.daysPerWeek,
-            scheduleVersion = migrated.scheduleVersion
-        )
+        runCatching {
+            val migrated = RoutineScheduleMigration.migrate(routine)
+            if (migrated == null) {
+                Log.w("AppDatabase", "Routine ${routine.id} could not be parsed; left for a later retry")
+                return@runCatching
+            }
+            val current = routineDao.getRoutineById(routine.id) ?: return@runCatching
+            if (current.scheduleVersion >= RoutineScheduleMigration.SCHEDULE_VERSION ||
+                current.exercisesJson != routine.exercisesJson
+            ) {
+                return@runCatching
+            }
+            routineDao.updateRoutineSchedule(
+                id = migrated.id,
+                exercisesJson = migrated.exercisesJson,
+                daysPerWeek = migrated.daysPerWeek,
+                scheduleVersion = migrated.scheduleVersion
+            )
+        }.onFailure { throwable ->
+            Log.e("AppDatabase", "Failed to migrate routine ${routine.id} to the seven day model", throwable)
+        }
     }
 }

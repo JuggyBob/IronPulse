@@ -1,0 +1,1559 @@
+{
+  "schema": "ironpulse.glossary/v1",
+  "locale": "fr",
+  "source": "docs/i18n/translations/glossary-terms.json",
+  "term_count": 327,
+  "sections": [
+    {
+      "id": "equipment",
+      "terms": [
+        {
+          "term": "Assisted",
+          "translation": "Assisté"
+        },
+        {
+          "term": "Band",
+          "translation": "Bande"
+        },
+        {
+          "term": "Bar & Vest",
+          "translation": "Barre & Gilet",
+          "notes": "Le séparateur « & » distingue deux options d'équipement."
+        },
+        {
+          "term": "Barbell",
+          "translation": "Barre",
+          "notes": "« Barre » désigne la barre de musculation, pas l'haltère."
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Poids du corps",
+          "notes": "Type d'exercice sans charge externe ; distinct de « poids corporel » (masse de l'athlète)."
+        },
+        {
+          "term": "Bosu ball",
+          "translation": "Balle Bosu",
+          "notes": "« Bosu » est une marque conservée comme nom propre."
+        },
+        {
+          "term": "Cable",
+          "translation": "Câble"
+        },
+        {
+          "term": "Dip Belt / Parallel Bars",
+          "translation": "Ceinture de dips / Barres parallèles",
+          "notes": "« dips » est un emprunt à l'anglais conservé ; le séparateur « / » est préservé."
+        },
+        {
+          "term": "Dip Belt / Pull-up Bar",
+          "translation": "Ceinture de dips / Barre de tractions",
+          "notes": "« dips » est un emprunt ; « pull-up » est rendu par « tractions »."
+        },
+        {
+          "term": "Dumbbell",
+          "translation": "Haltère"
+        },
+        {
+          "term": "Dumbbell / Barbell",
+          "translation": "Haltère / Barre",
+          "notes": "Le séparateur « / » est préservé."
+        },
+        {
+          "term": "Elliptical machine",
+          "translation": "Appareil elliptique"
+        },
+        {
+          "term": "Ez barbell",
+          "translation": "Barre EZ",
+          "notes": "« EZ » est un token de produit conservé en majuscules."
+        },
+        {
+          "term": "Gymnastic Rings & Vest",
+          "translation": "Anneaux de gymnastique & Gilet",
+          "notes": "Le séparateur « & » est préservé."
+        },
+        {
+          "term": "Hammer",
+          "translation": "Marteau"
+        },
+        {
+          "term": "Kettlebell",
+          "translation": "Kettlebell",
+          "notes": "Emprunt à l'anglais conservé ; aucun terme français établi équivalent."
+        },
+        {
+          "term": "Leverage machine",
+          "translation": "Appareil à levier"
+        },
+        {
+          "term": "Medicine ball",
+          "translation": "Ballon médicinal"
+        },
+        {
+          "term": "Olympic barbell",
+          "translation": "Barre olympique"
+        },
+        {
+          "term": "Resistance band",
+          "translation": "Bande de résistance",
+          "notes": "Distinct de « Bande » (équipement générique)."
+        },
+        {
+          "term": "Rings / Dip Belt",
+          "translation": "Anneaux / Ceinture de dips",
+          "notes": "Le séparateur « / » est préservé ; « dips » est un emprunt."
+        },
+        {
+          "term": "Roller",
+          "translation": "Rouleau"
+        },
+        {
+          "term": "Rope",
+          "translation": "Corde"
+        },
+        {
+          "term": "Skierg machine",
+          "translation": "Appareil Skierg",
+          "notes": "« Skierg » est une marque conservée comme nom propre."
+        },
+        {
+          "term": "Sled machine",
+          "translation": "Appareil traîneau",
+          "notes": "« traîneau » rend le sens de « sled »."
+        },
+        {
+          "term": "Smith machine",
+          "translation": "Appareil Smith",
+          "notes": "« Smith » est un nom propre conservé."
+        },
+        {
+          "term": "Stability ball",
+          "translation": "Ballon de stabilité",
+          "notes": "Également appelé « ballon suisse »."
+        },
+        {
+          "term": "Stationary bike",
+          "translation": "Vélo stationnaire",
+          "notes": "« Vélo d'appartement » est l'équivalent courant."
+        },
+        {
+          "term": "Stepmill machine",
+          "translation": "Appareil Stepmill",
+          "notes": "« Stepmill » est conservé comme token de machine."
+        },
+        {
+          "term": "Tire",
+          "translation": "Pneu"
+        },
+        {
+          "term": "Trap bar",
+          "translation": "Barre Trap",
+          "notes": "« Trap » est conservé comme nom propre ; ne pas confondre avec le muscle « Trapèze »."
+        },
+        {
+          "term": "Upper body ergometer",
+          "translation": "Ergomètre du haut du corps"
+        },
+        {
+          "term": "Weight Plate",
+          "translation": "Disque de poids"
+        },
+        {
+          "term": "Weight Plate / Machine",
+          "translation": "Disque de poids / Appareil"
+        },
+        {
+          "term": "Weight Plate / Vest",
+          "translation": "Disque de poids / Gilet"
+        },
+        {
+          "term": "Weighted",
+          "translation": "Lesté"
+        },
+        {
+          "term": "Wheel roller",
+          "translation": "Roue abdominale",
+          "notes": "Équivalent de « ab wheel »."
+        }
+      ]
+    },
+    {
+      "id": "bodyParts",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "Poitrine"
+        },
+        {
+          "term": "Back",
+          "translation": "Dos"
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Épaules"
+        },
+        {
+          "term": "Upper Arms",
+          "translation": "Bras supérieurs"
+        },
+        {
+          "term": "Lower Arms",
+          "translation": "Bras inférieurs"
+        },
+        {
+          "term": "Waist",
+          "translation": "Taille",
+          "notes": "Libellé de zone corporelle ; distinct de « Core », non pris au sens de mesure de vêtement."
+        },
+        {
+          "term": "Upper Legs",
+          "translation": "Jambes supérieures"
+        },
+        {
+          "term": "Lower Legs",
+          "translation": "Jambes inférieures"
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio",
+          "notes": "Emprunt à l'anglais conservé."
+        },
+        {
+          "term": "Neck",
+          "translation": "Cou"
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "Poitrine",
+          "notes": "Libellé de filtre court ; non pas le nom anatomique « Pectoraux »."
+        },
+        {
+          "term": "Back",
+          "translation": "Dos"
+        },
+        {
+          "term": "Legs",
+          "translation": "Jambes"
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Épaules"
+        },
+        {
+          "term": "Arms",
+          "translation": "Bras"
+        },
+        {
+          "term": "Core",
+          "translation": "Core",
+          "notes": "Emprunt conservé ; distinct de la zone corporelle « Taille »."
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "Calisthénie"
+        }
+      ]
+    },
+    {
+      "id": "exerciseTypes",
+      "terms": [
+        {
+          "term": "Standard weight / Standard Wt",
+          "translation": "Poids standard / Poids std",
+          "notes": "Deux variantes d'affichage traduites de façon cohérente ; badge court."
+        },
+        {
+          "term": "Added weight / Added Wt",
+          "translation": "Poids ajouté / Poids aj.",
+          "notes": "Distinct de « Poids » ; badges courts."
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Poids du corps"
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio"
+        }
+      ]
+    },
+    {
+      "id": "muscleGroupsTargets",
+      "terms": [
+        {
+          "term": "Pectorals",
+          "translation": "Pectoraux",
+          "notes": "Registre anatomique ; forme plurielle usuelle en français."
+        },
+        {
+          "term": "Lats",
+          "translation": "Grand dorsal",
+          "notes": "Singulier anatomique pour « lats »."
+        },
+        {
+          "term": "Upper Back",
+          "translation": "Haut du dos"
+        },
+        {
+          "term": "Lower Back",
+          "translation": "Bas du dos"
+        },
+        {
+          "term": "Trapezius",
+          "translation": "Trapèze"
+        },
+        {
+          "term": "Deltoids",
+          "translation": "Deltoïdes"
+        },
+        {
+          "term": "Rotator Cuff",
+          "translation": "Coiffe des rotateurs"
+        },
+        {
+          "term": "Biceps",
+          "translation": "Biceps",
+          "notes": "Invariable en français."
+        },
+        {
+          "term": "Triceps",
+          "translation": "Triceps",
+          "notes": "Invariable en français."
+        },
+        {
+          "term": "Forearms",
+          "translation": "Avant-bras"
+        },
+        {
+          "term": "Abdominals",
+          "translation": "Abdominaux"
+        },
+        {
+          "term": "Obliques",
+          "translation": "Obliques"
+        },
+        {
+          "term": "Serratus Anterior",
+          "translation": "Dentelé antérieur"
+        },
+        {
+          "term": "Hip Flexors",
+          "translation": "Fléchisseurs de la hanche"
+        },
+        {
+          "term": "Adductors",
+          "translation": "Adducteurs"
+        },
+        {
+          "term": "Abductors",
+          "translation": "Abducteurs"
+        },
+        {
+          "term": "Glutes",
+          "translation": "Fessiers"
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "Ischio-jambiers"
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "Quadriceps"
+        },
+        {
+          "term": "Calves",
+          "translation": "Mollets"
+        },
+        {
+          "term": "Soleus",
+          "translation": "Soléaire"
+        },
+        {
+          "term": "Tibialis",
+          "translation": "Tibial"
+        },
+        {
+          "term": "Ankles",
+          "translation": "Chevilles"
+        },
+        {
+          "term": "Neck",
+          "translation": "Cou"
+        },
+        {
+          "term": "Cardiovascular System",
+          "translation": "Système cardiovasculaire"
+        },
+        {
+          "term": "Full Body",
+          "translation": "Corps entier"
+        }
+      ]
+    },
+    {
+      "id": "targetAliases",
+      "terms": [
+        {
+          "term": "abdominals",
+          "translation": "abdominaux",
+          "notes": "Alias résolu vers Abdominaux."
+        },
+        {
+          "term": "abductors",
+          "translation": "abducteurs",
+          "notes": "Alias résolu vers Abducteurs."
+        },
+        {
+          "term": "abs",
+          "translation": "abdominaux",
+          "notes": "Alias informel ; résolu vers Abdominaux."
+        },
+        {
+          "term": "adductors",
+          "translation": "adducteurs",
+          "notes": "Alias résolu vers Adducteurs."
+        },
+        {
+          "term": "ankles",
+          "translation": "chevilles",
+          "notes": "Alias résolu vers Chevilles."
+        },
+        {
+          "term": "back",
+          "translation": "grand dorsal",
+          "notes": "Alias « back » résolu vers Lats / Grand dorsal."
+        },
+        {
+          "term": "biceps",
+          "translation": "biceps",
+          "notes": "Alias résolu vers Biceps."
+        },
+        {
+          "term": "calves",
+          "translation": "mollets",
+          "notes": "Alias résolu vers Calves / Mollets."
+        },
+        {
+          "term": "cardiovascular system",
+          "translation": "système cardiovasculaire",
+          "notes": "Alias résolu vers Cardiovascular System."
+        },
+        {
+          "term": "chest",
+          "translation": "pectoraux",
+          "notes": "Alias « chest » résolu vers Pectoraux."
+        },
+        {
+          "term": "core",
+          "translation": "abdominaux",
+          "notes": "Alias « core » résolu vers Abdominaux ; distinct de « taille »."
+        },
+        {
+          "term": "deltoids",
+          "translation": "deltoïdes",
+          "notes": "Alias résolu vers Deltoïdes."
+        },
+        {
+          "term": "delts",
+          "translation": "deltoïdes",
+          "notes": "Alias informel de « deltoids »."
+        },
+        {
+          "term": "forearms",
+          "translation": "avant-bras",
+          "notes": "Alias résolu vers Forearms."
+        },
+        {
+          "term": "full body",
+          "translation": "corps entier",
+          "notes": "Alias résolu vers Full Body."
+        },
+        {
+          "term": "glutes",
+          "translation": "fessiers",
+          "notes": "Alias résolu vers Glutes / Fessiers."
+        },
+        {
+          "term": "hamstrings",
+          "translation": "ischio-jambiers",
+          "notes": "Alias résolu vers Hamstrings."
+        },
+        {
+          "term": "hip flexors",
+          "translation": "fléchisseurs de la hanche",
+          "notes": "Alias résolu vers Hip Flexors."
+        },
+        {
+          "term": "latissimus dorsi",
+          "translation": "grand dorsal",
+          "notes": "Nom anatomique ; résolu vers Lats / Grand dorsal."
+        },
+        {
+          "term": "lats",
+          "translation": "grand dorsal",
+          "notes": "Alias résolu vers Lats / Grand dorsal."
+        },
+        {
+          "term": "legs",
+          "translation": "quadriceps",
+          "notes": "Alias « legs » résolu vers Quadriceps."
+        },
+        {
+          "term": "levator scapulae",
+          "translation": "cou",
+          "notes": "Littéralement « élévateur de la scapula » ; résolu vers Cou."
+        },
+        {
+          "term": "lower back",
+          "translation": "bas du dos",
+          "notes": "Alias résolu vers Lower Back."
+        },
+        {
+          "term": "neck",
+          "translation": "cou",
+          "notes": "Alias résolu vers Neck / Cou."
+        },
+        {
+          "term": "obliques",
+          "translation": "obliques",
+          "notes": "Alias résolu vers Obliques."
+        },
+        {
+          "term": "pecs",
+          "translation": "pectoraux",
+          "notes": "Alias informel de « pectorals »."
+        },
+        {
+          "term": "pectorals",
+          "translation": "pectoraux",
+          "notes": "Alias résolu vers Pectoraux."
+        },
+        {
+          "term": "quadriceps",
+          "translation": "quadriceps",
+          "notes": "Alias résolu vers Quadriceps."
+        },
+        {
+          "term": "quads",
+          "translation": "quadriceps",
+          "notes": "Alias informel de « quadriceps »."
+        },
+        {
+          "term": "rotator cuff",
+          "translation": "coiffe des rotateurs",
+          "notes": "Alias résolu vers Rotator Cuff."
+        },
+        {
+          "term": "serratus anterior",
+          "translation": "dentelé antérieur",
+          "notes": "Alias résolu vers Serratus Anterior."
+        },
+        {
+          "term": "shoulders",
+          "translation": "deltoïdes",
+          "notes": "Alias « shoulders » résolu vers Deltoïdes."
+        },
+        {
+          "term": "soleus",
+          "translation": "soléaire",
+          "notes": "Alias résolu vers Soleus."
+        },
+        {
+          "term": "spinal erectors",
+          "translation": "bas du dos",
+          "notes": "Alias « spinal erectors » résolu vers Lower Back."
+        },
+        {
+          "term": "spine",
+          "translation": "bas du dos",
+          "notes": "Alias « spine » résolu vers Lower Back."
+        },
+        {
+          "term": "tibialis",
+          "translation": "tibial",
+          "notes": "Alias résolu vers Tibialis."
+        },
+        {
+          "term": "trapezius",
+          "translation": "trapèze",
+          "notes": "Alias résolu vers Trapezius / Trapèze."
+        },
+        {
+          "term": "traps",
+          "translation": "trapèze",
+          "notes": "Alias informel de « trapezius »."
+        },
+        {
+          "term": "triceps",
+          "translation": "triceps",
+          "notes": "Alias résolu vers Triceps."
+        },
+        {
+          "term": "upper back",
+          "translation": "haut du dos",
+          "notes": "Alias résolu vers Upper Back."
+        },
+        {
+          "term": "waist",
+          "translation": "abdominaux",
+          "notes": "Alias « waist » résolu vers Abdominaux ; distinct du libellé corporel « Taille »."
+        }
+      ]
+    },
+    {
+      "id": "secondaryMuscleValues",
+      "terms": [
+        {
+          "term": "Abdominals",
+          "translation": "Abdominaux"
+        },
+        {
+          "term": "Ankle stabilizers",
+          "translation": "Stabiliseurs de la cheville"
+        },
+        {
+          "term": "Ankles",
+          "translation": "Chevilles"
+        },
+        {
+          "term": "Back",
+          "translation": "Haut du dos",
+          "notes": "Résolu vers Upper Back."
+        },
+        {
+          "term": "Biceps",
+          "translation": "Biceps"
+        },
+        {
+          "term": "Brachialis",
+          "translation": "Brachial"
+        },
+        {
+          "term": "Calves",
+          "translation": "Mollets"
+        },
+        {
+          "term": "Chest",
+          "translation": "Pectoraux",
+          "notes": "Résolu vers Pectorals."
+        },
+        {
+          "term": "Core",
+          "translation": "Abdominaux",
+          "notes": "Résolu vers Abdominals ; distinct de « Taille »."
+        },
+        {
+          "term": "Deltoids",
+          "translation": "Deltoïdes"
+        },
+        {
+          "term": "Feet",
+          "translation": "Pieds"
+        },
+        {
+          "term": "Forearms",
+          "translation": "Avant-bras"
+        },
+        {
+          "term": "Glutes",
+          "translation": "Fessiers"
+        },
+        {
+          "term": "Grip muscles",
+          "translation": "Muscles de la préhension"
+        },
+        {
+          "term": "Groin",
+          "translation": "Aine",
+          "notes": "Résolu vers Adducteurs."
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "Ischio-jambiers"
+        },
+        {
+          "term": "Hands",
+          "translation": "Mains"
+        },
+        {
+          "term": "Hip flexors",
+          "translation": "Fléchisseurs de la hanche"
+        },
+        {
+          "term": "Inner thighs",
+          "translation": "Cuisses intérieures",
+          "notes": "Résolu vers Adducteurs."
+        },
+        {
+          "term": "Latissimus dorsi",
+          "translation": "Grand dorsal"
+        },
+        {
+          "term": "Lats",
+          "translation": "Grand dorsal"
+        },
+        {
+          "term": "Lower abs",
+          "translation": "Bas des abdominaux",
+          "notes": "Résolu vers Abdominals."
+        },
+        {
+          "term": "Lower back",
+          "translation": "Bas du dos"
+        },
+        {
+          "term": "Obliques",
+          "translation": "Obliques"
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "Quadriceps"
+        },
+        {
+          "term": "Rear deltoids",
+          "translation": "Deltoïdes postérieurs",
+          "notes": "Résolu vers Deltoïdes."
+        },
+        {
+          "term": "Rhomboids",
+          "translation": "Rhomboïdes",
+          "notes": "Résolu vers Upper Back."
+        },
+        {
+          "term": "Rotator cuff",
+          "translation": "Coiffe des rotateurs"
+        },
+        {
+          "term": "Shins",
+          "translation": "Tibias",
+          "notes": "Résolu vers Tibialis."
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Deltoïdes"
+        },
+        {
+          "term": "Soleus",
+          "translation": "Soléaire"
+        },
+        {
+          "term": "Sternocleidomastoid",
+          "translation": "Sternocléidomastoïdien",
+          "notes": "Résolu vers Neck."
+        },
+        {
+          "term": "Trapezius",
+          "translation": "Trapèze"
+        },
+        {
+          "term": "Traps",
+          "translation": "Trapèze"
+        },
+        {
+          "term": "Triceps",
+          "translation": "Triceps"
+        },
+        {
+          "term": "Upper back",
+          "translation": "Haut du dos"
+        },
+        {
+          "term": "Upper chest",
+          "translation": "Haut des pectoraux",
+          "notes": "Résolu vers Pectorals."
+        },
+        {
+          "term": "Wrist extensors",
+          "translation": "Extenseurs du poignet",
+          "notes": "Résolu vers Forearms."
+        },
+        {
+          "term": "Wrist flexors",
+          "translation": "Fléchisseurs du poignet",
+          "notes": "Résolu vers Forearms."
+        },
+        {
+          "term": "Wrists",
+          "translation": "Poignets",
+          "notes": "Résolu vers Forearms."
+        }
+      ]
+    },
+    {
+      "id": "fieldLabels",
+      "terms": [
+        {
+          "term": "Reps",
+          "translation": "Répétitions",
+          "notes": "Le token ${unit} des libellés courts reste intact ; aucune unité intégrée."
+        },
+        {
+          "term": "Weight",
+          "translation": "Poids",
+          "notes": "Token ${unit} préservé ; kg/lb selon les préférences."
+        },
+        {
+          "term": "Added weight",
+          "translation": "Poids ajouté",
+          "notes": "Distinct de « Poids » ; charge supplémentaire, jamais la masse corporelle."
+        },
+        {
+          "term": "Hold (seconds)",
+          "translation": "Maintien (secondes)",
+          "notes": "Unité courte « s » conservée."
+        },
+        {
+          "term": "Time (minutes)",
+          "translation": "Temps (minutes)",
+          "notes": "Durée stockée en secondes, affichée en minutes."
+        },
+        {
+          "term": "Distance",
+          "translation": "Distance",
+          "notes": "Token ${unit} préservé ; km/mi selon les préférences."
+        }
+      ]
+    },
+    {
+      "id": "weekdaysMonths",
+      "terms": [
+        {
+          "term": "Monday",
+          "translation": "Lundi",
+          "abbreviation": "Lun.",
+          "notes": "Abréviation française avec point, conforme à EEE."
+        },
+        {
+          "term": "Tuesday",
+          "translation": "Mardi",
+          "abbreviation": "Mar."
+        },
+        {
+          "term": "Wednesday",
+          "translation": "Mercredi",
+          "abbreviation": "Mer."
+        },
+        {
+          "term": "Thursday",
+          "translation": "Jeudi",
+          "abbreviation": "Jeu."
+        },
+        {
+          "term": "Friday",
+          "translation": "Vendredi",
+          "abbreviation": "Ven."
+        },
+        {
+          "term": "Saturday",
+          "translation": "Samedi",
+          "abbreviation": "Sam."
+        },
+        {
+          "term": "Sunday",
+          "translation": "Dimanche",
+          "abbreviation": "Dim."
+        },
+        {
+          "term": "January",
+          "translation": "Janvier",
+          "abbreviation": "janv.",
+          "notes": "Abréviation française avec point, conforme à MMM."
+        },
+        {
+          "term": "February",
+          "translation": "Février",
+          "abbreviation": "févr."
+        },
+        {
+          "term": "March",
+          "translation": "Mars",
+          "abbreviation": "mars"
+        },
+        {
+          "term": "April",
+          "translation": "Avril",
+          "abbreviation": "avr."
+        },
+        {
+          "term": "May",
+          "translation": "Mai",
+          "abbreviation": "mai"
+        },
+        {
+          "term": "June",
+          "translation": "Juin",
+          "abbreviation": "juin"
+        },
+        {
+          "term": "July",
+          "translation": "Juillet",
+          "abbreviation": "juil."
+        },
+        {
+          "term": "August",
+          "translation": "Août",
+          "abbreviation": "août"
+        },
+        {
+          "term": "September",
+          "translation": "Septembre",
+          "abbreviation": "sept."
+        },
+        {
+          "term": "October",
+          "translation": "Octobre",
+          "abbreviation": "oct."
+        },
+        {
+          "term": "November",
+          "translation": "Novembre",
+          "abbreviation": "nov."
+        },
+        {
+          "term": "December",
+          "translation": "Décembre",
+          "abbreviation": "déc."
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "terms": [
+        {
+          "term": "kg",
+          "translation": "kg",
+          "notes": "Token d'unité conservé tel quel."
+        },
+        {
+          "term": "lb",
+          "translation": "lb",
+          "notes": "Token d'unité conservé tel quel."
+        },
+        {
+          "term": "km",
+          "translation": "km",
+          "notes": "Token d'unité conservé tel quel."
+        },
+        {
+          "term": "mi",
+          "translation": "mi",
+          "notes": "Token d'unité conservé tel quel."
+        },
+        {
+          "term": "s",
+          "translation": "s",
+          "notes": "Token de durée conservé tel quel."
+        },
+        {
+          "term": "min",
+          "translation": "min",
+          "notes": "Token de durée conservé tel quel."
+        },
+        {
+          "term": "second",
+          "translation": "seconde",
+          "notes": "Singulier pour une ressource <plurals>."
+        },
+        {
+          "term": "minute",
+          "translation": "minute",
+          "notes": "Singulier pour une ressource <plurals>."
+        },
+        {
+          "term": "rep",
+          "translation": "répétition",
+          "notes": "Singulier de « répétitions »."
+        },
+        {
+          "term": "set",
+          "translation": "série",
+          "notes": "Singulier de « séries » ; groupe de répétitions."
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "notes": "Token conservé (maximum sur une répétition)."
+        },
+        {
+          "term": "BMI",
+          "translation": "BMI",
+          "notes": "Token conservé ; l'équivalent français « IMC » existe mais n'est pas utilisé ici."
+        },
+        {
+          "term": "%",
+          "translation": "%",
+          "notes": "Symbole conservé."
+        },
+        {
+          "term": "°",
+          "translation": "°",
+          "notes": "Symbole conservé."
+        }
+      ]
+    },
+    {
+      "id": "workoutUiVerbsNouns",
+      "terms": [
+        {
+          "term": "Start",
+          "translation": "Démarrer"
+        },
+        {
+          "term": "Continue",
+          "translation": "Continuer"
+        },
+        {
+          "term": "Cancel",
+          "translation": "Annuler"
+        },
+        {
+          "term": "Save",
+          "translation": "Enregistrer"
+        },
+        {
+          "term": "Discard",
+          "translation": "Abandonner"
+        },
+        {
+          "term": "Close",
+          "translation": "Fermer"
+        },
+        {
+          "term": "Back",
+          "translation": "Retour"
+        },
+        {
+          "term": "Next",
+          "translation": "Suivant"
+        },
+        {
+          "term": "Skip",
+          "translation": "Passer",
+          "notes": "« Ignorer » possible ; « Passer » conservé pour un élément courant."
+        },
+        {
+          "term": "Done",
+          "translation": "Terminé"
+        },
+        {
+          "term": "OK",
+          "translation": "OK",
+          "notes": "Token court conservé."
+        },
+        {
+          "term": "Got it",
+          "translation": "Compris"
+        },
+        {
+          "term": "Edit",
+          "translation": "Modifier"
+        },
+        {
+          "term": "Delete",
+          "translation": "Supprimer"
+        },
+        {
+          "term": "Add",
+          "translation": "Ajouter"
+        },
+        {
+          "term": "Remove",
+          "translation": "Retirer"
+        },
+        {
+          "term": "Log",
+          "translation": "Enregistrer",
+          "notes": "Verbe « log » ; même rendu que « Save » selon le contexte."
+        },
+        {
+          "term": "Log workout",
+          "translation": "Enregistrer l'entraînement"
+        },
+        {
+          "term": "Rest",
+          "translation": "Repos"
+        },
+        {
+          "term": "Rest timer",
+          "translation": "Minuteur de repos"
+        },
+        {
+          "term": "Repeat",
+          "translation": "Répéter"
+        },
+        {
+          "term": "Complete",
+          "translation": "Terminer",
+          "notes": "Verbe ; « Terminé » pour l'adjectif."
+        },
+        {
+          "term": "Finish",
+          "translation": "Finir",
+          "notes": "Distinct de « Complete » / « Terminer »."
+        },
+        {
+          "term": "Resume",
+          "translation": "Reprendre"
+        },
+        {
+          "term": "Pause",
+          "translation": "Pause"
+        },
+        {
+          "term": "Reset",
+          "translation": "Réinitialiser"
+        },
+        {
+          "term": "Settings",
+          "translation": "Paramètres"
+        },
+        {
+          "term": "Workout",
+          "translation": "Entraînement"
+        },
+        {
+          "term": "Workout history",
+          "translation": "Historique des entraînements"
+        },
+        {
+          "term": "Exercise",
+          "translation": "Exercice"
+        },
+        {
+          "term": "Exercises",
+          "translation": "Exercices"
+        },
+        {
+          "term": "Routine",
+          "translation": "Routine",
+          "notes": "Emprunt à l'anglais conservé dans le domaine du fitness."
+        },
+        {
+          "term": "Set",
+          "translation": "Série",
+          "notes": "Sens entraînement ; non pas « configuration »."
+        },
+        {
+          "term": "Rep",
+          "translation": "Répétition"
+        },
+        {
+          "term": "Weight",
+          "translation": "Poids"
+        },
+        {
+          "term": "Duration",
+          "translation": "Durée"
+        },
+        {
+          "term": "Distance",
+          "translation": "Distance"
+        },
+        {
+          "term": "Speed",
+          "translation": "Vitesse"
+        },
+        {
+          "term": "Streak",
+          "translation": "Série",
+          "notes": "Série de jours consécutifs ; distincte de la série d'exercice."
+        },
+        {
+          "term": "Current streak",
+          "translation": "Série actuelle"
+        },
+        {
+          "term": "Best streak",
+          "translation": "Meilleure série"
+        },
+        {
+          "term": "Profile",
+          "translation": "Profil"
+        },
+        {
+          "term": "Progress",
+          "translation": "Progression"
+        },
+        {
+          "term": "Home",
+          "translation": "Accueil"
+        },
+        {
+          "term": "Plan",
+          "translation": "Planning"
+        },
+        {
+          "term": "AI Coach",
+          "translation": "Coach AI",
+          "notes": "« AI » conservé en majuscules ; « IA » est l'abréviation française."
+        },
+        {
+          "term": "Today",
+          "translation": "Aujourd'hui"
+        },
+        {
+          "term": "Rest day",
+          "translation": "Jour de repos"
+        },
+        {
+          "term": "Week",
+          "translation": "Semaine"
+        },
+        {
+          "term": "Month",
+          "translation": "Mois"
+        },
+        {
+          "term": "Day",
+          "translation": "Jour"
+        },
+        {
+          "term": "Calendar",
+          "translation": "Calendrier"
+        },
+        {
+          "term": "Reminder",
+          "translation": "Rappel"
+        },
+        {
+          "term": "Notification",
+          "translation": "Notification"
+        },
+        {
+          "term": "Widget",
+          "translation": "Widget",
+          "notes": "Emprunt à l'anglais conservé."
+        },
+        {
+          "term": "Appearance",
+          "translation": "Apparence"
+        },
+        {
+          "term": "Accent color",
+          "translation": "Couleur d'accent"
+        },
+        {
+          "term": "Theme",
+          "translation": "Thème"
+        },
+        {
+          "term": "Language",
+          "translation": "Langue"
+        },
+        {
+          "term": "Unit",
+          "translation": "Unité"
+        },
+        {
+          "term": "Kilograms (kg)",
+          "translation": "Kilogrammes (kg)",
+          "notes": "Token « kg » conservé entre parenthèses."
+        },
+        {
+          "term": "Pounds (lb)",
+          "translation": "Livres (lb)",
+          "notes": "Token « lb » conservé entre parenthèses."
+        },
+        {
+          "term": "Body weight",
+          "translation": "Poids du corps",
+          "notes": "Masse de l'athlète ; distinct du type d'exercice « Bodyweight »."
+        },
+        {
+          "term": "Target",
+          "translation": "Cible"
+        },
+        {
+          "term": "Secondary muscles",
+          "translation": "Muscles secondaires"
+        },
+        {
+          "term": "Fields you log",
+          "translation": "Champs de saisie"
+        },
+        {
+          "term": "Instructions",
+          "translation": "Instructions"
+        },
+        {
+          "term": "Default rest",
+          "translation": "Repos par défaut"
+        },
+        {
+          "term": "Muscle group",
+          "translation": "Groupe musculaire"
+        },
+        {
+          "term": "Body map",
+          "translation": "Carte du corps"
+        },
+        {
+          "term": "Check for updates",
+          "translation": "Vérifier les mises à jour"
+        },
+        {
+          "term": "Update available",
+          "translation": "Mise à jour disponible"
+        },
+        {
+          "term": "API key",
+          "translation": "Clé API",
+          "notes": "« API » conservé en majuscules."
+        },
+        {
+          "term": "Endpoint URL",
+          "translation": "URL du point d'accès",
+          "notes": "« URL » conservé en majuscules."
+        },
+        {
+          "term": "Model",
+          "translation": "Modèle"
+        },
+        {
+          "term": "Hide",
+          "translation": "Masquer"
+        },
+        {
+          "term": "Show",
+          "translation": "Afficher"
+        },
+        {
+          "term": "Invalid endpoint URL.",
+          "translation": "URL du point d'accès invalide.",
+          "notes": "Point final conservé ; « URL » en majuscules."
+        },
+        {
+          "term": "Unfinished workout",
+          "translation": "Entraînement inachevé"
+        },
+        {
+          "term": "Continue?",
+          "translation": "Continuer ?",
+          "notes": "Point d'interrogation conservé ; espace typographique français ajouté."
+        }
+      ]
+    },
+    {
+      "id": "ambiguousFitnessTerms",
+      "terms": [
+        {
+          "term": "Set",
+          "translation": "Série",
+          "notes": "Sens du groupe de répétitions, jamais « configuration »."
+        },
+        {
+          "term": "Reps",
+          "translation": "Répétitions"
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Poids du corps",
+          "notes": "Type d'exercice sans charge externe ; non pas la masse de l'athlète."
+        },
+        {
+          "term": "Added weight",
+          "translation": "Poids ajouté",
+          "notes": "Distinct de « Poids »."
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "Calisthénie"
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio",
+          "notes": "Emprunt à l'anglais conservé."
+        },
+        {
+          "term": "Core",
+          "translation": "Core",
+          "notes": "Emprunt conservé ; distinct de la zone corporelle « Taille »."
+        },
+        {
+          "term": "Abs",
+          "translation": "Abdos",
+          "notes": "Registre informel ; « Abdominaux » reste la cible canonique."
+        },
+        {
+          "term": "Waist",
+          "translation": "Taille",
+          "notes": "Libellé de zone corporelle, non une mesure de vêtement."
+        },
+        {
+          "term": "Full Body",
+          "translation": "Corps entier"
+        },
+        {
+          "term": "Band",
+          "translation": "Bande",
+          "notes": "Équipement de type bande élastique ; distinct de « Bande de résistance »."
+        },
+        {
+          "term": "Resistance band",
+          "translation": "Bande de résistance",
+          "notes": "Composé conservé ; ne pas raccourcir en « Bande »."
+        },
+        {
+          "term": "Trap bar",
+          "translation": "Barre Trap",
+          "notes": "« Trap » conservé comme nom propre ; non pas le muscle « Trapèze »."
+        },
+        {
+          "term": "EZ barbell",
+          "translation": "Barre EZ",
+          "notes": "« EZ » conservé comme token de produit."
+        },
+        {
+          "term": "Smith machine",
+          "translation": "Appareil Smith",
+          "notes": "Nom propre « Smith » conservé."
+        },
+        {
+          "term": "Dip belt",
+          "translation": "Ceinture de dips",
+          "notes": "« dips » est un emprunt conservé."
+        },
+        {
+          "term": "Parallel bars",
+          "translation": "Barres parallèles",
+          "notes": "Station de dips, pas une barre de musculation générique."
+        },
+        {
+          "term": "Spotter",
+          "translation": "Assistant de levage",
+          "notes": "« Spotter » est aussi employé en français ; non pas « observateur »."
+        },
+        {
+          "term": "Failure",
+          "translation": "Échec musculaire",
+          "notes": "Sens de l'entraînement, non une erreur."
+        },
+        {
+          "term": "Tempo",
+          "translation": "Tempo",
+          "notes": "Emprunt conservé ; sens de la vitesse d'exécution, non de la musique."
+        },
+        {
+          "term": "Superset",
+          "translation": "Supersérie",
+          "notes": "Deux exercices enchaînés ; « superset » est aussi employé."
+        },
+        {
+          "term": "Drop set",
+          "translation": "Série dégressive",
+          "notes": "Série poursuivie avec une charge réduite ; « drop set » est aussi employé."
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "notes": "Token conservé (maximum sur une répétition)."
+        },
+        {
+          "term": "PR",
+          "translation": "PR",
+          "notes": "Abréviation conservée ; équivalent français « record personnel »."
+        },
+        {
+          "term": "Warm-up",
+          "translation": "Échauffement",
+          "notes": "Préparation avant l'effort principal."
+        },
+        {
+          "term": "Cool-down",
+          "translation": "Retour au calme",
+          "notes": "Récupération après l'entraînement."
+        },
+        {
+          "term": "Form",
+          "translation": "Technique",
+          "notes": "Sens de l'exécution de l'exercice, non de formulaire."
+        },
+        {
+          "term": "Range of motion",
+          "translation": "Amplitude de mouvement",
+          "notes": "L'acronyme « ROM » peut être conservé."
+        },
+        {
+          "term": "Neutral grip",
+          "translation": "Prise neutre",
+          "notes": "Position de la main entre pronation et supination."
+        },
+        {
+          "term": "Kipping",
+          "translation": "Kipping",
+          "notes": "Emprunt conservé ; distinct de « Strict »."
+        },
+        {
+          "term": "Strict",
+          "translation": "Strict",
+          "notes": "Emprunt conservé au sens de l'exécution sans élan."
+        },
+        {
+          "term": "Negative",
+          "translation": "Négatif",
+          "notes": "Phase excentrique d'une répétition, non un nombre négatif."
+        },
+        {
+          "term": "Isometric",
+          "translation": "Isométrique",
+          "notes": "Maintien sans mouvement ; distinct de « Plyométrique »."
+        },
+        {
+          "term": "Plyometric",
+          "translation": "Plyométrique",
+          "notes": "Mouvement explosif de saut ; distinct de « Isométrique »."
+        },
+        {
+          "term": "Concentric",
+          "translation": "Concentrique",
+          "notes": "Registre anatomique."
+        },
+        {
+          "term": "Eccentric",
+          "translation": "Excentrique",
+          "notes": "Registre anatomique."
+        },
+        {
+          "term": "AMRAP",
+          "translation": "AMRAP",
+          "notes": "Acronyme conservé ; « autant de répétitions/tours que possible »."
+        },
+        {
+          "term": "EMOM",
+          "translation": "EMOM",
+          "notes": "Acronyme conservé ; « chaque minute, à la minute »."
+        },
+        {
+          "term": "HIIT",
+          "translation": "HIIT",
+          "notes": "Acronyme conservé ; entraînement fractionné de haute intensité."
+        },
+        {
+          "term": "RPE",
+          "translation": "RPE",
+          "notes": "Acronyme conservé ; échelle de perception de l'effort."
+        },
+        {
+          "term": "RIR",
+          "translation": "RIR",
+          "notes": "Acronyme conservé ; répétitions en réserve."
+        },
+        {
+          "term": "TUT",
+          "translation": "TUT",
+          "notes": "Acronyme conservé ; temps sous tension."
+        },
+        {
+          "term": "BPM",
+          "translation": "BPM",
+          "notes": "Acronyme conservé ; battements par minute."
+        }
+      ]
+    }
+  ]
+}

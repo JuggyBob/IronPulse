@@ -331,6 +331,68 @@ class MonthlyExerciseAnalyzerTest {
         assertTrue(payload.contains("included in TOTAL VOLUME"))
     }
 
+    @Test
+    fun `the window includes the exact boundary millisecond and excludes one outside`() {
+        // 39-016: the predicate is timestamp >= windowStart && timestamp <= now, with
+        // windowStart = now - WINDOW_DAYS. Sets exactly on the boundary count; one
+        // millisecond either side does not. The previous tests used 40/45 days ago,
+        // which cannot detect an off-by-one in this predicate.
+        val windowStart = now - MonthlyExerciseAnalyzer.WINDOW_DAYS * dayMs
+        val sets = listOf(
+            benchSet(1, 1, 50.0, 10, 0).copy(timestamp = windowStart),
+            benchSet(2, 1, 60.0, 10, 0).copy(timestamp = windowStart - 1),
+            benchSet(3, 1, 70.0, 10, 0).copy(timestamp = now),
+            benchSet(4, 1, 80.0, 10, 0).copy(timestamp = now + 1)
+        )
+        val summary = MonthlyExerciseAnalyzer.build(
+            exerciseName = "Barbell Bench Press",
+            exerciseType = ExerciseType.STANDARD_WEIGHT,
+            weightUnit = WeightUnit.KG,
+            sets = sets,
+            bodyWeightForSet = { 80.0 },
+            nowMillis = now
+        )
+        assertEquals(2, summary.setCount)
+        assertEquals(50.0 * 10 + 70.0 * 10, summary.totalVolume, 0.001)
+    }
+
+    @Test
+    fun `a flat month reports exactly zero trend`() {
+        val summary = MonthlyExerciseAnalyzer.build(
+            exerciseName = "Barbell Bench Press",
+            exerciseType = ExerciseType.STANDARD_WEIGHT,
+            weightUnit = WeightUnit.KG,
+            sets = listOf(
+                benchSet(1, 1, 80.0, 5, 25),
+                benchSet(2, 1, 80.0, 5, 5)
+            ),
+            bodyWeightForSet = { 80.0 },
+            nowMillis = now
+        )
+        assertEquals(90.0, summary.firstDayOneRm, 0.001)
+        assertEquals(summary.firstDayOneRm, summary.lastDayOneRm, 0.001)
+        assertEquals(0.0, summary.trendPercent, 0.001)
+    }
+
+    @Test
+    fun `a declining month reports a negative trend`() {
+        val summary = MonthlyExerciseAnalyzer.build(
+            exerciseName = "Barbell Bench Press",
+            exerciseType = ExerciseType.STANDARD_WEIGHT,
+            weightUnit = WeightUnit.KG,
+            sets = listOf(
+                benchSet(1, 1, 90.0, 5, 25),
+                benchSet(2, 1, 80.0, 5, 5)
+            ),
+            bodyWeightForSet = { 80.0 },
+            nowMillis = now
+        )
+        // 90x5 -> 101.25 early, 80x5 -> 90.0 late: (90 - 101.25) / 101.25 * 100.
+        assertEquals(101.25, summary.firstDayOneRm, 0.001)
+        assertEquals(90.0, summary.lastDayOneRm, 0.001)
+        assertEquals(-11.1111, summary.trendPercent, 0.001)
+    }
+
     private fun timestampOf(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
             clear()

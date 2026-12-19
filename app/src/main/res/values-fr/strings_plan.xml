@@ -160,6 +160,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">Entraînement autonome</string>
     <string name="plan_routine_back_a11y" translatable="true">Retour</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">Modifications non enregistrées</string>
+    <string name="plan_routine_unsaved_message" translatable="true">Enregistrer vos modifications avant de quitter cette routine ? Si vous les abandonnez, la dernière version enregistrée est conservée.</string>
+    <string name="plan_routine_save_changes" translatable="true">Enregistrer les modifications</string>
+    <string name="plan_routine_discard_changes" translatable="true">Abandonner les modifications</string>
+    <string name="plan_routine_keep_editing" translatable="true">Continuer la modification</string>
+    <string name="plan_routine_save_failed_title" translatable="true">Impossible d’enregistrer la routine</string>
+    <string name="plan_routine_save_failed" translatable="true">Impossible d’enregistrer la routine. Vos modifications sont toujours là — réessayez.</string>
     <string name="plan_create_new_routine" translatable="true">Créer une nouvelle routine</string>
     <string name="plan_edit_routine" translatable="true">Modifier la routine</string>
     <string name="plan_routine_details_header" translatable="true">DÉTAILS DE LA ROUTINE</string>

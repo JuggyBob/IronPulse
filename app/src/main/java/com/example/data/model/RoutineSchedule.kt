@@ -44,12 +44,10 @@ object RoutineSchedule {
      * @param slot the one based position of the day within the routine.
      */
     fun weekdayForSlot(slot: Int, weekStartsOnMonday: Boolean): Int {
-        val first = Weekday.first(weekStartsOnMonday)
-        var weekday = first
-        repeat((slot - 1).coerceAtLeast(0)) {
-            weekday = Weekday.next(weekday)
-        }
-        return weekday
+        // Arithmetic, not a loop: a huge or negative slot must not hang or overflow. Slots at or
+        // below zero are treated as the first day; slots past seven wrap within the week.
+        val offset = (slot.coerceAtLeast(1) - 1) % Weekday.COUNT
+        return Weekday.ordered(weekStartsOnMonday)[offset]
     }
 
     /**
@@ -76,12 +74,15 @@ object RoutineSchedule {
         val unnamedSlots = unnamedGroups.keys.sorted()
 
         // They fill the weekdays that are left over, in week order, starting at the first day of
-        // the athlete's week.
+        // the athlete's week. A slot keeps its position: the third slot takes the third free
+        // weekday, so a rest day expressed by an empty or skipped slot stays a rest day instead
+        // of compacting the later workouts onto consecutive days.
         val free = Weekday.ordered(weekStartsOnMonday).filter { it !in reserved }
         val slotWeekday = mutableMapOf<Int, Int>()
-        unnamedSlots.forEachIndexed { index, slot ->
-            val weekday = if (index < free.size) {
-                free[index]
+        unnamedSlots.forEach { slot ->
+            val position = slot.coerceAtLeast(1) - 1
+            val weekday = if (position < free.size) {
+                free[position]
             } else {
                 // More workout days than the week has room for. The last one is joined by the
                 // rest rather than dropped, so nothing the athlete wrote is lost.
@@ -92,7 +93,7 @@ object RoutineSchedule {
 
         val byWeekday = LinkedHashMap<Int, MutableList<RoutineExerciseItem>>()
         val titles = mutableMapOf<Int, String>()
-        val notes = mutableMapOf<Int, String>()
+        val notes = mutableMapOf<Int, LinkedHashSet<String>>()
 
         for (workout in workouts) {
             val weekday = workout.weekday.takeIf { it in 1..Weekday.COUNT }
@@ -105,17 +106,24 @@ object RoutineSchedule {
             if (titles[weekday].isNullOrBlank() && item.dayTitle.isNotBlank()) {
                 titles[weekday] = item.dayTitle
             }
-            if (notes[weekday].isNullOrBlank() && item.dayNote.isNotBlank()) {
-                notes[weekday] = item.dayNote
+            if (item.dayNote.isNotBlank()) {
+                notes.getOrPut(weekday) { LinkedHashSet() }.add(item.dayNote)
             }
         }
 
         return Weekday.ordered(weekStartsOnMonday).map { weekday ->
             val dayItems = byWeekday[weekday].orEmpty()
-            val note = notes[weekday].orEmpty()
-            // The note travels on every item, so it survives the flat JSON array the routine is
-            // stored in.
-            val withNote = if (note.isBlank()) dayItems else dayItems.map { it.copy(dayNote = note) }
+            val dayNotes = notes[weekday].orEmpty()
+            // Distinct notes from merged entries are all kept at day level. Each item keeps its
+            // own note; only items with none inherit the first note, so the note of one merged
+            // entry is never stamped over another entry's exercises.
+            val note = dayNotes.joinToString("\n")
+            val firstNote = dayNotes.firstOrNull().orEmpty()
+            val withNote = if (firstNote.isBlank()) {
+                dayItems
+            } else {
+                dayItems.map { if (it.dayNote.isBlank()) it.copy(dayNote = firstNote) else it }
+            }
             RoutineDay(
                 weekday = weekday,
                 dayTitle = titles[weekday].orEmpty(),

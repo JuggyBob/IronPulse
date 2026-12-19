@@ -198,6 +198,12 @@ object ScheduleTemplates {
             ex("Bodyweight Standing Calf Raise", 4, 15, 60)
         )
     )
+    // The second push/pull/legs pass sits on Thursday/Friday/Saturday. Reusing the
+    // Monday-Wednesday objects would stack both passes onto the same weekdays when copied.
+    private val pushSecond = push.copy(weekday = Weekday.THURSDAY)
+    private val pullSecond = pull.copy(weekday = Weekday.FRIDAY)
+    private val legsSecond = legs.copy(weekday = Weekday.SATURDAY)
+
     private val upper = ScheduleTemplateDay(
         Weekday.THURSDAY, "Upper", listOf(
             ex("Barbell Incline Bench Press", 4, 8, 120),
@@ -242,7 +248,7 @@ object ScheduleTemplates {
             name = "Six-Day Push Pull Legs",
             description = "The classic push/pull/legs week repeated twice, with Sunday as rest.",
             goal = "Hypertrophy & Muscle Growth",
-            days = listOf(push, pull, legs, push, pull, legs)
+            days = listOf(push, pull, legs, pushSecond, pullSecond, legsSecond)
         )
     )
 }

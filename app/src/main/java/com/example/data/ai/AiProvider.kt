@@ -72,6 +72,18 @@ private fun requireKey(config: AiProviderConfiguration): String {
             "No API key is saved for ${config.provider.displayName}. Add one in Profile & Settings."
         )
     }
+    return validApiKey(key, config.provider)
+}
+
+/** Rejects keys that cannot be sent safely in a header, without ever echoing the key itself. */
+private fun validApiKey(key: String, provider: AiProviderId): String {
+    if (key.any { it.isWhitespace() || it.isISOControl() || it.code > 127 }) {
+        throw AiException(
+            AiErrorKind.CONFIGURATION,
+            "The API key for ${provider.displayName} contains invalid characters. " +
+                "Re-enter it in Profile & Settings."
+        )
+    }
     return key
 }
 
@@ -131,18 +143,19 @@ class OpenAiCompatibleProvider(
     }
 
     override suspend fun generate(request: AiRequest): Result<AiResponse> = providerCall {
-        val key = request.apiKey.trim().ifBlank { throw missingKey() }
-        val base = request.baseUrl.trim().trimEnd('/').ifBlank {
-            resolveBaseUrl(
-                AiProviderConfiguration(
-                    provider = id,
-                    apiKey = key,
-                    model = request.model
-                )
-            ).getOrThrow()
-        }
+        val key = validApiKey(request.apiKey.trim().ifBlank { throw missingKey() }, id)
+        // Fixed providers must ignore any stale custom baseUrl carried by the request; only a
+        // custom endpoint may use (and must validate) the requested base URL.
+        val base = resolveBaseUrl(
+            AiProviderConfiguration(
+                provider = id,
+                apiKey = key,
+                model = request.model,
+                baseUrl = request.baseUrl
+            )
+        ).getOrThrow()
         val includeTools = request.toolMode != AiToolMode.COMPATIBILITY && request.tools.isNotEmpty()
-        val body = OpenAiProtocol.buildChatRequest(request, includeTools)
+        val body = OpenAiProtocol.buildChatRequest(request.copy(modelMaxOutputTokens = request.modelMaxOutputTokens ?: knownModels().firstOrNull { it.id == request.model }?.capabilities?.maxOutputTokens), includeTools)
         val json = AiHttp.postJson(
             url = "$base/chat/completions",
             headers = bearer(key) + extraHeaders,
@@ -171,7 +184,7 @@ object CustomOpenAiProvider : AiProvider {
 
     override suspend fun listModels(config: AiProviderConfiguration): Result<List<AiModelDescriptor>> =
         providerCall {
-            val key = config.apiKey.trim()
+            val key = config.apiKey.trim().let { if (it.isBlank()) it else validApiKey(it, id) }
             val endpoint = AiEndpointValidator.validateCustomBaseUrl(config.baseUrl).getOrThrow()
             val json = AiHttp.getJson(
                 url = endpoint.modelsUrl,
@@ -198,10 +211,10 @@ object CustomOpenAiProvider : AiProvider {
     }
 
     override suspend fun generate(request: AiRequest): Result<AiResponse> = providerCall {
-        val key = request.apiKey.trim()
+        val key = request.apiKey.trim().let { if (it.isBlank()) it else validApiKey(it, id) }
         val endpoint = AiEndpointValidator.validateCustomBaseUrl(request.baseUrl).getOrThrow()
         val includeTools = request.toolMode != AiToolMode.COMPATIBILITY && request.tools.isNotEmpty()
-        val body = OpenAiProtocol.buildChatRequest(request, includeTools)
+        val body = OpenAiProtocol.buildChatRequest(request.copy(modelMaxOutputTokens = request.modelMaxOutputTokens ?: knownModels().firstOrNull { it.id == request.model }?.capabilities?.maxOutputTokens), includeTools)
         val json = AiHttp.postJson(
             url = endpoint.chatCompletionsUrl,
             headers = headers(key),
@@ -248,9 +261,9 @@ object AnthropicProvider : AiProvider {
     }
 
     override suspend fun generate(request: AiRequest): Result<AiResponse> = providerCall {
-        val key = request.apiKey.trim().ifBlank { throw missingKey() }
+        val key = validApiKey(request.apiKey.trim().ifBlank { throw missingKey() }, id)
         val includeTools = request.toolMode != AiToolMode.COMPATIBILITY && request.tools.isNotEmpty()
-        val body = AnthropicProtocol.buildMessagesRequest(request, includeTools)
+        val body = AnthropicProtocol.buildMessagesRequest(request.copy(modelMaxOutputTokens = request.modelMaxOutputTokens ?: knownModels().firstOrNull { it.id == request.model }?.capabilities?.maxOutputTokens), includeTools)
         val json = AiHttp.postJson("$BASE_URL/messages", headers(key), body, id)
         AnthropicProtocol.parseMessagesResponse(json)
     }
@@ -292,15 +305,18 @@ object GoogleProvider : AiProvider {
     }
 
     override suspend fun generate(request: AiRequest): Result<AiResponse> = providerCall {
-        val key = request.apiKey.trim().ifBlank {
-            throw AiException(
-                AiErrorKind.CONFIGURATION,
-                "No Google AI API key is saved. Add one in Profile & Settings."
-            )
-        }
+        val key = validApiKey(
+            request.apiKey.trim().ifBlank {
+                throw AiException(
+                    AiErrorKind.CONFIGURATION,
+                    "No Google AI API key is saved. Add one in Profile & Settings."
+                )
+            },
+            id
+        )
         val model = request.model.trim().removePrefix("models/").ifBlank { GeminiProtocol.DEFAULT_MODEL }
         val includeTools = request.toolMode != AiToolMode.COMPATIBILITY && request.tools.isNotEmpty()
-        val body = GeminiProtocol.buildGenerateContentRequest(request.copy(model = model), includeTools)
+        val body = GeminiProtocol.buildGenerateContentRequest(request.copy(model = model, modelMaxOutputTokens = request.modelMaxOutputTokens ?: knownModels().firstOrNull { it.id == model }?.capabilities?.maxOutputTokens), includeTools)
         val json = AiHttp.postJson(
             url = GeminiProtocol.generateContentUrl(model),
             headers = GeminiProtocol.authHeaders(key),
@@ -320,6 +336,6 @@ internal fun Throwable.toAiException(): AiException = when (this) {
     )
     else -> AiException(
         AiErrorKind.UNKNOWN,
-        "The AI request failed: ${message?.take(240) ?: "unknown error"}"
+        "The AI request failed. Check your connection and provider settings, then try again."
     )
 }

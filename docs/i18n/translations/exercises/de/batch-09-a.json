@@ -1,0 +1,866 @@
+{
+  "schema": "ironpulse.exercise-translations/v1",
+  "locale": "de",
+  "batch_id": "batch-09-a",
+  "source_file": "docs/i18n/translations/exercise-batches/split/batch-09-a.json",
+  "source_sha256": "58bf94bc5723edc016d5abfbd39477794b94db4af09c03706fc7eb7c11f59c40",
+  "translation_version": 1,
+  "record_count": 66,
+  "records": [
+    {
+      "id": "1676",
+      "name": "Abwechselnder Kurzhantel-Hammer-Curl im Sitzen auf dem Übungsball",
+      "category": "Arme",
+      "equipment": "Kurzhantel",
+      "target": "Bizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Setzen Sie sich auf einen Übungsball, die Füße flach auf dem Boden und der Rücken gerade. Halten Sie in jeder Hand eine Kurzhantel, die Handflächen zum Körper gerichtet und die Arme vollständig gestreckt. Halten Sie die Oberarme ruhig, atmen Sie aus und beugen Sie eine Kurzhantel in Richtung Schulter, wobei die Handfläche zum Körper zeigt. Führen Sie die Kurzhantel weiter nach oben, bis der Bizeps vollständig angespannt ist und sich die Hantel auf Schulterhöhe befindet. Halten Sie die angespannte Position kurz und drücken Sie den Bizeps zusammen. Atmen Sie ein und senken Sie die Kurzhantel langsam zurück in die Ausgangsposition. Führen Sie die Bewegung mit dem anderen Arm aus. Wechseln Sie weiter die Arme für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0179",
+      "name": "Kabelzug-Flying an den unteren Rollen",
+      "category": "Brust",
+      "equipment": "Kabel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Befestigen Sie die Griffe an den unteren Rollen eines Kabelzuggeräts und wählen Sie ein angemessenes Gewicht. Stehen Sie in der Mitte des Geräts, die Füße schulterbreit auseinander und die Knie leicht gebeugt. Greifen Sie die Griffe im Oberhandgriff und strecken Sie die Arme seitlich aus, wobei die Ellenbogen leicht gebeugt bleiben. Bringen Sie die Arme kontrolliert langsam mit einer Schwungbewegung nach vorn und kreuzen Sie sie vor dem Körper. Halten Sie am höchsten Punkt der Bewegung kurz inne und spüren Sie die Dehnung in der Brustmuskulatur. Führen Sie die Bewegung umgekehrt aus und bringen Sie die Arme langsam zurück in die Ausgangsposition, wobei während der gesamten Bewegung die Spannung auf den Brustmuskeln bleibt. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1329",
+      "name": "Kurzhantel-Rudern mit Handflächenrotation im gebeugten Stand",
+      "category": "Rücken",
+      "equipment": "Kurzhantel",
+      "target": "Oberer Rücken",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und halten Sie in jeder Hand eine Kurzhantel im Oberhandgriff. Beugen Sie sich in den Hüften nach vorn, den Rücken gerade und die Knie leicht gebeugt. Lassen Sie die Arme senkrecht nach unten hängen, die Handflächen zum Körper gerichtet. Spannen Sie den Rumpf an und ziehen Sie die Kurzhanteln in Richtung Brust, wobei die Ellenbogen nah am Körper bleiben. Drehen Sie beim Ziehen die Handflächen so, dass sie vom Körper wegzeigen. Drücken Sie am höchsten Punkt der Bewegung die Schulterblätter zusammen. Senken Sie die Kurzhanteln langsam zurück in die Ausgangsposition und drehen Sie die Handflächen dabei zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0241",
+      "name": "Kabelzug-Trizepsstrecken (V-Stange)",
+      "category": "Arme",
+      "equipment": "Kabel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Befestigen Sie eine V-Stange an der höchsten Einstellung des Kabelzuggeräts. Stehen Sie mit dem Gesicht zum Kabelzuggerät, die Füße schulterbreit auseinander. Greifen Sie die V-Stange im Oberhandgriff, die Handflächen nach unten, die Hände schulterbreit auseinander. Halten Sie die Ellenbogen nah an den Seiten und die Oberarme während der gesamten Übung ruhig. Spannen Sie den Trizeps an und atmen Sie aus, während Sie die V-Stange nach unten drücken, bis die Arme vollständig gestreckt sind. Halten Sie am tiefsten Punkt der Bewegung kurz inne und drücken Sie den Trizeps zusammen. Atmen Sie ein und führen Sie die V-Stange kontrolliert langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0244",
+      "name": "Kabelzug-Zug mit Drehung",
+      "category": "Rücken",
+      "equipment": "Kabel",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Bizeps"
+      ],
+      "instructions": "Befestigen Sie einen Kabelgriff an einer unteren Rolle und stehen Sie mit dem Gesicht zum Gerät. Greifen Sie den Griff mit der linken Hand und treten Sie vom Gerät weg, während Sie den Arm vollständig strecken. Stellen Sie die Füße schulterbreit auseinander, die Knie leicht gebeugt. Halten Sie während der gesamten Übung den Rücken gerade und den Rumpf angespannt. Ziehen Sie den Griff in Richtung Körper und drehen Sie dabei den Oberkörper nach rechts. Drücken Sie am Ende der Bewegung die Rückenmuskeln zusammen. Kehren Sie langsam in die Ausgangsposition zurück, wobei die Spannung auf dem Kabel bleibt. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen, wechseln Sie dann die Seite und führen Sie sie mit der rechten Hand aus.",
+      "untranslated": []
+    },
+    {
+      "id": "0741",
+      "name": "Hack-Kniebeuge mit enger Fußstellung an der Schlittenmaschine",
+      "category": "Beine",
+      "equipment": "Schlittenmaschine",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Stellen Sie die Schlittenmaschine auf ein angenehmes Gewicht ein und positionieren Sie sich mit dem Rücken an der Polsterung. Stellen Sie die Füße schulterbreit auseinander auf die Plattform, die Zehen leicht nach außen. Greifen Sie zur Stabilisierung die Griffe an den Seiten des Geräts. Spannen Sie den Rumpf an und senken Sie den Körper langsam ab, indem Sie Knie und Hüften beugen und den Rücken gerade halten. Senken Sie weiter, bis die Oberschenkel parallel zum Boden oder leicht darunter sind. Halten Sie am tiefsten Punkt kurz inne und drücken Sie sich dann über die Fersen in den Stand zurück, indem Sie die Beine strecken. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0747",
+      "name": "Nackendrücken an der Smith-Maschine",
+      "category": "Schultern",
+      "equipment": "Smith-Maschine",
+      "target": "Deltamuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Oberer Rücken"
+      ],
+      "instructions": "Stellen Sie die Sitzhöhe der Smith-Maschine so ein, dass sich die Stange auf Schulterhöhe befindet. Stehen Sie mit schulterbreit auseinanderstehenden Füßen und leicht gebeugten Knien. Greifen Sie die Stange im Oberhandgriff, etwas weiter als schulterbreit. Heben Sie die Stange aus der Halterung und treten Sie einen Schritt zurück, wobei Sie einen stabilen Stand bewahren. Senken Sie die Stange hinter den Nacken, die Ellenbogen nach vorn zeigend. Drücken Sie die Stange über Kopf nach oben, bis die Arme vollständig gestreckt sind. Halten Sie am höchsten Punkt kurz inne und senken Sie die Stange dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0579",
+      "name": "Frontziehen an der Hebelmaschine",
+      "category": "Rücken",
+      "equipment": "Hebelmaschine",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Oberer Rücken",
+        "Deltamuskel"
+      ],
+      "instructions": "Stellen Sie die Sitzhöhe ein und positionieren Sie sich an der Maschine, die Knie unter den Polstern und die Füße flach auf dem Boden. Greifen Sie die Griffe im Oberhandgriff, etwas weiter als schulterbreit. Sitzen Sie aufrecht, die Brust angehoben und die Schultern zurück, mit einem leichten Hohlkreuz im unteren Rücken. Spannen Sie den Latissimus dorsi an und ziehen Sie die Griffe in Richtung Brust, wobei Sie die Schulterblätter zusammendrücken. Halten Sie am tiefsten Punkt der Bewegung kurz inne und lösen Sie dann die Griffe langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1639",
+      "name": "Kabelzug-Hammer-Curl am Predigerbrett mit Seil",
+      "category": "Arme",
+      "equipment": "Kabel",
+      "target": "Bizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Befestigen Sie ein Seil an einer unteren Rolle eines Kabelzuggeräts. Stehen Sie mit dem Gesicht zum Gerät, die Füße schulterbreit auseinander. Greifen Sie das Seil im neutralen Griff, die Handflächen einander zugewandt. Legen Sie die Oberarme an das Polster des Predigerbretts, die Ellenbogen leicht gebeugt. Halten Sie die Oberarme ruhig, atmen Sie aus und beugen Sie das Seil in Richtung Schultern, indem Sie den Bizeps anspannen. Halten Sie die angespannte Position kurz und drücken Sie den Bizeps zusammen. Atmen Sie ein und senken Sie das Seil langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0200",
+      "name": "Kabelzug-Trizepsstrecken (mit Seil)",
+      "category": "Arme",
+      "equipment": "Kabel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Befestigen Sie ein Seil an einer hohen Rolle eines Kabelzuggeräts. Stehen Sie mit dem Gesicht zum Gerät, die Füße schulterbreit auseinander und die Knie leicht gebeugt. Greifen Sie das Seil im Oberhandgriff, die Handflächen einander zugewandt. Halten Sie die Ellenbogen nah an den Seiten und die Oberarme während der gesamten Übung ruhig. Atmen Sie aus und drücken Sie das Seil nach unten, indem Sie die Ellenbogen strecken, bis die Arme vollständig gestreckt sind. Halten Sie kurz inne, atmen Sie ein und kehren Sie langsam in die Ausgangsposition zurück, indem Sie die Ellenbogen beugen. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "2805",
+      "name": "Einbeiniges Kurzhantel-Kreuzheben mit Stütze auf einer Stepbox",
+      "category": "Beine",
+      "equipment": "Kurzhantel",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Unterer Rücken"
+      ],
+      "instructions": "Stehen Sie mit hüftbreit auseinanderstehenden Füßen und halten Sie eine Kurzhantel in der rechten Hand. Stellen Sie den linken Fuß auf eine Stepbox oder eine erhöhte Fläche hinter sich. Beugen Sie sich bei geradem Rücken und angespanntem Rumpf in den Hüften nach vorn und senken Sie die Kurzhantel in Richtung Boden. Heben Sie beim Senken der Kurzhantel gleichzeitig das linke Bein hinter sich an, wobei Sie eine gerade Linie von Kopf bis Ferse beibehalten. Senken Sie die Kurzhantel, bis Sie eine Dehnung im rechten Beinbeuger spüren, und kehren Sie dann in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann die Seite.",
+      "untranslated": []
+    },
+    {
+      "id": "0974",
+      "name": "Band-Ziehen mit engem Griff",
+      "category": "Rücken",
+      "equipment": "Band",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Befestigen Sie das Band an einem hohen Ankerpunkt, etwa an einer Klimmzugstange oder einem stabilen Balken. Stehen Sie mit dem Gesicht zum Ankerpunkt und greifen Sie das Band im Unterhandgriff, die Hände schulterbreit auseinander. Treten Sie einen Schritt zurück, um Spannung im Band zu erzeugen, die Füße hüftbreit auseinander. Spannen Sie den Rumpf an und halten Sie den Rücken gerade, während Sie das Band in Richtung Brust ziehen und die Schulterblätter zusammendrücken. Halten Sie am tiefsten Punkt der Bewegung kurz inne und lösen Sie dann das Band langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0023",
+      "name": "Abwechselnder Langhantel-Bizepscurl",
+      "category": "Arme",
+      "equipment": "Langhantel",
+      "target": "Bizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Stehen Sie aufrecht, die Füße schulterbreit auseinander, und halten Sie in jeder Hand eine Langhantel, die Handflächen nach vorn. Halten Sie die Oberarme ruhig und atmen Sie aus, während Sie die Gewichte beugen und den Bizeps anspannen. Führen Sie die Langhanteln weiter nach oben, bis der Bizeps vollständig angespannt ist und sich die Hanteln auf Schulterhöhe befinden. Halten Sie die angespannte Position kurz und drücken Sie den Bizeps zusammen. Atmen Sie ein und beginnen Sie langsam, die Langhanteln zurück in die Ausgangsposition zu senken. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dabei die Arme.",
+      "untranslated": []
+    },
+    {
+      "id": "1258",
+      "name": "Langhantel-Bankdrücken mit weitem Unterhandgriff",
+      "category": "Brust",
+      "equipment": "Langhantel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Deltamuskel"
+      ],
+      "instructions": "Legen Sie sich flach auf eine Bank, die Füße flach auf dem Boden und den Rücken gegen die Bank gedrückt. Greifen Sie die Langhantel mit weitem Unterhandgriff, etwas weiter als schulterbreit. Heben Sie die Langhantel aus der Halterung und halten Sie sie direkt über der Brust, die Arme vollständig gestreckt. Senken Sie die Langhantel langsam in Richtung Brust, die Ellenbogen eng anliegend und die Handgelenke gerade. Halten Sie kurz inne, wenn die Langhantel die Brust berührt, und drücken Sie sie dann zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1341",
+      "name": "Unterer-Rücken-Dehnung auf dem Übungsball (Pyramide)",
+      "category": "Rücken",
+      "equipment": "Stabilitätsball",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Gesäßmuskel",
+        "Beinbeuger"
+      ],
+      "instructions": "Setzen Sie sich auf den Stabilitätsball, die Füße flach auf dem Boden und die Knie im 90-Grad-Winkel gebeugt. Gehen Sie die Füße langsam nach vorn und rollen Sie den Ball den Rücken hinab, bis der untere Rücken auf dem Ball aufliegt. Legen Sie die Hände hinter den Kopf oder verschränken Sie sie vor der Brust. Spannen Sie den Rumpf an und senken Sie den Oberkörper langsam in Richtung Boden, sodass sich der untere Rücken über dem Ball dehnt. Halten Sie die Dehnung einige Sekunden und kehren Sie dann langsam in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1293",
+      "name": "Kurzhantel-Drücken auf dem Übungsball",
+      "category": "Brust",
+      "equipment": "Kurzhantel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Setzen Sie sich auf einen Übungsball, die Füße flach auf dem Boden und in jeder Hand eine Kurzhantel, die auf den Oberschenkeln aufliegt. Gehen Sie die Füße langsam nach vorn und rollen Sie den Übungsball so weit, dass der untere Rücken vom Ball gestützt wird und die Knie einen 90-Grad-Winkel bilden. Heben Sie die Kurzhanteln auf Schulterhöhe, die Handflächen nach vorn. Drücken Sie die Kurzhanteln nach oben, bis die Arme vollständig gestreckt sind. Halten Sie am höchsten Punkt kurz inne und senken Sie die Kurzhanteln dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "2287",
+      "name": "Abwechselndes Beinpressen an der Hebelmaschine",
+      "category": "Beine",
+      "equipment": "Hebelmaschine",
+      "target": "Quadrizeps",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Gesäßmuskel"
+      ],
+      "instructions": "Stellen Sie Sitz und Fußplatte der Hebelmaschine auf die gewünschte Position ein. Setzen Sie sich an die Maschine, den Rücken an der Rückenlehne und die Füße auf der Fußplatte. Legen Sie die Hände zur Stabilisierung auf die Griffe oder die Seiten der Maschine. Drücken Sie mit einem Fuß gegen die Fußplatte und strecken Sie das Bein, bis es fast vollständig gerade ist. Halten Sie kurz inne und beugen Sie dann das Bein langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung mit dem anderen Bein. Wechseln Sie weiter die Beine für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0074",
+      "name": "Langhantel-Ziehen aus dem Rack",
+      "category": "Beine",
+      "equipment": "Langhantel",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Unterer Rücken"
+      ],
+      "instructions": "Legen Sie eine Langhantel auf einer Höhe in Knienähe auf ein Rack. Stehen Sie mit schulterbreit auseinanderstehenden Füßen, die Zehen leicht nach außen. Beugen Sie Hüften und Knie, um sich abzusenken, und greifen Sie die Langhantel im Oberhandgriff, die Hände schulterbreit auseinander. Spannen Sie den Rumpf an und heben Sie die Langhantel, indem Sie Hüften und Knie strecken, die Schultern zurückziehen und am höchsten Punkt die Gesäßmuskeln anspannen. Senken Sie die Langhantel durch Beugen von Hüften und Knien zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0197",
+      "name": "Kabelzug-Ziehen (Pro-Lat-Stange)",
+      "category": "Rücken",
+      "equipment": "Kabel",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Stellen Sie die Sitzhöhe so ein, dass die Oberschenkel parallel zum Boden sind und die Füße flach auf dem Boden stehen. Greifen Sie die Lat-Stange im Oberhandgriff, etwas weiter als schulterbreit. Setzen Sie sich und lehnen Sie sich leicht zurück, die Brust hoch und den Rücken gerade. Ziehen Sie die Stange in Richtung Brust und drücken Sie die Schulterblätter zusammen. Halten Sie am tiefsten Punkt der Bewegung kurz inne und lösen Sie dann die Stange langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1299",
+      "name": "Schräges Brustdrücken an der Hebelmaschine",
+      "category": "Brust",
+      "equipment": "Hebelmaschine",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Stellen Sie Sitz und Rückenlehne der Hebelmaschine auf eine bequeme Position ein. Setzen Sie sich an die Maschine, den Rücken an der Rückenlehne und die Füße flach auf dem Boden. Greifen Sie die Griffe im Oberhandgriff, die Hände etwas weiter als schulterbreit. Drücken Sie die Griffe nach vorn und vom Körper weg, bis die Arme vollständig gestreckt sind. Halten Sie kurz inne und beugen Sie dann die Ellenbogen langsam, um die Griffe zurück in Richtung Brust zu senken. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "3299",
+      "name": "Full Planche",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Brustmuskel",
+        "Trizeps"
+      ],
+      "instructions": "Beginnen Sie in einer Liegestützposition, die Hände schulterbreit auseinander und die Finger nach vorn. Spannen Sie den Rumpf an und verlagern Sie das Gewicht langsam nach vorn, während Sie die Füße vom Boden heben. Verlagern Sie das Gewicht weiter nach vorn, bis der Körper parallel zum Boden ist und Sie auf den Händen balancieren. Halten Sie diese Position so lange wie möglich und achten Sie auf eine gerade Körperlinie. Senken Sie die Füße langsam zurück auf den Boden und kehren Sie in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1420",
+      "name": "Kniende Sprungkniebeuge",
+      "category": "Beine",
+      "equipment": "Langhantel",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Beginnen Sie in kniender Haltung, die Füße hüftbreit auseinander und die Zehen nach vorn. Halten Sie eine Langhantel quer über dem oberen Rücken, auf den Schultern aufliegend. Spannen Sie Rumpf und Gesäßmuskeln an und springen Sie dann explosiv in die Höhe, indem Sie Hüften und Knie strecken. Drücken Sie sich beim Springen über die Zehen ab und strecken Sie Knöchel, Knie und Hüften vollständig. Landen Sie weich auf dem Boden, die Knie gebeugt, um den Aufprall abzufedern. Gehen Sie sofort in die nächste Wiederholung über und wiederholen Sie die Sprungkniebeuge.",
+      "untranslated": []
+    },
+    {
+      "id": "3759",
+      "name": "Sitzende Hüftbeuge an der Hebelmaschine",
+      "category": "Beine",
+      "equipment": "Hebelmaschine",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Unterer Rücken"
+      ],
+      "instructions": "Stellen Sie die Sitzhöhe so ein, dass die Hüften etwas höher als die Knie sind. Setzen Sie sich an die Maschine, den Rücken an der Polsterung und die Füße flach auf den Fußstützen. Greifen Sie die Griffe oder die Seiten des Sitzes zur Stabilisierung. Beugen Sie sich bei geradem Rücken langsam aus den Hüften nach vorn, bis der Oberkörper parallel zum Boden ist. Halten Sie kurz inne und kehren Sie dann langsam in die Ausgangsposition zurück, indem Sie sich über Gesäßmuskeln und Beinbeuger aufrichten. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1724",
+      "name": "Kabelzug-Trizepsstrecken über Kopf mit Seil an der hohen Rolle",
+      "category": "Arme",
+      "equipment": "Kabel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Deltamuskel"
+      ],
+      "instructions": "Befestigen Sie ein Seil an einer hohen Rolle und stellen Sie das Gewicht entsprechend ein. Stehen Sie mit dem Rücken zum Kabelzuggerät, die Füße schulterbreit auseinander. Greifen Sie das Seil mit beiden Händen, die Handflächen nach unten, und führen Sie die Hände über den Kopf. Halten Sie die Oberarme nah am Kopf und senkrecht zum Boden. Senken Sie das Seil langsam hinter dem Kopf ab, indem Sie die Ellenbogen beugen. Halten Sie kurz inne und strecken Sie die Arme dann zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "2311",
+      "name": "Gehen auf dem Stepmill-Gerät",
+      "category": "Calisthenics",
+      "equipment": "Stepmill-Gerät",
+      "target": "Herz-Kreislauf-System",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Gesäßmuskel",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Stellen Sie das Stepmill-Gerät auf ein angenehmes Tempo ein. Steigen Sie auf das Gerät und legen Sie die Hände auf die Handläufe zur Stütze. Beginnen Sie zu gehen, indem Sie einen Fuß auf eine Stufe setzen und dann den anderen, wobei Sie die Beine abwechseln. Bewahren Sie eine aufrechte Haltung und spannen Sie die Rumpfmuskulatur an. Gehen Sie für die gewünschte Dauer oder Strecke weiter. Steigern Sie Intensität oder Tempo allmählich, wenn Sie sich sicherer fühlen. Denken Sie daran, nach der Übung abzukühlen und sich zu dehnen.",
+      "untranslated": []
+    },
+    {
+      "id": "0194",
+      "name": "Kabelzug-Trizepsstrecken über Kopf (mit Seil)",
+      "category": "Arme",
+      "equipment": "Kabel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Deltamuskel"
+      ],
+      "instructions": "Befestigen Sie ein Seil hoch oben an einem Kabelzuggerät. Stehen Sie mit dem Rücken zum Gerät, die Füße schulterbreit auseinander. Greifen Sie das Seil mit beiden Händen, die Handflächen einander zugewandt, und führen Sie die Hände über den Kopf. Halten Sie die Oberarme nah am Kopf und die Ellenbogen nach vorn zeigend. Senken Sie das Seil langsam hinter dem Kopf ab, indem Sie die Ellenbogen beugen. Halten Sie kurz inne und strecken Sie die Arme dann wieder nach oben in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0757",
+      "name": "Schräges Bankdrücken an der Smith-Maschine",
+      "category": "Brust",
+      "equipment": "Smith-Maschine",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Stellen Sie die Bank auf einen Winkel von 30 bis 45 Grad ein. Setzen Sie sich auf die Bank, den Rücken flach an der Polsterung und die Füße fest auf dem Boden. Greifen Sie die Langhantel im Oberhandgriff, etwas weiter als schulterbreit. Heben Sie die Langhantel aus der Halterung und senken Sie sie langsam in Richtung obere Brust, die Ellenbogen leicht anliegend. Halten Sie am tiefsten Punkt kurz inne und drücken Sie die Langhantel dann zurück in die Ausgangsposition, wobei Sie die Arme vollständig strecken. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0191",
+      "name": "Kabelzug-Seitheben mit einem Arm im gebeugten Stand",
+      "category": "Brust",
+      "equipment": "Kabel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trapezius"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen mit dem Gesicht zum Kabelzuggerät. Greifen Sie den Griff mit einer Hand und treten Sie zurück, um Spannung auf das Kabel zu bringen. Beugen Sie sich in der Taille nach vorn, den Rücken gerade und den Rumpf angespannt. Strecken Sie den Arm zur Seite aus, parallel zum Boden, mit leicht gebeugtem Ellenbogen. Führen Sie den Arm langsam zurück in die Ausgangsposition und behalten Sie während der gesamten Bewegung die Kontrolle. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann die Seite.",
+      "untranslated": []
+    },
+    {
+      "id": "0494",
+      "name": "Liegestütz mit Unterhandgriff auf einer erhöhten Fläche",
+      "category": "Brust",
+      "equipment": "Eigengewicht",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Deltamuskel"
+      ],
+      "instructions": "Legen Sie die Hände auf den Rand einer Bank oder einer erhöhten Fläche, etwas weiter als schulterbreit. Strecken Sie die Beine hinter sich aus, auf den Fußballen ruhend, sodass eine gerade Linie von Kopf bis Fersen entsteht. Senken Sie die Brust in Richtung Bank, indem Sie die Ellenbogen beugen und nah an den Seiten halten. Halten Sie am tiefsten Punkt kurz inne und drücken Sie sich dann durch Strecken der Arme zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1023",
+      "name": "Band-Kreuzheben mit geradem Rücken und gestreckten Beinen",
+      "category": "Beine",
+      "equipment": "Band",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Unterer Rücken"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und legen Sie das Band um die Oberschenkel. Halten Sie das Band mit beiden Händen vor den Oberschenkeln, die Handflächen zum Körper gerichtet. Beugen Sie sich bei geradem Rücken und leicht gebeugten Knien aus den Hüften nach vorn und senken Sie das Band in Richtung Boden. Spüren Sie die Dehnung in den Beinbeugern, während Sie das Band senken. Spannen Sie Gesäßmuskeln und Beinbeuger an, um den Körper zurück in die Ausgangsposition zu heben. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1436",
+      "name": "Langhantel-Kniebeuge mit hoher Stange",
+      "category": "Beine",
+      "equipment": "Langhantel",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Wadenmuskulatur",
+        "Bauchmuskeln"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen, die Zehen leicht nach außen gedreht. Legen Sie die Langhantel auf dem oberen Rücken auf den Trapezius. Spannen Sie den Rumpf an und halten Sie die Brust hoch, während Sie mit der Kniebeuge beginnen, indem Sie die Hüften zurückschieben und die Knie beugen. Senken Sie den Körper, bis die Oberschenkel parallel zum Boden sind oder so tief, wie Sie bequem gehen können. Drücken Sie sich über die Fersen zurück in den Stand und strecken Sie Hüften und Knie. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1263",
+      "name": "Kabelzug-Flying mit einem Arm auf dem Übungsball",
+      "category": "Brust",
+      "equipment": "Kabel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Setzen Sie sich auf einen Übungsball, die Füße flach auf dem Boden und der Rücken gerade. Halten Sie einen Kabelgriff in einer Hand und strecken Sie den Arm zur Seite aus, parallel zum Boden. Lassen Sie den Ellenbogen leicht gebeugt und die Handfläche nach vorn zeigen. Führen Sie den Arm langsam über den Körper und drücken Sie die Brustmuskeln zusammen. Halten Sie am Ende der Bewegung kurz inne und kehren Sie dann langsam in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann die Seite.",
+      "untranslated": []
+    },
+    {
+      "id": "0228",
+      "name": "Kabelzug-Hüftstrecken im Stand",
+      "category": "Beine",
+      "equipment": "Kabel",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Quadrizeps"
+      ],
+      "instructions": "Befestigen Sie ein Kabel an einer unteren Rolle und stehen Sie mit dem Rücken zum Gerät. Legen Sie das Kabel um Ihren Knöchel und stehen Sie mit schulterbreit auseinanderstehenden Füßen. Halten Sie während der gesamten Übung den Rumpf angespannt und den Rücken gerade. Strecken Sie das Bein langsam gerade nach hinten und drücken Sie am höchsten Punkt der Bewegung die Gesäßmuskeln zusammen. Halten Sie kurz inne und kehren Sie dann in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen. Wechseln Sie die Seite und wiederholen Sie die Übung mit dem anderen Bein.",
+      "untranslated": []
+    },
+    {
+      "id": "2136",
+      "name": "Kurzhantel-Cuban-Press Version 2",
+      "category": "Schultern",
+      "equipment": "Kurzhantel",
+      "target": "Deltamuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Oberer Rücken"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und halten Sie in jeder Hand eine Kurzhantel auf Schulterhöhe, die Handflächen nach unten. Halten Sie den Rumpf angespannt und den Rücken gerade und drücken Sie die Kurzhanteln gerade über Kopf, bis die Arme vollständig gestreckt sind. Drehen Sie die Handgelenke so, dass die Handflächen nach vorn zeigen. Senken Sie die Kurzhanteln zurück auf Schulterhöhe und drehen Sie die Handgelenke dabei zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "3303",
+      "name": "Flag",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Schrägbauchmuskeln",
+        "Deltamuskel"
+      ],
+      "instructions": "Beginnen Sie damit, eine vertikale Stange mit beiden Händen zu greifen, die Handflächen einander zugewandt und die Arme vollständig gestreckt. Spannen Sie den Rumpf an und heben Sie die Beine vom Boden, wobei Sie sie gerade halten. Heben Sie mit der Kraft von Rumpf und Oberkörper die Beine an, bis sie parallel zum Boden sind. Halten Sie diese Position so lange wie möglich und achten Sie auf eine gerade Körperlinie. Senken Sie die Beine langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1289",
+      "name": "Kurzhantel-Brustdrücken mit einem Arm auf der Schrägbank",
+      "category": "Brust",
+      "equipment": "Kurzhantel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Stellen Sie die Schrägbank auf einen Winkel von 45 Grad ein. Setzen Sie sich auf die Bank, den Rücken an der Polsterung und die Füße flach auf dem Boden. Halten Sie eine Kurzhantel in einer Hand im Oberhandgriff, auf der Schulter aufliegend. Drücken Sie die Kurzhantel nach oben und vom Körper weg, während Sie den Arm vollständig strecken. Halten Sie am höchsten Punkt kurz inne und senken Sie die Kurzhantel dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann zum anderen Arm.",
+      "untranslated": []
+    },
+    {
+      "id": "1755",
+      "name": "Trizeps-Dips mit Zusatzgewicht",
+      "category": "Arme",
+      "equipment": "Mit Gewicht",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Brustmuskel",
+        "Deltamuskel"
+      ],
+      "instructions": "Setzen Sie sich auf die Kante einer Bank oder eines Stuhls, die Hände neben den Hüften auf die Kante gestützt. Schieben Sie das Gesäß von der Vorderkante der Bank, die Beine nach vorn ausgestreckt. Halten Sie den Rücken nah an der Bank und die Ellenbogen leicht gebeugt. Senken Sie den Körper, indem Sie die Ellenbogen beugen, bis die Oberarme parallel zum Boden sind. Drücken Sie sich durch Strecken der Arme zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "3011",
+      "name": "Scapula-Liegestütz auf der Schrägbank",
+      "category": "Brust",
+      "equipment": "Eigengewicht",
+      "target": "Serratus anterior",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Deltamuskel"
+      ],
+      "instructions": "Stellen Sie eine Schrägbank auf einen Winkel von 45 Grad ein. Legen Sie die Hände etwas weiter als schulterbreit auf die Bank. Stellen Sie die Füße hüftbreit auf den Boden. Senken Sie die Brust in Richtung Bank, die Ellenbogen eng anliegend. Ziehen Sie beim Absenken die Schulterblätter so weit wie möglich zusammen. Drücken Sie über die Handflächen, um die Arme zu strecken und in die Ausgangsposition zurückzukehren. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0162",
+      "name": "Kabelzug-Frontheben",
+      "category": "Schultern",
+      "equipment": "Kabel",
+      "target": "Deltamuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und greifen Sie den Kabelgriff im Oberhandgriff. Halten Sie den Rücken gerade und den Rumpf angespannt. Heben Sie den Kabelgriff vor sich an, die Arme gestreckt und die Handflächen nach unten. Heben Sie weiter, bis die Arme parallel zum Boden sind. Halten Sie am höchsten Punkt kurz inne und senken Sie den Kabelgriff dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "2300",
+      "name": "Umgekehrtes Rudern mit gebeugten Knien",
+      "category": "Rücken",
+      "equipment": "Eigengewicht",
+      "target": "Oberer Rücken",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Bringen Sie eine Stange auf Hüfthöhe an und legen Sie sich darunter. Greifen Sie die Stange im Oberhandgriff, etwas weiter als schulterbreit. Positionieren Sie den Körper so, dass die Fersen auf dem Boden sind und der Körper gerade ist. Ziehen Sie die Brust zur Stange hoch, indem Sie die Schulterblätter zusammendrücken. Halten Sie am höchsten Punkt kurz inne und senken Sie den Körper dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0305",
+      "name": "Kurzhantel-Schulterheben auf der Negativbank",
+      "category": "Rücken",
+      "equipment": "Kurzhantel",
+      "target": "Trapezius",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Oberer Rücken"
+      ],
+      "instructions": "Stellen Sie eine Negativbank auf einen Winkel von 45 Grad ein. Legen Sie sich mit dem Gesicht nach unten auf die Bank, Brust und Bauch aufliegend. Halten Sie in jeder Hand eine Kurzhantel, die Arme vollständig zum Boden ausgestreckt. Heben Sie bei gestreckten Armen die Schultern so hoch wie möglich in Richtung Ohren. Halten Sie die Anspannung kurz und senken Sie die Kurzhanteln dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1328",
+      "name": "Kurzhantel-Rudern für den hinteren Deltamuskel im Liegen",
+      "category": "Rücken",
+      "equipment": "Kurzhantel",
+      "target": "Oberer Rücken",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Bizeps"
+      ],
+      "instructions": "Legen Sie sich mit dem Gesicht nach unten auf eine flache Bank, in jeder Hand eine Kurzhantel, die Handflächen nach innen. Strecken Sie die Arme gerade nach unten zum Boden, die Ellenbogen leicht gebeugt. Spannen Sie die Rückenmuskeln an und heben Sie die Kurzhanteln in Richtung Brust, wobei Sie die Schulterblätter zusammendrücken. Halten Sie am höchsten Punkt kurz inne und senken Sie die Kurzhanteln dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0491",
+      "name": "Hüftheben mit gestreckten Beinen auf der Schrägbank",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Hüftbeuger"
+      ],
+      "instructions": "Legen Sie sich auf eine Schrägbank, den Rücken flach an der Bank und die Beine gerade vor sich ausgestreckt. Legen Sie die Hände zur Stütze an die Seiten der Bank. Spannen Sie die Bauchmuskeln an und heben Sie die Beine vom Boden, so hoch wie möglich, dabei gestreckt. Halten Sie am höchsten Punkt kurz inne und senken Sie die Beine dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0279",
+      "name": "Liegestütz mit erhöhten Füßen",
+      "category": "Brust",
+      "equipment": "Eigengewicht",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Deltamuskel"
+      ],
+      "instructions": "Legen Sie die Hände etwas weiter als schulterbreit auf den Boden, die Füße auf einer stabilen Fläche erhöht. Halten Sie den Körper in einer geraden Linie von Kopf bis Fuß und spannen Sie den Rumpf an. Senken Sie die Brust in Richtung Boden, indem Sie die Ellenbogen beugen und nah am Körper halten. Drücken Sie über die Handflächen, um die Arme zu strecken und in die Ausgangsposition zurückzukehren. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0775",
+      "name": "Aufrechtes Rudern an der Smith-Maschine",
+      "category": "Schultern",
+      "equipment": "Smith-Maschine",
+      "target": "Deltamuskel",
+      "secondaryMuscles": [
+        "Trapezius",
+        "Bizeps"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen mit dem Gesicht zur Smith-Maschine. Greifen Sie die Langhantel im Oberhandgriff, die Hände etwas weiter als schulterbreit. Halten Sie den Rücken gerade und den Rumpf angespannt. Ziehen Sie die Langhantel in Richtung Kinn, die Ellenbogen voranführend. Halten Sie am höchsten Punkt kurz inne und senken Sie die Langhantel dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0975",
+      "name": "Liegestütz mit engem Griff und Band",
+      "category": "Arme",
+      "equipment": "Band",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Brustmuskel",
+        "Deltamuskel"
+      ],
+      "instructions": "Legen Sie ein Band um die Oberarme, direkt über den Ellenbogen. Nehmen Sie eine Liegestützposition ein, die Hände direkt unter den Schultern und der Körper in einer geraden Linie von Kopf bis Fersen. Beugen Sie die Ellenbogen und senken Sie die Brust in Richtung Boden, die Ellenbogen nah an den Seiten. Drücken Sie über die Handflächen, um die Arme zu strecken und in die Ausgangsposition zurückzukehren. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "3218",
+      "name": "Zehenberührung mit verschränkten Händen in Kreisbewegung (Männlich)",
+      "category": "Beine",
+      "equipment": "Eigengewicht",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Quadrizeps",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und den vor der Brust verschränkten Händen. Beugen Sie die Knie leicht und beugen Sie sich in den Hüften nach vorn, den Rücken gerade. Führen Sie die Hände in einer kreisenden Bewegung in Richtung Zehen und greifen Sie so weit wie möglich ohne Anstrengung. Halten Sie am tiefsten Punkt kurz inne und kehren Sie dann langsam in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1495",
+      "name": "Schrägbauch-Crunch Version 2",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Schrägbauchmuskeln"
+      ],
+      "instructions": "Legen Sie sich auf den Rücken, die Knie gebeugt und die Füße flach auf dem Boden. Legen Sie die Hände hinter den Kopf oder verschränken Sie sie vor der Brust. Spannen Sie die Bauchmuskeln an und heben Sie die Schulterblätter vom Boden, während Sie den Oberkörper zu einer Seite drehen. Halten Sie kurz inne und senken Sie die Schulterblätter dann zurück in die Ausgangsposition. Wiederholen Sie die Übung auf der anderen Seite. Wechseln Sie die Seiten für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1267",
+      "name": "Kabelzug-Drücken mit einem Arm auf dem Übungsball",
+      "category": "Brust",
+      "equipment": "Kabel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Setzen Sie sich auf einen Übungsball, die Füße flach auf dem Boden und der Rücken gerade. Halten Sie einen Kabelgriff in einer Hand und positionieren Sie den Arm auf Brusthöhe, den Ellenbogen gebeugt. Legen Sie die andere Hand zur Stabilisierung auf die Hüfte. Drücken Sie den Kabelgriff nach vorn und strecken Sie den Arm vollständig. Halten Sie kurz inne und kehren Sie dann langsam in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann den Arm.",
+      "untranslated": []
+    },
+    {
+      "id": "1386",
+      "name": "Einbeiniges Esel-Wadenheben",
+      "category": "Beine",
+      "equipment": "Eigengewicht",
+      "target": "Wadenmuskulatur",
+      "secondaryMuscles": [
+        "Beinbeuger",
+        "Gesäßmuskel"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen, die Zehen nach vorn. Stützen Sie die Hände auf einer stabilen Fläche ab, etwa einer Wand oder einer Stange. Heben Sie ein Bein vom Boden, das Knie leicht gebeugt. Heben Sie die Ferse mit der Wadenmuskulatur so hoch wie möglich. Halten Sie am höchsten Punkt kurz inne und senken Sie die Ferse dann langsam zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann das Bein.",
+      "untranslated": []
+    },
+    {
+      "id": "3295",
+      "name": "Front-Lever-Wiederholungen",
+      "category": "Rücken",
+      "equipment": "Eigengewicht",
+      "target": "Oberer Rücken",
+      "secondaryMuscles": [
+        "Bauchmuskeln",
+        "Deltamuskel"
+      ],
+      "instructions": "Hängen Sie an einer Klimmzugstange im Oberhandgriff, die Handflächen von Ihnen weg. Spannen Sie den Rumpf an und ziehen Sie die Schulterblätter nach unten und hinten. Halten Sie den Körper gerade und heben Sie die Beine an, bis sie parallel zum Boden sind. Halten Sie diese Position so lange wie möglich und streben Sie 10 bis 20 Sekunden an. Senken Sie die Beine langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0330",
+      "name": "Kurzhantel-Trizepsstrecken auf der Schrägbank",
+      "category": "Arme",
+      "equipment": "Kurzhantel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Deltamuskel"
+      ],
+      "instructions": "Setzen Sie sich auf eine Schrägbank, in jeder Hand eine Kurzhantel, die Handflächen nach innen. Strecken Sie die Arme vollständig über Kopf, die Ellenbogen nah am Kopf. Senken Sie die Kurzhanteln hinter dem Kopf ab, indem Sie die Ellenbogen beugen und die Oberarme ruhig halten. Halten Sie kurz inne und heben Sie die Kurzhanteln dann durch Strecken der Arme zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0709",
+      "name": "Seitliches Hüftheben (an den Parallelstangen)",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Schrägbauchmuskeln",
+        "Hüftbeuger"
+      ],
+      "instructions": "Stehen Sie zwischen zwei Parallelstangen, die Füße schulterbreit auseinander. Stützen Sie die Hände auf die Stangen und heben Sie den Körper vom Boden, wobei Sie das Gewicht auf den Armen tragen. Spannen Sie die Bauchmuskeln an und heben Sie die Beine langsam zur Seite, gestreckt. Halten Sie am höchsten Punkt kurz inne und senken Sie die Beine dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1395",
+      "name": "Einbeiniges Wadenheben im Sitzen an der Smith-Maschine",
+      "category": "Beine",
+      "equipment": "Smith-Maschine",
+      "target": "Wadenmuskulatur",
+      "secondaryMuscles": [
+        "Beinbeuger"
+      ],
+      "instructions": "Setzen Sie sich an die Maschine, den Rücken an der Polsterung und die Füße auf der Fußstütze. Stellen Sie einen Fuß auf die Fußstütze und halten Sie den anderen davon fern. Heben Sie mit der Wadenmuskulatur die Ferse so hoch wie möglich. Halten Sie am höchsten Punkt kurz inne und senken Sie die Ferse dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen, wechseln Sie dann das Bein und wiederholen Sie die Übung.",
+      "untranslated": []
+    },
+    {
+      "id": "0364",
+      "name": "Kurzhantel-Handgelenkbeugen mit einem Arm",
+      "category": "Arme",
+      "equipment": "Kurzhantel",
+      "target": "Unterarmmuskeln",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Bizeps"
+      ],
+      "instructions": "Setzen Sie sich auf eine Bank oder einen Stuhl, die Füße flach auf dem Boden. Halten Sie eine Kurzhantel in einer Hand im Unterhandgriff, den Unterarm auf dem Oberschenkel aufliegend. Lassen Sie das Handgelenk strecken, sodass die Kurzhantel in Richtung Finger rollt. Beugen Sie das Handgelenk langsam wieder nach oben und führen Sie die Kurzhantel in Richtung Unterarm. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen und wechseln Sie dann zur anderen Hand.",
+      "untranslated": []
+    },
+    {
+      "id": "0834",
+      "name": "Frontheben mit Zusatzgewicht",
+      "category": "Schultern",
+      "equipment": "Mit Gewicht",
+      "target": "Deltamuskel",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und halten Sie in jeder Hand eine Kurzhantel, die Handflächen zu den Oberschenkeln gerichtet. Heben Sie bei gestreckten Armen und ausatmend die Kurzhanteln vor sich an, bis sie auf Schulterhöhe sind. Halten Sie am höchsten Punkt kurz inne und senken Sie die Kurzhanteln dann einatmend langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1326",
+      "name": "Klimmzug mit Unterhandgriff",
+      "category": "Rücken",
+      "equipment": "Eigengewicht",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Bizeps",
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Hängen Sie an einer Klimmzugstange, die Handflächen zu Ihnen zeigend und die Hände schulterbreit auseinander. Spannen Sie den Rumpf an und ziehen Sie den Körper mit der Brust voran zur Stange hoch. Ziehen Sie weiter, bis Ihr Kinn über der Stange ist. Halten Sie am höchsten Punkt kurz inne und senken Sie den Körper dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0282",
+      "name": "Sit-Up auf der Negativbank",
+      "category": "Core",
+      "equipment": "Eigengewicht",
+      "target": "Bauchmuskeln",
+      "secondaryMuscles": [
+        "Hüftbeuger",
+        "Unterer Rücken"
+      ],
+      "instructions": "Legen Sie sich auf eine Negativbank, die Füße fixiert und die Knie gebeugt. Legen Sie die Hände hinter den Kopf oder quer über die Brust. Spannen Sie die Bauchmuskeln an und heben Sie den Oberkörper von der Bank, indem Sie sich in Richtung Knie beugen. Halten Sie am höchsten Punkt kurz inne und senken Sie den Oberkörper dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0389",
+      "name": "Kurzhantel-Trizepsstrecken im Sitzen auf der Bank",
+      "category": "Arme",
+      "equipment": "Kurzhantel",
+      "target": "Trizeps",
+      "secondaryMuscles": [
+        "Deltamuskel"
+      ],
+      "instructions": "Setzen Sie sich auf eine Bank, den Rücken gerade und die Füße flach auf dem Boden. Halten Sie eine Kurzhantel mit beiden Händen und strecken Sie die Arme gerade über den Kopf. Senken Sie die Kurzhantel langsam hinter dem Kopf ab, die Ellenbogen nah an den Ohren. Halten Sie kurz inne und heben Sie die Kurzhantel dann zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0036",
+      "name": "Langhantel-Bankdrücken mit weitem Griff auf der Negativbank",
+      "category": "Brust",
+      "equipment": "Langhantel",
+      "target": "Brustmuskel",
+      "secondaryMuscles": [
+        "Trizeps",
+        "Deltamuskel"
+      ],
+      "instructions": "Legen Sie sich auf eine Negativbank, die Füße fixiert und der Kopf tiefer als die Hüften. Greifen Sie die Langhantel mit weitem Griff, etwas weiter als schulterbreit. Senken Sie die Langhantel zur Brust, die Ellenbogen nach außen zeigend. Drücken Sie die Langhantel zurück in die Ausgangsposition und strecken Sie die Arme vollständig. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "0710",
+      "name": "Seitliche Hüftabduktion",
+      "category": "Beine",
+      "equipment": "Eigengewicht",
+      "target": "Abduktoren",
+      "secondaryMuscles": [
+        "Gesäßmuskel",
+        "Quadrizeps"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und den Händen an den Hüften. Verlagern Sie das Gewicht auf ein Bein und heben Sie das andere Bein gestreckt zur Seite. Halten Sie am höchsten Punkt kurz inne und senken Sie das Bein dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung auf der anderen Seite. Wechseln Sie die Seiten für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "3223",
+      "name": "Sternsprung (Männlich)",
+      "category": "Calisthenics",
+      "equipment": "Eigengewicht",
+      "target": "Herz-Kreislauf-System",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen und den Armen an den Seiten. Beugen Sie die Knie leicht und springen Sie explosiv nach oben. Spreizen Sie beim Springen die Beine und strecken Sie die Arme zur Seite, sodass der Körper eine Sternform bildet. Landen Sie weich auf den Fußballen, die Knie leicht gebeugt. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1342",
+      "name": "Seitliegende Latissimus-Dehnung auf dem Übungsball",
+      "category": "Rücken",
+      "equipment": "Stabilitätsball",
+      "target": "Latissimus dorsi",
+      "secondaryMuscles": [
+        "Deltamuskel",
+        "Trizeps"
+      ],
+      "instructions": "Legen Sie sich auf die Seite, die Beine ausgestreckt und den Kopf vom Stabilitätsball gestützt. Legen Sie den oberen Arm zur Stabilisierung auf den Ball. Strecken Sie den oberen Arm über den Kopf und lassen Sie den Oberkörper leicht drehen. Spüren Sie die Dehnung im Latissimus dorsi auf der Körperseite. Halten Sie die Dehnung 20 bis 30 Sekunden, wechseln Sie dann die Seite und wiederholen Sie die Übung.",
+      "untranslated": []
+    },
+    {
+      "id": "1769",
+      "name": "Bizepscurl im Seitenliegen mit Eigengewicht",
+      "category": "Arme",
+      "equipment": "Eigengewicht",
+      "target": "Bizeps",
+      "secondaryMuscles": [
+        "Unterarmmuskeln"
+      ],
+      "instructions": "Legen Sie sich auf die Seite, die Beine ausgestreckt und den Kopf vom Arm gestützt. Halten Sie den Oberarm an der Seite und beugen Sie den Ellenbogen, um den Unterarm in Richtung Schulter zu beugen. Halten Sie am höchsten Punkt kurz inne und senken Sie den Unterarm dann langsam zurück in die Ausgangsposition. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen.",
+      "untranslated": []
+    },
+    {
+      "id": "1476",
+      "name": "Einbein-Kniebeuge",
+      "category": "Beine",
+      "equipment": "Eigengewicht",
+      "target": "Gesäßmuskel",
+      "secondaryMuscles": [
+        "Quadrizeps",
+        "Beinbeuger",
+        "Wadenmuskulatur"
+      ],
+      "instructions": "Stehen Sie mit schulterbreit auseinanderstehenden Füßen. Strecken Sie ein Bein nach vorn und halten Sie es vom Boden fern. Beugen Sie das Standbein und senken Sie den Körper, als würden Sie sich in einen Stuhl setzen. Halten Sie die Brust hoch und den Rücken gerade. Drücken Sie sich über die Ferse zurück in die Ausgangsposition. Wiederholen Sie die Übung mit dem anderen Bein.",
+      "untranslated": []
+    },
+    {
+      "id": "1390",
+      "name": "Wadendehnung im Sitzen (Männlich)",
+      "category": "Beine",
+      "equipment": "Eigengewicht",
+      "target": "Wadenmuskulatur",
+      "secondaryMuscles": [
+        "Beinbeuger"
+      ],
+      "instructions": "Setzen Sie sich auf die Kante eines Stuhls oder einer Bank, die Füße flach auf dem Boden. Strecken Sie ein Bein gerade vor sich aus, die Ferse auf dem Boden. Lehnen Sie sich leicht nach vorn und spüren Sie die Dehnung in der Wadenmuskulatur. Halten Sie die Dehnung 20 bis 30 Sekunden. Wechseln Sie das Bein und wiederholen Sie die Dehnung.",
+      "untranslated": []
+    }
+  ]
+}

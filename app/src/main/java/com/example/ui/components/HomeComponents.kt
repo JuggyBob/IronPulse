@@ -39,7 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.data.model.DAY_MS
+import java.util.Calendar
 import com.example.data.model.HomeDashboard
 import com.example.data.model.WeightConversion
 import com.example.data.model.WeightUnit
@@ -484,22 +484,25 @@ fun HomeStatTile(
     modifier: Modifier = Modifier,
     accent: androidx.compose.ui.graphics.Color = ElectricCyan,
     allowFullLabel: Boolean = false,
+    expressive: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .heightIn(min = 84.dp)
             .background(DarkSurfaceVariant, RoundedCornerShape(12.dp))
             .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(vertical = 12.dp, horizontal = 8.dp)
             .testTag("home_stat_${label.lowercase().replace(" ", "_")}"),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        // Centred so equal-height row neighbours with shorter (e.g. English) labels do not
+        // leave their blank space pooled at the bottom of the tile.
+        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
     ) {
-        Text(
+        AnimatedCounterText(
             text = value,
+            expressive = expressive,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = accent,
             textAlign = TextAlign.Center,
@@ -514,7 +517,6 @@ fun HomeStatTile(
             // A half-width tile must keep its two-line ellipsized cap. With the full card width
             // the label can wrap as far as it needs, so nothing is cut off mid-word.
             maxLines = if (allowFullLabel) Int.MAX_VALUE else 2,
-            minLines = 2,
             overflow = if (allowFullLabel) TextOverflow.Clip else TextOverflow.Ellipsis
         )
     }
@@ -535,9 +537,24 @@ object TrainingQuotes {
      * one arrives tomorrow. The caller resolves the id with stringResource() inside Composition.
      */
     fun forDay(timestamp: Long): Int {
-        val day = Math.floorDiv(timestamp, DAY_MS)
-        val index = Math.floorMod(day, quotes.size.toLong()).toInt()
+        // Local calendar day, not UTC epoch days, so the quote turns over at local midnight.
+        val calendar = Calendar.getInstance().apply { timeInMillis = timestamp }
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH) + 1
+        val dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH)
+        val index = Math.floorMod(localEpochDay(year, month, dayOfMonth), quotes.size.toLong()).toInt()
         return quotes[index]
+    }
+
+    /** Days since 1970-01-01 for a local calendar date (Howard Hinnant's days_from_civil). */
+    private fun localEpochDay(year: Int, month: Int, day: Int): Long {
+        val shiftedYear = if (month <= 2) year - 1 else year
+        val era = Math.floorDiv(shiftedYear, 400)
+        val yearOfEra = shiftedYear - era * 400
+        val monthPrime = (month + 9) % 12
+        val dayOfYear = (153 * monthPrime + 2) / 5 + day - 1
+        val dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear
+        return era * 146097L + dayOfEra - 719468L
     }
 
     private val quotes = listOf(

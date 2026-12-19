@@ -249,6 +249,168 @@ class RoutineModificationServiceTest {
             assertEquals(3, db.exerciseDao().getAllExercisesList().size)
         }
 
+    @Test
+    fun `legacy approval keeps drop sets distance and weekday name`() = runBlocking {
+        val legacy = routine().copy(
+            exercisesJson = RoutineParser.serializeExercises(
+                listOf(
+                    RoutineExerciseItem(
+                        exerciseId = 1,
+                        exerciseName = "Push-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Chest",
+                        equipment = "Bodyweight",
+                        targetSets = 3,
+                        targetReps = 12,
+                        targetDistanceKm = 4.0,
+                        prescription = "3x12 + 4km",
+                        restSeconds = 90,
+                        weekday = 1,
+                        dayTitle = "Push Day",
+                        dropSets = listOf(
+                            com.example.data.model.RoutineDropSet(
+                                mainSetIndex = 1,
+                                dropIndex = 1,
+                                targetReps = 6,
+                                targetDistanceKm = 1.5,
+                                targetWeight = 10.0
+                            )
+                        )
+                    ),
+                    RoutineExerciseItem(
+                        exerciseId = 2,
+                        exerciseName = "Pull-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Back",
+                        equipment = "Pull-up Bar",
+                        targetSets = 4,
+                        targetReps = 6,
+                        weekday = 3,
+                        dayTitle = "Pull Day"
+                    )
+                )
+            )
+        )
+        db.savedRoutineDao().insertRoutine(legacy)
+
+        val result = service.apply(proposal(routine = legacy), accessEnabled = true).getOrThrow()
+
+        assertEquals("Monday", result.weekdayName)
+        val updated = db.savedRoutineDao().getRoutineById(20)!!
+        val monday = RoutineParser.parseWeek(
+            updated.exercisesJson,
+            db.exerciseDao().getAllExercisesList()
+        ).first { it.weekday == 1 }
+        val dip = monday.exercises.single()
+        assertEquals("Dip", dip.exerciseName)
+        assertEquals("3 sets x 12 reps / 4 km", dip.prescription)
+        assertEquals(3, dip.targetSets)
+        assertEquals(12, dip.targetReps)
+        assertEquals(4.0, dip.targetDistanceKm, 0.001)
+        assertEquals(1, dip.dropSets.size)
+        assertEquals(6, dip.dropSets.single().targetReps)
+        assertEquals(10.0, dip.dropSets.single().targetWeight, 0.001)
+        assertEquals(1.5, dip.dropSets.single().targetDistanceKm, 0.001)
+    }
+
+    @Test
+    fun `legacy approval replaces only the first same-named slot`() = runBlocking {
+        val legacy = routine().copy(
+            exercisesJson = RoutineParser.serializeExercises(
+                listOf(
+                    RoutineExerciseItem(
+                        exerciseId = 1,
+                        exerciseName = "Push-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Chest",
+                        equipment = "Bodyweight",
+                        targetSets = 3,
+                        targetReps = 12,
+                        prescription = "first slot",
+                        weekday = 1,
+                        dayTitle = "Push Day"
+                    ),
+                    RoutineExerciseItem(
+                        exerciseId = 1,
+                        exerciseName = "Push-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Chest",
+                        equipment = "Bodyweight",
+                        targetSets = 5,
+                        targetReps = 20,
+                        prescription = "second slot",
+                        weekday = 1,
+                        dayTitle = "Push Day"
+                    )
+                )
+            )
+        )
+        db.savedRoutineDao().insertRoutine(legacy)
+
+        service.apply(proposal(routine = legacy), accessEnabled = true).getOrThrow()
+
+        val updated = db.savedRoutineDao().getRoutineById(20)!!
+        val monday = RoutineParser.parseWeek(
+            updated.exercisesJson,
+            db.exerciseDao().getAllExercisesList()
+        ).first { it.weekday == 1 }
+        assertEquals(listOf("Dip", "Push-up"), monday.exercises.map { it.exerciseName })
+        assertEquals("3 sets x 12 reps", monday.exercises[0].prescription)
+        assertEquals(3, monday.exercises[0].targetSets)
+        assertEquals("5 sets x 20 reps", monday.exercises[1].prescription)
+        assertEquals(5, monday.exercises[1].targetSets)
+        assertEquals(20, monday.exercises[1].targetReps)
+    }
+
+    @Test
+    fun `v2 approval replaces one slot and reports this workout not the routine name`() = runBlocking {
+        val v2 = routine().copy(
+            modelVersion = 2,
+            exercisesJson = RoutineParser.serializeExercises(
+                listOf(
+                    RoutineExerciseItem(
+                        exerciseId = 1,
+                        exerciseName = "Push-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Chest",
+                        equipment = "Bodyweight",
+                        targetSets = 3,
+                        targetReps = 12,
+                        prescription = "v2 first",
+                        weekday = 0
+                    ),
+                    RoutineExerciseItem(
+                        exerciseId = 2,
+                        exerciseName = "Pull-up",
+                        exerciseType = ExerciseType.PURE_BODYWEIGHT,
+                        category = "Back",
+                        equipment = "Pull-up Bar",
+                        targetSets = 4,
+                        targetReps = 6,
+                        prescription = "v2 second",
+                        weekday = 0
+                    )
+                )
+            )
+        )
+        db.savedRoutineDao().insertRoutine(v2)
+
+        val result = service.apply(proposal(routine = v2), accessEnabled = true).getOrThrow()
+
+        assertEquals("this workout", result.weekdayName)
+        assertEquals("Weekly Plan", result.routineName)
+        assertEquals("Push-up", result.removedExercise)
+        assertEquals("Dip", result.addedExercise)
+
+        val updated = db.savedRoutineDao().getRoutineById(20)!!
+        val items = RoutineParser.parseSingleWorkout(
+            updated.exercisesJson,
+            db.exerciseDao().getAllExercisesList()
+        )
+        assertEquals(listOf("Dip", "Pull-up"), items.map { it.exerciseName })
+        assertEquals("v2 first", items[0].prescription)
+        assertEquals("v2 second", items[1].prescription)
+    }
     private fun assertFalse(value: Boolean) {
         org.junit.Assert.assertFalse(value)
     }

@@ -7,6 +7,919 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.2.1] - 2026-12-19
+
+IronPulse 5.2.1 is a large hardening release: the public version code is **20**. It rolls up two weeks of internal development since 5.2.0: a full-codebase audit whose HIGH and MEDIUM findings (393 verified fixes) are itemized below, a unified restyle of every popup/dialog, and a handful of new workout features. Room schema advances 20 to 25 with in-place migrations; the .ironpulse backup format stays at data schema 7, and existing workouts, routines, schedules, widgets and backups are preserved.
+
+### Highlights
+
+- **Pausable workout timer.** Tap the timer badge in any workout to pause/resume only the workout timer (amber stop icon while paused); rest timers keep running. Paused time is excluded from the displayed elapsed time, the saved session duration and the autosaved draft.
+- **Timer auto-pause settings.** Optional Settings toggles: pause the workout timer when the app is closed/backgrounded, and auto-pause after 1, 2, 5 or 10 minutes without touching the workout.
+- **Unified popup/dialog design.** Every dialog in the app was restyled onto one shared shell: close (X) at top-right, title, description, full-width pastel action buttons with readable single-line labels; behavior and callbacks unchanged.
+- **Workout header polish.** Long workout names stay on one centered line with ellipsis truncation; exercise cards with 2+ exercises no longer inflate because of the superset button.
+- **Backup repair.** Export/import now normalize orphaned superset tags (left behind when one partner's sets were deleted) instead of rejecting the whole backup.
+- **Routine-editor crash fix.** Adding the first exercise to a new routine could crash the editor; fixed (stale LazyList keys).
+
+### Bug fixes (393 audit fixes, itemized)
+
+Every HIGH/MEDIUM finding from the December 2026 full-codebase audit that was fixed, grouped by file. IDs are the audit report finding IDs.
+
+#### `app/src/main/java/com/example/ui/screens/CreateRoutineScreen.kt` (16)
+
+- [HIGH 26-001] New-routine save silently discards the week/day structure built in the WEEK SCHEDULE planner
+- [HIGH 26-002] Editing a normal (standalone) routine scatters its exercises one-per-day in the builder
+- [HIGH 26-003] Move up/down swaps the full-list neighbour, not the visible-day neighbour, so reordering silently does nothing (or moves the wrong pair)
+- [HIGH 26-004] Entire builder state is plain `remember`: rotation or process death silently loses all unsaved routine work
+- [MEDIUM 26-005] Expanded added-weight panel index is not adjusted on delete or day switch, so it opens on the wrong exercise
+- [MEDIUM 26-006] Superset (paperclip) button rendered in the builder does nothing when tapped
+- [MEDIUM 26-007] Builder reorder/delete can split persisted superset pairs; save path never normalizes
+- [MEDIUM 26-008] AI-created exercise is added to whichever day is active when the AI finishes, not the day selected when asked
+- [MEDIUM 26-009] AI exercise-creation state races: keystrokes cancel the Working UI, duplicate requests/items, and stale results can be consumed on a later open
+- [MEDIUM 26-010] "Attach media" from the builder races the async exercise save and usually never opens the picker
+- [MEDIUM 26-011] Picked media is copied (up to 64 MB) synchronously on the main thread; picker type lookup is unguarded
+- [MEDIUM 26-016] Save actions have no in-flight guard and close optimistically: double-taps (and Save-then-Start) can create duplicate routines
+- [MEDIUM 26-017] Animated drop-set removal acts on a stale item snapshot captured before a 190 ms delay, clobbering concurrent edits; disposal cancels removals
+- [MEDIUM 26-019] Unsaved-changes baseline gaps: blank-JSON routines never prompt, and early edits are baked into the baseline
+- [MEDIUM 26-020] Exercise resolution by "id OR name, first match" can select the wrong exercise for sanitize, details, and configure
+- [MEDIUM 26-021] Accessibility: all numeric stepper controls are 26-32 dp with no field context for screen readers
+
+#### `app/src/main/java/com/example/data/model/RoutineModels.kt` (15)
+
+- [HIGH 09-001] JSON numeric targets are unbounded; NaN/Infinity loads can crash every later save
+- [HIGH 09-002] Timed and distance targets are mis-parsed from text and JSON (hold reads as reps, distance lost, rest reads as hold)
+- [HIGH 09-003] sanitizedFor unconditionally rebuilds the prescription, destroying rep ranges and hand-written text on every editor/session load
+- [HIGH 09-004] JSON parsing rewires an exercise by fuzzy name match and ignores the stored exerciseId
+- [MEDIUM 09-005] findMatchingExercise's early stages bypass the modifier guard, and the token stage accepts subset matches
+- [MEDIUM 09-006] Inline drop-set loads are never converted from pounds to kilograms
+- [MEDIUM 09-007] Standalone drop-set lines skip the legacy-load migration applied to inline drops
+- [MEDIUM 09-008] Days-form JSON: an unnamed day discards each exercise's own weekday and day title
+- [MEDIUM 09-009] Prose/note heuristics convert real exercises into day notes
+- [MEDIUM 09-010] Malformed JSON is swallowed, then re-parsed as prose into garbage exercises
+- [MEDIUM 09-011] Parser imposes no size limits on items, lines, or strings
+- [MEDIUM 09-012] parseWeek/parseJsonDays never normalize superset groups (only parseSingleWorkout does)
+- [MEDIUM 09-013] formatKm uses the default locale, emitting decimal commas into persisted prescriptions
+- [MEDIUM 09-014] resolveAgainstSource cannot recover qualifiers outside MODIFIER_WORDS and tries only one candidate per line
+- [MEDIUM 09-015] Test gaps for the riskiest parser behaviours
+
+#### `app/src/main/java/com/example/ui/screens/SettingsScreen.kt` (11)
+
+- [MEDIUM 23-002] Save & Test persists unvalidated endpoint and key before testing, overwriting valid config
+- [MEDIUM 23-003] "API key saved" badge is shown unconditionally, including for a blank key that deletes the saved key
+- [MEDIUM 23-004] Any AI-configuration change silently overwrites unsaved key/endpoint edits
+- [MEDIUM 23-005] Model Test & Save validates stored credentials, not typed ones, and blank input bypasses the plain-Save guard
+- [MEDIUM 23-007] Destructive actions stay enabled while a backup export/import is running
+- [MEDIUM 23-008] Catalog revert gives no progress or result, can be launched twice concurrently, and its feedback flow is never consumed
+- [MEDIUM 23-009] Dismissing the update dialog cancels checks/downloads and discards a ready-to-install update
+- [MEDIUM 23-010] All screen state is remember-only; process death loses page, dialogs, typed input and the pending install
+- [MEDIUM 23-011] API-key field uses a plain keyboard and the show-key toggle survives leaving the page
+- [MEDIUM 23-012] In-flight connection test and model validation race with provider switches and field edits
+- [MEDIUM 23-013] Language and model dialogs are non-scrollable and can overflow at large text / short screens
+
+#### `app/src/main/java/com/example/data/model/Entities.kt` (11)
+
+- [MEDIUM 08-001] No foreign keys anywhere: all relations are manual conventions, and routine deletion never cleans materialized schedule days
+- [MEDIUM 08-002] ScheduledWorkoutDay primary key is the unstable local-midnight epoch; the stable dateKey is neither primary nor unique
+- [MEDIUM 08-003] Exercise name uniqueness is binary-collation, while the app's exercise identity is LOWER(TRIM(name)); duplicates are silently deleted on every database open
+- [MEDIUM 08-004] Exercise.sourceId, the translation join key and seeder match key, is neither unique nor indexed
+- [MEDIUM 08-005] LoggedSet stores two competing exercise identities (exerciseId and exerciseName snapshot) with no sync invariant
+- [MEDIUM 08-006] Closed vocabularies are plain strings/ints with no entity- or database-level validation
+- [MEDIUM 08-007] The user's AI API key is stored in plaintext in two places: Room user_profile.customApiKey and the DataStore gemini_api_key
+- [MEDIUM 08-008] UserProfile defaults invent an athlete (75 kg, 26, 178 cm) that placeholder flows can stamp into permanent set history; profile has two sources of truth
+- [MEDIUM 08-009] parseMuscleList is a hand-rolled JSON parser that diverges from JSON: escapes mangled, unquoted values dropped, malformed input silently tolerated
+- [MEDIUM 08-010] LoggedSet's set-graph fields (setUid, parentSetUid, supersetGroupId) have no uniqueness or referential checks at schema or restore level
+- [MEDIUM 08-011] Canonicalization uses default-locale lowercase() throughout, breaking vocabulary matching in Turkish/Azerbaijani locales
+
+#### `app/src/main/java/com/example/ui/screens/PlanScreen.kt` (11)
+
+- [HIGH 25-001] Deleting one superset member orphans the group and silently disables all reordering
+- [HIGH 25-002] Deleting all exercises resurrects them when the catalog size next changes
+- [HIGH 25-003] Routine-editor and Plan drafts are lost without warning on process death / activity recreation
+- [HIGH 25-004] No failure path for routine save: stuck spinner, pre-committed snapshot, or crash on IO error
+- [MEDIUM 25-005] Edits made while a save is in flight are silently marked saved (or persisted despite Discard)
+- [MEDIUM 25-006] Schedule day rows fall back to Monday when a slot row is missing (weekday is discarded)
+- [MEDIUM 25-007] Exercise resolution by "id OR name, first match" opens/edits the wrong duplicate exercise
+- [MEDIUM 25-008] Routine list items have no stable key and callbacks capture raw index (state can migrate / deferred update can hit the wrong row)
+- [MEDIUM 25-010] Global AI/custom-exercise results leak across queries and fail silently in this editor
+- [MEDIUM 25-011] Saving silently rewrites prescriptions and first-saves truncate names (data-fidelity loss on untouched saves)
+- [MEDIUM 25-012] Loading state is indistinguishable from empty data on Plan lists and in the picker
+
+#### `app/src/main/java/com/example/ui/screens/ActiveWorkoutInterface.kt` (11)
+
+- [HIGH 27-001] Removing the only exercise instantly cancels its own Undo snackbar, permanently losing entered sets
+- [MEDIUM 27-004] Set deletion commits 210 ms later in a composition-scoped coroutine while the dying row's controls stay live
+- [MEDIUM 27-005] Deleting a set has no Undo, and in the Quick host deleting the last set silently removes the whole exercise
+- [MEDIUM 27-006] Cardio TIME_SECONDS field formats with the default locale but parses only dot-decimals, corrupting values to 0 in comma locales
+- [MEDIUM 27-007] Every keystroke publishes immediately, so intermediate/empty text overwrites stored values with 0 (display and stored data diverge)
+- [MEDIUM 27-008] Rest-for-set field displays values that are not what is stored (clamp, clear-to-inherited, stale text)
+- [MEDIUM 27-009] Optimistic working copy never rolls back when the host rejects an update; several canonical fields are never synced back
+- [MEDIUM 27-010] Superset linking can be offered but silently rejected, and can open a dialog with no actions at all
+- [MEDIUM 27-012] Draft autosave lags edits by up to the save interval (default 10 s): kills resurrect deletions and lose ticks/values
+- [MEDIUM 27-013] Accessibility: numeric inputs and steppers carry no field-specific labels for screen readers
+- [MEDIUM 27-014] Large font scales break set-row chrome: sub-48dp targets, fixed-height boxes, and one-line ellipsis everywhere
+
+#### `app/src/main/java/com/example/ui/viewmodel/MainViewModel.kt` (9)
+
+- [HIGH 03-001] Benchmark flows are never collected: AI is always told "0 reps", and refresh can silently lower a stored record
+- [HIGH 03-002] Renaming an exercise to an existing/reserved name crashes the app with an uncaught unique-constraint exception
+- [HIGH 03-003] Delete-all-data and import-replacement do not cancel in-flight AI/chat/parser jobs, which then write "deleted" data back
+- [MEDIUM 03-004] AI exercise-creation paths propagate phantom exercise id -1 from unchecked inserts
+- [MEDIUM 03-005] Four AI generation entry points have no in-flight guard or cancellation; resets are cosmetic
+- [MEDIUM 03-006] Restoring a pending workout draft against a not-yet-loaded catalog rebuilds blank/stub exercises
+- [MEDIUM 03-007] Fire-and-forget IO writes are unordered, and profile dual-writes (DataStore + Room) are non-atomic snapshots that can overwrite each other
+- [MEDIUM 03-008] Uncaught exceptions in IO launches crash the process instead of surfacing an error
+- [MEDIUM 03-009] Benchmark matchers are naive substrings: pulldowns/pushdowns count as pull-up/push-up PRs, and fractional added loads truncate to "bodyweight"
+
+#### `app/src/main/java/com/example/ui/screens/LogWorkoutScreen.kt` (9)
+
+- [HIGH 28-001] Finish-workout confirm is fire-and-forget: double-tap can insert the same workout twice, and edits during the save window are silently lost
+- [HIGH 28-002] "Add media" while creating an exercise closes the dialog before the save is validated, losing all entered fields on duplicate/reserved/blank or raced-duplicate saves
+- [MEDIUM 28-003] Picked media (up to 64 MB) is copied synchronously on the main thread in the picker callback
+- [MEDIUM 28-004] Rotation/process death loses most transient Log-screen state (tray state, finish notes/dialog, rename text, pending media, open dialogs)
+- [MEDIUM 28-005] Exercise-list pagination window is not saveable and the reset effect scrolls to top on recreation, fighting the saveable list scroll state
+- [MEDIUM 28-006] Stale `targetScrollExerciseId` is never cleared and re-focuses the last-added exercise on every tray remount
+- [MEDIUM 28-007] Finishing with zero ticked sets: "Save to history" button stays enabled, typed finish notes are discarded, and the live session is cleared with nothing saved
+- [MEDIUM 28-012] Simple custom-exercise EDIT (and delete) stay available mid-workout, bypassing the full editor's deliberate mid-session restriction
+- [MEDIUM 28-013] No automated tests cover the Log screen, history screen/detail, or calendar picker logic in this area
+
+#### `app/src/main/java/com/example/ui/screens/AiCoachScreen.kt` (9)
+
+- [HIGH 29-001] Routine-generator Start button silently discards an active quick workout, bypassing this file's own confirmation prompt
+- [HIGH 29-002] Tapping a chat session's delete icon irreversibly deletes the whole conversation with no confirmation and no undo
+- [MEDIUM 29-003] Chat list force-scrolls to the bottom on any message-count change and on every keyboard-animation frame, yanking reading position and animating through history on load
+- [MEDIUM 29-004] Send button clears the typed message even when the ViewModel refuses to send it (missing API key, no session, already loading)
+- [MEDIUM 29-005] Session navigation during an in-flight AI reply cancels or misroutes it, with no cancel affordance and no notice
+- [MEDIUM 29-006] Routine-generator goal/equipment selection stores localized display strings as values; the shipped defaults match no chip in any locale (goal) or only English (equipment)
+- [MEDIUM 29-007] Generated-routine Save gives no feedback, no in-flight guard, and silently does nothing when parsing yields no items — repeat taps create duplicate routines/schedules
+- [MEDIUM 29-008] Chat draft, selected sub-tab, and generator dialog state are plain remember — lost on process death and configuration change
+- [MEDIUM 29-013] Test coverage for this area is thin where the risk is: no AiChatView interaction tests, no MarkdownView block-rendering tests, one plain-text ChatBubble screenshot
+
+#### `app/src/main/java/com/example/data/db/AppDatabase.kt` (8)
+
+- [HIGH 06-001] Singleton `getInstance` misses the inner null re-check: concurrent first access builds two database instances for the same file
+- [HIGH 06-002] `fallbackToDestructiveMigrationOnDowngrade` silently wipes the entire database on any downgrade
+- [HIGH 06-003] Open-callback coroutine work is unhandled and un-isolated: one malformed routine can crash-loop every launch and block all other routine migrations
+- [MEDIUM 06-006] Async onOpen seeding/migrations race the first UI reads and can overwrite concurrent edits with stale snapshots
+- [MEDIUM 06-007] Migration 10→11 and the every-open repair permanently stamp invented or current body weights onto historical sets
+- [MEDIUM 06-008] Migration 10→11 runs correlated subqueries over `body_weight_logs` before the timestamp index exists (added only in 11→12)
+- [MEDIUM 06-011] `exportSchema = false` plus hand-built upgrade fixtures leave most of the chain and the production builder wiring untested
+- [MEDIUM 06-012] Exercise deduplication deletes case/space-variant rows blindly (keeps MIN(id)), including divergent user-owned rows
+
+#### `app/src/main/java/com/example/data/backup/UserDataBackupManager.kt` (8)
+
+- [HIGH 19-001] Backup mutex is per-instance: WorkManager worker can export a mixed snapshot while a foreground restore is applying
+- [HIGH 19-002] Restore commits across Room, DataStore, SharedPreferences and files with only an in-memory rollback snapshot; process death mid-apply leaves unrecoverable mixed state
+- [HIGH 19-003] Rollback does not run under NonCancellable, and the cancellation path discards its result
+- [HIGH 19-004] Successful restore deletes exercise media even for custom exercises whose ids survive in the imported data
+- [MEDIUM 19-006] Irreversible cleanup runs inside the rollback try, and rollback never restages the captured widget photo
+- [MEDIUM 19-007] A missing current widget photo (or unrecognized stored AI provider) bricks restore as well as export
+- [MEDIUM 19-009] Legacy-plan restore skips verification of the conversion it depends on
+- [MEDIUM 19-010] inspectFile bypasses the operation mutex, has no cancellation checkpoints, and import holds multiple full copies of the dataset in memory
+
+#### `app/src/main/java/com/example/ui/screens/HomeScreen.kt` (8)
+
+- [HIGH 24-001] Week card starts a routine workout over a live quick workout, silently discarding it
+- [MEDIUM 24-002] Loading values are indistinguishable from real empty/zero data on cold start
+- [MEDIUM 24-003] WEEK-only widget set renders a blank Home with no empty-state recovery card
+- [MEDIUM 24-004] Streak-focus scroll replays on every later widget-order change
+- [MEDIUM 24-005] Re-grabbing a card during the 170 ms drop glide (or rotating then) silently cancels the pending reorder
+- [MEDIUM 24-006] Calendar-day derived state goes stale at day boundaries (DST ticker, UTC quote, activity "today")
+- [MEDIUM 24-007] Home weigh-in accepts unbounded and non-finite weights (e.g. pasted NaN/Infinity, 999999)
+- [MEDIUM 24-009] No UI tests cover HomeScreen itself (drag, routing, focus scroll, ticker, dialogs)
+
+#### `app/src/main/java/com/example/ui/screens/ProgressScreen.kt` (7)
+
+- [HIGH 30-001] MAX_REPS chart values are pound-converted, inflating rep counts for lb users
+- [HIGH 30-002] Isolated-weight filter breaks for lb users on common weights due to exact Double round-trip
+- [HIGH 30-004] Destructive set/day deletions execute immediately with no confirmation or undo, via sub-48dp targets
+- [MEDIUM 30-005] History pagination has no try/finally and no generation guard: stuck loading after collapse, stale merges after exercise switch
+- [MEDIUM 30-010] Exercise selector search only matches canonical names while displaying localized names
+- [MEDIUM 30-011] Unbounded non-lazy composition of history, selector rows, summaries and weigh-ins defeats virtualization
+- [MEDIUM 30-012] No test coverage for this area's riskiest logic (lb MAX_REPS conversion, filter round-trip, chart scaling, weigh-in bounds)
+
+#### `app/src/main/java/com/example/data/ai/GeminiProtocol.kt` (6)
+
+- [HIGH 15-002] Gemini and Anthropic serializers emit a leading model/assistant turn from stored chat history, violating the first-turn-must-be-user contract, with no normalization
+- [MEDIUM 15-003] Parsers map LENGTH/CONTENT_FILTER/UNKNOWN finishes but the engine ignores finishReason, returning truncated/filtered text as a complete answer and executing calls from truncated responses
+- [MEDIUM 15-004] Provider error/refusal shapes inside HTTP 200 responses are ignored, collapsing distinct failures into generic PARSE/empty-answer errors
+- [MEDIUM 15-005] Invalid or non-object tool arguments are silently coerced to {} in Gemini/Anthropic native turns and in every compatibility envelope
+- [MEDIUM 15-007] Compatibility-mode assistant serialization drops toolCalls whenever the assistant has any non-blank text (all three protocols)
+- [MEDIUM 15-008] Generation parameters are emitted unvalidated (zero/negative/NaN, mutually-sensitive temperature+top_p), and Anthropic silently caps every request at 4096 output tokens while other providers omit the limit
+
+#### `app/src/main/java/com/example/data/export/ExportController.kt` (6)
+
+- [MEDIUM 20-002] Workout exports drop hold duration entirely, and workout format also drops distance
+- [MEDIUM 20-003] Routine images are decoded at unbounded size, sequentially, and even for CSV/XLSX where they are never used
+- [MEDIUM 20-004] Entire export is held in memory with several full-size copies and no streaming; OOM escapes the error handler and crashes
+- [MEDIUM 20-005] Cancelled build jobs can overwrite newer export state, and temp-file cleanup races the renderer
+- [MEDIUM 20-006] Save has no progress or success feedback, failures discard the built export, and untracked save jobs can resurrect the sheet after dismissal
+- [MEDIUM 20-007] PDF preview is silently capped at 8 pages, and a preview-render failure discards an otherwise valid PDF
+
+#### `app/src/main/java/com/example/ui/viewmodel/AiConfigurationController.kt` (5)
+
+- [HIGH 05-001] Save-and-test can acknowledge a new custom AI endpoint that was never consented to
+- [MEDIUM 05-002] AI config saves capture stale `activeAiProvider.value` and can persist to the wrong provider
+- [MEDIUM 05-003] Model discovery loads race each other, can show another provider's models, and can stick in loading state
+- [MEDIUM 05-004] GOOGLE key saved via save-and-test does not sync the legacy Room profile key that saveApiKey syncs
+- [MEDIUM 05-005] Debug builds embed the developer Gemini key as a silent fallback credential
+
+#### `app/src/main/java/com/example/data/model/AiRoutineSchedule.kt` (5)
+
+- [MEDIUM 10-005] AI-supplied `supersetGroupId` values are persisted verbatim without any validity normalization
+- [MEDIUM 10-006] AI numeric fields are unbounded above and non-finite values survive, unlike the capped drop-set children in the same file
+- [MEDIUM 10-007] Hold-based AI exercises imported through flows whose resolver creates a generic fallback exercise lose their hold duration and become "0 reps"
+- [MEDIUM 10-008] A numeric-string `"day"` value is treated as an ISO weekday, contradicting the code's own comment and breaking Sunday-first layouts
+- [MEDIUM 10-009] Unnamed rest days / sparse slot numbers in AI answers are compacted away instead of keeping their position
+
+#### `app/src/main/java/com/example/data/ai/AiTools.kt` (5)
+
+- [MEDIUM 16-001] `propose_new_routine` accepts unbounded days/exercises/drop-sets and unbounded string fields, then larger proposals silently vanish
+- [MEDIUM 16-002] Declared JSON Schema is advisory only: dispatcher never validates it and nested proposal parsing silently defaults, clamps and truncates model values
+- [MEDIUM 16-004] `result_too_large` dead-ends parameterless tools with no way to narrow, and overflow discards the whole result
+- [MEDIUM 16-005] Tool handlers load the full history/catalog into memory on every call, with an N+1 catalog reload inside proposal parsing
+- [MEDIUM 16-006] Non-ASCII exercise names are mutilated, breaking search/history matching for non-Latin custom exercises
+
+#### `app/src/main/java/com/example/ui/components/CustomExerciseComponents.kt` (5)
+
+- [HIGH 32-003] "Attach media" on a new exercise bypasses the dialog's own validation and silently destroys the typed form when the save is rejected
+- [MEDIUM 32-004] Media attach/remove inside the dialogs persist immediately with no confirmation or undo; Cancel does not restore removed media (the underlying file is deleted)
+- [MEDIUM 32-005] All dialog form state lives in plain unkeyed `remember`: configuration recreation or process death destroys typed input, and values are not keyed to the exercise being edited
+- [MEDIUM 32-006] Neither editor offers discard confirmation: back press or outside tap silently throws away all edits
+- [MEDIUM 32-013] The two equipment option lists have diverged despite both files claiming they are the same closed list
+
+#### `app/src/main/java/com/example/MainActivity.kt` (4)
+
+- [HIGH 02-001] Widget intent is replayed on activity recreation/process restore; START_TODAY can silently replace a live workout
+- [MEDIUM 02-003] Cold start blocks the main thread on a DataStore read in attachBaseContext, and locale reconciliation can crash launch uncaught
+- [MEDIUM 02-004] The ON_STOP "last chance" draft save is fire-and-forget async, despite documenting a guaranteed flush
+- [MEDIUM 02-005] No automated coverage for the risky entry/navigation logic in this area
+
+#### `app/src/main/java/com/example/ui/viewmodel/RoutineWorkoutSessionController.kt` (4)
+
+- [HIGH 04-001] Routine-workout finish never refreshes benchmark records, leaving persisted PR benchmarks stale until restart or a quick-workout finish
+- [HIGH 04-002] Removing one member of a superset during a routine session silently unlinks the pair in the saved routine template, and undo does not restore the template link
+- [MEDIUM 04-004] All background persistence launched from these controllers has no error handling; IO/DataStore failures surface as uncaught coroutine crashes with no user feedback
+- [MEDIUM 04-010] Routine start silently drops duplicate-exercise prescriptions; a later reorder-persist then permanently deletes the duplicate from the saved routine
+
+#### `app/src/main/java/com/example/ui/viewmodel/RestTimerController.kt` (4)
+
+- [MEDIUM 04-005] Rest-timer finish collector accepts any running timer: a stale alarm finish can kill a newly started or paused timer
+- [MEDIUM 04-006] Rest-timer state updates are non-atomic read-modify-writes across threads; the countdown tick can overwrite pause/+30/stop/start
+- [MEDIUM 04-007] Paused rest timer dead-ends: +30s while paused schedules a phantom alarm, and pausing with <1s left makes resume impossible
+- [MEDIUM 04-008] Active rest timer is never persisted: process death during a rest loses the countdown UI and all controls (alarm/notification survive)
+
+#### `scripts/build-exercises-asset.py` (4)
+
+- [HIGH 13-001] Documented asset regeneration strips the explicit `fields` configuration from all 1,334 exercises
+- [MEDIUM 13-002] Shipped asset contains a duplicate exercise ("Weighted Pull-up" ×2) and a near-duplicate curated row, because curated additions bypass de-duplication
+- [MEDIUM 13-003] Curated exercise ids are derived from the upstream maximum id, so regeneration renumbers sourceIds and breaks the translation join
+- [MEDIUM 13-012] No tests cover either pipeline script, and the catalogue test suite misses the normalized-name uniqueness invariant that the shipped asset violates
+
+#### `app/src/main/java/com/example/data/seed/DatasetSeeder.kt` (4)
+
+- [MEDIUM 13-004] Seeder matches by name before sourceId and claims only names, so renamed/divergent rows can be updated on the wrong row or never refreshed
+- [MEDIUM 13-005] Legacy AI-registered rows (isCustom=0, isAiGenerated=0) are not protected from the reseed, and the backfill that would protect them races it
+- [MEDIUM 13-006] Reseed plans against a stale snapshot with no lock; edits made mid-reseed are overwritten and version is stamped despite silently dropped rows
+- [MEDIUM 13-007] One malformed asset record aborts the entire seed; field lists are neither validated nor reported when unknown ids are dropped
+
+#### `app/src/main/java/com/example/data/ai/AiHttp.kt` (4)
+
+- [HIGH 14-002] Blocking OkHttp calls are not linked to coroutine cancellation/timeout, leaving orphaned requests that the engine then retries in parallel
+- [MEDIUM 14-003] No overall call deadline in AiHttp; slow-drip responses can hold model discovery / connection tests indefinitely
+- [MEDIUM 14-005] Provider error messages are echoed to the UI verbatim (up to 320 chars), contradicting the "sanitized / never included" contract
+- [MEDIUM 14-008] Tool-unsupported fallback detection is fragile (status-kind gate + English keyword heuristics on the truncated message)
+
+#### `app/src/main/java/com/example/data/locale/AppLocale.kt` (4)
+
+- [MEDIUM 22-002] Pre-API-33 background entry points (widgets, receivers, WorkManager) never receive the selected app locale
+- [MEDIUM 22-003] Pre-33 `applySelection` recreate depends on a resumed-activity reference; a language change settled while paused leaves stale-language UI for the whole session
+- [MEDIUM 22-004] Process-global `Locale.setDefault` does not invalidate cached `ThreadLocal<SimpleDateFormat>` formatters
+- [MEDIUM 22-018] Test gaps around the riskiest locale-application paths and the Python validators
+
+#### `app/src/main/java/com/example/ui/screens/RoutineWorkoutScreen.kt` (4)
+
+- [MEDIUM 27-002] Finish with zero ticked sets silently discards the workout and the typed finish notes
+- [MEDIUM 27-003] Routine screen prefers the stale snapshot over live state, showing the previous state (or previous workout) for a frame after every change
+- [MEDIUM 27-011] Completion rest timer starts from the pre-toggle snapshot, even if the host did not apply the toggle (and for warmups/the final set)
+- [MEDIUM 27-015] Routine top and bottom bars squeeze/clip at large font scales and in long locales
+
+#### `app/src/main/java/com/example/ui/components/WorkoutHistoryComponents.kt` (4)
+
+- [MEDIUM 28-008] Calendar picker confirm coerces the selected day by the VIEWED month's length, silently changing the picked date
+- [MEDIUM 28-009] Calendar grid is fixed at 210dp and clips months that need seven rows
+- [MEDIUM 28-010] History detail groups sets by exercise NAME, merging distinct exercises that share a name and overwriting superset labels
+- [MEDIUM 28-011] History list row building is O(n^2) (`indexOf` inside `flatMap`) over an unbounded, unpaginated in-memory list
+
+#### `app/src/main/java/com/example/ui/components/MarkdownView.kt` (4)
+
+- [MEDIUM 29-009] Markdown links render as dead cyan-underlined labels: the URL is discarded, URLs containing ')' are truncated, and copy loses the URL entirely
+- [MEDIUM 29-010] Inline emphasis matching corrupts ordinary text: intra-word underscores, asterisks-as-multiplication, non-recursive nesting, and any-character backslash escapes
+- [MEDIUM 29-011] MarkdownView re-parses eagerly on every composition and renders whole messages/tables unbounded inside single LazyColumn items (jank/ANR risk on long AI output)
+- [MEDIUM 29-012] Fixed dp sizes break at large font scales: table column widths, numbered-list gutter, top bar and header buttons
+
+#### `app/src/main/java/com/example/ui/components/AnalyticsCharts.kt` (4)
+
+- [MEDIUM 30-006] Chart axis/reference/date labels are placed in raw pixels and clipped or overlapping by density and font scale
+- [MEDIUM 30-007] Flat or single-point series is pinned to the bottom axis instead of centered
+- [MEDIUM 30-008] X-axis spacing is by index, not by time: irregular gaps are drawn equally spaced
+- [MEDIUM 30-009] Hardcoded US-centric date patterns, missing year on charts, forced 12-hour clock
+
+#### `app/src/main/java/com/example/ui/components/RestTimerComponents.kt` (4)
+
+- [MEDIUM 33-001] RestTimerDialog content is not scrollable and overflows on landscape/small screens, clipping Start/Save
+- [MEDIUM 33-002] Timer clock digits formatted with default locale, producing non-Latin digits inconsistent with resource-formatted badges
+- [MEDIUM 33-003] Sub-48dp touch targets throughout the rest-timer UI and icon-only Reset/Stop buttons have null accessibility labels
+- [MEDIUM 33-007] RestTimerDialog picker state is plain `remember`, so rotation/process death resets slider, tab, and typed timer name while the dialog itself is restored
+
+#### `app/src/main/java/com/example/ui/viewmodel/PlanController.kt` (3)
+
+- [MEDIUM 05-008] Plan materialization can race a backup import and clobber restored schedule rows, failing verification
+- [MEDIUM 05-009] Streak calculation runs on the main thread (missing flowOn unlike sibling flows)
+- [MEDIUM 05-013] No direct tests for any of the six controllers; orchestration races above are untested
+
+#### `app/src/main/java/com/example/data/db/RoutineModelMigration.kt` (3)
+
+- [MEDIUM 06-004] RoutineModelMigration turns parse failure or empty results into an empty Schedule and permanently hides the legacy routine
+- [MEDIUM 06-009] RoutineModelMigration silently discards per-day coach notes
+- [MEDIUM 06-010] RoutineModelMigration day-deduplication key ignores persisted fields and is locale/separator-fragile, merging distinct days
+
+#### `app/src/main/java/com/example/data/model/SupersetRules.kt` (3)
+
+- [MEDIUM 10-002] Session superset identity is first-row based and `unlinkSets` cannot unlink a partner after the linked exercise's sets are deleted
+- [MEDIUM 10-003] Routine-level `canLink` does not enforce adjacency or distinct exercises; `partnerIndex` picks the first group member anywhere in the list
+- [MEDIUM 10-004] `moveBlock` silently rejects every move once any pre-existing invalid superset group is present (e.g. after deleting a pair member in the editor)
+
+#### `app/src/main/java/com/example/data/model/ExerciseSearch.kt` (3)
+
+- [MEDIUM 11-002] Exercise search matches only canonical English columns, never the localized names the user sees
+- [MEDIUM 11-007] Search returns the single pooled exercise for every query, even non-matches
+- [MEDIUM 11-008] Prefix tier matches in both directions and swallows empty-normalized names
+
+#### `app/src/main/java/com/example/data/backup/BackupPreferencesStore.kt` (3)
+
+- [HIGH 19-005] Backup carries the custom AI endpoint AND its acknowledgement; restore trusts both, so a crafted archive can redirect the destination's own API key
+- [MEDIUM 19-011] Backup allowlist silently omits user preferences: per-exercise default rests, custom accents, app font (and launcher icon)
+- [MEDIUM 35-005] Selected font (and saved custom accents) are excluded from backup export/restore
+
+#### `app/src/main/java/com/example/data/api/ReleaseApi.kt` (3)
+
+- [MEDIUM 21-001] Official-asset check accepts any `/releases/` path and downloads follow redirects without revalidation
+- [MEDIUM 21-003] Downloaded updates and `.part` leftovers are never cleaned up; `clearDownloads` is dead in production
+- [MEDIUM 21-004] Cancellation does not stop the blocking download/fetch, and retries race on the shared `.part` file
+
+#### `app/src/main/java/com/example/ui/screens/PromptWorkoutRoutineDialog.kt` (3)
+
+- [MEDIUM 26-012] Both import dialogs keep user input only in `remember`: rotation/process death loses the pasted prompt/workout text
+- [MEDIUM 26-013] Prompt generation eagerly inserts new exercises into the database; abandoning the dialog leaves orphans and a stale Success
+- [MEDIUM 26-014] Editing the prompt/name after a successful generation does not invalidate the stale Success; Save/Start act on the old routine
+
+#### `app/src/main/java/com/example/ui/screens/OnboardingScreen.kt` (3)
+
+- [HIGH 31-001] Onboarding pounds weights are converted to kilograms twice, storing a roughly half-size first weigh-in
+- [MEDIUM 31-003] Onboarding weight fields have no upper or finiteness bound
+- [MEDIUM 31-007] Onboarding can be finished while a backup import is applying, racing the restore writes
+
+#### `app/src/main/java/com/example/ui/components/AthleteProfileCard.kt` (3)
+
+- [MEDIUM 31-002] Profile edit dialogs accept out-of-range height/age/weights and silently keep the old value when parsing fails
+- [MEDIUM 31-004] Edit dialogs save a stale preferredUnit that can silently revert the live weight unit
+- [MEDIUM 31-005] Avatar decode and PNG write run synchronously on the main thread, with an uncaught OOM path
+
+#### `app/src/main/java/com/example/ui/components/ExerciseEditorDialog.kt` (3)
+
+- [HIGH 32-001] Exercise editor shows "Saved" before the async database write resolves, and save failures are never surfaced anywhere
+- [HIGH 32-002] Full editor performs no duplicate/reserved-name validation: exact-duplicate rename crashes on the unique index, reserved and case-variant names silently corrupt name-keyed history
+- [MEDIUM 32-014] Test gap: the risky interaction logic in this area has no behavioral tests, only static screenshot renders
+
+#### `app/src/main/java/com/example/ui/components/ExerciseMediaImage.kt` (3)
+
+- [MEDIUM 32-010] Local video player never updates its MediaItem when the attached uri changes (stale video keeps playing)
+- [MEDIUM 32-011] Exercise video keeps playing (with audio) behind the full editor, and recomposition forcibly resumes playback over the user's pause
+- [MEDIUM 32-012] Media load failures are indistinguishable from loading, or show an empty black box with no recourse
+
+#### `app/src/main/java/com/example/ui/components/AvatarCropper.kt` (3)
+
+- [MEDIUM 34-005] Avatar cropper fixed 300dp frame in a non-scrollable column overflows small-height panes
+- [MEDIUM 34-008] Test gap: avatar crop framing math (cropper + ImageCropper.crop) has no tests
+- [MEDIUM 34-009] Avatar cropper has no Back handling and loses framing on configuration/process death
+
+#### `app/src/main/java/com/example/util/RestTimerReceiver.kt` (2)
+
+- [HIGH 37-002] WakeLock is released immediately, while the alert sound keeps playing async with no process/CPU guarantee
+- [MEDIUM 37-005] Notification tap intent lacks FLAG_ACTIVITY_NEW_TASK
+
+#### `app/src/main/java/com/example/widget/WorkoutWidgetUpdater.kt` (3)
+
+- [MEDIUM 37-007] Concurrent widget updates are unordered; an older snapshot can overwrite newer widget data
+- [MEDIUM 37-009] Provider onEnabled/onAppWidgetOptionsChanged refresh without goAsync, so the process can die before rendering
+- [MEDIUM 37-010] Unhandled exceptions in widget fire-and-forget scopes can crash the process and break the midnight chain
+
+#### `scripts/scan-secrets.sh` (2)
+
+- [HIGH 01-001] Secret-scan history check can never fail CI: result is set in a pipeline subshell, errors are masked, and CI checks out shallow history
+- [MEDIUM 01-002] Secret scanner patterns and file coverage miss credential shapes this app actually handles
+
+#### `app/src/main/java/com/example/ui/viewmodel/QuickWorkoutSessionController.kt` (2)
+
+- [MEDIUM 04-003] Finish/save has no in-flight guard: duplicate inserts, save-after-discard, edits dropped, and a session started during the save window is wiped
+- [MEDIUM 04-009] Finish rewrites every set's timestamp to the finish moment, destroying per-set times and misattributing day boundaries
+
+#### `app/src/main/java/com/example/ui/viewmodel/DataTransferController.kt` (2)
+
+- [MEDIUM 05-007] Blocking SAF copies ignore cancellation and freeze progress (export cancel can be overridden by success)
+- [MEDIUM 05-012] Import "settled" callback exceptions escape after a successful restore and are misreported
+
+#### `app/src/main/java/com/example/ui/viewmodel/ProgressAnalyticsController.kt` (2)
+
+- [MEDIUM 05-010] Pound-mode isolated-weight filter breaks for many kg-stored weights due to exact Double equality after unit round-trip
+- [MEDIUM 05-011] Progress init collectors keep the full set history of one exercise loaded for the ViewModel's lifetime
+
+#### `app/src/main/java/com/example/data/preferences/UserPreferencesRepository.kt` (2)
+
+- [HIGH 07-001] No DataStore corruption handler and no error handling on any preferences Flow: a corrupt preferences file crashes the app on every launch
+- [MEDIUM 07-006] Rest-timer JSON decoding is lossy: unstable generated ids, whole-list fallback on one bad element, unclamped seconds — and the next save makes the loss permanent
+
+#### `app/src/main/java/com/example/data/repository/FitnessRepository.kt` (2)
+
+- [MEDIUM 07-003] Renaming an exercise splits its history: updates touch only the exercises row while history is keyed by exercise name
+- [MEDIUM 07-005] "Delete all data" is non-atomic across stores, and FitnessRepository.clearAllUserData alone leaves schedules/slots pointing at deleted routines
+
+#### `app/src/main/java/com/example/data/model/PlanTemplates.kt` (2)
+
+- [HIGH 10-001] Six-day PPL starter template reuses Monday–Wednesday day objects, so copying it creates three doubled days instead of six training days
+- [MEDIUM 10-014] Test gaps: no coverage for `ScheduleTemplates`/`PlanGoals`, and key edge paths of the schedule/superset/date rules are untested
+
+#### `app/src/main/java/com/example/data/model/RoutineSchedule.kt` (2)
+
+- [MEDIUM 10-010] Merging two entries onto the same weekday silently discards the second entry's title and note, then stamps the first note onto every exercise
+- [MEDIUM 10-013] `weekdayForSlot` loops once per slot and wraps silently past seven, so slot ≥8 (or a huge slot) mis-schedules or hangs
+
+#### `app/src/main/java/com/example/data/model/MusclePart.kt` (2)
+
+- [MEDIUM 11-005] MusclePartResolver lowercases with the default locale, breaking term matching on Turkish devices
+- [MEDIUM 11-006] MusclePart term matching is unbounded substring matching and misclassifies common words
+
+#### `app/src/main/java/com/example/data/seed/ExerciseTranslationSeeder.kt` (2)
+
+- [MEDIUM 13-009] A translation file with a valid header but zero usable records wipes the locale and is then version-gated forever
+- [MEDIUM 13-010] Translation import is non-atomic and its version gate is a check-then-act race that can downgrade a locale
+
+#### `app/src/main/java/com/example/data/ai/AiProvider.kt` (2)
+
+- [HIGH 14-001] Fixed OpenAI-compatible providers send API key and prompts to a stale custom endpoint stored in configuration
+- [MEDIUM 14-006] Unknown throwables (including OkHttp header/URL validation failures) leak raw text — potentially including the API key — into user-visible errors
+
+#### `app/src/test/java/com/example/AiHttpTest.kt` (2)
+
+- [MEDIUM 14-010] No direct tests for the riskiest transport behaviours (credential routing, consent gate, cancellation, redirects, Retry-After)
+- [MEDIUM 40-006] AiHttpTest leaves the redirect-refusal security branch and several error branches untested, and never inspects the outgoing request
+
+#### `app/src/main/java/com/example/data/ai/OpenAiProtocol.kt` (2)
+
+- [HIGH 15-001] OpenAI system instruction is appended at the END of messages on every production request, and suppresses a differing systemInstruction whenever any SYSTEM message exists
+- [MEDIUM 15-006] OpenAI native serialization passes argumentsJson verbatim, so one malformed tool call permanently bricks the replayed history for the rest of the run
+
+#### `app/src/main/java/com/example/data/ai/AiConversationEngine.kt` (2)
+
+- [MEDIUM 16-003] Identical repeat tool calls are served from the conversation-engine cache without rechecking the access policy, defeating mid-loop revocation
+- [MEDIUM 17-001] Compatibility/tool envelopes can leak to the athlete as chat text on three paths
+
+#### `app/src/main/java/com/example/data/ai/RoutineModificationService.kt` (2)
+
+- [HIGH 17-002] Approved drop sets and target distance are silently dropped when a new routine is saved (and in the legacy modification path)
+- [MEDIUM 17-003] Legacy and v2 modification-apply paths diverge: replace-all vs replace-one, wrong weekday label, missing read-back check
+
+#### `app/src/main/java/com/example/data/backup/BackupArchiveCodec.kt` (2)
+
+- [HIGH 18-001] Archive size limits permit heap exhaustion; `OutOfMemoryError` escapes `BackupException` handling, including mid-import rollback bypass
+- [MEDIUM 18-004] Manifest and checksum file are unauthenticated (by construction) and the manifest's own per-file `sha256` is never verified
+
+#### `app/src/main/java/com/example/data/backup/BackupValidator.kt` (2)
+
+- [HIGH 18-002] Validator never checks drop-set identity/links (`setUid`, `parentSetUid`, `dropIndex`, `restSecondsOverride`); corrupt hierarchies are persisted verbatim
+- [MEDIUM 18-003] Validator accepts `languageTag` / `accentColor` / dashboard widget ids that the apply path normalizes, causing silent alteration or a late, cryptic rollback failure
+
+#### `app/src/test/java/com/example/PdfWriterTest.kt` (2)
+
+- [MEDIUM 20-008] Test coverage gaps for the riskiest export logic (controller, save flow, full PDF, XLSX edge cases)
+- [HIGH 39-004] Sole PdfWriter test is @Ignore'd; production PDF export has zero executed unit coverage
+
+#### `scripts/i18n/validate_exercise_translations.py` (2)
+
+- [MEDIUM 22-001] i18n validators are not wired into CI, and the scripts validator never checks the shipped assets
+- [MEDIUM 22-005] Exercise-translation validator lets waived fields be missing/empty/wrong-typed without failing
+
+#### `app/src/main/java/com/example/ui/components/WeightInputField.kt` (2)
+
+- [MEDIUM 32-008] WeightInputField rewrites the user's text from the parent value on every change and silently ignores unparseable input, storing stale/wrong weights
+- [MEDIUM 32-009] WeightInputField accepts NaN, Infinity and unbounded magnitudes via paste; no sanity bounds exist at any layer of the component
+
+#### `app/src/test/java/com/example/NewUiScreenshotTest.kt` (2)
+
+- [MEDIUM 33-008] Missing UI test coverage for rest-timer dialog, DayDropdown menu, summary dialog states, and font-scale layout in this area
+- [MEDIUM 40-003] Activity heatmap screenshot golden is wall-clock dependent and rots with the calendar
+
+#### `app/src/main/java/com/example/ui/components/CloudBackupPanel.kt` (2)
+
+- [MEDIUM 34-001] Cloud backup status/failure messages are invisible whenever no folder is configured
+- [MEDIUM 34-002] Cloud panel allows folder change (and auto-toggle during auto-run) while a backup is running
+
+#### `app/src/main/java/com/example/ui/components/PredefinedRoutinesSheet.kt` (2)
+
+- [MEDIUM 34-003] Predefined routines page does not handle system Back
+- [MEDIUM 34-004] Predefined preview signals missing catalog exercises by icon only, and Adopt stays enabled
+
+#### `app/src/main/java/com/example/ui/theme/AppFont.kt` (2)
+
+- [MEDIUM 35-001] No bundled font contains CJK glyphs; every selectable font fails for Japanese/Chinese UI text
+- [MEDIUM 35-004] Bundled families ship only Regular 400 + Bold 700; Medium/SemiBold/ExtraBold and Italic styles have no true face
+
+#### `app/src/main/java/com/example/ui/theme/Color.kt` (2)
+
+- [MEDIUM 35-002] textDisabled/TextDim and white-on-danger fail WCAG AA for meaningful small text
+- [MEDIUM 35-003] Accent contrast guarantee is inconsistent: base Light accents fall short, custom accents are silently recolored away from picker/swatch values
+
+#### `app/src/main/java/com/example/util/MediaStore.kt` (2)
+
+- [MEDIUM 36-002] Synchronous file IO and full bitmap decode run on the main thread in picker callbacks
+- [MEDIUM 36-010] No tests cover most of this area's risky logic; the one signing test that exists is tautological
+
+#### `app/src/main/java/com/example/util/ExerciseMediaStore.kt` (2)
+
+- [MEDIUM 36-003] Replacing exercise media with a different extension orphans the previous file
+- [MEDIUM 36-004] Deleting a custom exercise never deletes its exercise media file (cross-area caller gap)
+
+#### `app/src/main/java/com/example/util/SoundHelper.kt` (2)
+
+- [MEDIUM 36-007] SoundHelper leaks the AudioTrack whenever write/play fails after construction
+- [MEDIUM 36-008] Rest-ding sound uses USAGE_MEDIA and can be silenced, unlike the alarm-usage vibration beside it
+
+#### `app/src/main/java/com/example/widget/WorkoutWidgetDataSource.kt` (2)
+
+- [MEDIUM 37-008] Every widget refresh loads the entire history inside a Room transaction
+- [MEDIUM 37-011] Widget reports a rest day when the scheduled routine is legacy-version or unparseable
+
+#### `app/src/test/java/com/example/DatabaseUpgradePathTest.kt` (2)
+
+- [HIGH 39-002] Migration registration is hand-duplicated in three tests; "cannot drift" comment is false
+- [MEDIUM 39-013] Stamped-version migration tests run against hybrid schemas that never shipped
+
+#### `app/build.gradle.kts` (1)
+
+- [MEDIUM 01-003] Release signing is never exercised in CI and fails late with no fail-fast validation
+
+#### `gradle/gradle-daemon-jvm.properties` (1)
+
+- [MEDIUM 01-004] Committed daemon-JVM criteria pin JDK 25 while CI declares JDK 17, making every clean build depend on toolchain auto-provisioning
+
+#### `app/src/main/AndroidManifest.xml` (1)
+
+- [MEDIUM 02-002] POST_NOTIFICATIONS is declared but never requested, so rest-timer notifications never display on API 33+
+
+#### `app/src/test/java/com/example/AiGeneratedExerciseFlagTest.kt` (1)
+
+- [MEDIUM 03-010] Test coverage for this facade's risky logic is minimal
+
+#### `app/src/test/java/com/example/RestTimerControllerTest.kt` (1)
+
+- [MEDIUM 04-011] Test gaps: risky controller logic (finish races, timer state machine, template persistence) is largely untested
+
+#### `app/src/main/java/com/example/ui/viewmodel/AppUpdateController.kt` (1)
+
+- [MEDIUM 05-006] Update download verification (whole-APK SHA-256 + package parse) runs on the main thread
+
+#### `app/src/main/java/com/example/data/db/RoutineScheduleMigration.kt` (1)
+
+- [MEDIUM 06-005] RoutineScheduleMigration marks routines whose JSON parses to nothing as already migrated, without transforming them
+
+#### `app/src/main/java/com/example/data/repository/PlanRepository.kt` (1)
+
+- [MEDIUM 07-002] createPlanFromItems creates an orphan routine for unspecified/invalid-weekday items in multi-day plans; those exercises never reach the schedule
+
+#### `app/src/main/java/com/example/data/dao/Daos.kt` (1)
+
+- [MEDIUM 07-004] repairMissingBodyWeights permanently stamps a fabricated 75.0 kg (and otherwise the earliest future weigh-in) onto legacy sets
+
+#### `app/src/main/java/com/example/data/model/LocalDateKey.kt` (1)
+
+- [MEDIUM 10-011] `LocalDateKey` accepts impossible calendar keys and leniently rolls them to different dates; key 0 reports Thursday
+
+#### `app/src/main/java/com/example/data/model/DropSetRules.kt` (1)
+
+- [MEDIUM 10-012] `DropSetRules` does not handle duplicate or blank set UIDs: toggle/delete can hit the wrong row, and `normalize` re-ids blank rows on every call
+
+#### `app/src/main/java/com/example/data/model/ExerciseFieldValues.kt` (1)
+
+- [HIGH 11-001] Integral field writes can throw on very large values and crash workout input
+
+#### `app/src/main/java/com/example/data/model/GibberishNameDetector.kt` (1)
+
+- [MEDIUM 11-003] Gibberish detector rejects every non-Latin-script exercise name
+
+#### `app/src/main/java/com/example/data/model/ExerciseFields.kt` (1)
+
+- [MEDIUM 11-004] safeExplicit silently replaces invalid field configurations with type defaults
+
+#### `app/src/main/java/com/example/data/model/ExerciseInstructions.kt` (1)
+
+- [MEDIUM 11-009] Instruction leading-marker stripping eats leading decimal numbers
+
+#### `app/src/main/java/com/example/data/model/HomeDashboard.kt` (1)
+
+- [MEDIUM 12-001] HomeDashboard.weekTotals uses fixed 24h arithmetic for the week end, wrong across DST
+
+#### `app/src/main/java/com/example/data/model/WorkoutMetrics.kt` (1)
+
+- [MEDIUM 12-002] Estimated 1RM clamps reps at 36, producing absurd PRs for high-rep sets
+
+#### `app/src/main/java/com/example/data/model/LoggedSetNumbering.kt` (1)
+
+- [MEDIUM 12-003] LoggedSetNumbering day key uses a ThreadLocal SimpleDateFormat that captures the timezone once per thread
+
+#### `app/src/main/java/com/example/data/seed/LibraryEditTracker.kt` (1)
+
+- [MEDIUM 13-008] LibraryEditTracker protection is lost under concurrent edits and process death (unsynchronized read-modify-write + async apply)
+
+#### `scripts/fetch-media.sh` (1)
+
+- [MEDIUM 13-011] fetch-media.sh builds destination paths from unvalidated remote index values (path traversal) and fetches an unpinned upstream branch
+
+#### `app/src/main/java/com/example/data/ai/AiModels.kt` (1)
+
+- [MEDIUM 14-004] `Retry-After` is never parsed; `AiException.retryAfterSeconds` is dead and 429 retries ignore provider backoff
+
+#### `app/src/main/java/com/example/data/ai/AiEndpointValidator.kt` (1)
+
+- [MEDIUM 14-007] Custom-endpoint validator accepts query strings, smuggling parameters (and potential credentials) past the URL-credential prohibition
+
+#### `app/src/main/java/com/example/data/ai/AiCompatibilityProtocol.kt` (1)
+
+- [MEDIUM 14-009] Compatibility text-protocol parser executes tool calls embedded in prose and an undocumented bare-object shape, contradicting its own safety contract
+
+#### `app/src/test/java/com/example/AiProtocolConversionTest.kt` (1)
+
+- [MEDIUM 15-009] Important protocol branches have no test coverage, including the exact production shapes that are broken (system-append path, assistant-first history)
+
+#### `app/src/main/java/com/example/data/ai/NewRoutineProposal.kt` (1)
+
+- [MEDIUM 17-004] Proposal numeric fields are unbounded/non-finite and a cardio/distance proposal gets invented reps
+
+#### `app/src/main/java/com/example/data/ai/WorkoutSummaryGenerator.kt` (1)
+
+- [MEDIUM 17-005] Workout-summary prompt reports truncated counts as totals when a session exceeds 80 sets
+
+#### `app/src/main/java/com/example/data/backup/BackupSchemaMigrations.kt` (1)
+
+- [MEDIUM 18-005] Legacy migration V4→V5 throws raw `NumberFormatException` on non-integer/overflowing set ids, escaping the `BackupException` contract
+
+#### `app/src/main/java/com/example/data/backup/BackupMapper.kt` (1)
+
+- [MEDIUM 18-006] `BackupMapper.fromPayload` discards the Room custom API key unconditionally, and a null imported Room profile silently deletes the destination profile *and* its key
+
+#### `app/src/main/java/com/example/data/backup/cloud/CloudBackupRunner.kt` (1)
+
+- [MEDIUM 19-008] Cloud runner mutex queues callers indefinitely with no timeout; a queued worker can be killed at the WorkManager cap mid-queue
+
+#### `app/src/test/java/com/example/UserDataBackupIntegrationTest.kt` (1)
+
+- [MEDIUM 19-012] No tests cover CloudBackupRunner, CloudBackupWorker, CloudBackupScheduler or CloudBackupPermissions; the one rollback test only fails before the DataStore edit
+
+#### `app/src/main/java/com/example/data/export/CsvWriter.kt` (1)
+
+- [MEDIUM 20-001] CSV has no UTF-8 BOM and is comma-only, corrupting non-ASCII text in desktop Excel and single-column in semicolon locales
+
+#### `app/src/main/java/com/example/data/model/GithubRelease.kt` (1)
+
+- [MEDIUM 21-002] Wrong APK can be selected (first-APK fallback) and the downloaded APK's version is never verified
+
+#### `app/src/main/java/com/example/data/model/AppVersion.kt` (1)
+
+- [MEDIUM 21-005] `AppVersion` treats `+build` metadata as a prerelease and mis-orders several malformed/prerelease forms
+
+#### `app/src/test/java/com/example/ReleaseMetadataTest.kt` (1)
+
+- [MEDIUM 21-021] Test coverage gaps around the riskiest update logic (download, cancellation, redirects, version edge cases, all update UI)
+
+#### `app/src/main/java/com/example/ui/components/ActivityHeatmapCard.kt` (1)
+
+- [MEDIUM 24-008] Yearly heatmap creates and animates 371 per-cell colour states on every toggle
+
+#### `app/src/main/java/com/example/ui/screens/PlanExerciseSearchDialog.kt` (1)
+
+- [MEDIUM 25-009] Search matches canonical English text while displaying localized names (localized queries miss)
+
+#### `app/src/main/java/com/example/ui/screens/UnstructuredWorkoutDialog.kt` (1)
+
+- [MEDIUM 26-015] Unstructured import auto-saves on every Parse and never invalidates Success on text edits: duplicates accumulate and Start can launch the stale routine
+
+#### `app/src/test/java/com/example/ActiveWorkoutInterfaceTest.kt` (1)
+
+- [MEDIUM 27-022] Test gaps: the risky paths in this area have no UI-level coverage
+
+#### `app/src/main/java/com/example/ui/screens/ProgressWeightSection.kt` (1)
+
+- [HIGH 30-003] Weigh-in dialog accepts unbounded/infinite weights and overwrites the profile weight
+
+#### `app/src/main/java/com/example/ui/screens/WidgetAppearanceScreen.kt` (1)
+
+- [MEDIUM 31-006] Widget weekly preview re-implements widget logic incorrectly and can contradict the real widget
+
+#### `app/src/main/java/com/example/ui/components/ExerciseFieldSelector.kt` (1)
+
+- [MEDIUM 32-007] Invalid legacy field configurations are displayed as valid, then silently replaced wholesale by type defaults on any save
+
+#### `app/src/main/java/com/example/ui/components/DayDropdown.kt` (1)
+
+- [MEDIUM 33-004] Weekday names rendered in hardcoded English in DayDropdown and RoutineComponents, ignoring the localized overload
+
+#### `app/src/main/java/com/example/ui/components/RoutineComponents.kt` (1)
+
+- [MEDIUM 33-005] RoutineExerciseItemRow tag-width estimate ignores font scale (and the rest-tag icon), causing tag overflow/clipping at large font sizes
+
+#### `app/src/main/java/com/example/ui/components/RecentWorkoutFormatter.kt` (1)
+
+- [MEDIUM 33-006] RecentWorkoutFormatter groups sets by exercise name only, merging distinct same-name exercises and colliding superset labels
+
+#### `app/src/main/java/com/example/ui/components/MuscleBodyMap.kt` (1)
+
+- [MEDIUM 34-006] MuscleBodyMap tap targets are bounding rectangles tested in list order, misclassifying real taps
+
+#### `app/src/main/java/com/example/ui/components/LiquidGlass.kt` (1)
+
+- [MEDIUM 34-007] Test gap: liquid-glass lens gesture detector and backdrop blur have no tests
+
+#### `app/src/test/java/com/example/AccentColorTest.kt` (1)
+
+- [MEDIUM 35-006] Test gaps: zero AppFont coverage and contrast assertions weaker than the production contract
+
+#### `app/src/main/java/com/example/util/ImageCropper.kt` (1)
+
+- [HIGH 36-001] ImageCropper downsampling cap never engages for 2049–4095px images; decode OOM is uncaught
+
+#### `app/src/main/java/com/example/util/ApkInstaller.kt` (1)
+
+- [MEDIUM 36-005] ApkInstaller.clearDownloads has no production caller; downloaded APKs accumulate forever
+
+#### `app/src/main/java/com/example/util/ProfileMediaStore.kt` (1)
+
+- [MEDIUM 36-006] ProfileMediaStore.write ignores Bitmap.compress() result; a partial encode replaces the good avatar with a corrupt one
+
+#### `app/src/main/java/com/example/util/ExerciseMediaWarmer.kt` (1)
+
+- [MEDIUM 36-009] ExerciseMediaWarmer swallows CancellationException via runCatching and races on its current-job reference
+
+#### `app/src/main/java/com/example/util/RestTimerScheduler.kt` (1)
+
+- [MEDIUM 37-004] Exact-alarm fallback silently hijacks the system alarm clock, and no UI ever asks for exact-alarm permission
+
+#### `app/src/main/java/com/example/widget/WidgetLocaleFormatting.kt` (1)
+
+- [MEDIUM 37-006] Widget/rest locale seam still follows the process default, so receiver-started updates render in the wrong language
+
+#### `app/src/test/java/com/example/AndroidWidgetTest.kt` (1)
+
+- [MEDIUM 37-012] Test gaps: rest scheduler/coordinator/updater/midnight/provider have zero coverage, and the widget tests that exist are weak or flaky
+
+#### `'app/src/main/res/mipmap-mdpi/ic_launcher.webp` (1)
+
+- [HIGH 38-001] All ten default legacy WebP launcher icons are corrupt and undecodable in every density
+
+#### `'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` (1)
+
+- [MEDIUM 38-002] Default adaptive icon's monochrome (themed-icon) layer uses the opaque colour JPG, so Android 13+ themed icons become a solid square
+
+#### `'app/src/main/res/xml/network_security_config.xml` (1)
+
+- [MEDIUM 38-003] Network security config blocks the private/LAN HTTP AI endpoints that the endpoint validator explicitly permits
+
+#### `app/src/test/java/com/example/ExerciseTypeOptionTest.kt` (1)
+
+- [HIGH 39-001] Editor/prompt vocabulary tests assert test-local mirrors, never production lists
+
+#### `app/src/test/java/com/example/BackupTestFixtures.kt` (1)
+
+- [HIGH 39-003] Backup round-trip tests are self-referential; no current-schema golden fixture
+
+#### `app/src/test/java/com/example/CustomExerciseTest.kt` (1)
+
+- [MEDIUM 39-005] Backfill test re-implements production logic instead of calling it
+
+#### `app/src/test/java/com/example/ExerciseMatcherTest.kt` (1)
+
+- [MEDIUM 39-006] Wall-clock performance tests are flake-prone and assert only a subset of sections
+
+#### `app/src/test/java/com/example/ExerciseMediaScreenshotTest.kt` (1)
+
+- [MEDIUM 39-007] Screenshot tests have no semantic assertions and depend on golden-rendering mode
+
+#### `app/src/test/java/com/example/HomeDashboardTest.kt` (1)
+
+- [MEDIUM 39-008] Cluster of assertions that cannot fail or only re-assert the test's own arithmetic
+
+#### `app/src/test/java/com/example/CsvWriterTest.kt` (1)
+
+- [MEDIUM 39-009] CSV/XLSX writer tests leave security and validity branches unexercised
+
+#### `app/src/test/java/com/example/BackupArchiveCodecTest.kt` (1)
+
+- [MEDIUM 39-010] Archive zip-limit and traversal defenses are largely untested
+
+#### `app/src/test/java/com/example/ActivityHeatmapAndMuscleTest.kt` (1)
+
+- [MEDIUM 39-011] Timezone/locale/wall-clock dependence creates cross-machine flake surface
+
+#### `app/src/test/java/com/example/ExerciseCatalogueFieldsTest.kt` (1)
+
+- [MEDIUM 39-012] Working-directory-coupled fixtures and hardcoded catalog counts rot independently of production
+
+#### `app/src/test/java/com/example/BackupSchemaMigrationTest.kt` (1)
+
+- [MEDIUM 39-014] Backup schema-migration chain is tested through fakes and isolated slices, never end-to-end
+
+#### `app/src/test/java/com/example/ExerciseHistoryPaginationTest.kt` (1)
+
+- [MEDIUM 39-015] History pagination tests never assert ordering
+
+#### `app/src/test/java/com/example/MonthlyExerciseAnalyzerTest.kt` (1)
+
+- [MEDIUM 39-016] Boundary-value gaps in otherwise strong domain suites
+
+#### `app/src/test/java/com/example/ExampleRobolectricTest.kt` (1)
+
+- [MEDIUM 40-001] ExampleRobolectricTest contains tests that cannot fail for production regressions
+
+#### `app/src/test/java/com/example/OnboardingFieldLayoutTest.kt` (1)
+
+- [MEDIUM 40-002] Layout tests pin test-local replicas instead of the production onboarding/profile screens
+
+#### `app/src/test/java/com/example/ScreenshotLocale.kt` (1)
+
+- [MEDIUM 40-004] Screenshot suites cover only en-US, dark theme, one device form factor and SDK 36
+
+#### `app/src/test/java/com/example/ApkInstallerTest.kt` (1)
+
+- [MEDIUM 40-005] ApkInstallerTest never exercises verify() success/package/signature branches or updateFile name sanitisation
+
+#### `app/src/test/java/com/example/AiWorkoutQueriesTest.kt` (1)
+
+- [MEDIUM 40-007] AI tool tests re-implement production data-access logic in fakes instead of exercising RepositoryAiDataAccess
+
+#### `app/src/test/java/com/example/WorkoutLoggingAndHistoryTest.kt` (1)
+
+- [MEDIUM 40-008] Mega-tests with dataset-name fixtures and a negative-timeout assertion that passes when the system is merely slow
+
+#### `app/src/test/java/com/example/NoMockAthleteDataTest.kt` (1)
+
+- [MEDIUM 40-009] NoMockAthleteDataTest bypasses the real fresh-install database creation path
+
+#### `app/src/androidTest/java/com/example/ExampleInstrumentedTest.kt` (1)
+
+- [MEDIUM 40-010] Instrumented coverage is a template assert and CI never runs androidTest; the lone unit template test asserts 2+2
+
+#### `app/src/test/java/com/example/AiEndpointValidatorTest.kt` (1)
+
+- [MEDIUM 40-011] Endpoint validator tests never cover query strings, which production normalization appears to retain
+
+### Post-audit changes (itemized by commit)
+
+After the audit program closed, the following commits landed the dialog unification, progression/history/navigation fixes, expressive counters and progress bars, the bodyweight chart rework, routine-editor corrections, the pausable timer and auto-pause settings, and the backup superset repair:
+
+- `af83be0 docs: audit F7q final verification record - full unit suite and combined instrumented pass on final HEAD`
+- `ef426d0 fix: restore stepper value visibility - drop minimumInteractiveComponentSize from set/edit stepper buttons that starved the weighted value field (device-verified on POCO X4 GT)`
+- `2d45ae2 docs: consolidated all-findings status file for the 2026-12-12 audit (957 findings, 398 HIGH/MEDIUM closed)`
+- `3084080 fix: routine editor tune dropdown for all sets, workout header alignment, unsaved dialog redesign, Update pop and editor fade`
+- `d27fc32 fix: restore public 5.2.0 routine editor layout exactly (name line, badges+controls row, in-card set-defaults section), tune button on every exercise editing exercise-level defaults across all sets with per-set values winning, tighter header spacing, dialog labels single-line`
+- `85746d5 fix: tune panel uniform compact steppers for every exercise, excluding the inline quick field so Ripetizioni is not repeated`
+- `dc504c2 fix: workout-history detail crash (string lazy key), settings double-back blank flash guard, training-tile language resize, expressive counters/bars everywhere, Update button accent flash, monotone per-day bodyweight chart`
+- `85a7dde feat: IronPulse landing site and docs (Astro + React islands, pastel blue, current-build POCO screenshots in device frames, mobile-verified)`
+- `7ee0dba fix: hero phone tilt no longer flips - pointer-local clamped tilt with lerped motion`
+- `2a8747c fix: correct HomeScreen drag test touch coordinates (node-local down, drag past today centre)`
+- `36ba79a fix: remap backup exercise ids that collide with renumbered library exercises`
+- `845e69a refactor: shared IronPulse dialog shell + first extracted dialogs (batch A/B)`
+- `4ae6483 refactor: restyle About/StartupUpdate/Update/WorkoutSummary dialogs on shared shell`
+- `8582ddb refactor: extract WorkoutHistory/MuscleSelector/ExerciseDetail dialogs + accent/rest-timer footers (batch C/D)`
+- `60b6ac6 refactor: extract pending-draft, install-permission, media-import-failed and unsaved-routine dialogs (batch E)`
+- `f2d9b06 refactor: extract workout rename/exit/finish dialogs (batch F)`
+- `128be6e refactor: extract AiCoach/Profile/weigh-in/Home dialogs (batch G)`
+- `2565198 refactor: extract PlanScreen dialogs + copy slide animations + progression/history navigation fixes (batch H)`
+- `1a9386c refactor: extract Superset/BodyParts dialogs + convert exercise form dialogs to shell (batch J)`
+- `7df9e52 refactor: complete dialog extraction (batch I/J/K)`
+- `21a2132 fix: dialog button text auto-shrink, title/icon alignment, thinner exercise header`
+- `404b5af fix: reload session history in place after delete`
+- `f74fa8d feat: pausable workout timer, auto-pause settings, header polish, routine-editor crash fix`
+- `48966df fix: normalize orphaned superset tags on backup export/import`
+
+### Verified false alarms and duplicates (no code change needed)
+
+- [FALSE ALARM MEDIUM 26-018] Quick +/- stepper overwrites every per-set and drop-set value with the exercise-level value
+- [FALSE ALARM HIGH 37-001] Rest-timer alarm is lost on reboot/app update; stated reboot support does not exist
+- [DUPLICATE HIGH 23-001] Save & Test silently acknowledges a changed custom endpoint and sends the key to it
+- [DUPLICATE MEDIUM 23-006] Concurrent model-discovery loads race; stale provider results can be saved under the current provider
+- [DUPLICATE HIGH 37-003] POST_NOTIFICATIONS is declared but never requested, so the rest-finished notification is silently dropped on Android 13+
+
+LOW/INFO audit findings were inventoried during the audit and are not part of this release.
+
+---
+
 ## [5.2.0] - 2026-11-29
 
 IronPulse 5.2.0 adds selectable app fonts, a fully localized interface and exports, and large-text

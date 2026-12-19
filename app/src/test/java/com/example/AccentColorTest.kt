@@ -49,7 +49,7 @@ class AccentColorTest {
         assertEquals(Color(0xFF58A6FF), AppPalettes.forMode(ThemeMode.IRONPULSE).accentPrimary)
         assertEquals(Color(0xFF58A6FF), AppPalettes.forMode(ThemeMode.DARK).accentPrimary)
         assertEquals(Color(0xFF58A6FF), AppPalettes.forMode(ThemeMode.AMOLED).accentPrimary)
-        assertEquals(Color(0xFF0969DA), AppPalettes.forMode(ThemeMode.LIGHT).accentPrimary)
+        assertEquals(Color(0xFF0866D8), AppPalettes.forMode(ThemeMode.LIGHT).accentPrimary)
     }
 
     @Test
@@ -141,12 +141,12 @@ class AccentColorTest {
                 assertTrue(
                     "$mode ${AccentColors.toHex(color)} vs onAccent was " +
                         contrastRatio(adjusted, base.onAccent),
-                    contrastRatio(adjusted, base.onAccent) >= AccentColors.MIN_CONTRAST - 0.05f
+                    contrastRatio(adjusted, base.onAccent) >= AccentColors.MIN_CONTRAST
                 )
                 assertTrue(
                     "$mode ${AccentColors.toHex(color)} vs surface was " +
                         contrastRatio(adjusted, base.surface),
-                    contrastRatio(adjusted, base.surface) >= AccentColors.MIN_CONTRAST - 0.05f
+                    contrastRatio(adjusted, base.surface) >= AccentColors.MIN_CONTRAST
                 )
             }
         }
@@ -162,12 +162,12 @@ class AccentColorTest {
                 assertTrue(
                     "${preset.displayName} on $mode vs onAccent was " +
                         contrastRatio(adjusted, base.onAccent),
-                    contrastRatio(adjusted, base.onAccent) >= AccentColors.MIN_CONTRAST - 0.05f
+                    contrastRatio(adjusted, base.onAccent) >= AccentColors.MIN_CONTRAST
                 )
                 assertTrue(
                     "${preset.displayName} on $mode vs surface was " +
                         contrastRatio(adjusted, base.surface),
-                    contrastRatio(adjusted, base.surface) >= AccentColors.MIN_CONTRAST - 0.05f
+                    contrastRatio(adjusted, base.surface) >= AccentColors.MIN_CONTRAST
                 )
             }
         }

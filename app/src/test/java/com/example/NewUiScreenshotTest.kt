@@ -17,9 +17,9 @@ import com.example.ui.components.DayDropdown
 import com.example.ui.screens.ChatBubble
 import com.example.ui.viewmodel.ChatMessage
 import com.example.ui.components.ActivityHeatmapCard
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
 import com.example.ui.components.MuscleBodyMap
-import com.example.ui.components.MuscleSelectorDialog
+import com.example.ui.components.dialogs.MuscleSelectorDialog
 import com.example.ui.components.PredefinedRoutinesSheet
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.MyApplicationTheme
@@ -116,16 +116,29 @@ class NewUiScreenshotTest {
 
     @Test
     fun activity_heatmap() {
-        val today = System.currentTimeMillis()
-        val days = (0 until 200).mapNotNull { back ->
-            val offset = back * 3.5 * 24 * 60 * 60 * 1000
-            if (back % 4 == 3) null else ActivityDay(
-                epochDayStart = today - offset.toLong(),
-                minutes = (20 + (back * 7) % 100),
-                volume = (500.0 + (back * 613) % 22000),
-                setCount = 6
+        // 40-003: pin the clock and zone so this golden cannot rot with the
+        // calendar. The pinned instant drives System.currentTimeMillis()
+        // inside the card; day starts are built with production calendar
+        // arithmetic (ActivityHeatmap.startOfDay), never fractional offsets.
+        // NOTE for whoever re-records goldens: activity_heatmap.png must be
+        // re-recorded once under this pinned date, then it stays stable.
+        val previousZone = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val today = com.example.data.model.ActivityHeatmap.startOfDay(
+                System.currentTimeMillis()
             )
-        }
+            val calendar = java.util.Calendar.getInstance()
+            val days = (0 until 200).mapNotNull { back ->
+                calendar.timeInMillis = today
+                calendar.add(java.util.Calendar.DAY_OF_YEAR, -back)
+                if (back % 4 == 3) null else ActivityDay(
+                    epochDayStart = calendar.timeInMillis,
+                    minutes = (20 + (back * 7) % 100),
+                    volume = (500.0 + (back * 613) % 22000),
+                    setCount = 6
+                )
+            }
         composeTestRule.setContent {
             MyApplicationTheme {
                 Column(modifier = Modifier.background(DarkBg).padding(12.dp)) {
@@ -135,6 +148,9 @@ class NewUiScreenshotTest {
             }
         }
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/activity_heatmap.png")
+        } finally {
+            java.util.TimeZone.setDefault(previousZone)
+        }
     }
 
     @Test

@@ -204,4 +204,240 @@ class RoutineWorkoutSessionControllerTest {
         controller.addSet(exercise)
         assertEquals(75, controller.activeRoutineWorkout.value!!.sets.last().restSecondsOverride)
     }
+    private fun routineControllerFor(exercises: List<Exercise>) = RoutineWorkoutSessionController(
+        repository = repository,
+        scope = scope,
+        allExercises = { exercises },
+        weekStartsOnMonday = { true },
+        currentBodyWeightKg = { 80.0 },
+        resolveBodyWeightKg = { 80.0 },
+        defaultRestForExercise = { 0 },
+        stopRestTimer = {},
+        clearQuickWorkout = {},
+        clearWorkoutDraft = {},
+        refreshWidgets = {},
+        onSessionSaved = {}
+    )
+
+    @Test
+    fun `duplicate prescription survives a reorder persist in the template`() = runBlocking {
+        val pressId = db.exerciseDao().insert(
+            Exercise(name = "Duplicate Press", category = "Chest", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val rowId = db.exerciseDao().insert(
+            Exercise(name = "Duplicate Row", category = "Back", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val press = db.exerciseDao().getExerciseById(pressId)!!
+        val row = db.exerciseDao().getExerciseById(rowId)!!
+        fun item(exercise: Exercise, reps: Int) = RoutineExerciseItem(
+            exerciseId = exercise.id,
+            exerciseName = exercise.name,
+            exerciseType = exercise.exerciseType,
+            targetSets = 1,
+            targetReps = reps,
+            weekday = 0,
+            dayTitle = ""
+        )
+        val routine = SavedRoutine(
+            id = 42L,
+            name = "Duplicate Routine",
+            description = "",
+            exercisesJson = RoutineParser.serializeExercises(
+                listOf(item(press, 5), item(press, 9), item(row, 7))
+            )
+        )
+        db.savedRoutineDao().insertRoutine(routine)
+
+        val controller = routineControllerFor(listOf(press, row))
+        controller.start(routine, targetWeekday = 1)
+
+        assertEquals("Duplicate Press", controller.droppedDuplicateExercise.value)
+        assertEquals(2, controller.activeRoutineWorkout.value!!.exercises.size)
+
+        controller.moveExercise(1, 0)
+        withTimeout(5_000) {
+            var occurrences = 0
+            while (occurrences < 2) {
+                val saved = db.savedRoutineDao().getRoutineById(42L)
+                occurrences = saved?.exercisesJson?.split("Duplicate Press")?.size?.minus(1) ?: 0
+                if (occurrences < 2) kotlinx.coroutines.delay(25)
+            }
+        }
+    }
+
+    @Test
+    fun `linked superset member removal and undo keep the template pair intact`() = runBlocking {
+        val pressId = db.exerciseDao().insert(
+            Exercise(name = "Pair Press", category = "Chest", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val rowId = db.exerciseDao().insert(
+            Exercise(name = "Pair Row", category = "Back", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val press = db.exerciseDao().getExerciseById(pressId)!!
+        val row = db.exerciseDao().getExerciseById(rowId)!!
+        fun linkedItem(exercise: Exercise) = RoutineExerciseItem(
+            exerciseId = exercise.id,
+            exerciseName = exercise.name,
+            exerciseType = exercise.exerciseType,
+            targetSets = 1,
+            targetReps = 8,
+            weekday = 0,
+            dayTitle = "",
+            supersetGroupId = "pair-1"
+        )
+        val routine = SavedRoutine(
+            id = 43L,
+            name = "Pair Routine",
+            description = "",
+            exercisesJson = RoutineParser.serializeExercises(listOf(linkedItem(press), linkedItem(row)))
+        )
+        db.savedRoutineDao().insertRoutine(routine)
+
+        val controller = routineControllerFor(listOf(press, row))
+        controller.start(routine, targetWeekday = 1)
+        assertEquals(2, controller.activeRoutineWorkout.value!!.exercises.size)
+
+        val snapshot = controller.removeExercise(pressId)
+        assertNotNull(snapshot)
+        assertEquals(1, controller.activeRoutineWorkout.value!!.exercises.size)
+
+        // While A is out of the session, a reorder persist must keep B's saved pair group
+        // (04-002) and keep A's template prescription, so the pair survives intact.
+        val extraId = db.exerciseDao().insert(
+            Exercise(name = "Pair Extra", category = "Chest", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val extra = db.exerciseDao().getExerciseById(extraId)!!
+        controller.addExercise(extra)
+        controller.moveExercise(1, 0)
+        withTimeout(5_000) {
+            var preserved = false
+            while (!preserved) {
+                val saved = db.savedRoutineDao().getRoutineById(43L)
+                val parsedNow = saved?.let {
+                    RoutineParser.parseSingleWorkout(it.exercisesJson, listOf(press, row, extra))
+                }.orEmpty()
+                preserved = parsedNow.any { it.exerciseId == pressId } &&
+                    parsedNow.firstOrNull { it.exerciseId == rowId }?.supersetGroupId == "pair-1"
+                if (!preserved) kotlinx.coroutines.delay(25)
+            }
+        }
+
+        controller.restoreExercise(snapshot!!)
+        assertTrue(controller.activeRoutineWorkout.value!!.exercises.any { it.id == pressId })
+    }
+
+    @Test
+    fun `finish refreshes benchmarks and a reorder right before finishing persists`() = runBlocking {
+        val pressId = db.exerciseDao().insert(
+            Exercise(name = "Persist Press", category = "Chest", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val rowId = db.exerciseDao().insert(
+            Exercise(name = "Persist Row", category = "Back", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+        )
+        val press = db.exerciseDao().getExerciseById(pressId)!!
+        val row = db.exerciseDao().getExerciseById(rowId)!!
+        fun item(exercise: Exercise) = RoutineExerciseItem(
+            exerciseId = exercise.id,
+            exerciseName = exercise.name,
+            exerciseType = exercise.exerciseType,
+            targetSets = 1,
+            targetReps = 8,
+            weekday = 0,
+            dayTitle = ""
+        )
+        val routine = SavedRoutine(
+            id = 44L,
+            name = "Persist Routine",
+            description = "",
+            exercisesJson = RoutineParser.serializeExercises(listOf(item(press), item(row)))
+        )
+        db.savedRoutineDao().insertRoutine(routine)
+
+        var benchmarksRefreshed = false
+        val controller = RoutineWorkoutSessionController(
+            repository = repository,
+            scope = scope,
+            allExercises = { listOf(press, row) },
+            weekStartsOnMonday = { true },
+            currentBodyWeightKg = { 80.0 },
+            resolveBodyWeightKg = { 80.0 },
+            defaultRestForExercise = { 0 },
+            stopRestTimer = {},
+            clearQuickWorkout = {},
+            clearWorkoutDraft = {},
+            refreshBenchmarks = { benchmarksRefreshed = true },
+            refreshWidgets = {},
+            onSessionSaved = {}
+        )
+        controller.start(routine, targetWeekday = 1)
+        controller.moveExercise(1, 0)
+        val firstSet = controller.activeRoutineWorkout.value!!.sets.first()
+        controller.updateSet(0, firstSet.copy(isCompleted = true))
+        controller.finish("done")
+
+        withTimeout(5_000) {
+            while (controller.activeRoutineWorkout.value != null) {
+                shadowOf(Looper.getMainLooper()).idle()
+                kotlinx.coroutines.delay(10)
+            }
+        }
+        assertTrue(benchmarksRefreshed)
+        val saved = withTimeout(5_000) {
+            repository.getAllSessionsWithSets().first { sessions -> sessions.any { it.sets.isNotEmpty() } }
+        }.single()
+        assertEquals("Persist Routine", saved.session.title)
+
+        withTimeout(5_000) {
+            var reordered = false
+            while (!reordered) {
+                val json = db.savedRoutineDao().getRoutineById(44L)?.exercisesJson.orEmpty()
+                val rowIndex = json.indexOf("Persist Row")
+                val pressIndex = json.indexOf("Persist Press")
+                reordered = rowIndex >= 0 && pressIndex >= 0 && rowIndex < pressIndex
+                if (!reordered) kotlinx.coroutines.delay(25)
+            }
+        }
+    }
+
+    @Test
+    fun `moving a superset pair onto another pair is refused without splitting either`() = runBlocking {
+        val ids = listOf("Pair A", "Pair B", "Pair C", "Pair D").map { name ->
+            db.exerciseDao().insert(
+                Exercise(name = name, category = "Chest", exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Barbell")
+            )
+        }
+        val exercises = ids.map { db.exerciseDao().getExerciseById(it)!! }
+        fun linked(exercise: Exercise, group: String) = RoutineExerciseItem(
+            exerciseId = exercise.id,
+            exerciseName = exercise.name,
+            exerciseType = exercise.exerciseType,
+            targetSets = 1,
+            targetReps = 8,
+            weekday = 0,
+            dayTitle = "",
+            supersetGroupId = group
+        )
+        val routine = SavedRoutine(
+            id = 45L,
+            name = "Two Pairs Routine",
+            description = "",
+            exercisesJson = RoutineParser.serializeExercises(
+                listOf(
+                    linked(exercises[0], "pair-1"), linked(exercises[1], "pair-1"),
+                    linked(exercises[2], "pair-2"), linked(exercises[3], "pair-2")
+                )
+            )
+        )
+        db.savedRoutineDao().insertRoutine(routine)
+        val controller = routineControllerFor(exercises)
+        controller.start(routine, targetWeekday = 1)
+
+        controller.moveExercise(0, 3)
+
+        val active = controller.activeRoutineWorkout.value!!
+        assertEquals(listOf("Pair A", "Pair B", "Pair C", "Pair D"), active.exercises.map { it.name })
+        assertEquals("pair-1", active.routineItems[0].supersetGroupId)
+        assertEquals("pair-2", active.routineItems[2].supersetGroupId)
+    }
+
 }

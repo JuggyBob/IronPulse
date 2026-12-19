@@ -10,10 +10,13 @@ import com.example.data.model.MusclePartResolver
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.After
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.util.Calendar
 import java.util.Locale
+import java.util.TimeZone
 
 /**
  * Activity heat map maths.
@@ -23,6 +26,27 @@ import java.util.Locale
  * right week instead of marching evenly across the card.
  */
 class ActivityHeatmapTest {
+
+    private lateinit var previousTimeZone: TimeZone
+    private lateinit var previousLocale: Locale
+
+    // Pin zone and locale for the whole class (39-011), following ActivityHeatmapDstTest:
+    // production month labels format with Locale.getDefault(), so the verdict must not
+    // depend on the runner's default locale, and calendar-day assertions must not depend
+    // on its default zone.
+    @Before
+    fun setUp() {
+        previousTimeZone = TimeZone.getDefault()
+        previousLocale = Locale.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        Locale.setDefault(Locale.US)
+    }
+
+    @After
+    fun tearDown() {
+        TimeZone.setDefault(previousTimeZone)
+        Locale.setDefault(previousLocale)
+    }
 
     /** 6 October 2026 is a Wednesday. */
     private fun calendar(year: Int, month: Int, day: Int, hour: Int = 12): Long =
@@ -71,16 +95,23 @@ class ActivityHeatmapTest {
         assertEquals(53, weeks.size)
         weeks.forEach { week ->
             assertEquals(7, week.days.size)
-            // Monday first, seven consecutive days
+            // Monday first, seven consecutive calendar days. Fixed-millisecond spans are
+            // invalid across DST transitions, so consecutive days are pinned by calendar
+            // arithmetic instead of 6 * 86_400_000L.
             assertEquals(week.mondayStart, week.days.first())
-            assertEquals(6 * 86_400_000L, week.days.last() - week.mondayStart)
+            assertEquals(ActivityHeatmap.addDays(week.mondayStart, 6), week.days.last())
+            week.days.zipWithNext().forEach { (a, b) ->
+                assertEquals(ActivityHeatmap.addDays(a, 1), b)
+            }
         }
         // The last week contains today
         val today = ActivityHeatmap.startOfDay(calendar(2026, Calendar.OCTOBER, 6))
         assertTrue(weeks.last().contains(today))
-        // The first week is a full year earlier
-        val spanDays = (today - weeks.first().mondayStart) / 86_400_000L
-        assertTrue(spanDays in 360..372)
+        // The first week starts exactly 52 calendar weeks before the last Monday.
+        assertEquals(
+            ActivityHeatmap.addDays(weeks.last().mondayStart, -52 * 7),
+            weeks.first().mondayStart
+        )
     }
 
     @Test
@@ -96,7 +127,7 @@ class ActivityHeatmapTest {
 
         assertTrue("at least twelve month labels", labels.size >= 12)
 
-        val formatter = java.text.SimpleDateFormat("MMM", Locale.getDefault())
+        val formatter = java.text.SimpleDateFormat("MMM", Locale.US)
         labels.forEach { (columnIndex, label) ->
             val week = weeks[columnIndex]
             // The label belongs to the month of the Monday of that column, except for the very last
@@ -114,7 +145,7 @@ class ActivityHeatmapTest {
         sorted.zipWithNext { a, b -> assertTrue(b > a) }
 
         // The month of today is always labelled
-        val todayFormatter = java.text.SimpleDateFormat("MMM", Locale.getDefault())
+        val todayFormatter = java.text.SimpleDateFormat("MMM", Locale.US)
         val today = ActivityHeatmap.startOfDay(calendar(2026, Calendar.OCTOBER, 6))
         assertTrue(
             "the current month must appear",
@@ -133,14 +164,15 @@ class ActivityHeatmapTest {
 
     @Test
     fun `the week helper reports the day of a column`() {
+        val monday = ActivityHeatmap.startOfDay(calendar(2026, Calendar.OCTOBER, 5))
         val week = ActivityWeek(
-            mondayStart = ActivityHeatmap.startOfDay(calendar(2026, Calendar.OCTOBER, 5)),
-            days = (0 until 7).map { ActivityHeatmap.startOfDay(calendar(2026, Calendar.OCTOBER, 5)) + it * 86_400_000L }
+            mondayStart = monday,
+            days = (0 until 7).map { ActivityHeatmap.addDays(monday, it) }
         )
         assertEquals(1, ActivityHeatmap.isoDayOfWeek(week.dayAt(0)))
         assertEquals(7, ActivityHeatmap.isoDayOfWeek(week.dayAt(6)))
         assertTrue(week.contains(week.dayAt(3)))
-        assertTrue(!week.contains(week.dayAt(6) + 86_400_000L))
+        assertTrue(!week.contains(ActivityHeatmap.addDays(week.dayAt(6), 1)))
     }
 }
 

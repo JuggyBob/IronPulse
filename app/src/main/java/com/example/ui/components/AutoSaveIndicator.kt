@@ -48,6 +48,14 @@ import com.example.ui.theme.TextMuted
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.SuccessFlash
 import kotlinx.coroutines.delay
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.example.ui.theme.GoldenAmber
 
 /** The green the cloud flashes when a save just happened: deliberately lighter than MintGreen. */
 private val AutoSaveFlashGreen: Color get() = SuccessFlash
@@ -164,21 +172,59 @@ fun WorkoutTimerBadge(
     timerText: String,
     lastAutoSaveAt: Long?,
     modifier: Modifier = Modifier,
-    timerColor: Color = MintGreen
+    timerColor: Color = MintGreen,
+    isPaused: Boolean = false,
+    onClick: (() -> Unit)? = null
 ) {
+    val pauseLabel = stringResource(
+        if (isPaused) R.string.workout_timer_resume_a11y else R.string.workout_timer_pause_a11y
+    )
     Row(
         modifier = modifier
             .background(DarkBg.copy(alpha = 0.72f), RoundedCornerShape(9.dp))
             .border(1.dp, DarkBorder, RoundedCornerShape(9.dp))
+            .then(
+                if (onClick != null) {
+                    Modifier
+                        .clickable { onClick() }
+                        .semantics { contentDescription = pauseLabel }
+                } else {
+                    Modifier
+                }
+            )
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AutoSaveCloudIcon(lastAutoSaveAt = lastAutoSaveAt)
+        AnimatedContent(
+            targetState = isPaused,
+            transitionSpec = {
+                (scaleIn(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMedium
+                    )
+                ) + fadeIn(tween(160))) togetherWith
+                    (scaleOut(animationSpec = tween(120)) + fadeOut(tween(120))) using
+                    SizeTransform(clip = false)
+            },
+            label = "workout_timer_pause_icon"
+        ) { paused ->
+            if (paused) {
+                Icon(
+                    imageVector = Icons.Default.Stop,
+                    contentDescription = null,
+                    tint = GoldenAmber,
+                    modifier = Modifier.size(18.dp)
+                )
+            } else {
+                AutoSaveCloudIcon(lastAutoSaveAt = lastAutoSaveAt)
+            }
+        }
         Spacer(modifier = Modifier.width(5.dp))
         Text(
             text = timerText,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = timerColor,
+            color = if (isPaused) GoldenAmber else timerColor,
             maxLines = 1,
             softWrap = false
         )

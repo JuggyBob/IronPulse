@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "fr",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "Tenez-vous bien droit, un haltère dans chaque main, les paumes vers l'avant. Gardez les bras supérieurs près du corps et les coudes rentrés. Fléchissez lentement les haltères vers vos épaules, les poignets bien droits. Marquez une pause en haut, puis redescendez lentement les haltères vers la position de départ. Répétez pour le nombre de répétitions souhaité."
     },
     {
-      "id": "5202",
-      "name": "Tractions lestées",
-      "category": "Dos",
-      "equipment": "Ceinture de dips / Barre de tractions",
-      "target": "grand dorsal",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "Tractions lestées",
       "category": "Dos",
@@ -15853,15 +15844,6 @@
       "name": "Tirage inversé lesté",
       "category": "Dos",
       "equipment": "Barre & Gilet",
-      "target": "grand dorsal",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "Montée en appui lestée",
-      "category": "Dos",
-      "equipment": "Ceinture de dips / Barre de tractions",
       "target": "grand dorsal",
       "secondaryMuscles": [],
       "instructions": ""

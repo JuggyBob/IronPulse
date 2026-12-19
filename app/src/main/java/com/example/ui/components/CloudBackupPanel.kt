@@ -82,7 +82,8 @@ fun CloudBackupPanel(
     onBackupNow: () -> Unit,
     onDismissMessage: () -> Unit,
     modifier: Modifier = Modifier,
-    compact: Boolean = false
+    compact: Boolean = false,
+    expressive: Boolean = false
 ) {
     // Deliberately no PackageManager check for the Drive app. On Android 11+ package visibility
     // can hide an installed app, and the app package is not the same thing as the document
@@ -149,6 +150,23 @@ fun CloudBackupPanel(
                     color = TextDim,
                     lineHeight = 15.sp
                 )
+
+                // 34-001: folder-rejection/disconnect messages are produced exactly in this
+                // unconfigured state, so the status card must render here too.
+                if (displayedMessage != null) {
+                    Spacer(modifier = Modifier.height(9.dp))
+                    OperationStatusCard(
+                        label = stringResource(R.string.backup_ui_cloud_backup),
+                        title = cloudBackupStatusTitle(displayedMessage, messageIsError),
+                        detail = displayedMessage,
+                        isError = messageIsError,
+                        onDismiss = onDismissMessage,
+                        dismissTestTag = "cloud_dismiss_message_button",
+                        modifier = Modifier.testTag(
+                            if (messageIsError) "cloud_backup_error" else "cloud_backup_success"
+                        )
+                    )
+                }
             } else {
                 Surface(
                     color = DarkSurfaceVariant.copy(alpha = 0.35f),
@@ -192,6 +210,8 @@ fun CloudBackupPanel(
                 ) {
                     TextButton(
                         onClick = onChangeFolder,
+                        // 34-002: never swap/release the folder while a run may be writing to it.
+                        enabled = !state.isBusy,
                         modifier = Modifier.testTag("cloud_change_folder_button")
                     ) {
                         Text(stringResource(R.string.backup_ui_change_folder), color = ElectricCyan, fontWeight = FontWeight.SemiBold)
@@ -294,7 +314,8 @@ fun CloudBackupPanel(
                         Switch(
                             checked = config.autoBackupEnabled,
                             onCheckedChange = onToggleAuto,
-                            enabled = state.permissionValid && !state.runtime.isRunning,
+                            // 34-002: isBusy also covers an in-flight automatic worker run.
+                            enabled = state.permissionValid && !state.isBusy,
                             modifier = Modifier.testTag("cloud_auto_switch"),
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = OnAccent,
@@ -393,15 +414,15 @@ fun CloudBackupPanel(
                     Spacer(modifier = Modifier.height(5.dp))
                     val progressFraction = state.runtime.progressFraction
                     if (progressFraction != null) {
-                        LinearProgressIndicator(
-                            progress = { progressFraction },
+                        ExpressiveProgressBar(
+                            progress = progressFraction,
+                            expressive = expressive,
+                            color = ElectricCyan,
+                            trackColor = DarkSurfaceVariant,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp))
                                 .testTag("cloud_backup_progress"),
-                            color = ElectricCyan,
-                            trackColor = DarkSurfaceVariant
+                            height = 4.dp
                         )
                     } else {
                         LinearProgressIndicator(

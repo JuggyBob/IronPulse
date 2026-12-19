@@ -2,6 +2,7 @@ package com.example.data.model
 
 import android.content.Context
 import com.example.R
+import java.util.Locale
 
 /**
  * The body parts the muscle map can show.
@@ -67,7 +68,8 @@ object MusclePartResolver {
         val primary = resolve(exercise)
         return exercise.secondaryMuscleList.mapNotNull { raw ->
             fromTerms(raw) ?: MusclePart.selectable.firstOrNull { part ->
-                part.searchTerms.any { term -> raw.contains(term, ignoreCase = true) }
+                val lower = raw.lowercase(Locale.ROOT)
+                part.searchTerms.any { term -> containsTerm(lower, term) }
             }
         }.filterNot { it == primary }.toSet()
     }
@@ -80,13 +82,31 @@ object MusclePartResolver {
     }
 
     private fun fromTerms(value: String): MusclePart? {
-        val lower = value.trim().lowercase()
+        // 11-005: Locale.ROOT so Turkish devices do not turn "Hip" into "hıp".
+        val lower = value.trim().lowercase(Locale.ROOT)
         if (lower.isBlank()) return null
         // The longest matching term wins so "hip thrust" is never read as "hip" only
         val hits = MusclePart.selectable
             .flatMap { part -> part.searchTerms.map { term -> part to term } }
-            .filter { (_, term) -> lower.contains(term) }
+            .filter { (_, term) -> containsTerm(lower, term) }
         return hits.maxByOrNull { it.second.length }?.first
+    }
+
+    // 11-006: word-boundary matching so "arm" does not fire inside "farmer" and "lat" not in
+    // "plate". A trailing plural "s" still counts as a boundary ("glutes" for term "glute").
+    private fun containsTerm(haystackLower: String, term: String): Boolean {
+        var index = haystackLower.indexOf(term)
+        while (index >= 0) {
+            val end = index + term.length
+            val beforeOk = index == 0 || !haystackLower[index - 1].isLetterOrDigit()
+            val afterOk = end >= haystackLower.length ||
+                !haystackLower[end].isLetterOrDigit() ||
+                (haystackLower[end] == 's' &&
+                    (end + 1 >= haystackLower.length || !haystackLower[end + 1].isLetterOrDigit()))
+            if (beforeOk && afterOk) return true
+            index = haystackLower.indexOf(term, index + 1)
+        }
+        return false
     }
 
     /**

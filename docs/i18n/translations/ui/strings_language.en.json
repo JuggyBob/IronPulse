@@ -1,0 +1,75 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_language.xml",
+  "entry_count": 6,
+  "entries": [
+    {
+      "key": "language_settings_current",
+      "en": "Current: %1$s",
+      "feature_file": "strings_language.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "language_settings_dialog_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_language.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "language_settings_dialog_selected",
+      "en": "Selected",
+      "feature_file": "strings_language.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "language_settings_dialog_title",
+      "en": "App language",
+      "feature_file": "strings_language.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "language_settings_subtitle",
+      "en": "Choose the language used across IronPulse. Measurement units stay as you set them.",
+      "feature_file": "strings_language.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "language_settings_title",
+      "en": "Language",
+      "feature_file": "strings_language.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: workstream can add its locale counterparts without touching strings.xml."
+      ]
+    }
+  ]
+}

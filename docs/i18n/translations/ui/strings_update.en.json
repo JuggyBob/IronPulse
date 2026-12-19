@@ -1,0 +1,361 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_update.xml",
+  "entry_count": 30,
+  "entries": [
+    {
+      "key": "update_available_detail",
+      "en": "You are running %1$s. The update is downloaded from the official release and Android asks you to confirm the install.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_available_title",
+      "en": "Update available",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Automatic startup update prompt"
+      ]
+    },
+    {
+      "key": "update_cancelled",
+      "en": "The check was cancelled.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_check_again",
+      "en": "Check again",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_check_for_updates",
+      "en": "Check for updates",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Settings \"Check for updates\" dialog"
+      ]
+    },
+    {
+      "key": "update_check_now",
+      "en": "Check now",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_checking",
+      "en": "Looking at the official releases...",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_close",
+      "en": "Close",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_confirm_install",
+      "en": "Android will ask you to confirm the installation.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_dont_show_again",
+      "en": "Do not show this again",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_dont_show_detail",
+      "en": "Comes back after you install a new version.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_download",
+      "en": "Download",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_download_progress",
+      "en": "%1$d%% of %2$d MB",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "literal percent %% - not a format token; do not convert"
+      ]
+    },
+    {
+      "key": "update_download_ready",
+      "en": "The download is checked and ready. Android will ask you to confirm the installation.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_download_update",
+      "en": "Download the update",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_downloading",
+      "en": "Downloading %1$s...",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_idle_description",
+      "en": "IronPulse %1$s is the build that is running. Check the official releases for a newer one.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_install",
+      "en": "Install",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_install_update",
+      "en": "Install the update",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_newest_release",
+      "en": "%1$s is the newest release.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_no_asset",
+      "en": "This release does not carry an installable Android package, so it cannot be installed from here. The release page has everything.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_open_release_page",
+      "en": "Open the release page",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_ready_to_install",
+      "en": "The update is ready to install.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_release_notes_bullet",
+      "en": "•",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "xml context: Release notes renderer: the bullet is a typographic symbol, not a translatable word."
+      ]
+    },
+    {
+      "key": "update_startup_available",
+      "en": "IronPulse %1$s is available. You are running %2$s.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_startup_downloading",
+      "en": "Downloading the update... %1$d%%",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal percent %% - not a format token; do not convert",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_try_again",
+      "en": "Try again",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "update_up_to_date",
+      "en": "IronPulse %1$s is the latest version.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_version_available",
+      "en": "Version %1$s is available.",
+      "feature_file": "strings_update.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "update_whats_new",
+      "en": "WHAT\\'S NEW",
+      "feature_file": "strings_update.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    }
+  ]
+}

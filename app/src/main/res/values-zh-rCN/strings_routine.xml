@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">目标策略 *</string>
     <string name="routine_week_schedule_section" translatable="true">每周安排</string>
     <string name="routine_rest_day_label" translatable="true">休息</string>
+    <string name="routine_stepper_increase">增加%1$s</string>
+    <string name="routine_stepper_decrease">减少%1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">没有安排动作的一天就是休息日。点按某天可将其打开，新动作会添加到你点按的那天。</string>
     <string name="routine_description_label" translatable="true">描述 / 教练笔记（可选）</string>
     <string name="routine_description_placeholder" translatable="true">例如：注重爆发式引体向上和严格姿势的臂屈伸...</string>

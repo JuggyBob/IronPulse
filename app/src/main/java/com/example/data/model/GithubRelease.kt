@@ -51,32 +51,56 @@ data class GithubRelease(
         get() = version?.text ?: tagName.removePrefix("v").removePrefix("V")
 
     /**
-     * The installable release APK, or null when the release does not carry one.
+     * The installable release APK, or null when the release does not carry one that provably
+     * belongs to this version.
      *
      * The rule is the project's own release convention: the file is called
      * `IronPulse<version>-release.apk`. A debug build, a checksum file, a source archive and an
      * Android App Bundle are never installable updates, so they are never picked.
      *
-     * When the convention does not match, any other release APK is accepted rather than nothing,
-     * but only after the exact name has been looked for first: a release can carry more than one
-     * APK and the right one is the one that belongs to this version.
+     * Matching is case-insensitive and separator-tolerant (`IronPulse-5.3.0-release.apk`,
+     * `ironpulse5.3.0-release.apk`), and a parsed version token anywhere in the file name counts
+     * as a match. When several release APKs exist and none matches this version the answer is
+     * null (fail closed) instead of the first APK: downloading the wrong asset and presenting it
+     * as this release's update is worse than offering no asset.
      */
     fun installableApk(): ReleaseAsset? {
         val apks = assets.filter { isReleaseApk(it.name) }
         if (apks.isEmpty()) return null
 
-        val expected = versionText
-        apks.firstOrNull { asset ->
-            val name = asset.name.removePrefix("IronPulse").removeSuffix("-release.apk")
-            name.equals(expected, ignoreCase = true) || name.equals("v$expected", ignoreCase = true)
-        }?.let { return it }
+        val expected = version ?: AppVersion.parse(versionText)
+        val expectedText = versionText
 
-        // More than one release APK and none of them matches the version: take the first that is
-        // not a debug build, which the filter above already guarantees.
-        return apks.first()
+        fun strippedMatches(asset: ReleaseAsset): Boolean {
+            var name = asset.name.lowercase(java.util.Locale.ROOT).removeSuffix(".apk")
+            name = name.removePrefix("ironpulse").trimStart('-', '_', ' ')
+            name = name.removeSuffix("-release")
+                .removeSuffix("_release")
+                .trimEnd('-', '_')
+            return name.equals(expectedText, ignoreCase = true) ||
+                name.equals("v$expectedText", ignoreCase = true)
+        }
+
+        apks.firstOrNull { strippedMatches(it) }?.let { return it }
+
+        if (expected != null) {
+            apks.firstOrNull { asset ->
+                versionToken(asset.name)?.compareTo(expected) == 0
+            }?.let { return it }
+        }
+        return null
+    }
+
+    /** The first version-shaped token in a file name (`5.3.0`, `v5.3.0-rc1`), parsed, if any. */
+    private fun versionToken(fileName: String): AppVersion? {
+        val match = VERSION_TOKEN_REGEX.find(fileName) ?: return null
+        return AppVersion.parse(match.value)
     }
 
     companion object {
+        private val VERSION_TOKEN_REGEX =
+            Regex("""v?\d+(?:\.\d+){1,3}(?:[-+][0-9A-Za-z.-]+)?""", RegexOption.IGNORE_CASE)
+
         /** Whether the file name is an installable release APK. */
         fun isReleaseApk(name: String): Boolean {
             val lower = name.lowercase()

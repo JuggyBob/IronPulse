@@ -9,6 +9,7 @@ package com.example.widget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -21,6 +22,7 @@ import kotlinx.coroutines.launch
  */
 class WidgetUpdateReceiver : BroadcastReceiver() {
     companion object {
+        private const val TAG = "WidgetUpdateReceiver"
         /**
          * Send this broadcast after the app language changes. The receiver re-renders all three
          * widgets for every action it receives, so one refresh call covers RemoteViews text and
@@ -34,9 +36,11 @@ class WidgetUpdateReceiver : BroadcastReceiver() {
         val appContext = context.applicationContext
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                WorkoutWidgetUpdater.updateAll(appContext)
-                WidgetMidnightScheduler.schedule(appContext)
+                runCatching { WorkoutWidgetUpdater.updateAll(appContext) }
+                    .onFailure { Log.w(TAG, "widget update failed", it) }
             } finally {
+                runCatching { WidgetMidnightScheduler.schedule(appContext) }
+                    .onFailure { Log.w(TAG, "midnight widget schedule failed", it) }
                 pending.finish()
             }
         }

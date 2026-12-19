@@ -1,5 +1,13 @@
 package com.example.ui.components
+import kotlinx.coroutines.flow.map
 
+import androidx.compose.ui.platform.LocalContext
+import android.app.AlarmManager
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import android.content.Context
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -7,6 +15,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,6 +47,10 @@ import com.example.ui.theme.*
 import com.example.ui.theme.OnAccent
 import com.example.ui.viewmodel.MainViewModel
 import kotlin.math.roundToInt
+import java.util.Locale
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
+import com.example.ui.components.dialogs.IronDialogButtonView
 
 /**
  * Docked button on the lower left (right on top of the number of sets completed).
@@ -182,6 +196,7 @@ fun RestTimerDockedButton(
                     IconButton(
                         onClick = { isHiddenInBorder = true },
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .size(28.dp)
                             .testTag("hide_rest_timer_arrow")
                     ) {
@@ -263,13 +278,26 @@ fun RestTimerDialog(
     onDismiss: () -> Unit
 ) {
     val activeTimer by viewModel.activeRestTimer.collectAsStateWithLifecycle()
+    val materialExpressive3 by viewModel.appSettings.map { it.materialExpressive3 }.collectAsStateWithLifecycle(initialValue = false)
     val savedTimers by viewModel.savedRestTimers.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     val animScope = rememberCoroutineScope()
-    val minutesAnim = remember { Animatable(1f) }
-    val secondsAnim = remember { Animatable(30f) }
-    var timerNameInput by remember { mutableStateOf("") }
-    var activeTab by remember { mutableIntStateOf(0) } // 0 = New / Quick Timer, 1 = Saved Timers
+    // Slider values are saveable floats; the Animatables are built from the restored values
+    // and kept in sync, so rotation/process death no longer resets a scrubbed duration to 1:30
+    // (33-007) while both callers restore this dialog itself via saveable show-flags.
+    var minutesFloat by rememberSaveable { mutableFloatStateOf(1f) }
+    var secondsFloat by rememberSaveable { mutableFloatStateOf(30f) }
+    val minutesAnim = remember { Animatable(minutesFloat) }
+    val secondsAnim = remember { Animatable(secondsFloat) }
+    LaunchedEffect(minutesFloat) {
+        if (minutesAnim.value != minutesFloat) minutesAnim.snapTo(minutesFloat)
+    }
+    LaunchedEffect(secondsFloat) {
+        if (secondsAnim.value != secondsFloat) secondsAnim.snapTo(secondsFloat)
+    }
+    var timerNameInput by rememberSaveable { mutableStateOf("") }
+    var activeTab by rememberSaveable { mutableIntStateOf(0) } // 0 = New / Quick Timer, 1 = Saved Timers
 
     val currentMinutes = minutesAnim.value.roundToInt().coerceIn(0, 15)
     val currentSeconds = secondsAnim.value.roundToInt().coerceIn(0, 59)
@@ -295,10 +323,13 @@ fun RestTimerDialog(
                 .padding(vertical = 16.dp)
                 .testTag("rest_timer_popup_dialog")
         ) {
+            // Vertically scrollable so landscape/small windows can reach Start/Save instead of
+            // composing them outside the dialog window (33-001).
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(20.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
                 // Header
                 Row(
@@ -325,7 +356,9 @@ fun RestTimerDialog(
 
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .size(28.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -342,6 +375,7 @@ fun RestTimerDialog(
                 if (activeTimer.isRunning || activeTimer.hasFinished || activeTimer.isPaused) {
                     ActiveTimerStatusCard(
                         activeTimer = activeTimer,
+                        expressive = materialExpressive3,
                         onPause = { viewModel.pauseRestTimer() },
                         onResume = { viewModel.resumeRestTimer() },
                         onReset = { viewModel.resetRestTimer() },
@@ -421,7 +455,7 @@ fun RestTimerDialog(
                                         label = "min_roll"
                                     ) { minVal ->
                                         Text(
-                                            text = String.format("%02d", minVal),
+                                            text = String.format(Locale.ROOT, "%02d", minVal),
                                             style = MaterialTheme.typography.headlineLarge.copy(
                                                 fontFamily = FontFamily.Monospace,
                                                 fontWeight = FontWeight.Bold,
@@ -455,7 +489,7 @@ fun RestTimerDialog(
                                         label = "sec_roll"
                                     ) { secVal ->
                                         Text(
-                                            text = String.format("%02d", secVal),
+                                            text = String.format(Locale.ROOT, "%02d", secVal),
                                             style = MaterialTheme.typography.headlineLarge.copy(
                                                 fontFamily = FontFamily.Monospace,
                                                 fontWeight = FontWeight.Bold,
@@ -512,6 +546,7 @@ fun RestTimerDialog(
                         Slider(
                             value = minutesAnim.value,
                             onValueChange = { newVal ->
+                                minutesFloat = newVal
                                 animScope.launch { minutesAnim.snapTo(newVal) }
                             },
                             valueRange = 0f..15f,
@@ -562,6 +597,7 @@ fun RestTimerDialog(
                         Slider(
                             value = secondsAnim.value,
                             onValueChange = { newVal ->
+                                secondsFloat = newVal
                                 animScope.launch { secondsAnim.snapTo(newVal) }
                             },
                             valueRange = 0f..55f,
@@ -596,11 +632,13 @@ fun RestTimerDialog(
                                         // through an intermediate second, reach 00, and then show 01
                                         // again. AnimatedContent still animates the single old-to-new
                                         // digit transition.
+                                        val presetMinutes = (totalSec / 60).toFloat()
+                                        val presetSeconds = (totalSec % 60).toFloat()
+                                        minutesFloat = presetMinutes
+                                        secondsFloat = presetSeconds
                                         animScope.launch {
-                                            minutesAnim.snapTo((totalSec / 60).toFloat())
-                                        }
-                                        animScope.launch {
-                                            secondsAnim.snapTo((totalSec % 60).toFloat())
+                                            minutesAnim.snapTo(presetMinutes)
+                                            secondsAnim.snapTo(presetSeconds)
                                         }
                                     },
                                     shape = RoundedCornerShape(8.dp),
@@ -659,64 +697,40 @@ fun RestTimerDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             // Save Button
-                            OutlinedButton(
-                                onClick = {
-                                    val name = timerNameInput.ifBlank { defaultTimerName }
-                                    viewModel.saveCustomRestTimer(name, totalSelectedSeconds)
-                                    timerNameInput = ""
-                                },
-                                enabled = totalSelectedSeconds > 0,
-                                shape = RoundedCornerShape(10.dp),
-                                border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.7f)),
-                                modifier = Modifier
-                                    .weight(0.45f)
-                                    .height(44.dp)
-                                    .testTag("save_custom_timer_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.BookmarkAdd,
-                                    contentDescription = null,
-                                    tint = ElectricCyan,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
+                            IronDialogButtonView(
+                                button = IronDialogButton(
                                     text = stringResource(R.string.workout_save),
-                                    color = ElectricCyan,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-                                )
-                            }
+                                    role = IronDialogButtonRole.NEUTRAL,
+                                    icon = Icons.Default.BookmarkAdd,
+                                    testTag = "save_custom_timer_button",
+                                    enabled = totalSelectedSeconds > 0,
+                                    onClick = {
+                                        val name = timerNameInput.ifBlank { defaultTimerName }
+                                        viewModel.saveCustomRestTimer(name, totalSelectedSeconds)
+                                        timerNameInput = ""
+                                    }
+                                ),
+                                modifier = Modifier.weight(0.45f)
+                            )
 
                             // Start Timer Button
-                            Button(
-                                onClick = {
-                                    if (totalSelectedSeconds > 0) {
-                                        val name = timerNameInput.ifBlank { restTimerLabel }
-                                        viewModel.startRestTimer(totalSelectedSeconds, name)
-                                        onDismiss()
-                                    }
-                                },
-                                enabled = totalSelectedSeconds > 0,
-                                colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier
-                                    .weight(0.55f)
-                                    .height(44.dp)
-                                    .testTag("start_rest_timer_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    tint = OnAccent,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
+                            IronDialogButtonView(
+                                button = IronDialogButton(
                                     text = stringResource(R.string.workout_start_timer),
-                                    color = OnAccent,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-                                )
-                            }
+                                    role = IronDialogButtonRole.CONFIRM,
+                                    icon = Icons.Default.PlayArrow,
+                                    testTag = "start_rest_timer_button",
+                                    enabled = totalSelectedSeconds > 0,
+                                    onClick = {
+                                        if (totalSelectedSeconds > 0) {
+                                            val name = timerNameInput.ifBlank { restTimerLabel }
+                                            viewModel.startRestTimer(totalSelectedSeconds, name)
+                                            onDismiss()
+                                        }
+                                    }
+                                ),
+                                modifier = Modifier.weight(0.55f)
+                            )
                         }
                     }
                 } else {
@@ -784,7 +798,7 @@ fun RestTimerDialog(
                                                 colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
                                                 shape = RoundedCornerShape(8.dp),
                                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                                modifier = Modifier.height(32.dp)
+                                                modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.PlayArrow,
@@ -803,7 +817,9 @@ fun RestTimerDialog(
                                             // Delete Button
                                             IconButton(
                                                 onClick = { viewModel.deleteCustomRestTimer(timer.id) },
-                                                modifier = Modifier.size(28.dp)
+                                                modifier = Modifier
+                                                    .minimumInteractiveComponentSize()
+                                                    .size(28.dp)
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Delete,
@@ -827,6 +843,7 @@ fun RestTimerDialog(
 @Composable
 private fun ActiveTimerStatusCard(
     activeTimer: ActiveRestTimerState,
+    expressive: Boolean = false,
     onPause: () -> Unit,
     onResume: () -> Unit,
     onReset: () -> Unit,
@@ -903,14 +920,13 @@ private fun ActiveTimerStatusCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            LinearProgressIndicator(
-                progress = { activeTimer.progressFraction },
+            ExpressiveProgressBar(
+                progress = activeTimer.progressFraction,
+                expressive = expressive,
                 color = if (activeTimer.hasFinished) ElectricCyan else MintGreen,
                 trackColor = DarkSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(6.dp)
-                    .clip(RoundedCornerShape(3.dp))
+                modifier = Modifier.fillMaxWidth(),
+                height = 6.dp
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -925,7 +941,7 @@ private fun ActiveTimerStatusCard(
                         onClick = onResume,
                         shape = RoundedCornerShape(8.dp),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                        modifier = Modifier.height(32.dp)
+                        modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                     ) {
                         Icon(Icons.Default.PlayArrow, null, tint = MintGreen, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(2.dp))
@@ -940,7 +956,7 @@ private fun ActiveTimerStatusCard(
                         onClick = onPause,
                         shape = RoundedCornerShape(8.dp),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                        modifier = Modifier.height(32.dp)
+                        modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                     ) {
                         Icon(Icons.Default.Pause, null, tint = GoldenAmber, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(2.dp))
@@ -957,7 +973,7 @@ private fun ActiveTimerStatusCard(
                     onClick = onAdd30s,
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                    modifier = Modifier.height(32.dp)
+                    modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                 ) {
                     Text(
                         stringResource(R.string.workout_add_30s),
@@ -971,9 +987,9 @@ private fun ActiveTimerStatusCard(
                     onClick = onReset,
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    modifier = Modifier.height(32.dp)
+                    modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                 ) {
-                    Icon(Icons.Default.RestartAlt, null, tint = TextMuted, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.RestartAlt, stringResource(R.string.workout_restart_timer_a11y), tint = TextMuted, modifier = Modifier.size(16.dp))
                 }
 
                 // Stop Button
@@ -981,9 +997,9 @@ private fun ActiveTimerStatusCard(
                     onClick = onStop,
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    modifier = Modifier.height(32.dp)
+                    modifier = Modifier.minimumInteractiveComponentSize().height(32.dp)
                 ) {
-                    Icon(Icons.Default.Stop, null, tint = FireRed, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.Stop, stringResource(R.string.workout_stop_timer_a11y), tint = FireRed, modifier = Modifier.size(16.dp))
                 }
             }
         }

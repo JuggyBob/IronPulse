@@ -1,5 +1,8 @@
 package com.example.ui.screens
+import com.example.ui.components.ExpressiveProgressBar
+import com.example.ui.components.AnimatedCounterText
 
+import androidx.lifecycle.lifecycleScope
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -87,6 +90,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.Lifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -111,6 +118,7 @@ import com.example.ui.components.AppVersionFooter
 import com.example.ui.components.ExerciseGifThumbnail
 import com.example.ui.components.ExerciseGif
 import androidx.compose.ui.draw.clip
+import com.example.ui.components.dialogs.DeleteCustomExerciseDialog
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -121,10 +129,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.EffortDisplay
 import com.example.data.localization.localized
@@ -136,16 +146,17 @@ import com.example.data.model.LoggedSet
 import com.example.data.model.WeightUnit
 import com.example.data.model.WorkoutMetrics
 import com.example.data.model.MuscleCategory
+import com.example.data.model.ReservedExerciseNames
 import com.example.ui.components.DayDropdown
 import com.example.ui.components.LocalBottomDockState
 import com.example.ui.components.LocalLiquidGlassEnabled
 import com.example.ui.components.liquidGlass
-import com.example.ui.components.MuscleSelectorDialog
+import com.example.ui.components.dialogs.MuscleSelectorDialog
 import com.example.ui.components.WorkoutTimerBadge
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
 import com.example.ui.components.ExerciseEditorDialog
 import com.example.ui.components.CustomExerciseDialog
-import com.example.ui.components.DeleteCustomExerciseDialog
+import com.example.ui.components.dialogs.DeleteCustomExerciseDialog
 import com.example.ui.components.WeightInputField
 import com.example.ui.components.RestTimerDialog
 import com.example.ui.components.RestTimerDockedButton
@@ -168,6 +179,14 @@ import com.example.ui.viewmodel.MainViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.ui.components.dialogs.RenameWorkoutDialog
+import com.example.ui.components.dialogs.ExitWorkoutDialog
+import com.example.ui.components.dialogs.ExitRoutinePromptDialog
+import com.example.ui.components.dialogs.FinishWorkoutDialog
+import com.example.ui.components.dialogs.WorkoutMediaImportFailedDialog
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 
 enum class QuickWorkoutTrayState {
     MINIMIZED,
@@ -218,6 +237,7 @@ fun LogWorkoutScreen(
         .collectAsStateWithLifecycle(initialValue = EffortDisplay.RIR)
     val exerciseDefaultRests by viewModel.exerciseDefaultRests.collectAsStateWithLifecycle()
     val customExerciseResult by viewModel.customExerciseResult.collectAsStateWithLifecycle()
+    val libraryExerciseResult by viewModel.libraryExerciseResult.collectAsStateWithLifecycle()
     // When the workout in progress was last written to disk, for the "auto saved" indicator.
     val lastAutoSaveAt by viewModel.lastAutoSaveAt.collectAsStateWithLifecycle()
     val glassEnabled = LocalLiquidGlassEnabled.current
@@ -236,7 +256,7 @@ fun LogWorkoutScreen(
     // Tapping an exercise card opens its full information popup
     var exerciseShowingDetails by remember { mutableStateOf<Exercise?>(null) }
     // The square button floating over the category chips opens the body part picker
-    var showMuscleSelector by remember { mutableStateOf(false) }
+    var showMuscleSelector by rememberSaveable { mutableStateOf(false) }
 
     // Whether exercise animations play by themselves (settings page toggle).
     val autoplayDemos by viewModel.autoplayExerciseDemos.collectAsStateWithLifecycle()
@@ -244,15 +264,19 @@ fun LogWorkoutScreen(
         .map { it.materialExpressive3 }
         .collectAsStateWithLifecycle(initialValue = false)
     // The exercise whose media slot is being filled from the gallery picker.
-    var pendingMediaExerciseId by remember { mutableStateOf<Long?>(null) }
+    var pendingMediaExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
     // The exercise open in the low level editor, reached from the pen on the detail dialog.
     var exerciseBeingEditedFull by remember { mutableStateOf<Exercise?>(null) }
     // Set when the athlete asked for media while creating a new exercise, which has no id yet.
-    var pendingMediaAfterCreate by remember { mutableStateOf(false) }
-    var mediaImportFailed by remember { mutableStateOf(false) }
+    var pendingMediaAfterCreate by rememberSaveable { mutableStateOf(false) }
+    var mediaImportFailed by rememberSaveable { mutableStateOf(false) }
+    // Set by the create onSave immediately before its onAttachMedia call; gates the pending-media
+    // request on the same validity as Save so an invalid attempt cannot close/lose the form (28-002).
+    var createSaveCanAttachMedia by remember { mutableStateOf(false) }
     val context = LocalContext.current
     // Resolved in composition so non-composable callbacks can use the default session name.
     val quickWorkoutLabel = stringResource(R.string.workout_quick_workout_name)
+    val coroutineScope = rememberCoroutineScope()
 
     // PickVisualMedia is the modern picker: it needs no storage permission at all.
     //
@@ -270,13 +294,20 @@ fun LogWorkoutScreen(
             val targetId = pendingMediaExerciseId
             pendingMediaExerciseId = null
             if (uri == null || targetId == null) return@rememberLauncherForActivityResult
-            val mimeType = context.contentResolver.getType(uri)
-            val isVideo = mimeType?.startsWith("video/") == true
-            val localPath = ExerciseMediaStore.import(context, targetId, uri, mimeType)
-            if (localPath != null) {
-                viewModel.attachExerciseMedia(targetId, "file://$localPath", isVideo)
-            } else {
-                mediaImportFailed = true
+            val appContext = context.applicationContext
+            // Copy off the main thread (28-003): the copy can stream up to 64 MB and must not
+            // block the UI. Launched immediately, while the picker grant is still warm.
+            coroutineScope.launch(Dispatchers.IO) {
+                val mimeType = appContext.contentResolver.getType(uri)
+                val isVideo = mimeType?.startsWith("video/") == true
+                val localPath = ExerciseMediaStore.import(appContext, targetId, uri, mimeType)
+                withContext(Dispatchers.Main) {
+                    if (localPath != null) {
+                        viewModel.attachExerciseMedia(targetId, "file://$localPath", isVideo)
+                    } else {
+                        mediaImportFailed = true
+                    }
+                }
             }
         }
     )
@@ -291,13 +322,19 @@ fun LogWorkoutScreen(
         searchQuery.trim().equals(viewModel.aiGeneratedFlag, ignoreCase = true)
     }
 
-    var trayState by remember { mutableStateOf(QuickWorkoutTrayState.PARTIAL) }
-    var showExitWorkoutDialog by remember { mutableStateOf(false) }
-    var showFinishDialog by remember { mutableStateOf(false) }
-    var showRenameWorkoutDialog by remember { mutableStateOf(false) }
+    var trayState by rememberSaveable { mutableStateOf(QuickWorkoutTrayState.PARTIAL) }
+    var showExitWorkoutDialog by rememberSaveable { mutableStateOf(false) }
+    var showFinishDialog by rememberSaveable { mutableStateOf(false) }
+    var showRenameWorkoutDialog by rememberSaveable { mutableStateOf(false) }
     var showRestTimerDialog by rememberSaveable { mutableStateOf(false) }
-    var finishNotes by remember { mutableStateOf("") }
-    var showExitRoutinePrompt by remember { mutableStateOf(false) }
+    var finishNotes by rememberSaveable { mutableStateOf("") }
+    // In-flight guard for the finish save (28-001); cleared when the controller clears the session.
+    var isFinishingWorkout by rememberSaveable { mutableStateOf(false) }
+    val quickFinishFailed by viewModel.quickFinishFailed.collectAsStateWithLifecycle()
+    LaunchedEffect(quickFinishFailed) {
+        if (quickFinishFailed) isFinishingWorkout = false
+    }
+    var showExitRoutinePrompt by rememberSaveable { mutableStateOf(false) }
     var pendingQuickWorkoutAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var autoCollapseJob by remember { mutableStateOf<Job?>(null) }
     var targetScrollExerciseId by remember { mutableLongStateOf(-1L) }
@@ -309,8 +346,6 @@ fun LogWorkoutScreen(
     // autoCollapseJob?.cancel() calls can never leave the banner stuck on screen.
     var addedExerciseName by remember { mutableStateOf<String?>(null) }
     var addedBannerJob by remember { mutableStateOf<Job?>(null) }
-
-    val coroutineScope = rememberCoroutineScope()
 
     val safeStartQuickWorkout: () -> Unit = {
         autoCollapseJob?.cancel()
@@ -355,6 +390,25 @@ fun LogWorkoutScreen(
         trayState = QuickWorkoutTrayState.PARTIAL
     }
 
+    // One-shot focus (28-006): once the session ends or the tray minimises (disposing the
+    // interface), a stale target must not re-focus the last added exercise on remount.
+    LaunchedEffect(activeSession, trayState) {
+        if (activeSession == null || trayState == QuickWorkoutTrayState.MINIMIZED) {
+            targetScrollExerciseId = -1L
+        }
+    }
+
+    // Finish completion (28-001): the controller clears the live session when the save lands, so
+    // that is the signal to close the dialog and drop the guard/notes. Until then the dialog and
+    // its disabled controls keep edits and repeat taps away from the in-flight snapshot.
+    LaunchedEffect(activeSession, isFinishingWorkout) {
+        if (isFinishingWorkout && activeSession == null) {
+            isFinishingWorkout = false
+            showFinishDialog = false
+            finishNotes = ""
+        }
+    }
+
     val allCategoryLabel = stringResource(R.string.workout_all_category)
     // Canonical values drive selection and filtering; labels are display-only.
     val categories = remember(allCategoryLabel, context) {
@@ -364,13 +418,27 @@ fun LogWorkoutScreen(
 
     // Progressive loading / Pagination state
     val listState = rememberLazyListState()
-    var displayedCount by remember { mutableIntStateOf(EXERCISE_PAGE_SIZE) }
+    var displayedCount by rememberSaveable { mutableIntStateOf(EXERCISE_PAGE_SIZE) }
+    // Previous filters, saveable so recreation can tell "restored" from "genuinely changed" (28-005).
+    var previousSearchQuery by rememberSaveable { mutableStateOf<String?>(null) }
+    var previousSelectedCategory by rememberSaveable { mutableStateOf<String?>(null) }
+    var previousSelectedMusclePart by rememberSaveable { mutableStateOf<String?>(null) }
 
-    // Reset pagination window and scroll to top when search query or category filter changes
+    // Reset pagination window and scroll to top only when a filter genuinely changes, not on the
+    // first run after recreation (which would discard the restored window and scroll position).
     LaunchedEffect(searchQuery, selectedCategory, selectedMusclePart) {
-        displayedCount = EXERCISE_PAGE_SIZE
-        if (listState.firstVisibleItemIndex > 0) {
-            listState.scrollToItem(0)
+        val filtersChanged = previousSearchQuery != null &&
+            (previousSearchQuery != searchQuery ||
+                previousSelectedCategory != selectedCategory ||
+                previousSelectedMusclePart != selectedMusclePart?.name)
+        previousSearchQuery = searchQuery
+        previousSelectedCategory = selectedCategory
+        previousSelectedMusclePart = selectedMusclePart?.name
+        if (filtersChanged) {
+            displayedCount = EXERCISE_PAGE_SIZE
+            if (listState.firstVisibleItemIndex > 0) {
+                listState.scrollToItem(0)
+            }
         }
     }
 
@@ -818,8 +886,9 @@ fun LogWorkoutScreen(
                     key = { it.id },
                     contentType = { "exercise_card" }
                 ) { exercise ->
-                    // Both the user's own exercises and the AI generated ones can be edited/deleted
-                    val isEditable = exercise.isCustom || exercise.isAiGenerated
+                    // Both the user's own exercises and the AI generated ones can be edited/deleted,
+                    // but not mid-workout: same gate as the detail dialog's full editor (28-012).
+                    val isEditable = (exercise.isCustom || exercise.isAiGenerated) && activeSession == null
                     ExerciseCard(
                         exercise = exercise,
                         unit = weightUnit.suffix,
@@ -882,13 +951,53 @@ fun LogWorkoutScreen(
         if (activeSession != null) {
             val workout = activeSession!!
 
+            val timerPaused by viewModel.quickTimerPaused.collectAsStateWithLifecycle()
+            val timerAccumulatedMillis by viewModel.quickTimerAccumulatedMillis.collectAsStateWithLifecycle()
+            val timerSegmentStartMillis by viewModel.quickTimerSegmentStartMillis.collectAsStateWithLifecycle()
+            val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+            val currentAppSettings by rememberUpdatedState(appSettings)
             var elapsedTimeSeconds by remember(workout.startTime) {
-                mutableLongStateOf((System.currentTimeMillis() - workout.startTime).coerceAtLeast(0) / 1000)
+                val segmentStart = timerSegmentStartMillis.takeIf { it > 0L } ?: workout.startTime
+                mutableLongStateOf(
+                    if (timerPaused) timerAccumulatedMillis / 1000
+                    else (timerAccumulatedMillis +
+                        (System.currentTimeMillis() - segmentStart).coerceAtLeast(0L)) / 1000
+                )
             }
-            LaunchedEffect(workout.startTime) {
+            LaunchedEffect(workout.startTime, timerPaused, timerSegmentStartMillis, timerAccumulatedMillis) {
                 while (true) {
-                    elapsedTimeSeconds = (System.currentTimeMillis() - workout.startTime).coerceAtLeast(0) / 1000
+                    val segmentStart = timerSegmentStartMillis.takeIf { it > 0L } ?: workout.startTime
+                    val now = System.currentTimeMillis()
+                    elapsedTimeSeconds = if (timerPaused) {
+                        timerAccumulatedMillis / 1000
+                    } else {
+                        (timerAccumulatedMillis + (now - segmentStart).coerceAtLeast(0L)) / 1000
+                    }
                     delay(1000)
+                }
+            }
+
+            // Persist timer pause/resume promptly, like the routine screen's workout-change flush.
+            LaunchedEffect(timerPaused, timerAccumulatedMillis, timerSegmentStartMillis) {
+                delay(800)
+                viewModel.saveActiveWorkoutDraftNow()
+            }
+
+            // Inactivity auto-pause (optional, Settings): any pointer activity in the tray counts.
+            var lastInteractionMillis by remember(workout.startTime) {
+                mutableLongStateOf(System.currentTimeMillis())
+            }
+            LaunchedEffect(workout.startTime, appSettings.autoPauseWorkoutInactivityEnabled,
+                appSettings.workoutInactivityTimeoutSeconds, timerPaused) {
+                if (appSettings.autoPauseWorkoutInactivityEnabled && !timerPaused) {
+                    while (true) {
+                        delay(5000)
+                        if (System.currentTimeMillis() - lastInteractionMillis >
+                            appSettings.workoutInactivityTimeoutSeconds * 1000L) {
+                            viewModel.pauseActiveWorkoutTimer()
+                            break
+                        }
+                    }
                 }
             }
             val minutes = elapsedTimeSeconds / 60
@@ -927,7 +1036,15 @@ fun LogWorkoutScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(animatedTrayHeight)
-                    .testTag("quick_workout_tray"),
+                    .testTag("quick_workout_tray")
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                awaitPointerEvent(PointerEventPass.Initial)
+                                lastInteractionMillis = System.currentTimeMillis()
+                            }
+                        }
+                    },
                 colors = CardDefaults.cardColors(containerColor = DarkSurface),
                 shape = if (trayState == QuickWorkoutTrayState.EXPANDED) RoundedCornerShape(0.dp) else RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, ElectricCyan.copy(alpha = 0.8f))
@@ -953,29 +1070,28 @@ fun LogWorkoutScreen(
                             Box(
                                 modifier = Modifier
                                     .size(8.dp)
-                                    .background(MintGreen, CircleShape)
+                                    .background(if (timerPaused) GoldenAmber else MintGreen, CircleShape)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = timerFormatted,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MintGreen,
+                                color = if (timerPaused) GoldenAmber else MintGreen,
                                 maxLines = 1,
                                 softWrap = false
                             )
                         }
 
                         // Center: Sets done
-                        Text(
+                        AnimatedCounterText(
                             text = stringResource(
                                 R.string.workout_sets_done_minimized,
                                 completedSetsCount,
                                 totalSetsCount
                             ),
+                            expressive = materialExpressive3,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = TextWhite,
-                            maxLines = 1,
-                            softWrap = false
+                            color = TextWhite
                         )
 
                         // Right: Expand arrow up
@@ -1054,6 +1170,7 @@ fun LogWorkoutScreen(
                                             .clip(RoundedCornerShape(6.dp))
                                             .clickable { showRenameWorkoutDialog = true }
                                             .padding(horizontal = 4.dp, vertical = 1.dp)
+                                            .widthIn(max = 170.dp)
                                             .testTag("quick_workout_title")
                                     ) {
                                         Text(
@@ -1061,6 +1178,7 @@ fun LogWorkoutScreen(
                                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                             color = TextWhite,
                                             maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
                                             softWrap = false
                                         )
                                     }
@@ -1095,7 +1213,9 @@ fun LogWorkoutScreen(
                                     WorkoutTimerBadge(
                                         timerText = timerFormatted,
                                         lastAutoSaveAt = lastAutoSaveAt,
-                                        timerColor = MintGreen
+                                        timerColor = MintGreen,
+                                        isPaused = timerPaused,
+                                        onClick = { viewModel.toggleActiveWorkoutTimer() }
                                     )
                                 }
 
@@ -1163,14 +1283,35 @@ fun LogWorkoutScreen(
                         }
 
                         // Linear Progress Indicator
-                        LinearProgressIndicator(
-                            progress = { progressFraction },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(2.5.dp),
+                        ExpressiveProgressBar(
+                            progress = progressFraction,
+                            expressive = materialExpressive3,
                             color = MintGreen,
-                            trackColor = DarkSurfaceVariant
+                            trackColor = DarkSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth(),
+                            height = 2.5.dp
                         )
+
+                        // 27-012: flush the draft shortly after the last edit (and on pause) for the
+                        // quick host too, mirroring RoutineWorkoutScreen; writes are serialized
+                        // and generation-guarded in MainViewModel.
+                        LaunchedEffect(activeSets, activeSessionExercises) {
+                            delay(1_500)
+                            viewModel.saveActiveWorkoutDraftNow()
+                        }
+                        val lifecycleOwner = LocalLifecycleOwner.current
+                        DisposableEffect(lifecycleOwner) {
+                            val observer = LifecycleEventObserver { _, event ->
+                                if (event == Lifecycle.Event.ON_PAUSE) {
+                                    if (currentAppSettings.autoPauseWorkoutOnClose) {
+                                        viewModel.pauseActiveWorkoutTimer()
+                                    }
+                                    lifecycleOwner.lifecycleScope.launch { viewModel.saveActiveWorkoutDraftNow() }
+                                }
+                            }
+                            lifecycleOwner.lifecycle.addObserver(observer)
+                            onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+                        }
 
                         ActiveWorkoutInterface(
                             exercises = exercisesInSession,
@@ -1187,16 +1328,37 @@ fun LogWorkoutScreen(
                             compact = true,
                             allExercises = allExercises,
                             selectedExerciseId = quickWorkoutSelectedExerciseId.takeIf { it != 0L },
-                            onSelectedExerciseChange = { quickWorkoutSelectedExerciseId = it },
+                            onSelectedExerciseChange = { selectedId ->
+                                quickWorkoutSelectedExerciseId = selectedId
+                                // The interface has applied this selection, so the one-shot focus
+                                // request is consumed and must not fire again on remount (28-006).
+                                if (selectedId == targetScrollExerciseId) {
+                                    targetScrollExerciseId = -1L
+                                }
+                            },
                             onAddSet = { viewModel.addSetToActiveSession(it) },
                             onAddDropSet = { viewModel.addDropSetToActiveSession(it) },
                             onToggleSetComplete = { setToUpdate, completed ->
                                 autoCollapseJob?.cancel()
-                                viewModel.toggleActiveSetCompletion(setToUpdate, completed)
-                                if (!setToUpdate.isCompleted && completed) {
-                                    val rest = WorkoutMetrics.effectiveRestSeconds(setToUpdate, 0)
+                                val applied = viewModel.toggleActiveSetCompletion(setToUpdate, completed)
+                                val liveSet = activeSets.firstOrNull {
+                                    setToUpdate.setUid.isNotBlank() && it.setUid == setToUpdate.setUid
+                                } ?: activeSets.firstOrNull {
+                                    setToUpdate.id != 0L && it.id == setToUpdate.id
+                                } ?: setToUpdate
+                                val parent = setToUpdate.parentSetUid?.let { uid ->
+                                    activeSets.firstOrNull { it.setUid == uid }
+                                }
+                                val branchAlreadyCompleted = parent?.isCompleted == true
+                                val anyOtherIncomplete = activeSets.any {
+                                    !it.isCompleted && it.setUid != setToUpdate.setUid
+                                }
+                                if (applied && !liveSet.isCompleted && completed && !liveSet.isWarmup &&
+                                    !branchAlreadyCompleted && anyOtherIncomplete
+                                ) {
+                                    val rest = WorkoutMetrics.effectiveRestSeconds(liveSet, 0)
                                     if (rest > 0) {
-                                        viewModel.startRestTimer(rest, setToUpdate.exerciseName)
+                                        viewModel.startRestTimer(rest, liveSet.exerciseName)
                                     }
                                 }
                             },
@@ -1205,6 +1367,7 @@ fun LogWorkoutScreen(
                                 viewModel.updateActiveSet(updatedSet)
                             },
                             onDeleteSet = { viewModel.deleteActiveSet(it) },
+                            onRestoreSets = { viewModel.restoreActiveSets(it) },
                             onAddExercise = { exercise ->
                                 viewModel.addExerciseToActiveSession(exercise)
                                 targetScrollExerciseId = exercise.id
@@ -1266,16 +1429,15 @@ fun LogWorkoutScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(
+                                    AnimatedCounterText(
                                         text = stringResource(
                                             R.string.workout_sets_completed,
                                             completedSetsCount,
                                             totalSetsCount
                                         ),
+                                        expressive = materialExpressive3,
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
+                                        color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite
                                     )
                                     Text(
                                         text = stringResource(R.string.workout_elapsed, timerFormatted),
@@ -1308,6 +1470,7 @@ fun LogWorkoutScreen(
 
                                     Button(
                                         onClick = { showFinishDialog = true },
+                                        enabled = !isFinishingWorkout,
                                         colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
                                         shape = RoundedCornerShape(8.dp),
                                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
@@ -1389,237 +1552,61 @@ fun LogWorkoutScreen(
 
     // Rename Workout Dialog
     if (showRenameWorkoutDialog) {
-        var renameValue by remember { mutableStateOf(activeSession?.title ?: quickWorkoutLabel) }
-        AlertDialog(
-            onDismissRequest = { showRenameWorkoutDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.workout_name_this_workout),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
+        RenameWorkoutDialog(
+            initialValue = activeSession?.title ?: quickWorkoutLabel,
+            stateKey = activeSession?.startTime ?: 0L,
+            onConfirm = { renamed ->
+                showRenameWorkoutDialog = false
+                viewModel.renameActiveWorkout(renamed)
             },
-            text = {
-                OutlinedTextField(
-                    value = renameValue,
-                    onValueChange = { renameValue = it.take(60) },
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.workout_workout_name), color = TextMuted) },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = ElectricCyan,
-                        unfocusedBorderColor = DarkBorder,
-                        focusedTextColor = TextWhite,
-                        unfocusedTextColor = TextWhite,
-                        cursorColor = ElectricCyan
-                    ),
-                    modifier = Modifier.testTag("rename_workout_field")
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showRenameWorkoutDialog = false
-                        viewModel.renameActiveWorkout(renameValue)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.testTag("confirm_rename_workout_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.workout_save),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = OnAccent
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showRenameWorkoutDialog = false },
-                    modifier = Modifier.testTag("cancel_rename_workout_button")
-                ) {
-                    Text(stringResource(R.string.workout_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showRenameWorkoutDialog = false }
         )
     }
 
     // Exit Workout Dialog (same layout as the saved routine workout exit dialog)
     if (showExitWorkoutDialog) {
-        AlertDialog(
-            onDismissRequest = { showExitWorkoutDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.workout_exit_workout_question),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
+        ExitWorkoutDialog(
+            onConfirm = {
+                showExitWorkoutDialog = false
+                viewModel.discardActiveSession()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.workout_exit_confirmation),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showExitWorkoutDialog = false
-                        viewModel.discardActiveSession()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.testTag("confirm_exit_workout_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.workout_exit_workout_confirm),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = OnDanger
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showExitWorkoutDialog = false },
-                    modifier = Modifier.testTag("cancel_exit_workout_button")
-                ) {
-                    Text(stringResource(R.string.workout_continue_workout), color = ElectricCyan)
-                }
-            }
+            onDismiss = { showExitWorkoutDialog = false }
         )
     }
 
     // Exit Routine Conflict Dialog
     if (showExitRoutinePrompt) {
-        AlertDialog(
-            onDismissRequest = {
+        ExitRoutinePromptDialog(
+            onConfirm = {
                 showExitRoutinePrompt = false
+                viewModel.stopRoutineWorkout()
+                pendingQuickWorkoutAction?.invoke()
                 pendingQuickWorkoutAction = null
             },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.workout_routine_in_progress),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.workout_routine_exit_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showExitRoutinePrompt = false
-                        viewModel.stopRoutineWorkout()
-                        pendingQuickWorkoutAction?.invoke()
-                        pendingQuickWorkoutAction = null
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.workout_exit_start_quick),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = OnDanger
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        showExitRoutinePrompt = false
-                        pendingQuickWorkoutAction = null
-                    }
-                ) {
-                    Text(stringResource(R.string.workout_keep_routine_workout), color = ElectricCyan)
-                }
+            onDismiss = {
+                showExitRoutinePrompt = false
+                pendingQuickWorkoutAction = null
             }
         )
     }
 
     // Finish Workout Dialog
     if (showFinishDialog) {
-        val completedCount = activeSets.count { it.isCompleted }
-        AlertDialog(
-            onDismissRequest = { showFinishDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    stringResource(R.string.workout_complete_workout),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Column {
-                    Text(
-                        text = stringResource(
-                            R.string.workout_finish_confirmation,
-                            completedCount,
-                            activeSets.size
-                        ),
-                        color = TextMuted,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    if (completedCount == 0) {
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.workout_no_sets_ticked),
-                            color = FireRed,
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold)
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedTextField(
-                        value = finishNotes,
-                        onValueChange = { finishNotes = it },
-                        placeholder = {
-                            Text(stringResource(R.string.workout_finish_notes_hint), color = TextMuted)
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("workout_finish_notes_input"),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = DarkSurfaceVariant,
-                            unfocusedContainerColor = DarkSurfaceVariant,
-                            focusedBorderColor = ElectricCyan,
-                            unfocusedBorderColor = DarkBorder,
-                            focusedTextColor = TextWhite,
-                            unfocusedTextColor = TextWhite
-                        )
-                    )
+        FinishWorkoutDialog(
+            completedCount = activeSets.count { it.isCompleted },
+            totalCount = activeSets.size,
+            notes = finishNotes,
+            onNotesChange = { finishNotes = it },
+            isFinishing = isFinishingWorkout,
+            onConfirm = {
+                // Guarded and kept open until the save clears the session (28-001); with
+                // nothing ticked there is nothing to save, so the button stays off (28-007).
+                if (!isFinishingWorkout) {
+                    isFinishingWorkout = true
+                    viewModel.finishAndSaveActiveSession(finishNotes)
                 }
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        viewModel.finishAndSaveActiveSession(finishNotes)
-                        showFinishDialog = false
-                        finishNotes = ""
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.testTag("save_workout_to_history_button")
-                ) {
-                    Text(
-                        stringResource(R.string.workout_save_to_history),
-                        color = OnAccent,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showFinishDialog = false }) {
-                    Text(stringResource(R.string.workout_cancel), color = TextMuted)
-                }
-            }
+            onDismiss = { showFinishDialog = false }
         )
     }
 
@@ -1702,6 +1689,9 @@ fun LogWorkoutScreen(
             // depending on who owns the row, and both write every field the editor exposes.
             onSave = { updated -> viewModel.saveExerciseEdit(updated) },
             onDismiss = { exerciseBeingEditedFull = null },
+            findSimilar = viewModel::findSimilarExercise,
+            saveResult = libraryExerciseResult,
+            onConsumeSaveResult = { viewModel.consumeLibraryExerciseResult() },
             onAttachMedia = if (canOwnMedia) {
                 {
                     pendingMediaExerciseId = edited.id
@@ -1741,6 +1731,13 @@ fun LogWorkoutScreen(
             findSimilar = { candidateName -> viewModel.findSimilarExercise(candidateName, editing?.id ?: 0L) },
             onSave = { name, category, equipment, type, description, supportedFields ->
                 if (editing == null) {
+                    // The dialog calls onSave immediately before onAttachMedia for a new
+                    // exercise, so record whether that attempt may attach media (28-002).
+                    val cleanName = name.trim()
+                    createSaveCanAttachMedia = cleanName.length >= 2 &&
+                        category.isNotBlank() && equipment.isNotBlank() &&
+                        !ReservedExerciseNames.isReserved(cleanName) &&
+                        viewModel.findSimilarExercise(cleanName) == null
                     viewModel.createCustomExercise(
                         name, category, equipment, type, description, supportedFields
                     )
@@ -1754,6 +1751,7 @@ fun LogWorkoutScreen(
                 showCustomExerciseDialog = false
                 exerciseBeingEdited = null
                 prefillCustomExerciseName = ""
+                pendingMediaAfterCreate = false
             },
             // Media is attached here, where the picker already exists for the detail dialog, so the
             // creation and edit flows share one picker instead of racing each other for a result.
@@ -1765,8 +1763,13 @@ fun LogWorkoutScreen(
                 !(editing == null || ExerciseMedia.isUserOwnedMedia(editing.isCustom)) -> null
                 editing == null -> {
                     {
-                        showCustomExerciseDialog = false
-                        pendingMediaAfterCreate = true
+                        // Keep the dialog and its fields open until a Success result arrives;
+                        // closing here loses the whole form on a duplicate/reserved save (28-002).
+                        if (createSaveCanAttachMedia) {
+                            pendingMediaAfterCreate = true
+                        } else {
+                            pendingMediaAfterCreate = false
+                        }
                     }
                 }
                 else -> {
@@ -1814,11 +1817,14 @@ fun LogWorkoutScreen(
                 viewModel.consumeCustomExerciseResult()
             }
             is MainViewModel.CustomExerciseResult.Duplicate -> {
-                // Nothing was stored, so there is nothing to attach to.
+                // Nothing was stored, so there is nothing to attach to. The dialog stays open
+                // with its fields intact (its inline warning shows why) instead of closing (28-002).
                 pendingMediaAfterCreate = false
+                viewModel.consumeCustomExerciseResult()
             }
             is MainViewModel.CustomExerciseResult.Error -> {
                 pendingMediaAfterCreate = false
+                viewModel.consumeCustomExerciseResult()
             }
             null -> Unit
         }
@@ -1841,33 +1847,7 @@ fun LogWorkoutScreen(
     // explanation is indistinguishable from the media silently disappearing, which is the bug this
     // whole flow exists to fix.
     if (mediaImportFailed) {
-        AlertDialog(
-            onDismissRequest = { mediaImportFailed = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.workout_media_import_failed_title),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite,
-                    modifier = Modifier.testTag("media_import_failed_title")
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.workout_media_import_failed_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { mediaImportFailed = false },
-                    modifier = Modifier.testTag("media_import_failed_dismiss")
-                ) {
-                    Text(stringResource(R.string.workout_ok), color = ElectricCyan)
-                }
-            }
-        )
+        WorkoutMediaImportFailedDialog(onDismiss = { mediaImportFailed = false })
     }
 }
 

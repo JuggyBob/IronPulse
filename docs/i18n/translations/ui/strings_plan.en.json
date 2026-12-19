@@ -1,0 +1,2152 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_plan.xml",
+  "entry_count": 181,
+  "entries": [
+    {
+      "key": "plan_action_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Shared actions / small labels reused across the plan surfaces"
+      ]
+    },
+    {
+      "key": "plan_action_close",
+      "en": "Close",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_collapse",
+      "en": "Collapse",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_delete",
+      "en": "Delete",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_expand",
+      "en": "Expand",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_save",
+      "en": "Save",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_saved",
+      "en": "Saved",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_select",
+      "en": "Select",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_start",
+      "en": "Start",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_action_update",
+      "en": "Update",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_add_exercise",
+      "en": "Add Exercise",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_added_new_exercises",
+      "en": "Added %1$d New Exercise to Local Database:",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Added %1$d New Exercise to Local Database:",
+        "other": "Added %1$d New Exercises to Local Database:"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_assign_clear_day",
+      "en": "Clear this day (Rest Day)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_assign_day_title",
+      "en": "%1$s in %2$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_assign_no_routines",
+      "en": "Create a Routine first, then come back and assign it to this day.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_create_new_routine",
+      "en": "Create New Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_create_routine",
+      "en": "Create Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_create_schedule",
+      "en": "Create Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_custom_protocol_name",
+      "en": "Custom Protocol #%1$d",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_day_choose_a11y",
+      "en": "Choose the training day",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Day dropdown"
+      ]
+    },
+    {
+      "key": "plan_day_rest",
+      "en": "Rest",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_description_optional",
+      "en": "Description (optional)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_edit_routine",
+      "en": "Edit Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_edit_schedule",
+      "en": "Edit Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_error_a11y",
+      "en": "Error",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_ex_count",
+      "en": "%1$d ex",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d ex",
+        "other": "%1$d ex"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_example_calisthenics_prompt",
+      "en": "Calisthenics strength routine for muscle-up &amp; front lever",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_example_calisthenics_title",
+      "en": "Calisthenics Strength Mastery",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_example_full_body_prompt",
+      "en": "3-day full body hypertrophy with dumbbells &amp; cables",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "plan_example_full_body_title",
+      "en": "3-Day Full Body Hypertrophy",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_example_snippet_bench",
+      "en": "Bench Press = 8 reps x 4 sets, Nordic Curls = 6 reps x 3 sets",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Unstructured workout parser dialog"
+      ]
+    },
+    {
+      "key": "plan_example_snippet_incline",
+      "en": "Incline Dumbbell Press 3x10, Pelican Curls 3x8, Dragon Flag 4x6",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_example_snippet_weighted",
+      "en": "Weighted Dips 4x6 @ 20kg, Zercher Squat 3x8, L-Sit Hold 3x20s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_example_upper_lower_prompt",
+      "en": "4-day Upper/Lower split with weighted dips &amp; pull-ups",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "plan_example_upper_lower_title",
+      "en": "4-Day Upper/Lower Split",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Prompt-for-routine dialog"
+      ]
+    },
+    {
+      "key": "plan_exercise_added_weight",
+      "en": "+%1$s kg",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_exercise_count",
+      "en": "%1$d exercise",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d exercise",
+        "other": "%1$d exercises"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_exercise_weight",
+      "en": "%1$s kg",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_generate_routine",
+      "en": "Generate Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_generating_routine",
+      "en": "Generating Routine...",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_go_to_saved_routines",
+      "en": "Go to Saved Routines Tab",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_goal_strategy_label",
+      "en": "Goal Strategy *",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_list_bullet",
+      "en": "• %1$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_new_exercise_bullet",
+      "en": "• %1$s (%2$s • %3$s)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_open_routines",
+      "en": "Open Routines",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_parse_error_default",
+      "en": "Unrecognized or unreadable text. Please check your workout formatting.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_parse_error_tip",
+      "en": "Tip: Make sure you include exercise names and sets/reps (e.g. \\'Pushups = 15 reps x 3 sets\\').",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_parse_error_title",
+      "en": "Parse Error",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_parse_new_exercises_note",
+      "en": "These exercises are now permanently stored in your database and appear in your Log Workout search!",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_parse_save_routine",
+      "en": "Parse &amp; Save Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "plan_parse_saved_message",
+      "en": "Saved \\'%1$s\\' with %2$d exercise under Saved Routines.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d",
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": {
+        "one": "Saved \\'%1$s\\' with %2$d exercise under Saved Routines.",
+        "other": "Saved \\'%1$s\\' with %2$d exercises under Saved Routines."
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_parse_success_title",
+      "en": "Workout Successfully Parsed!",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_parsing_program",
+      "en": "Parsing Program...",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_predefined_back_a11y",
+      "en": "Back to the list",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Predefined starter routines sheet"
+      ]
+    },
+    {
+      "key": "plan_predefined_copy_routine",
+      "en": "Copy this routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_predefined_day_focus",
+      "en": "%1$s • %2$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_predefined_days_count",
+      "en": "%1$d day",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d day",
+        "other": "%1$d days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_predefined_days_per_week",
+      "en": "%1$d day a week",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d day a week",
+        "other": "%1$d days a week"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_predefined_details_title",
+      "en": "Routine details",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_predefined_intro",
+      "en": "Pick one to copy into your routines, then edit it however you like.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_predefined_missing_movements",
+      "en": "%1$d movement is not in your catalog and will be added as custom exercises when you adopt this.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d movement is not in your catalog and will be added as custom exercises when you adopt this.",
+        "other": "%1$d movements are not in your catalog and will be added as custom exercises when you adopt this."
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_predefined_starter_title",
+      "en": "Starter Routines",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_predefined_suited_to",
+      "en": "Suited to: %1$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_coach_description",
+      "en": "Describe your training goals, preferred schedule (e.g. 3 or 4-day split), target muscle groups, or available equipment. The AI coach will craft a structured routine using your local exercise catalog (and dynamically add any missing exercises)!",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_prompt_coach_hint",
+      "en": "💡 Tell the AI coach what you need:",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 💡 - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_prompt_error_default",
+      "en": "Please enter a specific workout request.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_error_tip",
+      "en": "Tip: Specify your goals, target muscle groups, days per week, or preferred exercises.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_prompt_error_title",
+      "en": "Cannot Generate Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_name_hint",
+      "en": "e.g. 4-Day Power Hypertrophy",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_request_hint",
+      "en": "e.g. I want a 4-day upper/lower split focusing on weighted dips, pull-ups, and squat strength with gymnastic rings accessories...",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_prompt_request_label",
+      "en": "YOUR WORKOUT REQUEST",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "plan_prompt_routine_subtitle",
+      "en": "Generate a custom routine with your AI provider",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_routine_title",
+      "en": "Prompt for a Workout Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_prompt_saved_note",
+      "en": "Routine saved to \\'Saved Routines\\' tab! You can 1-click launch it at any time.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_prompt_success_summary",
+      "en": "\\'%1$s\\' • %2$d exercises • %3$d training day",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d",
+        "%3$d",
+        "%1$s",
+        "%2$d",
+        "%3$d"
+      ],
+      "plural": {
+        "one": "\\'%1$s\\' • %2$d exercises • %3$d training day",
+        "other": "\\'%1$s\\' • %2$d exercises • %3$d training days"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "escaped apostrophe \\' - keep the backslash",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_prompt_success_title",
+      "en": "Routine Generated!",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_rest_day",
+      "en": "Rest Day",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_back_a11y",
+      "en": "Back",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_copy_a11y",
+      "en": "Copy Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_delete_a11y",
+      "en": "Delete Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_description_hint",
+      "en": "What does this workout train?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_details_header",
+      "en": "ROUTINE DETAILS",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "plan_routine_edit_a11y",
+      "en": "Edit Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_exercise_count",
+      "en": "One workout • %1$d exercise",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "One workout • %1$d exercise",
+        "other": "One workout • %1$d exercises"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routine_exercise_line_hold",
+      "en": "%1$d sets x %2$ds",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_exercise_line_hold_rest",
+      "en": "%1$d sets x %2$ds • rest %3$ds",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routine_exercise_line_reps",
+      "en": "%1$d sets x %2$d reps",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_exercise_line_reps_rest",
+      "en": "%1$d sets x %2$d reps • rest %3$ds",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routine_exercises_added",
+      "en": "%1$d exercise added",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d exercise added",
+        "other": "%1$d exercises added"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_routine_exercises_header",
+      "en": "WORKOUT EXERCISES (%1$d)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routine_export_a11y",
+      "en": "Export Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_name_hint",
+      "en": "e.g. Push Day",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_name_label",
+      "en": "Routine Name *",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_name_optional",
+      "en": "Routine Name (Optional)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_no_exercises",
+      "en": "No exercises in this Routine.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_no_exercises_added",
+      "en": "No exercises added yet",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routine_search_catalog_note",
+      "en": "Search the full catalog and build this workout one exercise at a time.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routine_set_defaults_note",
+      "en": "Use set defaults to edit targets, rest and drop sets",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routines_batch_delete_message",
+      "en": "\\n\\nEvery Schedule that references these Routines will turn those days into rest days. Completed workout history is kept.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routines_delete_message",
+      "en": "“%1$s” will be removed from every Schedule that references it. Those days will become rest days. Completed workout history is not changed.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routines_delete_multiple_title",
+      "en": "Delete %1$d Routine?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Delete %1$d Routine?",
+        "other": "Delete %1$d Routines?"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_routines_delete_title",
+      "en": "Delete Routine?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routines_empty_body",
+      "en": "A Routine is a single reusable workout: one exercise list, one set of targets. Create one here, then assign it to any days of a Schedule.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_routines_empty_title",
+      "en": "No Routines yet",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routines_my_count",
+      "en": "My Routines (%1$d)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routines_one_workout",
+      "en": "Each Routine is one individual workout",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_routines_select",
+      "en": "Select Routines",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Routines page"
+      ]
+    },
+    {
+      "key": "plan_routines_tap_to_select",
+      "en": "Tap routines to select",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_copy_a11y",
+      "en": "Copy Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_delete_a11y",
+      "en": "Delete Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_delete_message",
+      "en": "“%1$s” will be deleted. Its Routines and completed workout history are kept.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_schedule_delete_title",
+      "en": "Delete Schedule?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_description_hint",
+      "en": "What is this weekly plan for?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_edit_a11y",
+      "en": "Edit Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_export_a11y",
+      "en": "Export Schedule",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_info_subtitle",
+      "en": "Seven weekday slots and one goal strategy",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_name_label",
+      "en": "Schedule Name *",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_no_workouts",
+      "en": "No workouts assigned yet. Tap a day to add a Routine.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_rest_label",
+      "en": "REST",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "plan_schedule_set_active",
+      "en": "Set active",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedule_training_days_goal",
+      "en": "%1$d training day • %2$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s",
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": {
+        "one": "%1$d training day • %2$s",
+        "other": "%1$d training days • %2$s"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_schedules_batch_delete_active_note",
+      "en": "\\n\\nThe active Schedule will be cleared.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline"
+      ]
+    },
+    {
+      "key": "plan_schedules_batch_delete_message",
+      "en": "\\n\\nThe Schedule records are removed. Their Routines remain available, and completed workout history is kept.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_schedules_delete_multiple_title",
+      "en": "Delete %1$d Schedule?",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Delete %1$d Schedule?",
+        "other": "Delete %1$d Schedules?"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_schedules_empty_body",
+      "en": "A Schedule is a recurring week of seven weekday slots. Copy a starter template below, or build one from your own Routines.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_schedules_empty_title",
+      "en": "No Schedules yet",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedules_my_count",
+      "en": "My Schedules (%1$d)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedules_one_routine",
+      "en": "A Schedule assigns one Routine to each weekday",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_schedules_select",
+      "en": "Select Schedules",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Schedules page"
+      ]
+    },
+    {
+      "key": "plan_schedules_tap_to_select",
+      "en": "Tap schedules to select",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_add",
+      "en": "Add",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_add_to_routine",
+      "en": "Add to Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_added",
+      "en": "Added",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_added_to_routine",
+      "en": "Added to Routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_all_category",
+      "en": "All",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_all_count",
+      "en": "All exercises (%1$d)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_category_count",
+      "en": "%1$s (%2$d)",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_clear_a11y",
+      "en": "Clear search",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_close_a11y",
+      "en": "Close exercise search",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_done",
+      "en": "Done",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_empty_body",
+      "en": "Try a different name, muscle group or equipment.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_empty_title",
+      "en": "No matching exercises",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_exercises",
+      "en": "Search Exercises",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_placeholder",
+      "en": "Search exercises",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_result_count",
+      "en": "%1$d result",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d result",
+        "other": "%1$d results"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_search_subtitle",
+      "en": "Search the full IronPulse catalog",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_tap_add_note",
+      "en": "Tap Add to keep searching",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_search_title",
+      "en": "Add Exercises",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise search dialog"
+      ]
+    },
+    {
+      "key": "plan_selected_count",
+      "en": "%1$d selected",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d selected",
+        "other": "%1$d selected"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "plan_standalone_workout",
+      "en": "Standalone Workout",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Routine editor"
+      ]
+    },
+    {
+      "key": "plan_start_a_workout",
+      "en": "Start a workout",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_start_routine_a11y",
+      "en": "Start %1$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_start_schedule_choose_day",
+      "en": "Choose a weekday workout. This will not change your active Schedule.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_start_schedule_exercise_goal",
+      "en": "%1$d exercise • %2$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s",
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": {
+        "one": "%1$d exercise • %2$s",
+        "other": "%1$d exercises • %2$s"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_start_schedule_no_days",
+      "en": "This Schedule has no assigned workouts yet. Assign a Routine to at least one weekday first.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_start_workout",
+      "en": "Start Workout",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_start_workout_now",
+      "en": "Start Workout Now",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_starter_ready_made_count",
+      "en": "%1$d ready-made weekly plans",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_starter_schedules_title",
+      "en": "Starter Schedules",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_starters_collapse_a11y",
+      "en": "Collapse starters",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_starters_copy_note",
+      "en": "Copies create independent Schedules and Routines that you can edit.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_starters_expand_a11y",
+      "en": "Expand starters",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_superset_close_a11y",
+      "en": "Close superset dialog",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_superset_explanation",
+      "en": "Link this exercise with an adjacent exercise. Each keeps its own sets.",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_superset_link_following",
+      "en": "Link following",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_superset_link_previous",
+      "en": "Link previous",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_superset_title",
+      "en": "Superset",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Superset editor"
+      ]
+    },
+    {
+      "key": "plan_superset_unlink",
+      "en": "Unlink superset",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_tab_routines",
+      "en": "Routines",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_tab_schedules",
+      "en": "Schedules",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Plan page selector"
+      ]
+    },
+    {
+      "key": "plan_tap_to_try_examples",
+      "en": "TAP TO TRY EXAMPLES",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "plan_template_copied_a11y",
+      "en": "Template copied",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_template_copy_a11y",
+      "en": "Copy template",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_template_days_goal",
+      "en": "%1$d day • %2$s",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s",
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": {
+        "one": "%1$d day • %2$s",
+        "other": "%1$d days • %2$s"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_unstructured_description",
+      "en": "Type or paste your unstructured workout (e.g. \"exercise a = 8 reps x 4 sets\", shorthand, or bulleted notes). If any exercise isn\\'t in your database yet, the AI coach will automatically generate and register it to your local database!",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_unstructured_hint_title",
+      "en": "💡 Enter any workout protocol:",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 💡 - preserve code points"
+      ]
+    },
+    {
+      "key": "plan_unstructured_name_hint",
+      "en": "e.g. Upper Body Hypertrophy",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_unstructured_subtitle",
+      "en": "Convert unrecognized workout text into a structured routine",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "plan_unstructured_text_hint",
+      "en": "e.g.\\nexercise a = 8 reps x 4 sets\\nNordic Curls = 6 reps x 3 sets\\nIncline Dumbbell Press = 10 reps x 3 sets",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "plan_unstructured_text_label",
+      "en": "YOUR WORKOUT TEXT",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "plan_unstructured_title",
+      "en": "AI Program Parser",
+      "feature_file": "strings_plan.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

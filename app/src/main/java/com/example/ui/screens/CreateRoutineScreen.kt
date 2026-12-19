@@ -1,9 +1,16 @@
 package com.example.ui.screens
 
+import com.example.data.model.display
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.semantics.Role
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -12,6 +19,9 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,6 +57,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FitnessCenter
@@ -65,12 +76,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -88,6 +101,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.contentDescription
@@ -120,6 +135,7 @@ import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.ExerciseFieldValues
 import com.example.data.model.ExerciseSearch
+import com.example.data.model.ReservedExerciseNames
 import com.example.data.model.ExerciseType
 import com.example.data.model.RoutineDropSet
 import com.example.data.model.RoutineExerciseItem
@@ -128,6 +144,7 @@ import com.example.data.model.RoutineDayClamp
 import com.example.data.model.RoutineParser
 import com.example.data.model.sanitizedFor
 import com.example.data.model.SavedRoutine
+import com.example.data.model.SupersetRules
 import com.example.data.model.WeightConversion
 import com.example.data.model.WeightUnit
 import com.example.data.model.Weekday
@@ -138,7 +155,8 @@ import com.example.ui.components.CustomExerciseDialog
 import com.example.ui.components.DropSetBranchConnector
 import com.example.ui.components.DropSetBranchLeadIn
 import com.example.ui.components.DropSetRowVisibility
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
+import com.example.ui.components.ExerciseEditorDialog
 import com.example.ui.components.WeightInputField
 import com.example.ui.theme.CoralOrange
 import com.example.ui.theme.DarkBg
@@ -154,8 +172,15 @@ import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
 import com.example.ui.viewmodel.MainViewModel
 import com.example.util.ExerciseMediaStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import com.example.ui.components.dialogs.MediaImportFailedDialog
+import com.example.ui.components.dialogs.UnsavedRoutineChangesDialog
 
 /**
  * Training goals offered by the routine builder. The first entry is also the default so the
@@ -181,10 +206,13 @@ fun CreateRoutineScreen(
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
     val userCreatedExercises by viewModel.userCreatedExercises.collectAsStateWithLifecycle()
     val aiCreationState by viewModel.aiExerciseCreationState.collectAsStateWithLifecycle()
+    val libraryExerciseResult by viewModel.libraryExerciseResult.collectAsStateWithLifecycle()
     val aiErrorDialog by viewModel.aiErrorDialog.collectAsStateWithLifecycle()
     val autoplayExerciseDemos by viewModel.autoplayExerciseDemos.collectAsStateWithLifecycle()
-    // The read-only exercise sheet opened by tapping an exercise name in the routine list.
+    // The read-only exercise sheet opened by tapping an exercise name in the routine list, and
+    // the full editor opened by its pen or by the Configure action on a routine card.
     var exerciseShowingDetails by remember { mutableStateOf<Exercise?>(null) }
+    var exerciseBeingEditedFull by remember { mutableStateOf<Exercise?>(null) }
     val customExerciseResult by viewModel.customExerciseResult.collectAsStateWithLifecycle()
     // Weights live in kilograms; this is the unit the athlete reads and types in.
     val unit by viewModel.weightUnit.collectAsStateWithLifecycle()
@@ -199,14 +227,14 @@ fun CreateRoutineScreen(
     // ellipsis (or wrap it mid-word). Stack those rows instead of sharing one line.
     val largeText = LocalDensity.current.fontScale >= 1.5f
 
-    var routineName by remember { mutableStateOf(editingRoutine?.name.orEmpty()) }
-    var routineDescription by remember { mutableStateOf(editingRoutine?.description.orEmpty()) }
-    var selectedGoal by remember { mutableStateOf(editingRoutine?.goal ?: goalOptions.first()) }
+    var routineName by rememberSaveable { mutableStateOf(editingRoutine?.name.orEmpty()) }
+    var routineDescription by rememberSaveable { mutableStateOf(editingRoutine?.description.orEmpty()) }
+    var selectedGoal by rememberSaveable { mutableStateOf(editingRoutine?.goal ?: goalOptions.first()) }
 
     // Search query with auto-completion
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     // The weekday the athlete is editing, and the one new exercises land on.
-    var activeDayForAdding by remember { mutableIntStateOf(Weekday.MONDAY) }
+    var activeDayForAdding by rememberSaveable { mutableIntStateOf(Weekday.MONDAY) }
     var goalMenuExpanded by remember { mutableStateOf(false) }
 
     // "The exercise does not exist yet" flow
@@ -216,27 +244,44 @@ fun CreateRoutineScreen(
 
     // Gallery picker state for the exercise created here. The id only exists once the row is saved,
     // so the picker is deferred to the moment the save result arrives.
-    var pendingMediaExerciseId by remember { mutableStateOf<Long?>(null) }
-    var pendingMediaAfterCreate by remember { mutableStateOf(false) }
+    var pendingMediaExerciseId by rememberSaveable { mutableStateOf(-1L) }
+    var pendingMediaAfterCreate by rememberSaveable { mutableStateOf(false) }
     var mediaImportFailed by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val builderScope = rememberCoroutineScope()
+    // The name and day an AI exercise request was asked for, captured at tap time: switching
+    // day while Gemini runs must not silently retarget the added exercise, and a result that
+    // arrives for a request this screen instance never made must not be consumed here.
+    var pendingAiExerciseName by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingAiWeekday by rememberSaveable { mutableIntStateOf(Weekday.MONDAY) }
+    var savingRoutine by remember { mutableStateOf(false) }
     val mediaPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
         onResult = { uri ->
-            val targetId = pendingMediaExerciseId
-            pendingMediaExerciseId = null
+            val targetId = pendingMediaExerciseId.takeIf { it > 0 }
+            pendingMediaExerciseId = -1L
             if (uri == null || targetId == null) return@rememberLauncherForActivityResult
             // The picker's own uri is only readable while the picker is alive, so the bytes are
             // copied into the app's files here and only our own path is stored.
+            // The copy runs on IO: a large picked video blocks the main thread for its full
+            // duration, and a type lookup that throws (grant revoked) is a failed import.
             // The video flag comes from the mime type: a content uri from the picker usually has no
             // extension, and guessing wrong would try to play a photo as a video.
-            val mimeType = context.contentResolver.getType(uri)
-            val isVideo = mimeType?.startsWith("video/") == true
-            val localPath = ExerciseMediaStore.import(context, targetId, uri, mimeType)
-            if (localPath != null) {
-                viewModel.attachExerciseMedia(targetId, "file://$localPath", isVideo)
-            } else {
-                mediaImportFailed = true
+            builderScope.launch {
+                val (localPath, isVideo) = withContext(Dispatchers.IO) {
+                    val mimeType = try {
+                        context.contentResolver.getType(uri)
+                    } catch (e: Exception) {
+                        null
+                    }
+                    ExerciseMediaStore.import(context, targetId, uri, mimeType) to
+                        (mimeType?.startsWith("video/") == true)
+                }
+                if (localPath != null) {
+                    viewModel.attachExerciseMedia(targetId, "file://$localPath", isVideo)
+                } else {
+                    mediaImportFailed = true
+                }
             }
         }
     )
@@ -247,62 +292,122 @@ fun CreateRoutineScreen(
     // failing quietly, because a blank media box with no explanation looks like the feature is
     // broken in a way the athlete cannot tell apart from a pick that did nothing.
     if (mediaImportFailed) {
-        AlertDialog(
-            onDismissRequest = { mediaImportFailed = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.routine_media_import_failed_title),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite,
-                    modifier = Modifier.testTag("routine_media_import_failed_title")
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.routine_media_import_failed_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { mediaImportFailed = false },
-                    modifier = Modifier.testTag("routine_media_import_failed_dismiss")
-                ) {
-                    Text(stringResource(R.string.routine_ok_button), color = ElectricCyan)
+        MediaImportFailedDialog(onDismiss = { mediaImportFailed = false })
+    }
+
+    // Ordered list of routine exercises. Saveable via each item's serialized JSON so rotation
+    // or process death restores the builder instead of wiping it; every item carries an
+    // explicit weekday in that JSON, so restoration never re-scatters one workout across days.
+    val selectedRoutineExercises = rememberSaveable(
+        saver = listSaver(
+            save = { items -> items.map { RoutineParser.serializeExercises(listOf(it)) } },
+            restore = { saved ->
+                mutableStateListOf<RoutineExerciseItem>().apply {
+                    saved.forEach { encoded ->
+                        addAll(
+                            RoutineParser.parseExercises(
+                                encoded as String,
+                                allExercises,
+                                weekStartsOnMonday
+                            )
+                        )
+                    }
                 }
             }
         )
-    }
-
-    // Ordered list of routine exercises
-    val selectedRoutineExercises = remember { mutableStateListOf<RoutineExerciseItem>() }
+    ) { mutableStateListOf<RoutineExerciseItem>() }
 
     // Which exercise has its added weight panel open, if any. Tapping the name of an exercise
     // opens it, and only one is open at a time.
-    var expandedAddedWeightIndex by remember { mutableStateOf<Int?>(null) }
+    var expandedAddedWeightIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    // The X (and system back) ask before discarding work. The baseline is the routine as it
+    // was when the editor finished seeding, so any later edit — name, exercises, fields — counts
+    // as unsaved without instrumenting every mutation site. For a new routine it is the empty
+    // builder's initial snapshot, taken now; for an edit it is taken from the routine being
+    // edited when seeding completes, never from live fields, so edits made while the catalog
+    // was still loading count as unsaved instead of being baked into the baseline. Saveable
+    // alongside the builder state it describes, or rotation would recapture edited work as
+    // the baseline and silently disarm the discard prompt.
+    var baselineSnapshot by rememberSaveable(editingRoutine?.id) {
+        mutableStateOf(
+            if (isEditing) null else listOf(
+                routineName, routineDescription, selectedGoal,
+                RoutineParser.serializeExercises(emptyList())
+            ).joinToString("\n")
+        )
+    }
 
     // Prefill with the exercises of the routine being edited. This waits for the exercise catalog
     // so every item keeps its real database id (otherwise the routine would only keep names).
-    var didSeedEditedRoutine by remember(editingRoutine?.id) { mutableStateOf(false) }
+    var didSeedEditedRoutine by rememberSaveable(editingRoutine?.id) { mutableStateOf(false) }
     LaunchedEffect(editingRoutine?.id, allExercises) {
         val routine = editingRoutine ?: return@LaunchedEffect
-        if (didSeedEditedRoutine || allExercises.isEmpty()) return@LaunchedEffect
-        val existing = routine.exercisesJson.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
-        val parsed = RoutineParser.parseExercises(existing, allExercises, weekStartsOnMonday)
-        selectedRoutineExercises.clear()
-        selectedRoutineExercises.addAll(parsed)
+        if (didSeedEditedRoutine) return@LaunchedEffect
+        val existing = routine.exercisesJson.takeIf { it.isNotBlank() }
+        if (existing == null) {
+            // A blank-JSON routine is seeded-empty: mark it seeded so it still gets a baseline
+            // (and therefore the discard prompt) instead of returning forever.
+            didSeedEditedRoutine = true
+            if (baselineSnapshot == null) {
+                baselineSnapshot = listOf(
+                    routine.name, routine.description, routine.goal,
+                    RoutineParser.serializeExercises(emptyList())
+                ).joinToString("\n")
+            }
+            return@LaunchedEffect
+        }
+        if (allExercises.isEmpty()) return@LaunchedEffect
+        val parsed = seedItemsForEditing(existing, allExercises, weekStartsOnMonday)
+        // Never wipe exercises added before the catalog finished loading: they stay, and the
+        // seeded routine goes in ahead of them.
+        if (selectedRoutineExercises.isEmpty()) {
+            selectedRoutineExercises.addAll(parsed)
+        } else {
+            selectedRoutineExercises.addAll(0, parsed)
+        }
         didSeedEditedRoutine = true
+        if (baselineSnapshot == null) {
+            baselineSnapshot = listOf(
+                routine.name, routine.description, routine.goal,
+                RoutineParser.serializeExercises(parsed)
+            ).joinToString("\n")
+        }
     }
+
+    fun currentSnapshot(): String = listOf(
+        routineName,
+        routineDescription,
+        selectedGoal,
+        RoutineParser.serializeExercises(selectedRoutineExercises.toList())
+    ).joinToString("\n")
+    val hasUnsavedChanges = baselineSnapshot != null && currentSnapshot() != baselineSnapshot
+    var showUnsavedDialog by remember { mutableStateOf(false) }
+    fun requestClose() {
+        if (hasUnsavedChanges) showUnsavedDialog = true else onDismiss()
+    }
+    BackHandler { requestClose() }
 
     // Auto-complete suggestions: the SAME character-aware ranking as the "Log workout" search,
     // over the whole catalog (no arbitrary cap), scrolled inside the drop down.
-    val searchResults = remember(searchQuery, allExercises) {
-        if (searchQuery.isBlank()) {
-            emptyList()
-        } else {
-            ExerciseSearch.rank(allExercises, searchQuery)
+    // 11-002: rank against the localized names the athlete sees, not only canonical English.
+    val exerciseTranslations = LocalExerciseTranslations.current
+    val exerciseLocale = LocalExerciseLocale.current
+    val localizedById = remember(allExercises, exerciseTranslations, exerciseLocale) {
+        allExercises.associate { exercise ->
+            exercise.id to exercise.display(exerciseTranslations[exercise.sourceId], exerciseLocale)
+        }
+    }
+    val searchResults = remember(searchQuery, allExercises, localizedById) {
+        val trimmed = searchQuery.trim()
+        when {
+            trimmed.isBlank() -> emptyList()
+            // Magic keywords are flags, not text: they list user-created or AI-created rows.
+            trimmed.equals(ReservedExerciseNames.USER_GENERATED, ignoreCase = true) ->
+                allExercises.filter { it.isCustom && !it.isAiGenerated }
+            trimmed.equals(ReservedExerciseNames.AI_GENERATED, ignoreCase = true) ->
+                allExercises.filter { it.isAiGenerated }
+            else -> ExerciseSearch.rank(allExercises, trimmed, localizedById)
         }
     }
 
@@ -341,18 +446,23 @@ fun CreateRoutineScreen(
         .mapIndexed { index, item -> index to item }
         .filter { (_, item) -> item.weekday == activeDayForAdding }
 
-    fun persistRoutine() {
-        if (!canSave) return
+    fun persistRoutine(onSaved: () -> Unit = {}) {
+        // One save in flight at a time: a second tap while the IO write runs must not enqueue
+        // a duplicate routine, and the screen closes only once the write has completed.
+        if (!canSave || savingRoutine) return
+        savingRoutine = true
 
         // Last line of defence: never persist an exercise on a day that is not part of the week.
-        val clamped = RoutineDayClamp.clampExercises(selectedRoutineExercises.toList())
+        val sanitized = RoutineDayClamp.clampExercises(selectedRoutineExercises.toList())
             .map { item ->
-                val fields = allExercises.firstOrNull {
-                    it.id == item.exerciseId ||
-                        it.name.equals(item.exerciseName, ignoreCase = true)
-                }?.exerciseFields
+                val fields = resolveExerciseByIdThenName(
+                    allExercises, item.exerciseId, item.exerciseName
+                )?.exerciseFields
                 if (fields == null) item else item.sanitizedFor(fields)
             }
+        // Reorder/delete above can split a persisted superset pair; never write a group that
+        // is not exactly two adjacent same-day exercises.
+        val clamped = SupersetRules.normalize(sanitized)
         val trainingDays = clamped.map { it.weekday }.distinct().size.coerceAtLeast(1)
 
         if (isEditing) {
@@ -366,18 +476,51 @@ fun CreateRoutineScreen(
                     exercisesJson = RoutineParser.serializeExercises(clamped),
                     createdAt = editingRoutine.createdAt
                 )
-            )
+            ) {
+                savingRoutine = false
+                onSaved()
+            }
+        } else if (trainingDays > 1) {
+            // Route multi-day creation through the plan path, so the week built in the planner
+            // survives as a Schedule of per-day routines instead of being flattened away.
+            viewModel.createPlanFromItems(
+                name = routineName,
+                description = routineDescription,
+                goal = selectedGoal,
+                items = clamped
+            ) {
+                savingRoutine = false
+                onSaved()
+            }
         } else {
             viewModel.saveCustomRoutine(
                 name = routineName,
                 description = routineDescription,
                 daysPerWeek = trainingDays,
                 goal = selectedGoal,
-                exercises = clamped
+                exercises = clamped,
+                onSaved = {
+                    savingRoutine = false
+                    onSaved()
+                }
             )
         }
     }
 
+    if (showUnsavedDialog) {
+        UnsavedRoutineChangesDialog(
+            canSave = canSave,
+            onSave = {
+                showUnsavedDialog = false
+                persistRoutine { onRoutineSaved() }
+            },
+            onDiscard = {
+                showUnsavedDialog = false
+                onDismiss()
+            },
+            onDismiss = { showUnsavedDialog = false }
+        )
+    }
     Surface(
         modifier = modifier
             .fillMaxSize()
@@ -446,7 +589,7 @@ fun CreateRoutineScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(
-                            onClick = onDismiss,
+                            onClick = { requestClose() },
                             modifier = Modifier.testTag("close_create_routine_button")
                         ) {
                             Icon(
@@ -486,9 +629,9 @@ fun CreateRoutineScreen(
                             RoutineTopBarSaveButton(
                                 isEditing = isEditing,
                                 canSave = canSave,
+                                saving = savingRoutine,
                                 onClick = {
-                                    persistRoutine()
-                                    onRoutineSaved()
+                                    persistRoutine { onRoutineSaved() }
                                 }
                             )
                         }
@@ -500,9 +643,9 @@ fun CreateRoutineScreen(
                         RoutineTopBarSaveButton(
                             isEditing = isEditing,
                             canSave = canSave,
+                            saving = savingRoutine,
                             onClick = {
-                                persistRoutine()
-                                onRoutineSaved()
+                                persistRoutine { onRoutineSaved() }
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -617,6 +760,7 @@ fun CreateRoutineScreen(
                                         Column(
                                             modifier = Modifier
                                                 .weight(1f)
+                                                .heightIn(min = 48.dp)
                                                 .background(
                                                     if (isSelected) ElectricCyan else DarkBg,
                                                     RoundedCornerShape(8.dp)
@@ -626,7 +770,10 @@ fun CreateRoutineScreen(
                                                     if (isSelected) ElectricCyan else DarkBorder,
                                                     RoundedCornerShape(8.dp)
                                                 )
-                                                .clickable { activeDayForAdding = day }
+                                                .clickable {
+                                                    activeDayForAdding = day
+                                                    expandedAddedWeightIndex = null
+                                                }
                                                 .padding(vertical = 6.dp)
                                                 .testTag("routine_day_chip_$day"),
                                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -636,13 +783,13 @@ fun CreateRoutineScreen(
                                                 text = Weekday.shortName(context, day),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = if (isSelected) OnAccent else TextWhite,
-                                                maxLines = 1
+                                                textAlign = TextAlign.Center
                                             )
                                             Text(
                                                 text = if (count > 0) count.toString() else stringResource(R.string.routine_rest_day_label),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = if (isSelected) OnAccent else TextMuted,
-                                                maxLines = 1
+                                                textAlign = TextAlign.Center
                                             )
                                         }
                                     }
@@ -741,7 +888,10 @@ fun CreateRoutineScreen(
                                     // dropdown names the day in full.
                                     DayDropdown(
                                         selectedDay = activeDayForAdding,
-                                        onSelect = { activeDayForAdding = it },
+                                        onSelect = {
+                                            activeDayForAdding = it
+                                            expandedAddedWeightIndex = null
+                                        },
                                         weekStartsOnMonday = weekStartsOnMonday,
                                         exerciseCount = exercisesPerWeekday
                                     )
@@ -885,6 +1035,8 @@ fun CreateRoutineScreen(
                                     isAiWorking = aiCreationState is MainViewModel.AiExerciseCreationState.Working,
                                     aiErrorMessage = (aiCreationState as? MainViewModel.AiExerciseCreationState.Failed)?.message,
                                     onAskAi = {
+                                        pendingAiExerciseName = searchQuery.trim()
+                                        pendingAiWeekday = activeDayForAdding
                                         viewModel.resetAiExerciseCreationState()
                                         viewModel.createSingleExerciseWithAI(searchQuery)
                                     },
@@ -921,8 +1073,7 @@ fun CreateRoutineScreen(
                                 Text(
                                     text = stringResource(R.string.routine_reorder_hint),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = TextMuted,
-                                    modifier = Modifier.fillMaxWidth()
+                                    color = TextMuted
                                 )
                             }
                         }
@@ -1002,24 +1153,47 @@ fun CreateRoutineScreen(
                             item = item,
                             unit = unit,
                             expanded = expandedAddedWeightIndex == visibleIndex,
-                            supportedFields = allExercises.firstOrNull {
-                                it.id == item.exerciseId ||
-                                    it.name.equals(item.exerciseName, ignoreCase = true)
-                            }?.exerciseFields ?: ExerciseFieldCatalog.defaultsForType(item.exerciseType),
+                            supportedFields = resolveExerciseByIdThenName(
+                                allExercises, item.exerciseId, item.exerciseName
+                            )?.exerciseFields ?: ExerciseFieldCatalog.defaultsForType(item.exerciseType),
+                            // No superset linking flow exists in this builder yet; a dead paperclip
+                            // that does nothing on tap is worse than no button (PlanScreen wires it).
+                            showSupersetAction = false,
+                            externalScope = builderScope,
                             canMoveUp = visibleIndex > 0,
                             canMoveDown = visibleIndex < visibleRoutineEntries.size - 1,
                             onMoveUp = {
-                                if (index > 0) {
+                                // Swap with the previous exercise of the *visible* day, wherever
+                                // it sits in the full list; the full-list neighbour may belong to
+                                // another day, which left the visible order unchanged.
+                                val target = visibleRoutineEntries.getOrNull(visibleIndex - 1)
+                                if (target != null) {
+                                    val targetIndex = target.first
                                     val temp = selectedRoutineExercises[index]
-                                    selectedRoutineExercises[index] = selectedRoutineExercises[index - 1]
-                                    selectedRoutineExercises[index - 1] = temp
+                                    selectedRoutineExercises[index] = selectedRoutineExercises[targetIndex]
+                                    selectedRoutineExercises[targetIndex] = temp
+                                    // The open added-weight panel belongs to the exercise, not to
+                                    // the slot. Follow the swapped row instead of leaving it on
+                                    // whatever moved into the old position.
+                                    expandedAddedWeightIndex = when (expandedAddedWeightIndex) {
+                                        visibleIndex -> visibleIndex - 1
+                                        visibleIndex - 1 -> visibleIndex
+                                        else -> expandedAddedWeightIndex
+                                    }
                                 }
                             },
                             onMoveDown = {
-                                if (index < selectedRoutineExercises.size - 1) {
+                                val target = visibleRoutineEntries.getOrNull(visibleIndex + 1)
+                                if (target != null) {
+                                    val targetIndex = target.first
                                     val temp = selectedRoutineExercises[index]
-                                    selectedRoutineExercises[index] = selectedRoutineExercises[index + 1]
-                                    selectedRoutineExercises[index + 1] = temp
+                                    selectedRoutineExercises[index] = selectedRoutineExercises[targetIndex]
+                                    selectedRoutineExercises[targetIndex] = temp
+                                    expandedAddedWeightIndex = when (expandedAddedWeightIndex) {
+                                        visibleIndex -> visibleIndex + 1
+                                        visibleIndex + 1 -> visibleIndex
+                                        else -> expandedAddedWeightIndex
+                                    }
                                 }
                             },
                             onToggleExpanded = {
@@ -1029,16 +1203,21 @@ fun CreateRoutineScreen(
                                     if (expandedAddedWeightIndex == visibleIndex) null else visibleIndex
                             },
                             onShowDetails = {
-                                allExercises.firstOrNull {
-                                    it.id == item.exerciseId ||
-                                        it.name.equals(item.exerciseName, ignoreCase = true)
-                                }?.let { exerciseShowingDetails = it }
+                                resolveExerciseByIdThenName(
+                                    allExercises, item.exerciseId, item.exerciseName
+                                )?.let { exerciseShowingDetails = it }
                             },
                             onUpdate = { updated ->
                                 selectedRoutineExercises[index] = updated
                             },
                             onDelete = {
                                 selectedRoutineExercises.removeAt(index)
+                                val expanded = expandedAddedWeightIndex
+                                expandedAddedWeightIndex = when {
+                                    expanded == null || expanded == visibleIndex -> null
+                                    expanded > visibleIndex -> expanded - 1
+                                    else -> expanded
+                                }
                             },
                             allExercises = allExercises
                         )
@@ -1068,8 +1247,7 @@ fun CreateRoutineScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                     Button(
                         onClick = {
-                            persistRoutine()
-                            onRoutineSaved()
+                            persistRoutine { onRoutineSaved() }
                         },
                         enabled = canSave,
                         colors = ButtonDefaults.buttonColors(
@@ -1107,17 +1285,28 @@ fun CreateRoutineScreen(
             LaunchedEffect(aiCreationState) {
             when (val state = aiCreationState) {
                 is MainViewModel.AiExerciseCreationState.Created -> {
-                    aiCreatedBannerName = state.exercise.name
-                    aiCreatedBannerToken++
-                    searchQuery = ""
-                    // Add it to the routine straight away, it is exactly what the user searched for
-                    selectedRoutineExercises.add(
-                        defaultRoutineItemFor(
-                            state.exercise,
-                            activeDayForAdding,
-                            exerciseDefaultRests[state.exercise.id] ?: 0
-                        )
-                    )
+                    // Only consume a result this screen instance asked for (matching pending
+                    // name), on the day captured when it was asked, and only once per exercise:
+                    // a stale Created left in the activity-scoped state by a previous visit
+                    // must not insert a phantom exercise into this routine.
+                    val requestedName = pendingAiExerciseName
+                    if (requestedName != null &&
+                        state.exercise.name.equals(requestedName, ignoreCase = true)
+                    ) {
+                        aiCreatedBannerName = state.exercise.name
+                        aiCreatedBannerToken++
+                        searchQuery = ""
+                        if (selectedRoutineExercises.none { it.exerciseId == state.exercise.id }) {
+                            selectedRoutineExercises.add(
+                                defaultRoutineItemFor(
+                                    state.exercise,
+                                    pendingAiWeekday,
+                                    exerciseDefaultRests[state.exercise.id] ?: 0
+                                )
+                            )
+                        }
+                    }
+                    pendingAiExerciseName = null
                     viewModel.resetAiExerciseCreationState()
                 }
                 is MainViewModel.AiExerciseCreationState.Failed -> {
@@ -1129,9 +1318,13 @@ fun CreateRoutineScreen(
             }
         }
 
-        // A different search means the previous refusal no longer applies
+        // A different search means the previous refusal no longer applies. Never reset while a
+        // request is Working: dropping to Idle would re-enable Ask AI mid-flight and let a
+        // second tap launch a duplicate request whose result adds a second copy.
         LaunchedEffect(searchQuery) {
-            if (searchQuery.isNotBlank()) {
+            if (searchQuery.isNotBlank() &&
+                aiCreationState is MainViewModel.AiExerciseCreationState.Failed
+            ) {
                 viewModel.resetAiExerciseCreationState()
             }
         }
@@ -1187,19 +1380,15 @@ fun CreateRoutineScreen(
         // because attaching needs an id and a brand new exercise only gets one when it is stored.
         LaunchedEffect(pendingMediaAfterCreate, customExerciseResult) {
             if (!pendingMediaAfterCreate) return@LaunchedEffect
-            when (val result = customExerciseResult) {
-                is MainViewModel.CustomExerciseResult.Success -> {
-                    pendingMediaExerciseId = result.exercise.id
-                    pendingMediaAfterCreate = false
-                    mediaPicker.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
-                    )
-                }
+            when (customExerciseResult) {
                 // Nothing was stored, so there is nothing to attach to. Leave the dialog's saved
                 // wording alone rather than silently reopening it.
                 is MainViewModel.CustomExerciseResult.Duplicate,
-                is MainViewModel.CustomExerciseResult.Error,
-                null -> pendingMediaAfterCreate = false
+                is MainViewModel.CustomExerciseResult.Error -> pendingMediaAfterCreate = false
+                // Null means the exercise insert is still running on IO: keep waiting. Clearing
+                // here raced the insert and the picker almost never opened. Success is handled
+                // in the consumption effect below, in the same place the result is consumed.
+                else -> Unit
             }
         }
 
@@ -1221,27 +1410,53 @@ fun CreateRoutineScreen(
                     aiCreatedBannerToken++
                     showCustomExerciseDialog = false
                     searchQuery = ""
+                    if (pendingMediaAfterCreate) {
+                        pendingMediaExerciseId = exercise.id
+                        pendingMediaAfterCreate = false
+                        mediaPicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
+                        )
+                    }
                     viewModel.consumeCustomExerciseResult()
                 }
                 is MainViewModel.CustomExerciseResult.Duplicate -> {
                     showCustomExerciseDialog = false
+                    pendingMediaAfterCreate = false
                     searchQuery = result.existing.name
                     viewModel.consumeCustomExerciseResult()
+                }
+                is MainViewModel.CustomExerciseResult.Error -> {
+                    pendingMediaAfterCreate = false
                 }
                 else -> Unit
             }
         }
 
-        // Read-only exercise detail, opened from a routine exercise name. No pen (fields are not
-        // edited from here) and no Add Set (this is a routine, not a running workout).
+        // Exercise detail, opened from a routine exercise name. No Add Set (this is a routine, not
+        // a running workout), but the pen opens the full editor so a wrong field configuration can
+        // be fixed without leaving the routine. Read the live row back so the detail sheet shows
+        // the edit as soon as it lands.
         exerciseShowingDetails?.let { detailExercise ->
+            val liveDetail = allExercises.firstOrNull { it.id == detailExercise.id } ?: detailExercise
             ExerciseDetailDialog(
-                exercise = detailExercise,
+                exercise = liveDetail,
                 unit = unit.suffix,
                 onAddSet = null,
                 onDismiss = { exerciseShowingDetails = null },
                 autoplayDemos = autoplayExerciseDemos,
-                onEdit = null
+                onEdit = { exerciseBeingEditedFull = liveDetail }
+            )
+        }
+
+        exerciseBeingEditedFull?.let { edited ->
+            LaunchedEffect(edited.id) { viewModel.consumeLibraryExerciseResult() }
+            ExerciseEditorDialog(
+                exercise = allExercises.firstOrNull { it.id == edited.id } ?: edited,
+                onSave = { viewModel.saveExerciseEdit(it) },
+                onDismiss = { exerciseBeingEditedFull = null },
+                findSimilar = viewModel::findSimilarExercise,
+                saveResult = libraryExerciseResult,
+                onConsumeSaveResult = { viewModel.consumeLibraryExerciseResult() }
             )
         }
 
@@ -1264,11 +1479,14 @@ private const val AI_BANNER_DURATION_MS = 2600L
 private fun RoutineTopBarSaveButton(
     isEditing: Boolean,
     canSave: Boolean,
+    saving: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Button(
         onClick = onClick,
+        // Stay accent-toned while saving (persistRoutine guards re-entry);
+        // greying out for the save flight read as a flicker.
         enabled = canSave,
         colors = ButtonDefaults.buttonColors(
             containerColor = MintGreen,
@@ -1279,16 +1497,40 @@ private fun RoutineTopBarSaveButton(
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
         modifier = modifier.testTag("save_routine_confirm_button")
     ) {
-        Text(
-            text = stringResource(
-                if (isEditing) R.string.routine_update_button else R.string.routine_save_button
-            ),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = if (canSave) OnAccent else TextMuted
-        )
+        // The label/spinner swap pops (scale + fade) and animates the button's size, so the
+        // weighted title beside it glides instead of jumping when Update is tapped.
+        AnimatedContent(
+            targetState = saving,
+            transitionSpec = {
+                (scaleIn(
+                    initialScale = 0.6f,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)
+                ) + fadeIn(tween(160))) togetherWith
+                    (scaleOut(
+                        targetScale = 0.6f,
+                        animationSpec = tween(120)
+                    ) + fadeOut(tween(120))) using SizeTransform(clip = false)
+            },
+            label = "routine_top_save_pop"
+        ) { isSaving ->
+            if (isSaving) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    color = OnAccent,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(
+                    text = stringResource(
+                        if (isEditing) R.string.routine_update_button else R.string.routine_save_button
+                    ),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (canSave) OnAccent else TextMuted
+                )
+            }
+        }
     }
 }
-
 /**
  * Shown when the search finds nothing in the whole catalog.
  *
@@ -1296,7 +1538,7 @@ private fun RoutineTopBarSaveButton(
  * it" opens the same dialog the "Log Workout" page uses.
  */
 @Composable
-private fun NoExerciseFoundCard(
+internal fun NoExerciseFoundCard(
     searchedName: String,
     isAiWorking: Boolean,
     aiErrorMessage: String?,
@@ -1384,9 +1626,9 @@ private fun NoExerciseFoundCard(
             Text(
                 text = stringResource(R.string.routine_create_it_action),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = ElectricCyan,
+                color = if (isAiWorking) TextMuted else ElectricCyan,
                 modifier = Modifier
-                    .clickable { onCreateIt() }
+                    .clickable(enabled = !isAiWorking) { onCreateIt() }
                     .testTag("create_missing_exercise_link")
             )
         }
@@ -1437,6 +1679,65 @@ internal fun defaultRoutineItemFor(
 }
 
 /**
+ * Resolves a routine item against the catalog strictly by id first, falling back to name only
+ * when the id is absent or unmatched. An earlier name match must never win over a later exact
+ * id match when duplicate names exist in the catalog.
+ */
+private fun resolveExerciseByIdThenName(
+    allExercises: List<Exercise>,
+    exerciseId: Long,
+    exerciseName: String
+): Exercise? =
+    allExercises.firstOrNull { exerciseId > 0L && it.id == exerciseId }
+        ?: allExercises.firstOrNull { it.name.equals(exerciseName, ignoreCase = true) }
+
+/**
+ * Exercises to seed the builder with when editing a stored routine. A standalone routine stores
+ * weekday 0 on every item, and the week parser lays unnamed entries out one per weekday, so a
+ * single workout would reopen scattered across the week. Only JSON that actually carries
+ * weekday metadata (or the days-object form) keeps the week layout; anything else is one
+ * workout and seeds onto Monday as a single day.
+ */
+private fun seedItemsForEditing(
+    routineJson: String,
+    allExercises: List<Exercise>,
+    weekStartsOnMonday: Boolean
+): List<RoutineExerciseItem> {
+    val parsed = RoutineParser.parseExercises(routineJson, allExercises, weekStartsOnMonday)
+    if (parsed.map { it.weekday }.distinct().size <= 1) return parsed
+    if (hasExplicitWeekdayMetadata(routineJson)) return parsed
+    return parsed.map { item ->
+        if (item.weekday == Weekday.MONDAY) item else item.copy(weekday = Weekday.MONDAY)
+    }
+}
+
+private fun hasExplicitWeekdayMetadata(routineJson: String): Boolean {
+    val trimmed = routineJson.trim()
+    return try {
+        when {
+            trimmed.startsWith("{") -> {
+                val root = JSONObject(trimmed)
+                root.has("days") || root.optJSONArray("exercises")?.let { items ->
+                    (0 until items.length()).any { index ->
+                        (items.optJSONObject(index)?.optInt("weekday", 0) ?: 0) in 1..7
+                    }
+                } == true
+            }
+            trimmed.startsWith("[") -> {
+                val items = JSONArray(trimmed)
+                (0 until items.length()).any { index ->
+                    val obj = items.optJSONObject(index) ?: return@any false
+                    obj.optInt("weekday", 0) in 1..7 || obj.has("day")
+                }
+            }
+            else -> false
+        }
+    } catch (e: Exception) {
+        false
+    }
+}
+
+/**
  * Display name for a canonical exercise name held in a routine snapshot or a transient banner.
  * Only the visible text is localized: the snapshot keeps its English name for matching, saving and
  * every callback. Entries whose exercise is no longer in the catalogue keep their stored name.
@@ -1454,10 +1755,7 @@ private fun localizedExerciseDisplayName(
         if (fallback.isBlank()) {
             null
         } else {
-            allExercises.firstOrNull {
-                (exerciseId != null && it.id == exerciseId) ||
-                    it.name.equals(canonicalName, ignoreCase = true)
-            }
+            resolveExerciseByIdThenName(allExercises, exerciseId ?: 0L, fallback)
         }
     }
     return if (match != null) {
@@ -1683,8 +1981,15 @@ fun SelectedRoutineExerciseRow(
     onSuperset: () -> Unit = {},
     effortDisplay: EffortDisplay = EffortDisplay.RIR,
     /** Catalog used only to resolve the localized display name; the item keeps its canonical name. */
-    allExercises: List<Exercise> = emptyList()
+    allExercises: List<Exercise> = emptyList(),
+    /**
+     * A scope that outlives this row (the builder screen's), so a pending animated drop-set
+     * removal still lands after the row scrolls out of the lazy list and is disposed.
+     */
+    externalScope: CoroutineScope? = null
 ) {
+    val rowScope = rememberCoroutineScope()
+    val dropScope = externalScope ?: rowScope
     val fields = supportedFields.ifEmpty {
         ExerciseFieldCatalog.defaultsForType(item.exerciseType)
     }
@@ -1694,10 +1999,7 @@ fun SelectedRoutineExerciseRow(
     // equipment/category line reads in the athlete's language. The stored item and every
     // callback keep their canonical values.
     val matchedExercise = remember(item.exerciseId, item.exerciseName, allExercises) {
-        allExercises.firstOrNull {
-            it.id == item.exerciseId ||
-                it.name.equals(item.exerciseName, ignoreCase = true)
-        }
+        resolveExerciseByIdThenName(allExercises, item.exerciseId, item.exerciseName)
     }
     val display = if (matchedExercise != null) matchedExercise.localized() else null
     // The one load value that is always visible. Added weight keeps its + prefix and colour;
@@ -1725,46 +2027,44 @@ fun SelectedRoutineExerciseRow(
         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            // The compact header used to share the name line with four buttons and two badges;
-            // even at 1x with JetBrains Mono that collapsed names to "Band Squat...". Give the
-            // name the whole row at every scale, then stack badges and controls beneath it.
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = localizedExerciseDisplayName(
-                        canonicalName = item.exerciseName,
-                        allExercises = allExercises,
-                        exerciseId = item.exerciseId
-                    ),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold
-                    ),
-                    color = TextWhite,
-                    // Two lines at 1x, three at 1.5x+: never ellipsize a readable name.
-                    maxLines = if (largeText) 3 else 2,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable { onShowDetails() }
-                        .testTag("routine_exercise_name_$index")
+            // Public 5.2.0 header layout: the name gets its own line so long names wrap instead
+            // of ellipsizing beside the badges; number, tune, load and rest badges share one
+            // row with the move/superset/delete controls at the end; equipment sits below.
+            // Vertical gaps are one even rhythm (6dp in the header, 10dp before the quick row).
+            Text(
+                text = localizedExerciseDisplayName(
+                    canonicalName = item.exerciseName,
+                    allExercises = allExercises,
+                    exerciseId = item.exerciseId
+                ),
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = FontWeight.Bold
+                ),
+                color = TextWhite,
+                // Two lines at 1x, three at 1.5x+: never ellipsize a readable name.
+                maxLines = if (largeText) 3 else 2,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable { onShowDetails() }
+                    .testTag("routine_exercise_name_$index")
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RoutineExerciseNumberBadge(index = index)
+                Spacer(modifier = Modifier.width(6.dp))
+                RoutineExerciseBadges(
+                    showTune = true,
+                    expanded = expanded,
+                    onToggleExpanded = onToggleExpanded,
+                    loadBadge = loadBadge,
+                    restSeconds = item.restSeconds,
+                    index = index,
+                    modifier = Modifier.weight(1f)
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RoutineExerciseNumberBadge(index = index)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    RoutineExerciseBadges(
-                        showTune = ExerciseField.ADDED_WEIGHT in fields,
-                        expanded = expanded,
-                        onToggleExpanded = onToggleExpanded,
-                        loadBadge = loadBadge,
-                        restSeconds = item.restSeconds,
-                        index = index,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                Spacer(modifier = Modifier.height(6.dp))
                 RoutineExerciseControls(
                     canMoveUp = canMoveUp,
                     canMoveDown = canMoveDown,
@@ -1775,22 +2075,21 @@ fun SelectedRoutineExerciseRow(
                     onSuperset = onSuperset,
                     index = index,
                     onDelete = onDelete,
-                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = listOf(
-                        display?.equipment ?: item.equipment,
-                        display?.category ?: item.category
-                    ).filter { it.isNotBlank() }.joinToString(" • "),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = listOf(
+                    display?.equipment ?: item.equipment,
+                    display?.category ?: item.category
+                ).filter { it.isNotBlank() }.joinToString(" • "),
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -1802,6 +2101,9 @@ fun SelectedRoutineExerciseRow(
             } else {
                 fields.firstOrNull()
             }
+            // Writes the exercise-level default only. Explicit per-set defaults and drop sets
+            // are deliberate progressions (a pyramid, a drop ladder): sets with an explicit
+            // entry keep their own value (per-set values win), sets without one inherit this.
             fun updateQuickField(field: ExerciseField, newValue: Double) {
                 val updated = ExerciseFieldValues.write(item, field, newValue)
                 onUpdate(updated.copy(prescription = RoutineParser.buildPrescription(updated)))
@@ -1821,6 +2123,7 @@ fun SelectedRoutineExerciseRow(
                     Spacer(modifier = Modifier.width(6.dp))
                     RoutineCompactStepper(
                         value = item.targetSets.toString(),
+                        fieldLabel = stringResource(R.string.routine_sets_label),
                         onMinus = {
                             if (item.targetSets > 1) {
                                 val nextSets = item.targetSets - 1
@@ -1870,6 +2173,7 @@ fun SelectedRoutineExerciseRow(
                     Spacer(modifier = Modifier.width(6.dp))
                     RoutineCompactStepper(
                         value = routineFieldValueText(value, field, unit),
+                        fieldLabel = ExerciseFieldCatalog.shortLabel(fieldLabelContext, field, unit),
                         onMinus = {
                             updateQuickField(
                                 field,
@@ -1933,7 +2237,10 @@ fun SelectedRoutineExerciseRow(
                             .size(28.dp)
                             .clip(RoundedCornerShape(6.dp))
                             .background(DarkSurface)
-                            .clickable {
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = stringResource(R.string.routine_stepper_decrease, effortDisplay.name)
+                            ) {
                                 onUpdate(
                                     item.copy(
                                         targetEffortRpe = EffortScale.step(
@@ -2067,15 +2374,16 @@ fun SelectedRoutineExerciseRow(
                 item = item,
                 unit = unit,
                 fields = fields,
-                onUpdate = onUpdate
+                onUpdate = onUpdate,
+                scope = dropScope
             )
 
-            // The default added weight, opened by tapping the exercise name.
-            //
-            // It animates in and out rather than snapping, so the row does not jump: the athlete
-            // asked for the panel, they should see where it came from and where it went.
+            // Exercise defaults for all sets, opened by the tune button in the header: every
+            // field that is not already the inline quick field, as compact stepper rows in
+            // one uniform style for every exercise, plus rest. These write the exercise-level
+            // item only, so explicit per-set values keep winning in the set-defaults panels.
             AnimatedVisibility(
-                visible = expanded && ExerciseField.ADDED_WEIGHT in fields,
+                visible = expanded,
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut()
             ) {
@@ -2084,108 +2392,55 @@ fun SelectedRoutineExerciseRow(
                         .padding(top = 10.dp)
                         .fillMaxWidth()
                         .background(DarkBg, RoundedCornerShape(8.dp))
-                        .padding(10.dp)
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
-                    Text(
-                        text = stringResource(R.string.routine_default_added_weight_label),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(R.string.routine_default_added_weight_hint),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    WeightInputField(
-                        label = stringResource(R.string.routine_added_weight_field_label, unit.suffix),
-                        kgValue = item.targetAddedWeightKg,
-                        unit = unit,
-                        onKgChanged = { onUpdate(item.copy(targetAddedWeightKg = it)) },
-                        modifier = Modifier.testTag("routine_added_weight_field_$index")
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-                    HorizontalDivider(color = DarkBorder)
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = stringResource(R.string.routine_default_rest_label),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(
-                            if (item.restSeconds > 0) R.string.routine_rest_auto_hint
-                            else R.string.routine_rest_manual_hint
-                        ),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .background(DarkSurface, RoundedCornerShape(6.dp))
-                                .border(1.dp, DarkBorder, RoundedCornerShape(6.dp)),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            IconButton(
-                                onClick = {
-                                    onUpdate(
-                                        item.copy(restSeconds = (item.restSeconds - 15).coerceIn(0, 600))
-                                    )
-                                },
-                                modifier = Modifier.size(30.dp)
-                            ) {
-                                Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
+                    fields.filter { it != quickField }.forEach { field ->
+                        RoutineFieldStepper(
+                            field = field,
+                            value = ExerciseFieldValues.read(item, field),
+                            unit = unit,
+                            onMinus = {
+                                val updated = ExerciseFieldValues.write(
+                                    item, field,
+                                    stepRoutineValue(ExerciseFieldValues.read(item, field), field, -1, unit)
+                                )
+                                onUpdate(updated.copy(prescription = RoutineParser.buildPrescription(updated)))
+                            },
+                            onPlus = {
+                                val updated = ExerciseFieldValues.write(
+                                    item, field,
+                                    stepRoutineValue(ExerciseFieldValues.read(item, field), field, 1, unit)
+                                )
+                                onUpdate(updated.copy(prescription = RoutineParser.buildPrescription(updated)))
                             }
-                            Text(
-                                text = if (item.restSeconds > 0) {
-                                    stringResource(R.string.routine_rest_seconds_value, item.restSeconds)
-                                } else {
-                                    stringResource(R.string.routine_off_label)
-                                },
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = if (item.restSeconds > 0) MintGreen else TextMuted,
-                                modifier = Modifier
-                                    .padding(horizontal = 8.dp)
-                                    .testTag("routine_rest_seconds_$index")
-                            )
-                            IconButton(
-                                onClick = {
-                                    val next = if (item.restSeconds <= 0) 30 else item.restSeconds + 15
-                                    onUpdate(item.copy(restSeconds = next.coerceIn(0, 600)))
-                                },
-                                modifier = Modifier.size(30.dp)
-                            ) {
-                                Text("+", color = TextWhite, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        if (item.restSeconds > 0) {
-                            Text(
-                                text = stringResource(R.string.routine_clear_button),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = FireRed,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .clickable { onUpdate(item.copy(restSeconds = 0)) }
-                                    .padding(horizontal = 8.dp, vertical = 6.dp)
-                                    .testTag("routine_rest_clear_$index")
-                            )
-                        }
+                        )
                     }
+                    RoutineRestStepper(
+                        restSeconds = item.restSeconds,
+                        onMinus = {
+                            onUpdate(
+                                item.copy(
+                                    restSeconds = if (item.restSeconds <= 0) 0 else {
+                                        (item.restSeconds - 15).coerceAtLeast(0)
+                                    }
+                                )
+                            )
+                        },
+                        onPlus = {
+                            onUpdate(
+                                item.copy(
+                                    restSeconds = (if (item.restSeconds <= 0) 30 else item.restSeconds + 15).coerceAtMost(600)
+                                )
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
     }
 }
-
 /**
  * Drop-set configuration for one routine exercise.
  *
@@ -2198,28 +2453,31 @@ private fun RoutineDropSetsSection(
     item: RoutineExerciseItem,
     unit: WeightUnit,
     fields: List<ExerciseField>,
-    onUpdate: (RoutineExerciseItem) -> Unit
+    onUpdate: (RoutineExerciseItem) -> Unit,
+    scope: CoroutineScope
 ) {
     val drops = item.dropSets
     val knownKeys = remember(item.exerciseId) {
         drops.map { "${it.mainSetIndex}:${it.dropIndex}" }.toMutableSet()
     }
-    val scope = rememberCoroutineScope()
+    // Latest values for the delayed removal below: reading the parameters captured at tap
+    // time would write a stale snapshot back over edits made during the animation.
+    val latestItem by rememberUpdatedState(item)
+    val latestOnUpdate by rememberUpdatedState(onUpdate)
     var removingKeys by remember(item.exerciseId) { mutableStateOf<Set<String>>(emptySet()) }
-    // Entering the editor must show the routine, not every exercise's defaults. The section starts
-    // closed and the athlete opens only what they want to edit.
-    //
-    // rememberSaveable matters here: this composable lives inside a LazyColumn item. Scrolling the
-    // exercise out of the viewport disposes the item, and a plain remember would forget both the
-    // section and the main-set selection. The lazy list's saveable state holder keeps these values
-    // keyed by the item's stable exercise key, so scrolling back restores exactly what was open.
+    // The section header row above toggles this whole list (all sets at once); each main
+    // set row then keeps its own disclosure for its fields panel.
     var expanded by rememberSaveable(item.exerciseId) { mutableStateOf(false) }
-    var expandedMainSet by rememberSaveable(item.exerciseId) { mutableIntStateOf(0) }
     val arrowRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = tween(220),
         label = "routine_drop_section_arrow_${item.exerciseId}"
     )
+    // Per-set values win: each panel edits defaultForMainSet(index), which returns the
+    // explicit per-set default when one is present and the exercise-level target otherwise.
+    // Within the dropdown each main set keeps its own disclosure: tapping its row expands
+    // its fields panel (the per-set dropdown), exactly as before the tune button existed.
+    var expandedMainSet by rememberSaveable(item.exerciseId) { mutableIntStateOf(0) }
     val largeText = LocalDensity.current.fontScale >= 1.5f
     val dropCountText = if (drops.isEmpty()) {
         stringResource(R.string.routine_main_sets_label)
@@ -2234,7 +2492,10 @@ private fun RoutineDropSetsSection(
         scope.launch {
             delay(190)
             knownKeys.remove(key)
-            val remaining = drops
+            // Apply against the item as it stands now, not the snapshot captured at tap time,
+            // so edits made during the animation survive and a second rapid removal filters
+            // the already-updated list instead of resurrecting the first removed drop.
+            val remaining = latestItem.dropSets
                 .filterNot {
                     it.mainSetIndex == target.mainSetIndex && it.dropIndex == target.dropIndex
                 }
@@ -2245,7 +2506,7 @@ private fun RoutineDropSetsSection(
                         drop
                     }
                 }
-            onUpdate(item.copy(dropSets = remaining))
+            latestOnUpdate(latestItem.copy(dropSets = remaining))
             removingKeys = removingKeys - key
         }
     }
@@ -2633,8 +2894,10 @@ private fun RoutineDropSetCard(
     modifier: Modifier = Modifier,
     onHeaderAnchorYChanged: (Float) -> Unit = {}
 ) {
-    // The card is disposed with its parent exercise when the routine list scrolls it away. Saving
-    // the expanded flag keeps the athlete's choice: closing a drop set must stay closed.
+    // Within the tune dropdown each drop set keeps its own disclosure: tapping its
+    // header expands its fields (the per-set dropdown), as before.
+    // The card is disposed with its parent exercise when the routine list scrolls it away.
+    // Saving the expanded flag keeps the athlete's choice: closing a drop set must stay closed.
     var expanded by rememberSaveable(drop.mainSetIndex, drop.dropIndex) { mutableStateOf(false) }
     val state = remember { MutableTransitionState(!animateIn) }
     LaunchedEffect(animateIn) { if (animateIn) state.targetState = true }
@@ -2643,7 +2906,6 @@ private fun RoutineDropSetCard(
         animationSpec = tween(200),
         label = "routine_drop_arrow_${drop.mainSetIndex}_${drop.dropIndex}"
     )
-
     AnimatedVisibility(
         visibleState = state,
         modifier = modifier,
@@ -2882,15 +3144,22 @@ private fun stepRoutineValue(
 private fun RoutineCompactStepper(
     value: String,
     onMinus: () -> Unit,
-    onPlus: () -> Unit
+    onPlus: () -> Unit,
+    fieldLabel: String? = null
 ) {
+    val decreaseLabel = stringResource(R.string.routine_stepper_decrease, fieldLabel ?: value)
+    val increaseLabel = stringResource(R.string.routine_stepper_increase, fieldLabel ?: value)
     Row(
         modifier = Modifier
             .background(DarkSurface, RoundedCornerShape(6.dp))
             .border(1.dp, DarkBorder, RoundedCornerShape(6.dp)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = onMinus, modifier = Modifier.size(28.dp)) {
+        IconButton(
+            onClick = onMinus,
+            modifier = Modifier.size(28.dp)
+                .semantics { contentDescription = decreaseLabel }
+        ) {
             Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
         }
         Text(
@@ -2901,7 +3170,11 @@ private fun RoutineCompactStepper(
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 40.dp).padding(horizontal = 4.dp)
         )
-        IconButton(onClick = onPlus, modifier = Modifier.size(28.dp)) {
+        IconButton(
+            onClick = onPlus,
+            modifier = Modifier.size(28.dp)
+                .semantics { contentDescription = increaseLabel }
+        ) {
             Text("+", color = TextWhite, fontWeight = FontWeight.Bold)
         }
     }
@@ -2914,12 +3187,15 @@ private fun RoutineRestStepper(
     onPlus: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val restFieldLabel = stringResource(R.string.routine_rest_day_label)
+    val restDecreaseLabel = stringResource(R.string.routine_stepper_decrease, restFieldLabel)
+    val restIncreaseLabel = stringResource(R.string.routine_stepper_increase, restFieldLabel)
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            stringResource(R.string.routine_rest_day_label),
+            restFieldLabel,
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
             maxLines = 1,
@@ -2931,7 +3207,11 @@ private fun RoutineRestStepper(
                 .border(1.dp, DarkBorder, RoundedCornerShape(6.dp)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onMinus, modifier = Modifier.size(26.dp)) {
+            IconButton(
+                onClick = onMinus,
+                modifier = Modifier.size(26.dp)
+                    .semantics { contentDescription = restDecreaseLabel }
+            ) {
                 Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
             }
             Box(
@@ -2961,7 +3241,11 @@ private fun RoutineRestStepper(
                     )
                 }
             }
-            IconButton(onClick = onPlus, modifier = Modifier.size(26.dp)) {
+            IconButton(
+                onClick = onPlus,
+                modifier = Modifier.size(26.dp)
+                    .semantics { contentDescription = restIncreaseLabel }
+            ) {
                 Text("+", color = TextWhite, fontWeight = FontWeight.Bold)
             }
         }
@@ -2994,7 +3278,13 @@ private fun RoutineDropStepper(
                 .border(1.dp, DarkBorder, RoundedCornerShape(6.dp)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onMinus, modifier = Modifier.size(26.dp)) {
+            val decreaseLabel = stringResource(R.string.routine_stepper_decrease, label)
+            val increaseLabel = stringResource(R.string.routine_stepper_increase, label)
+            IconButton(
+                onClick = onMinus,
+                modifier = Modifier.size(26.dp)
+                    .semantics { contentDescription = decreaseLabel }
+            ) {
                 Text("-", color = TextWhite, fontWeight = FontWeight.Bold)
             }
             Text(
@@ -3005,7 +3295,11 @@ private fun RoutineDropStepper(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(62.dp)
             )
-            IconButton(onClick = onPlus, modifier = Modifier.size(26.dp)) {
+            IconButton(
+                onClick = onPlus,
+                modifier = Modifier.size(26.dp)
+                    .semantics { contentDescription = increaseLabel }
+            ) {
                 Text("+", color = TextWhite, fontWeight = FontWeight.Bold)
             }
         }

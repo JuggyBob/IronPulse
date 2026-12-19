@@ -19,7 +19,7 @@ import java.io.File
 /**
  * The shipped catalogue, audited as a whole.
  *
- * A sample is not enough here: every one of the 1,334 records has to declare a valid, non-empty
+ * A sample is not enough here: every catalogue record has to declare a valid, non-empty
  * field list, and that list has to agree with the audit matrix in `docs/`. If someone edits the
  * asset without rerunning `tools/audit_exercise_fields.py`, this test fails instead of shipping a
  * silently incomplete exercise.
@@ -28,9 +28,33 @@ import java.io.File
 @Config(sdk = [36])
 class ExerciseCatalogueFieldsTest {
 
-    private fun locate(vararg candidates: String): File =
-        candidates.map(::File).firstOrNull { it.exists() }
-            ?: error("None of ${candidates.toList()} exists")
+    /**
+     * The one catalog-size gate (39-012). Bump only when the bundled asset and the
+     * audit matrix are regenerated together; both tests read this single constant.
+     */
+    private companion object {
+        const val EXPECTED_CATALOG_SIZE = 1332
+    }
+
+    /**
+     * Resolve a repo-relative fixture without depending on the test JVM working
+     * directory (Gradle module dir vs IDE vs repo root): walk up from user.dir looking
+     * for each candidate relative to an ancestor. Failure names every tried root.
+     */
+    private fun locate(vararg candidates: String): File {
+        var dir: File? = File("").absoluteFile
+        val tried = mutableListOf<String>()
+        repeat(6) {
+            val base = dir ?: return@repeat
+            candidates.forEach { candidate ->
+                val file = File(base, candidate)
+                tried += file.path
+                if (file.exists()) return file
+            }
+            dir = base.parentFile
+        }
+        error("None of $tried exists (working dir ${File("").absoluteFile})")
+    }
 
     private fun records(): JSONArray {
         val asset = locate(
@@ -83,7 +107,7 @@ class ExerciseCatalogueFieldsTest {
     @Test
     fun `every catalogue record declares a valid complete field list`() {
         val records = records()
-        assertEquals("the bundled catalogue size changed", 1334, records.length())
+        assertEquals("the bundled catalogue size changed", EXPECTED_CATALOG_SIZE, records.length())
 
         val validIds = ExerciseField.entries.map { it.id }.toSet()
         val ids = mutableSetOf<String>()
@@ -142,7 +166,8 @@ class ExerciseCatalogueFieldsTest {
             "Exercise type", "Equipment", "Existing fields", "Recommended fields",
             "Added", "Removed", "Reason", "Validation"
         ), rows.first())
-        assertEquals("audited records", 1334, rows.size - 1)
+        assertEquals("audited records", EXPECTED_CATALOG_SIZE, rows.size - 1)
+        assertEquals("audit rows must account for the asset itself", records.length(), rows.size - 1)
 
         val failures = mutableListOf<String>()
         rows.drop(1).forEach { row ->

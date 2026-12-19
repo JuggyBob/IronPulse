@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "pt-BR",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "Fique em pé com o corpo ereto, com um halter em cada mão e as palmas voltadas para frente. Mantenha a parte superior dos braços próxima ao corpo e os cotovelos recolhidos. Faça lentamente a rosca dos halteres em direção aos ombros, mantendo os punhos retos. Faça uma breve pausa no topo e, em seguida, baixe lentamente os halteres de volta à posição inicial. Repita pelo número desejado de repetições."
     },
     {
-      "id": "5202",
-      "name": "Barra fixa com peso adicional",
-      "category": "Costas",
-      "equipment": "Cinto de mergulho / Barra de tração",
-      "target": "Costas",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "Barra fixa com pegada supinada e peso adicional",
       "category": "Costas",
@@ -15854,15 +15845,6 @@
       "category": "Costas",
       "equipment": "Barra & colete",
       "target": "Latíssimo do dorso",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "Muscle-up com peso adicional",
-      "category": "Costas",
-      "equipment": "Cinto de mergulho / Barra de tração",
-      "target": "Costas",
       "secondaryMuscles": [],
       "instructions": ""
     },

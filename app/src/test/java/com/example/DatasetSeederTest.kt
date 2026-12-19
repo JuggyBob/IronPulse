@@ -152,27 +152,32 @@ class DatasetSeederTest {
     @Test
     fun `reseeding twice leaves the catalog byte for byte identical`() = runBlocking {
         seed()
-        // Keyed by name, not by row id: the point is that a second reseed changes no data at all,
-        // not that it happens to allocate the same auto increment ids.
-        suspend fun snapshot(): Map<String, String> =
-            db.exerciseDao().getAllExercisesList().associate { row ->
-                row.name to listOf(
-                    row.category, row.bodyPart, row.target, row.secondaryMuscles,
-                    row.exerciseType, row.instructions, row.equipment,
-                    row.mediaPath, row.sourceId,
-                    row.isCustom.toString(), row.isAiGenerated.toString()
+        // A sorted multiset of rows keyed by source id and name, not by row id: the point
+        // is that a second reseed changes no data at all, not that it happens to allocate
+        // the same auto increment ids. A list (not a name-keyed map) keeps duplicate rows
+        // visible instead of collapsing them (39-012).
+        suspend fun snapshot(): List<String> =
+            db.exerciseDao().getAllExercisesList().map { row ->
+                listOf(
+                    row.sourceId, row.name, row.category, row.bodyPart, row.target,
+                    row.secondaryMuscles, row.exerciseType, row.instructions, row.equipment,
+                    row.mediaPath, row.isCustom.toString(), row.isAiGenerated.toString()
                 ).joinToString("|")
-            }
+            }.sorted()
 
         val first = snapshot()
         assertTrue(first.size > 1000)
+        assertEquals(
+            "the catalog must not contain duplicate names",
+            first.size,
+            db.exerciseDao().getAllExercisesList().map { it.name }.distinct().size
+        )
 
         seed()
         val second = snapshot()
 
-        assertEquals("a reseed must not duplicate rows", first.keys, second.keys)
-        val changed = first.keys.filter { first[it] != second[it] }
-        assertEquals("a reseed must not change any row", emptyList<String>(), changed)
+        assertEquals("a reseed must not duplicate or drop rows", first.size, second.size)
+        assertEquals("a reseed must not change any row", first, second)
     }
 
     @Test

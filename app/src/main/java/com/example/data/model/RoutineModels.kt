@@ -2,6 +2,7 @@ package com.example.data.model
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 
 data class RoutineExerciseItem(
     val exerciseId: Long = 0L,
@@ -107,6 +108,13 @@ data class RoutineMainSetDefault(
     val restSeconds: Int = 0
 )
 
+private const val MAX_ROUTINE_WEIGHT_KG = 1000.0
+private const val MAX_ROUTINE_DISTANCE_KM = 1000.0
+
+/** 0 for a non-finite load/distance, otherwise clamped to [0, max] (09-001). */
+private fun finiteClamped(value: Double, max: Double): Double =
+    if (value.isFinite()) value.coerceIn(0.0, max) else 0.0
+
 /**
  * Re-homes a prescribed load that was stored in the field this exercise no longer records.
  *
@@ -165,19 +173,24 @@ private fun migrateStoredLoad(
     addedWeight: Double,
     fields: List<ExerciseField>
 ): Pair<Double, Double> {
+    // A non-finite stored load can never be migrated or serialized safely (09-001).
+    val safeWeight = finiteClamped(weight, MAX_ROUTINE_WEIGHT_KG)
+    val safeAddedWeight = finiteClamped(addedWeight, MAX_ROUTINE_WEIGHT_KG)
     val supportsWeight = ExerciseField.WEIGHT in fields
     val supportsAdded = ExerciseField.ADDED_WEIGHT in fields
     // Both fields are meaningful, or neither is: keep exactly what the routine stored.
-    if (supportsWeight == supportsAdded) return weight to addedWeight
+    if (supportsWeight == supportsAdded) return safeWeight to safeAddedWeight
     return when {
-        supportsWeight && weight == 0.0 && addedWeight > 0.0 -> addedWeight to 0.0
-        supportsAdded && addedWeight == 0.0 && weight > 0.0 -> 0.0 to weight
-        else -> weight to addedWeight
+        supportsWeight && safeWeight == 0.0 && safeAddedWeight > 0.0 -> safeAddedWeight to 0.0
+        supportsAdded && safeAddedWeight == 0.0 && safeWeight > 0.0 -> 0.0 to safeWeight
+        else -> safeWeight to safeAddedWeight
     }
 }
 
 /**
- * Clears targets the exercise no longer supports and rebuilds the prescription.
+ * Clears targets the exercise no longer supports. The prescription is rebuilt only when a
+ * displayed target (reps/hold/distance) was cleared, or it was blank; a supported rep range
+ * or hand-written text otherwise survives (09-003).
  *
  * This is for editable routine defaults, not historical sets. The stored workout history keeps
  * every value it was recorded with; a routine that the athlete is editing should not claim a
@@ -187,7 +200,8 @@ fun RoutineExerciseItem.sanitizedFor(fields: List<ExerciseField>): RoutineExerci
     if (fields.isEmpty()) return this
     val normalized = withLegacyLoadFallback(fields)
     val sanitized = normalized.copy(
-        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps else 0,
+        targetSets = normalized.targetSets.coerceIn(1, 100),
+        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps.coerceIn(0, 1000) else 0,
         targetWeight = if (ExerciseField.WEIGHT in fields) normalized.targetWeight else 0.0,
         targetAddedWeightKg = if (ExerciseField.ADDED_WEIGHT in fields) {
             normalized.targetAddedWeightKg
@@ -197,26 +211,51 @@ fun RoutineExerciseItem.sanitizedFor(fields: List<ExerciseField>): RoutineExerci
         targetHoldSeconds = if (
             ExerciseField.HOLD_SECONDS in fields || ExerciseField.TIME_SECONDS in fields
         ) {
-            normalized.targetHoldSeconds
+            normalized.targetHoldSeconds.coerceIn(0, 86400)
         } else {
             0
         },
         targetDistanceKm = if (ExerciseField.DISTANCE_KM in fields) {
-            normalized.targetDistanceKm
+            finiteClamped(normalized.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
         } else {
             0.0
         },
         dropSets = normalized.dropSets.map { it.sanitizedFor(fields) },
         mainSetDefaults = normalized.mainSetDefaults.map { it.sanitizedFor(fields) }
     )
-    return sanitized.copy(prescription = RoutineParser.buildPrescription(sanitized))
+    val displayFieldCleared = sanitized.targetSets != normalized.targetSets ||
+        sanitized.targetReps != normalized.targetReps ||
+        sanitized.targetHoldSeconds != normalized.targetHoldSeconds ||
+        sanitized.targetDistanceKm != normalized.targetDistanceKm
+    val prescription = when {
+        sanitized.prescription.isBlank() -> RoutineParser.buildPrescription(sanitized)
+        !displayFieldCleared -> sanitized.prescription
+        else -> {
+            val mentionsClearedHold = sanitized.targetHoldSeconds != normalized.targetHoldSeconds &&
+                Regex("""\d+\s*(?:s|secs?|seconds?|mins?|minutes?)\b""", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(sanitized.prescription)
+            val mentionsClearedDistance = sanitized.targetDistanceKm != normalized.targetDistanceKm &&
+                Regex("""\d+(?:[.,]\d+)?\s*(?:km|kilometres?|kilometers?|miles?|mi)\b""", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(sanitized.prescription)
+            val repsRangePreserved = ExerciseField.REPS in fields &&
+                sanitized.targetSets == normalized.targetSets &&
+                Regex("""\d+\s*[-–—]\s*\d+\s*reps?\b""", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(sanitized.prescription)
+            if (repsRangePreserved && !mentionsClearedHold && !mentionsClearedDistance) {
+                sanitized.prescription
+            } else {
+                RoutineParser.buildPrescription(sanitized)
+            }
+        }
+    }
+    return sanitized.copy(prescription = prescription)
 }
 
 fun RoutineDropSet.sanitizedFor(fields: List<ExerciseField>): RoutineDropSet {
     if (fields.isEmpty()) return this
     val normalized = withLegacyLoadFallback(fields)
     return normalized.copy(
-        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps else 0,
+        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps.coerceIn(0, 1000) else 0,
         targetWeight = if (ExerciseField.WEIGHT in fields) normalized.targetWeight else 0.0,
         targetAddedWeightKg = if (ExerciseField.ADDED_WEIGHT in fields) {
             normalized.targetAddedWeightKg
@@ -226,12 +265,12 @@ fun RoutineDropSet.sanitizedFor(fields: List<ExerciseField>): RoutineDropSet {
         targetHoldSeconds = if (
             ExerciseField.HOLD_SECONDS in fields || ExerciseField.TIME_SECONDS in fields
         ) {
-            normalized.targetHoldSeconds
+            normalized.targetHoldSeconds.coerceIn(0, 86400)
         } else {
             0
         },
         targetDistanceKm = if (ExerciseField.DISTANCE_KM in fields) {
-            normalized.targetDistanceKm
+            finiteClamped(normalized.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
         } else {
             0.0
         }
@@ -242,7 +281,7 @@ fun RoutineMainSetDefault.sanitizedFor(fields: List<ExerciseField>): RoutineMain
     if (fields.isEmpty()) return this
     val normalized = withLegacyLoadFallback(fields)
     return normalized.copy(
-        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps else 0,
+        targetReps = if (ExerciseField.REPS in fields) normalized.targetReps.coerceIn(0, 1000) else 0,
         targetWeight = if (ExerciseField.WEIGHT in fields) normalized.targetWeight else 0.0,
         targetAddedWeightKg = if (ExerciseField.ADDED_WEIGHT in fields) {
             normalized.targetAddedWeightKg
@@ -252,12 +291,12 @@ fun RoutineMainSetDefault.sanitizedFor(fields: List<ExerciseField>): RoutineMain
         targetHoldSeconds = if (
             ExerciseField.HOLD_SECONDS in fields || ExerciseField.TIME_SECONDS in fields
         ) {
-            normalized.targetHoldSeconds
+            normalized.targetHoldSeconds.coerceIn(0, 86400)
         } else {
             0
         },
         targetDistanceKm = if (ExerciseField.DISTANCE_KM in fields) {
-            normalized.targetDistanceKm
+            finiteClamped(normalized.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
         } else {
             0.0
         }
@@ -351,7 +390,13 @@ data class ActiveRoutineWorkoutState(
     /** Schedule goal strategy captured at start. */
     val scheduleGoal: String = "",
     /** Exercises added during this active workout that did not come from the saved routine. */
-    val sessionOnlyExerciseIds: Set<Long> = emptySet()
+    val sessionOnlyExerciseIds: Set<Long> = emptySet(),
+    /** Elapsed workout-timer milliseconds banked before the current running segment. */
+    val timerAccumulatedMillis: Long = 0L,
+    /** Wall-clock start of the current running timer segment; 0 means [startTime]. */
+    val timerSegmentStartMillis: Long = 0L,
+    /** Whether the workout timer is paused (elapsed display frozen). */
+    val timerPaused: Boolean = false
 )
 
 object RoutineParser {
@@ -372,6 +417,35 @@ object RoutineParser {
         "smith", "leverage", "ez", "assisted", "single", "one", "pike",
         "hindu", "archer", "twin", "isometric", "plyometric", "explosive"
     )
+
+    // Parser size limits (09-011): generous for real routines/programs, bounded for corrupt input.
+    private const val MAX_ROUTINE_ITEMS = 500
+    private const val MAX_ROUTINE_TEXT_LINES = 2000
+    private const val MAX_ROUTINE_RAW_LENGTH = 1_000_000
+    private const val MAX_ROUTINE_DROP_SETS = 100
+    private const val MAX_ROUTINE_MAIN_SETS = 100
+    private const val MAX_NAME_LENGTH = 200
+    private const val MAX_PRESCRIPTION_LENGTH = 500
+    private const val MAX_TITLE_LENGTH = 100
+    private const val MAX_DAY_NOTE_LENGTH = 2000
+    private const val MAX_FIELD_LENGTH = 100
+
+    private fun String.takeMaxLength(max: Int): String =
+        if (length <= max) this else substring(0, max)
+
+    /** Clears superset ids that no longer form exactly two adjacent same-day exercises (09-012). */
+    private fun normalizeSupersetDays(days: List<RoutineDay>): List<RoutineDay> = days.map { day ->
+        val normalized = SupersetRules.normalize(day.exercises)
+        if (normalized == day.exercises) day else day.copy(exercises = normalized)
+    }
+
+    /** A bracket-led payload that is structurally JSON-like, as opposed to bracketed prose. */
+    private fun looksLikeJsonAttempt(trimmed: String): Boolean {
+        if (trimmed.length < 2) return false
+        val second = trimmed[1]
+        return (trimmed.startsWith("[") && (second == '{' || second == '"' || second == '[')) ||
+            trimmed.startsWith("{")
+    }
 
     /**
      * Strips every separator and lowercases the result, so "push-up", "Push Up" and "pushup"
@@ -412,6 +486,12 @@ object RoutineParser {
         }
     }
 
+    private fun parentheticalText(value: String): String =
+        Regex("""\(([^)]*)\)""").findAll(value).joinToString(" ") { it.groupValues[1] }
+
+    private fun modifierTokensOf(value: String): Set<String> =
+        tokenize(value).intersect(MODIFIER_WORDS)
+
     fun findMatchingExercise(queryName: String, candidates: Collection<Exercise>): Exercise? {
         val cleanQuery = queryName.trim().lowercase()
         if (cleanQuery.isBlank()) return null
@@ -435,18 +515,27 @@ object RoutineParser {
             candStem == stemQuery || candStem == cleanQuery || candClean == stemQuery
         }?.let { return it }
 
-        // 4. Base name without parenthetical details in DB title
-        candidates.firstOrNull {
-            val baseCand = it.name.substringBefore("(").trim().lowercase()
-            baseCand == cleanQuery || baseCand.removeSuffix("s").removeSuffix("es") == stemQuery
+        // 4. Base name without parenthetical details in DB title. A parenthetical modifier on
+        // either side must be carried by the other, or this stage would hand a plain query to a
+        // qualified variant (or strip the query's own qualifier) (09-005).
+        val queryTokensAll = tokenize(cleanQuery)
+        val queryParenModifiers = modifierTokensOf(parentheticalText(cleanQuery))
+        candidates.firstOrNull { cand ->
+            val baseCand = cand.name.substringBefore("(").trim().lowercase()
+            val matches = baseCand == cleanQuery ||
+                baseCand.removeSuffix("s").removeSuffix("es") == stemQuery
+            matches && modifierTokensOf(parentheticalText(cand.name)).all { it in queryTokensAll } &&
+                queryParenModifiers.all { it in tokenize(cand.name) }
         }?.let { return it }
 
-        // 5. Query without parenthetical details
+        // 5. Query without parenthetical details, under the same modifier guard as stage 4.
         val queryBase = cleanQuery.substringBefore("(").trim()
         if (queryBase.length >= 3 && queryBase != cleanQuery) {
-            candidates.firstOrNull {
-                it.name.trim().equals(queryBase, ignoreCase = true) ||
-                it.name.trim().lowercase().removeSuffix("s") == queryBase.removeSuffix("s")
+            candidates.firstOrNull { cand ->
+                val matches = cand.name.trim().equals(queryBase, ignoreCase = true) ||
+                    cand.name.trim().lowercase().removeSuffix("s") == queryBase.removeSuffix("s")
+                matches && queryParenModifiers.all { it in tokenize(cand.name) } &&
+                    modifierTokensOf(parentheticalText(cand.name)).all { it in queryTokensAll }
             }?.let { return it }
         }
 
@@ -465,22 +554,74 @@ object RoutineParser {
                 }
 
                 val intersection = queryTokens.intersect(candTokens)
-                if (intersection.size == queryTokens.size) {
-                    val unionSize = (queryTokens.size + candTokens.size - intersection.size)
-                    val jaccard = intersection.size.toDouble() / unionSize
-                    Pair(cand, jaccard)
-                } else if (intersection.size >= 2 && intersection.size == candTokens.size) {
-                    val unionSize = (queryTokens.size + candTokens.size - intersection.size)
-                    val jaccard = intersection.size.toDouble() / unionSize
-                    Pair(cand, jaccard)
+                val unionSize = (queryTokens.size + candTokens.size - intersection.size)
+                val jaccard = intersection.size.toDouble() / unionSize.coerceAtLeast(1)
+                // Fewer candidate-only modifiers win a tie, so an unqualified query does not land
+                // on a qualified variant merely because it appears first in the catalog (09-005).
+                val parenPenalty = if (modifierTokensOf(parentheticalText(cand.name))
+                        .any { it !in queryTokens }
+                ) {
+                    1
                 } else {
-                    null
+                    0
+                }
+                val extraCandModifiers = (candModifiers - queryTokens).size + parenPenalty
+                val extraQueryTokens = queryTokens - candTokens
+                val isSubsetMatch = intersection.size >= 2 && intersection.size == candTokens.size &&
+                    extraQueryTokens.all { it == "exercise" || it == "workout" }
+                when {
+                    intersection.size == queryTokens.size -> Triple(cand, jaccard, extraCandModifiers)
+                    isSubsetMatch -> Triple(cand, jaccard, extraCandModifiers)
+                    else -> null
                 }
             }
-            val best = scored.maxByOrNull { it.second }
+            val best = scored.sortedWith(
+                compareByDescending<Triple<Exercise, Double, Int>> { it.second }.thenBy { it.third }
+            ).firstOrNull()
             if (best != null && best.second >= 0.5) {
                 return best.first
             }
+        }
+
+        return null
+    }
+
+    /**
+     * Strict duplicate check for creating or renaming an exercise.
+     *
+     * [findMatchingExercise] is deliberately generous because it parses free text: a line that
+     * mentions "handstand push-up" may be the best match for an import even when the athlete wrote
+     * "wall supported handstand push-up". That generosity is wrong when deciding whether a *new*
+     * name is already taken. An exercise that adds a qualifier ("wall supported", "single arm",
+     * "deficit") is a different movement, and the athlete must be able to store it.
+     *
+     * Only names that are equivalent after case, punctuation, spacing, plural and word-order
+     * normalisation count as duplicates here. A longer, more specific name never does.
+     */
+    fun findDuplicateExercise(queryName: String, candidates: Collection<Exercise>): Exercise? {
+        val cleanQuery = queryName.trim()
+        if (cleanQuery.isBlank()) return null
+
+        // 1. Exact name (case and surrounding whitespace insensitive).
+        candidates.firstOrNull { it.name.trim().equals(cleanQuery, ignoreCase = true) }?.let { return it }
+
+        // 2. Punctuation / spacing only: "push-up", "push up", "pushup".
+        val queryAlnum = alphanumericKey(cleanQuery)
+        if (queryAlnum.isNotEmpty()) {
+            candidates.firstOrNull { alphanumericKey(it.name) == queryAlnum }?.let { return it }
+        }
+
+        // 3. Plural differences: "pushups" and "push-up".
+        val querySingular = singularAlphanumericKey(cleanQuery)
+        if (querySingular.isNotEmpty()) {
+            candidates.firstOrNull { singularAlphanumericKey(it.name) == querySingular }?.let { return it }
+        }
+
+        // 4. The same words in a different order: "push-up handstand" / "handstand push-up".
+        // A query with extra words is deliberately not a match: that is a more specific movement.
+        val queryTokens = tokenize(cleanQuery)
+        if (queryTokens.isNotEmpty()) {
+            candidates.firstOrNull { tokenize(it.name) == queryTokens }?.let { return it }
         }
 
         return null
@@ -522,18 +663,21 @@ object RoutineParser {
         }
         if (relevant.isEmpty()) return null
 
-        // The first line that resolves to a catalog exercise wins. Restricted to lines whose
-        // modifiers are all carried by the match, so a source line mentioning a decline never
-        // satisfies itself with a plain push-up.
+        // The first line that resolves to a catalog exercise wins. Any head token the AI name
+        // flattened away is a qualifier the athlete wrote (decline, wall supported, deficit,
+        // tempo, ...), so the match must carry every such token; candidates are retried per line
+        // until one does, rather than giving up after the first match (09-014).
+        val aiTokens = tokenize(aiName)
         for (line in relevant) {
             val head = nameHeadOfLine(line)
             if (head.isBlank()) continue
-            val headTokens = tokenize(head)
-            val requiredModifiers = headTokens.intersect(MODIFIER_WORDS)
+            val extraTokens = tokenize(head) - aiTokens
+            if (extraTokens.isEmpty()) continue
 
-            val match = findMatchingExercise(head, candidates) ?: continue
-            if (requiredModifiers.isEmpty()) continue
-            if (tokenize(match.name).containsAll(requiredModifiers)) return match
+            val qualifiedCandidates = candidates.filter { tokenize(it.name).containsAll(extraTokens) }
+            if (qualifiedCandidates.isEmpty()) continue
+            val match = findMatchingExercise(head, qualifiedCandidates) ?: continue
+            if (tokenize(match.name).containsAll(extraTokens)) return match
         }
 
         return null
@@ -584,19 +728,26 @@ object RoutineParser {
         }
 
     fun buildPrescription(item: RoutineExerciseItem): String {
+        // Defensive clamps (09-001): a corrupt in-memory item renders sane text instead of
+        // negative/huge or non-finite targets.
+        val sets = item.targetSets.coerceIn(1, 100)
+        val reps = item.targetReps.coerceIn(0, 1000)
+        val holdSeconds = item.targetHoldSeconds.coerceIn(0, 86400)
+        val distanceKm = finiteClamped(item.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
         val parts = mutableListOf<String>()
-        if (item.targetReps > 0) parts += "${item.targetReps} reps"
-        if (item.targetHoldSeconds > 0) parts += "${item.targetHoldSeconds}s"
-        if (item.targetDistanceKm > 0.0) parts += "${formatKm(item.targetDistanceKm)} km"
+        if (reps > 0) parts += "$reps reps"
+        if (holdSeconds > 0) parts += "${holdSeconds}s"
+        if (distanceKm > 0.0) parts += "${formatKm(distanceKm)} km"
         if (parts.isEmpty()) parts += "0 reps"
-        return "${item.targetSets} sets x " + parts.joinToString(" / ")
+        return "$sets sets x " + parts.joinToString(" / ")
     }
 
     private fun formatKm(value: Double): String =
         if (value % 1.0 == 0.0) {
             value.toInt().toString()
         } else {
-            "%.2f".format(value).trimEnd('0').trimEnd('.')
+            // Locale.US keeps a decimal point in persisted prescriptions (09-013).
+            String.format(Locale.US, "%.2f", value).trimEnd('0').trimEnd('.')
         }
 
     fun serializeExercises(items: List<RoutineExerciseItem>): String {
@@ -608,15 +759,19 @@ object RoutineParser {
                 put("type", item.exerciseType)
                 put("category", item.category)
                 put("equipment", item.equipment)
-                put("sets", item.targetSets)
-                put("reps", item.targetReps)
-                put("weight", item.targetWeight)
+                // Finite clamps (09-001): JSONObject.put throws on NaN/Infinity, which would wedge
+                // every later save of a routine loaded from corrupt JSON.
+                put("sets", item.targetSets.coerceIn(1, 100))
+                put("reps", item.targetReps.coerceIn(0, 1000))
+                put("weight", finiteClamped(item.targetWeight, MAX_ROUTINE_WEIGHT_KG))
                 // Backward compatible: routines saved before this field simply have no added weight
-                put("addedWeight", item.targetAddedWeightKg)
-                put("holdSeconds", item.targetHoldSeconds)
-                if (item.targetDistanceKm > 0.0) put("distanceKm", item.targetDistanceKm)
+                put("addedWeight", finiteClamped(item.targetAddedWeightKg, MAX_ROUTINE_WEIGHT_KG))
+                put("holdSeconds", item.targetHoldSeconds.coerceIn(0, 86400))
+                val safeDistanceKm = finiteClamped(item.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
+                if (safeDistanceKm > 0.0) put("distanceKm", safeDistanceKm)
                 // Backward compatible: routines saved before this field simply have no rest default.
-                if (item.restSeconds > 0) put("restSeconds", item.restSeconds)
+                val safeRestSeconds = item.restSeconds.coerceIn(0, 600)
+                if (safeRestSeconds > 0) put("restSeconds", safeRestSeconds)
                 put("prescription", item.prescription)
                 // The weekday this exercise belongs to. A routine saved before the seven day model
                 // existed has no "weekday" key, and the parser reads the old "day" slot instead.
@@ -624,21 +779,23 @@ object RoutineParser {
                 put("dayTitle", item.dayTitle)
                 // Backward compatible: routines saved before this field simply have no note
                 if (item.dayNote.isNotBlank()) put("dayNote", item.dayNote)
-                item.supersetGroupId?.takeIf { it.isNotBlank() }?.let { put("supersetGroupId", it) }
+                item.supersetGroupId?.trim()?.takeIf { it.isNotBlank() }?.let { put("supersetGroupId", it) }
                 EffortScale.normalize(item.targetEffortRpe)?.let { put("targetEffortRpe", it) }
                 if (item.mainSetDefaults.isNotEmpty()) {
                     put("mainSets", JSONArray().apply {
                         item.mainSetDefaults.sortedBy { it.mainSetIndex }.forEach { mainSet ->
                             put(JSONObject().apply {
-                                put("main", mainSet.mainSetIndex)
-                                put("reps", mainSet.targetReps)
-                                put("holdSeconds", mainSet.targetHoldSeconds)
-                                put("weight", mainSet.targetWeight)
-                                put("addedWeight", mainSet.targetAddedWeightKg)
-                                if (mainSet.targetDistanceKm > 0.0) {
-                                    put("distanceKm", mainSet.targetDistanceKm)
+                                put("main", mainSet.mainSetIndex.coerceIn(1, 100))
+                                put("reps", mainSet.targetReps.coerceIn(0, 100))
+                                put("holdSeconds", mainSet.targetHoldSeconds.coerceIn(0, 86400))
+                                put("weight", finiteClamped(mainSet.targetWeight, MAX_ROUTINE_WEIGHT_KG))
+                                put("addedWeight", finiteClamped(mainSet.targetAddedWeightKg, MAX_ROUTINE_WEIGHT_KG))
+                                val mainDistanceKm = finiteClamped(mainSet.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
+                                if (mainDistanceKm > 0.0) {
+                                    put("distanceKm", mainDistanceKm)
                                 }
-                                if (mainSet.restSeconds > 0) put("restSeconds", mainSet.restSeconds)
+                                val mainRestSeconds = mainSet.restSeconds.coerceIn(0, 600)
+                                if (mainRestSeconds > 0) put("restSeconds", mainRestSeconds)
                             })
                         }
                     })
@@ -647,14 +804,16 @@ object RoutineParser {
                     put("dropSets", JSONArray().apply {
                         for (drop in item.dropSets.sortedWith(compareBy({ it.mainSetIndex }, { it.dropIndex }))) {
                             put(JSONObject().apply {
-                                put("mainSet", drop.mainSetIndex)
-                                put("drop", drop.dropIndex)
-                                put("reps", drop.targetReps)
-                                put("holdSeconds", drop.targetHoldSeconds)
-                                put("weight", drop.targetWeight)
-                                put("addedWeight", drop.targetAddedWeightKg)
-                                if (drop.targetDistanceKm > 0.0) put("distanceKm", drop.targetDistanceKm)
-                                if (drop.restSeconds > 0) put("restSeconds", drop.restSeconds)
+                                put("mainSet", drop.mainSetIndex.coerceIn(1, 100))
+                                put("drop", drop.dropIndex.coerceIn(1, 100))
+                                put("reps", drop.targetReps.coerceIn(0, 1000))
+                                put("holdSeconds", drop.targetHoldSeconds.coerceIn(0, 86400))
+                                put("weight", finiteClamped(drop.targetWeight, MAX_ROUTINE_WEIGHT_KG))
+                                put("addedWeight", finiteClamped(drop.targetAddedWeightKg, MAX_ROUTINE_WEIGHT_KG))
+                                val dropDistanceKm = finiteClamped(drop.targetDistanceKm, MAX_ROUTINE_DISTANCE_KM)
+                                if (dropDistanceKm > 0.0) put("distanceKm", dropDistanceKm)
+                                val dropRestSeconds = drop.restSeconds.coerceIn(0, 600)
+                                if (dropRestSeconds > 0) put("restSeconds", dropRestSeconds)
                             })
                         }
                     })
@@ -776,21 +935,27 @@ object RoutineParser {
         weekStartsOnMonday: Boolean = true
     ): List<RoutineDay> {
         val trimmed = rawText.trim()
-        if (trimmed.isEmpty()) return emptyList()
+        if (trimmed.isEmpty() || trimmed.length > MAX_ROUTINE_RAW_LENGTH) return emptyList()
 
         val exByName = allExercises.associateBy { it.name.trim().lowercase() }
+        val exById = allExercises.filter { it.id > 0 }.associateBy { it.id }
 
-        // 1. Try JSON
-        if ((trimmed.startsWith("[") && trimmed.endsWith("]")) || (trimmed.startsWith("{") && trimmed.endsWith("}"))) {
-            val jsonDays = parseJsonDays(trimmed, exByName, weekStartsOnMonday)
-            if (jsonDays.isNotEmpty()) return jsonDays
-            // A well formed JSON answer that holds no routine in it is an answer with no routine in
-            // it. Reading it as prose would turn the brackets themselves into an exercise.
-            if (isJsonStructure(trimmed)) return emptyList()
+        // 1. Try JSON. A JSON-shaped payload that fails to parse (or holds no routine) is never
+        // re-read as prose: truncated JSON fragments would otherwise become garbage exercises
+        // (09-010).
+        if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+            val jsonDays = parseJsonDays(trimmed, exByName, exById, weekStartsOnMonday)
+            if (jsonDays.isNotEmpty()) {
+                // Flat-array JSON assigns each item its own slot, so per-day normalization would
+                // clear valid superset pairs before single-workout flattening can see them; those
+                // callers normalize after flattening. Object (days) form keeps its real days.
+                return if (trimmed.startsWith("[")) jsonDays else normalizeSupersetDays(jsonDays)
+            }
+            if (isJsonStructure(trimmed) || looksLikeJsonAttempt(trimmed)) return emptyList()
         }
 
         // 2. Try structured text / markdown with day headers
-        return parseTextDays(trimmed, exByName, weekStartsOnMonday)
+        return normalizeSupersetDays(parseTextDays(trimmed, exByName, weekStartsOnMonday))
     }
 
     /**
@@ -839,6 +1004,7 @@ object RoutineParser {
     private fun parseJsonDays(
         trimmed: String,
         exByName: Map<String, Exercise>,
+        exById: Map<Long, Exercise>,
         weekStartsOnMonday: Boolean
     ): List<RoutineDay> {
         try {
@@ -846,9 +1012,9 @@ object RoutineParser {
             if (trimmed.startsWith("[")) {
                 val array = JSONArray(trimmed)
                 var slot = 1
-                for (i in 0 until array.length()) {
+                for (i in 0 until minOf(array.length(), MAX_ROUTINE_ITEMS)) {
                     val obj = array.optJSONObject(i) ?: continue
-                    val workout = parseJsonExerciseItem(obj, exByName, fallbackSlot = slot)
+                    val workout = parseJsonExerciseItem(obj, exByName, exById, fallbackSlot = slot)
                     if (workout != null) {
                         items.add(workout)
                         // A workout with no day of its own is a day of its own.
@@ -863,22 +1029,25 @@ object RoutineParser {
                 val daysArray = rootObj.optJSONArray("days")
                 if (daysArray != null && daysArray.length() > 0) {
                     val dayWorkouts = mutableListOf<ScheduledWorkout>()
-                    for (d in 0 until daysArray.length()) {
+                    for (d in 0 until minOf(daysArray.length(), MAX_ROUTINE_ITEMS)) {
                         val dayObj = daysArray.optJSONObject(d) ?: continue
                         val dayTitle = cleanDayTitle(
                             dayObj.optString("dayTitle", dayObj.optString("title", dayObj.optString("focus", "")))
                         )
-                        val note = dayObj.optString("note", "")
+                        val note = dayObj.optString("note", "").takeMaxLength(MAX_DAY_NOTE_LENGTH)
                         // A day may name its weekday, or be a rest day with nothing in it.
                         val weekday = readScheduleHint(dayObj, d + 1).weekday
                         val dayExArray = dayObj.optJSONArray("exercises") ?: JSONArray()
-                        for (j in 0 until dayExArray.length()) {
+                        for (j in 0 until minOf(dayExArray.length(), MAX_ROUTINE_ITEMS)) {
+                            if (dayWorkouts.size >= MAX_ROUTINE_ITEMS) break
                             val exObj = dayExArray.optJSONObject(j) ?: continue
                             val workout = parseJsonExerciseItem(
                                 exObj,
                                 exByName,
-                                overrideWeekday = weekday,
-                                overrideDayTitle = dayTitle,
+                                exById,
+                                // An unnamed day must not override an exercise's own weekday/title (09-008).
+                                overrideWeekday = weekday.takeIf { it in 1..7 },
+                                overrideDayTitle = dayTitle.takeIf { it.isNotBlank() },
                                 fallbackSlot = d + 1
                             )
                             if (workout != null) {
@@ -899,9 +1068,9 @@ object RoutineParser {
                 val exArray = rootObj.optJSONArray("exercises")
                 if (exArray != null) {
                     var slot = 1
-                    for (i in 0 until exArray.length()) {
+                    for (i in 0 until minOf(exArray.length(), MAX_ROUTINE_ITEMS)) {
                         val obj = exArray.optJSONObject(i) ?: continue
-                        val workout = parseJsonExerciseItem(obj, exByName, fallbackSlot = slot)
+                        val workout = parseJsonExerciseItem(obj, exByName, exById, fallbackSlot = slot)
                         if (workout != null) {
                             items.add(workout)
                             if (workout.weekday == 0 && obj.opt("day") == null) slot++
@@ -975,19 +1144,33 @@ object RoutineParser {
         val core = SHORT_PRESCRIPTION.find(cleaned)
         if (core != null) {
             val sets = core.groupValues[1]
-            val count = core.groupValues[2].replace(" ", "")
+            val count = core.groupValues[2].replace(" ", "").replace(',', '.')
             val unit = core.groupValues[3].lowercase()
-            // "s" means seconds. Everything else (including a missing unit) is reps.
-            return if (unit.startsWith("s")) "$sets sets x ${count}s" else "$sets sets x $count reps"
+            // Seconds, minutes and distance keep their own unit instead of collapsing to reps
+            // (09-002); a missing unit is reps.
+            return when {
+                unit.startsWith("s") -> "$sets sets x ${count}s"
+                unit.startsWith("min") -> {
+                    val minutes = count.substringBefore('-').toDoubleOrNull() ?: 0.0
+                    "$sets sets x ${(minutes * 60).toInt()}s"
+                }
+                unit == "km" || unit.startsWith("kilometer") || unit.startsWith("kilometre") ->
+                    "$sets sets x $count km"
+                unit == "mi" || unit.startsWith("mile") -> {
+                    val miles = count.substringBefore('-').toDoubleOrNull() ?: 0.0
+                    "$sets sets x ${formatKm(miles * 1.609344)} km"
+                }
+                else -> "$sets sets x $count reps"
+            }
         }
 
         // No sets x reps core: fall back to dropping the load and any trailing commentary.
         return stripLoadAndCommentary(cleaned)
     }
 
-    /** "4 sets x 8 reps", "3 sets x 12-15 reps", "3 sets x 30s", "4x8". */
+    /** "4 sets x 8 reps", "3 sets x 12-15 reps", "3 sets x 30s", "3 sets x 5.5 km", "4x8". */
     private val SHORT_PRESCRIPTION = Regex(
-        """(\d+)\s*(?:sets|set)?\s*(?:x|×|\*)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(reps?|seconds?|secs?|s)?""",
+        """(\d+)\s*(?:sets|set)?\s*(?:x|×|\*)\s*(\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?)\s*(reps?|seconds?|secs?|minutes?|mins?|kilometres?|kilometers?|km|miles?|mi|s)?""",
         RegexOption.IGNORE_CASE
     )
 
@@ -1053,10 +1236,20 @@ object RoutineParser {
             // "drop set 2: ..." names the child, not a repetition count.
             segment = segment.replace(Regex("^\\d+\\s*[:\\-=]\\s*"), "").trim()
             if (segment.isBlank()) return@forEachIndexed
-            val weight = Regex(
-                "(\\d+(?:[.,]\\d+)?)\\s*(?:kg|kgs|kilograms?|lb|lbs|pounds?)\\b",
+            val weightMatch = Regex(
+                "(\\d+(?:[.,]\\d+)?)\\s*(kg|kgs|kilograms?|lb|lbs|pounds?)\\b",
                 RegexOption.IGNORE_CASE
-            ).find(segment)?.groupValues?.getOrNull(1)?.replace(',', '.')?.toDoubleOrNull()
+            ).find(segment)
+            val weightValue = weightMatch?.groupValues?.getOrNull(1)?.replace(',', '.')?.toDoubleOrNull()
+            val weightUnit = weightMatch?.groupValues?.getOrNull(2)?.lowercase().orEmpty()
+            // Pounds convert to the stored kilograms, mirroring parsePrescribedLoad (09-006).
+            val weight = weightValue?.let {
+                if (weightUnit.startsWith("lb") || weightUnit.startsWith("pound")) {
+                    WeightConversion.toKg(it, WeightUnit.LB)
+                } else {
+                    it
+                }
+            }
             val reps = Regex("(?:x|\\u00d7|\\*)\\s*(\\d+)", RegexOption.IGNORE_CASE)
                 .find(segment)?.groupValues?.getOrNull(1)?.toIntOrNull()
                 ?: Regex("(\\d+)\\s*reps?\\b", RegexOption.IGNORE_CASE)
@@ -1076,7 +1269,7 @@ object RoutineParser {
                 dropIndex = result.count { it.mainSetIndex == mainSet } + 1,
                 targetReps = (reps ?: 0).coerceIn(0, 100),
                 targetHoldSeconds = (hold ?: 0).coerceIn(0, 600),
-                targetWeight = (weight ?: 0.0).coerceAtLeast(0.0)
+                targetWeight = finiteClamped(weight ?: 0.0, MAX_ROUTINE_WEIGHT_KG)
             )
         }
         return result
@@ -1100,7 +1293,7 @@ object RoutineParser {
         val match = LOAD_IN_TEXT.find(text) ?: return 0.0 to 0.0
         val prefix = match.groupValues[1].lowercase()
         val value = match.groupValues[2].replace(',', '.').toDoubleOrNull() ?: return 0.0 to 0.0
-        if (value <= 0.0) return 0.0 to 0.0
+        if (value <= 0.0 || !value.isFinite()) return 0.0 to 0.0
         val unit = match.groupValues[3].lowercase()
         val kilograms = if (unit.startsWith("lb") || unit.startsWith("pound")) {
             WeightConversion.toKg(value, WeightUnit.LB)
@@ -1108,7 +1301,8 @@ object RoutineParser {
             value
         }
         val added = prefix.contains('+') || prefix.contains("added") || prefix.contains("weighted")
-        return if (added) 0.0 to kilograms else kilograms to 0.0
+        val safeKilograms = finiteClamped(kilograms, MAX_ROUTINE_WEIGHT_KG)
+        return if (added) 0.0 to safeKilograms else safeKilograms to 0.0
     }
 
     /** See [parsePrescribedLoad]. The unit is required so reps and sets can never match. */
@@ -1119,6 +1313,7 @@ object RoutineParser {
     private fun parseJsonExerciseItem(
         obj: JSONObject,
         exByName: Map<String, Exercise>,
+        exById: Map<Long, Exercise>,
         overrideWeekday: Int? = null,
         overrideDayTitle: String? = null,
         fallbackSlot: Int = 1
@@ -1127,22 +1322,61 @@ object RoutineParser {
         // entity field names use "exerciseName"; both are real user data and must migrate.
         val name = obj.optString("name").ifBlank {
             obj.optString("exerciseName")
-        }.trim()
+        }.trim().takeMaxLength(MAX_NAME_LENGTH)
         if (name.isBlank()) return null
 
-        val matched = exByName[name.lowercase()] ?: findMatchingExercise(name, exByName.values)
-        val sets = obj.optInt("sets", obj.optInt("targetSets", 3))
-        val reps = obj.optInt("reps", obj.optInt("targetReps", 8))
-        var weight = obj.optDouble("weight", obj.optDouble("targetWeight", 0.0))
+        // Resolve by the stored id first (09-004). An id that no longer resolves only resyncs on a
+        // strict name equivalence, never on a fuzzy match: a restored custom exercise must not be
+        // silently rebound to a different catalog movement. With no stored id (AI/import payloads)
+        // the generous matcher still applies.
+        val storedId = obj.optLong("id", obj.optLong("exerciseId", 0L)).coerceAtLeast(0L)
+        val matchedById = if (storedId > 0L) exById[storedId] else null
+        val matched = when {
+            matchedById != null -> matchedById
+            storedId > 0L -> exByName[name.lowercase()] ?: findDuplicateExercise(name, exByName.values)
+            else -> exByName[name.lowercase()] ?: findMatchingExercise(name, exByName.values)
+        }
+        // Rebinding by id keeps the stored name when it is not an equivalent spelling of the
+        // catalog name, so the athlete's own label is not overwritten (09-004).
+        val resolvedName = if (matched != null && matchedById != null &&
+            findDuplicateExercise(name, listOf(matched)) == null
+        ) {
+            name
+        } else {
+            matched?.name ?: name
+        }
+        val distanceKm = finiteClamped(
+            obj.optDouble(
+                "distanceKm",
+                obj.optDouble("distance", obj.optDouble("targetDistanceKm", 0.0))
+            ),
+            MAX_ROUTINE_DISTANCE_KM
+        )
+        val hold = obj.optInt("holdSeconds", obj.optInt("targetHoldSeconds", 0)).coerceIn(0, 86400)
+        val sets = obj.optInt("sets", obj.optInt("targetSets", 3)).coerceIn(1, 100)
+        // No reps key on hold/distance work means no rep target, not the old default of 8 (09-002).
+        val hasRepsValue = (obj.has("reps") && !obj.isNull("reps")) ||
+            (obj.has("targetReps") && !obj.isNull("targetReps"))
+        val reps = when {
+            hasRepsValue -> obj.optInt("reps", obj.optInt("targetReps", 0)).coerceIn(0, 1000)
+            hold > 0 || distanceKm > 0.0 -> 0
+            else -> 8
+        }
+        var weight = finiteClamped(
+            obj.optDouble("weight", obj.optDouble("targetWeight", 0.0)),
+            MAX_ROUTINE_WEIGHT_KG
+        )
         // The default added weight, read from the JSON in both branches below. It is a setting the
         // athlete made on the routine, not a property of the catalog exercise, so it must never be
         // taken from the matched exercise.
-        var addedWeight = obj.optDouble("addedWeight", obj.optDouble("targetAddedWeightKg", 0.0))
-        val hold = obj.optInt("holdSeconds", obj.optInt("targetHoldSeconds", 0))
+        var addedWeight = finiteClamped(
+            obj.optDouble("addedWeight", obj.optDouble("targetAddedWeightKg", 0.0)),
+            MAX_ROUTINE_WEIGHT_KG
+        )
         // Missing, null, negative or absurd values all fall back to "no routine default" instead of
         // letting a corrupt JSON blob start a ten hour timer.
         val restSeconds = obj.optInt("restSeconds", 0).coerceIn(0, 600)
-        val rawPrescription = obj.optString("prescription", "")
+        val rawPrescription = obj.optString("prescription", "").takeMaxLength(MAX_PRESCRIPTION_LENGTH)
         // Older AI writers stored the load only inside the prescription text. When the dedicated
         // fields say nothing, read the text instead of silently keeping 0.
         if (weight <= 0.0 && addedWeight <= 0.0) {
@@ -1152,11 +1386,16 @@ object RoutineParser {
         }
         val matchedEquipment = matched?.equipment ?: obj.optString("equipment", "")
         val prescription = shortPrescription(rawPrescription, matchedEquipment).ifBlank {
-            if (hold > 0) "$sets sets x ${hold}s"
-            else "$sets sets x $reps reps"
+            when {
+                hold > 0 && reps > 0 -> "$sets sets x $reps reps / ${hold}s"
+                hold > 0 -> "$sets sets x ${hold}s"
+                distanceKm > 0.0 -> "$sets sets x ${formatKm(distanceKm)} km"
+                else -> "$sets sets x $reps reps"
+            }
         }
-        val dayNote = obj.optString("dayNote", obj.optString("note", ""))
-        val supersetGroupId = obj.optString("supersetGroupId").takeIf { it.isNotBlank() }
+        val dayNote = obj.optString("dayNote", obj.optString("note", "")).takeMaxLength(MAX_DAY_NOTE_LENGTH)
+        val supersetGroupId = obj.optString("supersetGroupId").trim()
+            .takeMaxLength(80).takeIf { it.isNotBlank() }
         val targetEffortRpe = if (obj.has("targetEffortRpe") && !obj.isNull("targetEffortRpe")) {
             EffortScale.normalize(obj.optDouble("targetEffortRpe", Double.NaN))
         } else {
@@ -1170,16 +1409,17 @@ object RoutineParser {
         // resolves the slots afterwards, so a routine written before the seven day model existed
         // lands on real weekdays instead of nowhere.
         val hint = readScheduleHint(obj, fallbackSlot)
-        val weekday = overrideWeekday ?: hint.weekday
-        val slot = if (overrideWeekday != null) fallbackSlot else hint.slot
-        val dayTitle = overrideDayTitle ?: cleanDayTitle(
+        // A 0/blank override means "no override" (09-008): the exercise's own hint wins.
+        val weekday = overrideWeekday?.takeIf { it in 1..7 } ?: hint.weekday
+        val slot = if (overrideWeekday != null && overrideWeekday in 1..7) fallbackSlot else hint.slot
+        val dayTitle = (overrideDayTitle?.takeIf { it.isNotBlank() } ?: cleanDayTitle(
             obj.optString("dayTitle", obj.optString("focus", obj.optString("title", "")))
-        )
+        )).takeMaxLength(MAX_TITLE_LENGTH)
 
         val item = if (matched != null) {
             RoutineExerciseItem(
                 exerciseId = matched.id,
-                exerciseName = matched.name,
+                exerciseName = resolvedName,
                 exerciseType = matched.exerciseType,
                 category = matched.category,
                 equipment = matched.equipment,
@@ -1188,8 +1428,7 @@ object RoutineParser {
                 targetWeight = weight,
                 targetAddedWeightKg = addedWeight,
                 targetHoldSeconds = hold,
-                targetDistanceKm = obj.optDouble("distanceKm", obj.optDouble("distance", 0.0))
-                    .coerceAtLeast(0.0),
+                targetDistanceKm = distanceKm,
                 restSeconds = restSeconds,
                 prescription = prescription,
                 weekday = weekday,
@@ -1202,21 +1441,20 @@ object RoutineParser {
             )
         } else {
             RoutineExerciseItem(
-                exerciseId = obj.optLong("id", obj.optLong("exerciseId", 0L)),
+                exerciseId = storedId,
                 exerciseName = name,
                 exerciseType = obj.optString(
                     "type",
                     obj.optString("exerciseType", ExerciseType.STANDARD_WEIGHT)
-                ),
-                category = obj.optString("category", ""),
-                equipment = obj.optString("equipment", ""),
+                ).takeMaxLength(MAX_FIELD_LENGTH),
+                category = obj.optString("category", "").takeMaxLength(MAX_FIELD_LENGTH),
+                equipment = obj.optString("equipment", "").takeMaxLength(MAX_FIELD_LENGTH),
                 targetSets = sets,
                 targetReps = reps,
                 targetWeight = weight,
                 targetAddedWeightKg = addedWeight,
                 targetHoldSeconds = hold,
-                targetDistanceKm = obj.optDouble("distanceKm", obj.optDouble("distance", 0.0))
-                    .coerceAtLeast(0.0),
+                targetDistanceKm = distanceKm,
                 restSeconds = restSeconds,
                 prescription = prescription,
                 weekday = weekday,
@@ -1237,7 +1475,14 @@ object RoutineParser {
         } else {
             item
         }
-        return ScheduledWorkout(item = normalized, weekday = weekday, slot = slot)
+        // A hold/distance target is rebuilt from the numeric fields (mirroring AiRoutineSchedule),
+        // so a reps-only stored prescription cannot hide it on the next load (09-002).
+        val withPrescription = if (hold > 0 || distanceKm > 0.0) {
+            normalized.copy(prescription = buildPrescription(normalized))
+        } else {
+            normalized
+        }
+        return ScheduledWorkout(item = withPrescription, weekday = weekday, slot = slot)
     }
 
     /**
@@ -1252,16 +1497,16 @@ object RoutineParser {
     private fun parseMainSetDefaults(obj: JSONObject): List<RoutineMainSetDefault> {
         val array = obj.optJSONArray("mainSets") ?: return emptyList()
         val result = mutableListOf<RoutineMainSetDefault>()
-        for (i in 0 until array.length()) {
+        for (i in 0 until minOf(array.length(), MAX_ROUTINE_MAIN_SETS)) {
             val row = array.optJSONObject(i) ?: continue
-            val main = row.optInt("main", row.optInt("mainSet", i + 1)).coerceAtLeast(1)
+            val main = row.optInt("main", row.optInt("mainSet", i + 1)).coerceIn(1, 100)
             result += RoutineMainSetDefault(
                 mainSetIndex = main,
                 targetReps = row.optInt("reps", 0).coerceIn(0, 100),
                 targetHoldSeconds = row.optInt("holdSeconds", 0).coerceIn(0, 86400),
-                targetWeight = row.optDouble("weight", 0.0).coerceAtLeast(0.0),
-                targetAddedWeightKg = row.optDouble("addedWeight", 0.0).coerceAtLeast(0.0),
-                targetDistanceKm = row.optDouble("distanceKm", 0.0).coerceAtLeast(0.0),
+                targetWeight = finiteClamped(row.optDouble("weight", 0.0), MAX_ROUTINE_WEIGHT_KG),
+                targetAddedWeightKg = finiteClamped(row.optDouble("addedWeight", 0.0), MAX_ROUTINE_WEIGHT_KG),
+                targetDistanceKm = finiteClamped(row.optDouble("distanceKm", 0.0), MAX_ROUTINE_DISTANCE_KM),
                 restSeconds = row.optInt("restSeconds", 0).coerceIn(0, 600)
             )
         }
@@ -1275,18 +1520,27 @@ object RoutineParser {
     private fun parseDropSets(obj: JSONObject): List<RoutineDropSet> {
         val array = obj.optJSONArray("dropSets") ?: return emptyList()
         val result = mutableListOf<RoutineDropSet>()
-        for (i in 0 until array.length()) {
+        for (i in 0 until minOf(array.length(), MAX_ROUTINE_DROP_SETS)) {
             val drop = array.optJSONObject(i) ?: continue
-            val mainSet = drop.optInt("mainSet", drop.optInt("mainSetIndex", 1)).coerceAtLeast(1)
-            val dropIndex = drop.optInt("drop", drop.optInt("dropIndex", i + 1)).coerceAtLeast(1)
+            val mainSet = drop.optInt("mainSet", drop.optInt("mainSetIndex", 1)).coerceIn(1, 100)
+            val dropIndex = drop.optInt("drop", drop.optInt("dropIndex", i + 1)).coerceIn(1, 100)
             result += RoutineDropSet(
                 mainSetIndex = mainSet,
                 dropIndex = dropIndex,
                 targetReps = drop.optInt("reps", drop.optInt("targetReps", 0)).coerceIn(0, 1000),
                 targetHoldSeconds = drop.optInt("holdSeconds", drop.optInt("targetHoldSeconds", 0)).coerceIn(0, 86400),
-                targetWeight = drop.optDouble("weight", drop.optDouble("targetWeight", 0.0)).coerceAtLeast(0.0),
-                targetAddedWeightKg = drop.optDouble("addedWeight", drop.optDouble("targetAddedWeightKg", 0.0)).coerceAtLeast(0.0),
-                targetDistanceKm = drop.optDouble("distanceKm", drop.optDouble("distance", 0.0)).coerceAtLeast(0.0),
+                targetWeight = finiteClamped(
+                    drop.optDouble("weight", drop.optDouble("targetWeight", 0.0)),
+                    MAX_ROUTINE_WEIGHT_KG
+                ),
+                targetAddedWeightKg = finiteClamped(
+                    drop.optDouble("addedWeight", drop.optDouble("targetAddedWeightKg", 0.0)),
+                    MAX_ROUTINE_WEIGHT_KG
+                ),
+                targetDistanceKm = finiteClamped(
+                    drop.optDouble("distanceKm", drop.optDouble("distance", 0.0)),
+                    MAX_ROUTINE_DISTANCE_KM
+                ),
                 restSeconds = drop.optInt("restSeconds", 0).coerceIn(0, 600)
             )
         }
@@ -1392,7 +1646,7 @@ object RoutineParser {
         exByName: Map<String, Exercise>,
         weekStartsOnMonday: Boolean
     ): List<RoutineDay> {
-        val lines = rawText.lines()
+        val lines = rawText.lines().take(MAX_ROUTINE_TEXT_LINES)
         val daysMap = LinkedHashMap<Int, MutableList<ScheduledWorkout>>()
         val titlesMap = mutableMapOf<Int, String>()
         val notesMap = mutableMapOf<Int, MutableList<String>>()
@@ -1407,6 +1661,7 @@ object RoutineParser {
         var currentDayTitle = ""
         // The exercise a standalone "Drop set: ..." line belongs to.
         var lastWorkout: ScheduledWorkout? = null
+        var parsedItemCount = 0
 
         for (line in lines) {
             val lineTrimmed = line.trim()
@@ -1450,25 +1705,27 @@ object RoutineParser {
                             }
                         }
                         .sortedWith(compareBy({ it.mainSetIndex }, { it.dropIndex }))
-                    val updated = list[index].copy(item = currentItem.copy(dropSets = combined))
+                    // Same legacy-load migration inline drops receive at construction (09-007).
+                    val matchedForDrops = exByName.values.firstOrNull {
+                        currentItem.exerciseId > 0L && it.id == currentItem.exerciseId
+                    } ?: exByName[currentItem.exerciseName.lowercase()]
+                        ?: findMatchingExercise(currentItem.exerciseName, exByName.values)
+                    val mergedItem = currentItem.copy(dropSets = combined)
+                    val migratedItem = if (matchedForDrops != null) {
+                        mergedItem.withLegacyLoadFallback(matchedForDrops.exerciseFields)
+                    } else {
+                        mergedItem
+                    }
+                    val updated = list[index].copy(item = migratedItem)
                     list[index] = updated
                     lastWorkout = updated
                 }
                 continue
             }
 
-            // Coach notes and day descriptions are kept as text and never become exercises
-            if (isCoachNoteLine(lineTrimmed)) {
-                val cleanedNote = cleanNoteText(lineTrimmed)
-                // A bare label such as "**Coach's Note:**" carries no information on its own
-                if (cleanedNote.isNotBlank() && !NOTE_LABEL_ONLY.matches(cleanedNote)) {
-                    notesMap.getOrPut(currentWeekday) { mutableListOf() }.add(cleanedNote)
-                }
-                continue
-            }
-
-            // Anything that reads as a sentence ("Welcome to your program, designed to...") is an
-            // intro or a note, never an exercise. Without this it became exercise #1 of the day.
+            // A line that matches the catalog, or carries a sets x count prescription under a
+            // short name head, is an exercise even when the note/prose heuristics would claim it
+            // (a comma in "Bench Press, Close Grip - 4x8", a "Tempo Squat - 4 x 8") (09-009).
             // A leading list number ("1. ", "2) ") is stripped first so numbered exercise lists
             // are never mistaken for sentences.
             val proseCandidate = lineTrimmed
@@ -1478,9 +1735,32 @@ object RoutineParser {
                 .replaceFirst(Regex("""^\d+[\.\)]\s*"""), "")
                 .substringBefore('|')
                 .trim()
-            // Test the exercise-name head, not the prescription. A comma in "3x8, drop 30kg x8"
-            // used to make the whole line look like prose and silently drop the exercise.
-            if (looksLikeProseNotExercise(nameHeadOfLine(proseCandidate))) {
+            val proseHead = nameHeadOfLine(proseCandidate)
+            val hasPrescriptionShape = Regex("""(?i)(\d+\s*(?:x|×|\*)\s*\d+|\d+\s+sets?\s+(?:of\s+)?\d+)""")
+                .containsMatchIn(lineTrimmed)
+            val headCatalogMatch = if (proseHead.length >= 2) {
+                exByName[proseHead.lowercase()] ?: findMatchingExercise(proseHead, exByName.values)
+            } else {
+                null
+            }
+            val looksLikeExerciseLine = headCatalogMatch != null ||
+                (hasPrescriptionShape && !proseHead.contains('.') &&
+                    proseHead.split(Regex("""\s+""")).count { it.isNotBlank() } <= 8)
+
+            // Coach notes and day descriptions are kept as text and never become exercises
+            if (!looksLikeExerciseLine && isCoachNoteLine(lineTrimmed)) {
+                val cleanedNote = cleanNoteText(lineTrimmed)
+                // A bare label such as "**Coach's Note:**" carries no information on its own
+                if (cleanedNote.isNotBlank() && !NOTE_LABEL_ONLY.matches(cleanedNote)) {
+                    notesMap.getOrPut(currentWeekday) { mutableListOf() }.add(cleanedNote)
+                }
+                continue
+            }
+
+            // Anything that reads as a sentence ("Welcome to your program, designed to...") is an
+            // intro or a note, never an exercise. Test the exercise-name head, not the
+            // prescription: a comma in "3x8, drop 30kg x8" must not make the line look like prose.
+            if (!looksLikeExerciseLine && looksLikeProseNotExercise(proseHead)) {
                 val cleanedNote = cleanNoteText(lineTrimmed)
                 if (cleanedNote.isNotBlank() && !NOTE_LABEL_ONLY.matches(cleanedNote)) {
                     notesMap.getOrPut(currentWeekday) { mutableListOf() }.add(cleanedNote)
@@ -1560,7 +1840,7 @@ object RoutineParser {
             val cleanName = nameCandidate
                 .removePrefix("-").removePrefix("*").trim()
                 .replaceFirst(Regex("""^\d+[\.\)]\s*"""), "").trim()
-                .replace("*", "").replace("•", "").trim()
+                .replace("*", "").replace("•", "").trim().takeMaxLength(MAX_NAME_LENGTH)
             if (cleanName.length < 2) continue
 
             // Look up matching exercise using exact or smart matcher
@@ -1570,29 +1850,117 @@ object RoutineParser {
             var sets = 3
             var reps = 8
             var hold = 0
-            val setsMatch = Regex("""(\d+)\s*(?:sets|x|\*)\s*(\d+)""", RegexOption.IGNORE_CASE).find(prescriptionCandidate)
+            var distanceKm = 0.0
+            var restSeconds = 0
+
+            // Rest is read first and removed from the text searched for a hold, so a rest
+            // interval can never be recorded as the hold itself (09-002).
+            val restMatch = Regex("""(?i)\brest(?:ing)?(?:\s+for)?\s*(\d+)\s*(seconds?|secs?|minutes?|mins?|s)?\b""")
+                .find(prescriptionCandidate)
+                ?: Regex("""(?i)(\d+)\s*(seconds?|secs?|minutes?|mins?|s)\b\s*(?:rest|between sets)\b""")
+                    .find(prescriptionCandidate)
+            var prescriptionWithoutRest = prescriptionCandidate
+            if (restMatch != null) {
+                val restCount = restMatch.groupValues[1].toLongOrNull() ?: 0L
+                val restUnit = restMatch.groupValues[2].lowercase()
+                restSeconds = if (restUnit.startsWith("min")) {
+                    (restCount * 60L).coerceIn(0L, 600L).toInt()
+                } else {
+                    restCount.coerceIn(0L, 600L).toInt()
+                }
+                prescriptionWithoutRest = prescriptionCandidate.replaceRange(restMatch.range, " ")
+            }
+            val distanceFromText = { text: String ->
+                val distMatch = Regex("""(?i)(\d+(?:[.,]\d+)?)\s*(kilometres?|kilometers?|km|miles?|mi)\b""")
+                    .find(text)
+                if (distMatch == null) {
+                    0.0
+                } else {
+                    val distValue = distMatch.groupValues[1].replace(',', '.').toDoubleOrNull() ?: 0.0
+                    val distUnit = distMatch.groupValues[2].lowercase()
+                    finiteClamped(
+                        if (distUnit == "mi" || distUnit.startsWith("mile")) distValue * 1.609344 else distValue,
+                        MAX_ROUTINE_DISTANCE_KM
+                    )
+                }
+            }
+            val holdFromText = { text: String ->
+                val minMatch = Regex("""(?i)(\d+)\s*(?:minutes?|mins?)\b""").find(text)
+                if (minMatch != null) {
+                    ((minMatch.groupValues[1].toLongOrNull() ?: 0L) * 60L).coerceIn(0L, 86400L).toInt()
+                } else {
+                    (Regex("""(?i)(\d+)\s*(?:seconds?|secs?|s)\b""").find(text)
+                        ?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0).coerceIn(0, 86400)
+                }
+            }
+
+            // The unit after the sets x count decides what the count is (09-002): seconds/minutes
+            // are a hold, km/miles a distance, anything else reps.
+            val setsMatch = Regex(
+                """(?i)(\d+)\s*(?:sets?\s*(?:of\s*)?|x|×|\*)\s*(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(reps?|seconds?|secs?|minutes?|mins?|kilometres?|kilometers?|km|miles?|mi|s)?"""
+            ).find(prescriptionCandidate)
             if (setsMatch != null) {
-                sets = setsMatch.groupValues[1].toIntOrNull() ?: 3
-                reps = setsMatch.groupValues[2].toIntOrNull() ?: 8
+                sets = (setsMatch.groupValues[1].toIntOrNull() ?: 3).coerceIn(1, 100)
+                val countText = setsMatch.groupValues[2].replace(',', '.')
+                val countUnit = setsMatch.groupValues[3].lowercase()
+                when {
+                    countUnit == "s" || countUnit.startsWith("sec") -> {
+                        hold = (countText.toDoubleOrNull() ?: 0.0).toInt().coerceIn(0, 86400)
+                        reps = 0
+                    }
+                    countUnit.startsWith("min") -> {
+                        hold = ((countText.toDoubleOrNull() ?: 0.0) * 60).toInt().coerceIn(0, 86400)
+                        reps = 0
+                    }
+                    countUnit == "km" || countUnit.startsWith("kilometer") ||
+                        countUnit.startsWith("kilometre") || countUnit == "mi" ||
+                        countUnit.startsWith("mile") -> {
+                        val countValue = countText.toDoubleOrNull() ?: 0.0
+                        distanceKm = finiteClamped(
+                            if (countUnit == "mi" || countUnit.startsWith("mile")) {
+                                countValue * 1.609344
+                            } else {
+                                countValue
+                            },
+                            MAX_ROUTINE_DISTANCE_KM
+                        )
+                        reps = 0
+                    }
+                    else -> reps = (countText.toIntOrNull() ?: countText.toDoubleOrNull()?.toInt() ?: 8)
+                        .coerceIn(0, 1000)
+                }
+                // Separate trailing segments ("8 reps / 45s / 0.4 km") still carry their own targets.
+                if (hold == 0) hold = holdFromText(prescriptionWithoutRest)
+                if (distanceKm == 0.0) distanceKm = distanceFromText(prescriptionWithoutRest)
             } else {
-                val singleSetMatch = Regex("""(\d+)\s*sets?""", RegexOption.IGNORE_CASE).find(prescriptionCandidate)
-                if (singleSetMatch != null) sets = singleSetMatch.groupValues[1].toIntOrNull() ?: 3
-                val repsMatch = Regex("""(\d+)\s*reps?""", RegexOption.IGNORE_CASE).find(prescriptionCandidate)
-                if (repsMatch != null) reps = repsMatch.groupValues[1].toIntOrNull() ?: 8
-                val secMatch = Regex("""(\d+)\s*(?:s|sec|seconds)""", RegexOption.IGNORE_CASE).find(prescriptionCandidate)
-                if (secMatch != null) hold = secMatch.groupValues[1].toIntOrNull() ?: 0
+                val singleSetMatch = Regex("""(?i)(\d+)\s*sets?\b""").find(prescriptionCandidate)
+                if (singleSetMatch != null) {
+                    sets = (singleSetMatch.groupValues[1].toIntOrNull() ?: 3).coerceIn(1, 100)
+                }
+                val repsMatch = Regex("""(?i)(\d+)\s*reps?\b""").find(prescriptionCandidate)
+                distanceKm = distanceFromText(prescriptionWithoutRest)
+                hold = holdFromText(prescriptionWithoutRest)
+                if (repsMatch != null) {
+                    reps = (repsMatch.groupValues[1].toIntOrNull() ?: 8).coerceIn(0, 1000)
+                } else if (hold > 0 || distanceKm > 0.0) {
+                    reps = 0
+                }
             }
 
             val cleanedPrescription = shortPrescription(prescriptionCandidate, matchedEquipment)
             val finalPrescription = cleanedPrescription.ifBlank {
-                if (hold > 0) "$sets sets x ${hold}s"
-                else "$sets sets x $reps reps"
+                when {
+                    hold > 0 && reps > 0 -> "$sets sets x $reps reps / ${hold}s"
+                    hold > 0 -> "$sets sets x ${hold}s"
+                    distanceKm > 0.0 -> "$sets sets x ${formatKm(distanceKm)} km"
+                    else -> "$sets sets x $reps reps"
+                }
             }
 
             // The prescription is the only place a pasted program carries its load, e.g.
             // "3x8 @ 34kg". Without this the text-to-JSON migration wrote 0 for every exercise.
             val (textWeight, textAddedWeight) = parsePrescribedLoad(prescriptionCandidate)
-            val item = if (matched != null) {
+            val parsedItem = if (matched != null) {
                 RoutineExerciseItem(
                     exerciseId = matched.id,
                     exerciseName = matched.name,
@@ -1604,11 +1972,13 @@ object RoutineParser {
                     targetWeight = textWeight,
                     targetAddedWeightKg = textAddedWeight,
                     targetHoldSeconds = hold,
+                    targetDistanceKm = distanceKm,
+                    restSeconds = restSeconds,
                     prescription = finalPrescription,
                     weekday = currentWeekday,
                     dayTitle = currentDayTitle,
                     dropSets = parseInlineDropSets(prescriptionCandidate, sets)
-                ).withLegacyLoadFallback(matched.exerciseFields)
+                )
             } else {
                 RoutineExerciseItem(
                     exerciseId = 0L,
@@ -1621,15 +1991,31 @@ object RoutineParser {
                     targetWeight = textWeight,
                     targetAddedWeightKg = textAddedWeight,
                     targetHoldSeconds = hold,
+                    targetDistanceKm = distanceKm,
+                    restSeconds = restSeconds,
                     prescription = finalPrescription,
                     weekday = currentWeekday,
                     dayTitle = currentDayTitle,
                     dropSets = parseInlineDropSets(prescriptionCandidate, sets)
                 )
             }
+            // Hold/distance targets are rebuilt from the numeric fields (09-002), matching
+            // displayPrescription, so the stored text cannot read as a plain rep target.
+            val prescribedItem = if (hold > 0 || distanceKm > 0.0) {
+                parsedItem.copy(prescription = buildPrescription(parsedItem))
+            } else {
+                parsedItem
+            }
+            val item = if (matched != null) {
+                prescribedItem.withLegacyLoadFallback(matched.exerciseFields)
+            } else {
+                prescribedItem
+            }
             val scheduled = ScheduledWorkout(item = item, weekday = currentWeekday, slot = currentSlot)
             daysMap.getOrPut(currentWeekday) { mutableListOf() }.add(scheduled)
             lastWorkout = scheduled
+            parsedItemCount++
+            if (parsedItemCount >= MAX_ROUTINE_ITEMS) break
         }
 
         val nonNullDays = daysMap.filter { it.value.isNotEmpty() }
@@ -1769,7 +2155,8 @@ sealed interface UnstructuredParseState {
     data class Success(
         val routine: SavedRoutine,
         val newExercisesCreated: List<Exercise>,
-        val exerciseCount: Int
+        val exerciseCount: Int,
+        val isSaved: Boolean = false
     ) : UnstructuredParseState
 }
 

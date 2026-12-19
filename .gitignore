@@ -10,6 +10,8 @@
 
 # Local agent/QA scratch files
 /.tmp/
+/.androidforge/
+/.artifacts/
 
 # Local release artefacts and backups (never published)
 /apk/
@@ -21,10 +23,14 @@ local.properties
 *.keystore
 *.jks
 *.p12
+*.pem
 *.pfx
 *.pepk
 *.base64
 .env
+.env.*
+!.env.example
+google-services.json
 Key.txt
 my-release-key
 my-upload-key.jks

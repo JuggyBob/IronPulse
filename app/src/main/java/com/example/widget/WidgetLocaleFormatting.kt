@@ -6,21 +6,42 @@
  */
 package com.example.widget
 
+import android.content.Context
+import com.example.data.locale.AppLanguage
+import com.example.data.locale.AppLocale
 import com.example.data.model.Weekday
 import java.util.Locale
 
 /**
  * The single locale seam for widget display text.
  *
- * Interim behaviour: [currentLocale] follows `Locale.getDefault()`. When the app persists a
- * per-app language, only this function needs to change to read that preference; every widget
- * weekday label and initial goes through here, so no English weekday name or first letter is
- * hardcoded in the widget code. [localizedWeekday] accepts an explicit locale so tests (and a
- * future injected locale) can verify non-English output without mutating the JVM default.
+ * The persisted per-app language is authoritative: [currentLocale] overloads taking a
+ * [Context] and [localizedContext] read it (blocking, the pattern used at cold start), so a
+ * widget/receiver process started cold does not fall back to the system locale on pre-33
+ * devices. Only this seam reads the preference; every widget weekday label and initial goes
+ * through here, so no English weekday name or first letter is hardcoded in the widget code.
+ * [localizedWeekday] accepts an explicit locale so tests (and a future injected locale) can
+ * verify non-English output without mutating the JVM default.
  */
 internal object WidgetLocaleFormatting {
 
     fun currentLocale(): Locale = Locale.getDefault()
+
+    /** The persisted app language, adopting a platform (API 33+) choice when none is stored. */
+    fun persistedLanguage(context: Context): AppLanguage {
+        val tag = AppLocale.persistedTagBlocking(context)
+        return if (tag.isBlank()) {
+            AppLocale.platformLanguage(context) ?: AppLanguage.DEFAULT
+        } else {
+            AppLanguage.fromTag(tag)
+        }
+    }
+
+    fun currentLocale(context: Context): Locale = persistedLanguage(context).displayLocale
+
+    /** A context whose resources use the persisted language, for cold widget/receiver processes. */
+    fun localizedContext(context: Context): Context =
+        AppLocale.wrap(context.applicationContext, persistedLanguage(context))
 
     /** A locale-aware weekday name, via the app's existing shared Weekday helper. */
     fun localizedWeekday(weekday: Int, locale: Locale = currentLocale()): String =

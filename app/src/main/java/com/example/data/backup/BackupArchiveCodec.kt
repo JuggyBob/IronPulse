@@ -8,6 +8,7 @@ package com.example.data.backup
 
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -22,13 +23,16 @@ import java.util.zip.ZipOutputStream
 /**
  * Limits that turn a malicious or broken archive into a safe validation failure.
  *
- * The defaults are deliberately much larger than a real IronPulse backup but small enough that a
- * zip bomb cannot exhaust the process. Tests pass smaller limits.
+ * The defaults are sized for a realistic backup (including the 20 MB Home photo cap) while staying
+ * well below typical Android heap limits: the reader retains every section in memory and the
+ * migration path copies them again, so the caps must leave headroom for those copies. Checksums
+ * and these limits detect corruption and oversized archives; nothing in the archive authenticates
+ * its creator. Tests pass smaller limits.
  */
 data class BackupArchiveLimits(
-    val maxArchiveBytes: Long = 256L * 1024 * 1024,
-    val maxTotalUncompressedBytes: Long = 512L * 1024 * 1024,
-    val maxEntryBytes: Long = 128L * 1024 * 1024,
+    val maxArchiveBytes: Long = 64L * 1024 * 1024,
+    val maxTotalUncompressedBytes: Long = 64L * 1024 * 1024,
+    val maxEntryBytes: Long = 32L * 1024 * 1024,
     val maxEntries: Int = 64,
     val maxCompressionRatio: Long = 500L
 )
@@ -174,7 +178,8 @@ class BackupArchiveWriter(
 
 /**
  * Reads and verifies one archive. Nothing outside the archive is touched until this class returns a
- * complete, checksum-validated payload.
+ * complete, checksum-validated payload. Checksums detect accidental corruption only: they live in
+ * the same archive as the data they describe and prove nothing about who created it.
  */
 class BackupArchiveReader(
     private val file: File,
@@ -262,7 +267,13 @@ class BackupArchiveReader(
                             BackupErrorCode.TOO_LARGE
                         )
                     }
-                    verifyChecksum(entry.path, bytes, checksums)
+                    val actualDigest = verifyChecksum(entry.path, bytes, checksums)
+                    if (!actualDigest.equals(entry.sha256, ignoreCase = true)) {
+                        throw BackupException(
+                            "A file in the backup does not match the checksum in its manifest.",
+                            BackupErrorCode.CHECKSUM_MISMATCH
+                        )
+                    }
                     if (bytes.size.toLong() != entry.size) {
                         throw BackupException(
                             "A file in the backup does not match the size in its manifest.",
@@ -280,6 +291,14 @@ class BackupArchiveReader(
             }
         } catch (e: BackupException) {
             throw e
+        } catch (e: OutOfMemoryError) {
+            // An Error, not an Exception: without this conversion it escapes every BackupException
+            // handler on the import path instead of failing safely with "nothing was changed".
+            throw BackupException(
+                "The selected backup is too large for this app to import safely. Nothing was changed.",
+                BackupErrorCode.TOO_LARGE,
+                e
+            )
         } catch (e: Exception) {
             throw BackupException(
                 "The selected file is not a readable IronPulse backup, or it is corrupted.",
@@ -355,28 +374,38 @@ class BackupArchiveReader(
         if (size < 0L || size > limits.maxEntryBytes || size > Int.MAX_VALUE) {
             throw BackupException("The backup contains an entry with an invalid size.", BackupErrorCode.TOO_LARGE)
         }
-        val expected = size.toInt()
-        val bytes = ByteArray(expected)
+        // Never allocate from the untrusted header size: grow only as bytes actually arrive, and
+        // fail as soon as the real stream exceeds the claim or the per-entry cap.
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
         BufferedInputStream(zip.getInputStream(entry)).use { input ->
-            var offset = 0
-            while (offset < expected) {
-                val read = input.read(bytes, offset, expected - offset)
-                if (read < 0) {
+            var total = 0L
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                total += read
+                if (total > limits.maxEntryBytes) {
                     throw BackupException(
-                        "The backup is truncated.",
+                        "An entry in the backup is too large for this app to import safely.",
+                        BackupErrorCode.TOO_LARGE
+                    )
+                }
+                if (total > size) {
+                    throw BackupException(
+                        "A backup entry is larger than its archive index says.",
                         BackupErrorCode.MALFORMED_ARCHIVE
                     )
                 }
-                offset += read
+                out.write(buffer, 0, read)
             }
-            if (input.read() != -1) {
+            if (total < size) {
                 throw BackupException(
-                    "A backup entry is larger than its archive index says.",
+                    "The backup is truncated.",
                     BackupErrorCode.MALFORMED_ARCHIVE
                 )
             }
         }
-        return bytes
+        return out.toByteArray()
     }
 
     private fun parseManifest(bytes: ByteArray): BackupManifest {
@@ -391,10 +420,14 @@ class BackupArchiveReader(
             throw BackupException("The selected file is not an IronPulse backup.", BackupErrorCode.INVALID_MANIFEST)
         }
         if (manifest.appVersionName.length !in 1..64 ||
+            manifest.appVersionCode <= 0 ||
             manifest.exportedAt.length !in 1..64 ||
             manifest.exportedAtEpochMillis < 0L
         ) {
             throw BackupException("The backup manifest contains invalid values.", BackupErrorCode.INVALID_MANIFEST)
+        }
+        if (!exportedAtMatchesEpoch(manifest.exportedAt, manifest.exportedAtEpochMillis)) {
+            throw BackupException("The backup manifest contains an invalid export time.", BackupErrorCode.INVALID_MANIFEST)
         }
         if (manifest.serialization != BackupFormat.SERIALIZATION_JSON ||
             manifest.archive != BackupFormat.ARCHIVE_ZIP
@@ -404,7 +437,27 @@ class BackupArchiveReader(
                 BackupErrorCode.UNSUPPORTED_FORMAT
             )
         }
+        if (manifest.files.map { it.path }.distinct().size != manifest.files.size) {
+            throw BackupException(
+                "The backup manifest lists a file more than once.",
+                BackupErrorCode.INVALID_MANIFEST
+            )
+        }
         return manifest
+    }
+
+    private fun exportedAtMatchesEpoch(exportedAt: String, epochMillis: Long): Boolean {
+        // The writer emits UTC ISO-8601 (with millis). Accept the same instant without millis too,
+        // but never a string that disagrees with the epoch the preview actually displays.
+        val patterns = listOf("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'")
+        return patterns.any { pattern ->
+            val format = java.text.SimpleDateFormat(pattern, Locale.US).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC")
+                isLenient = false
+            }
+            val parsed = runCatching { format.parse(exportedAt) }.getOrNull()
+            parsed != null && format.format(parsed) == exportedAt && parsed.time == epochMillis
+        }
     }
 
     private fun parseChecksums(bytes: ByteArray): BackupChecksums {
@@ -547,7 +600,7 @@ class BackupArchiveReader(
         }
     }
 
-    private fun verifyChecksum(path: String, bytes: ByteArray, checksums: BackupChecksums) {
+    private fun verifyChecksum(path: String, bytes: ByteArray, checksums: BackupChecksums): String {
         val expected = checksums.entries[path]
             ?: throw BackupException("The backup has no checksum for an entry.", BackupErrorCode.CHECKSUM_MISMATCH)
         val actual = sha256(bytes)
@@ -557,6 +610,7 @@ class BackupArchiveReader(
                 BackupErrorCode.CHECKSUM_MISMATCH
             )
         }
+        return actual
     }
 
     private fun verifyZipSignature(file: File) {

@@ -52,8 +52,14 @@
     <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
     <string name="workout_removed_from_workout">%1$s removed from this workout</string>
     <string name="workout_undo">Undo</string>
+    <string name="workout_duplicate_prescription_warning">%1$s is programmed more than once in this routine — it appears once in this workout; the second copy stays in your saved routine.</string>
+    <string name="workout_stop_timer_a11y">Stop rest timer</string>
+    <string name="workout_restart_timer_a11y">Restart rest timer</string>
+    <string name="workout_exact_alarm_allow">Allow exact alarms</string>
+    <string name="workout_set_deleted">Set deleted</string>
     <string name="workout_no_exercises_yet">No exercises in this workout yet.</string>
     <string name="workout_superset_title">Superset</string>
+    <string name="workout_superset_unavailable" translatable="true">No adjacent exercise can be linked right now. Each exercise needs at least one set and must not already be in a superset.</string>
     <string name="workout_superset_description">Link this exercise with an adjacent exercise. Each keeps its own sets.</string>
     <string name="workout_close_superset_a11y">Close superset dialog</string>
     <string name="workout_link_previous">Link previous</string>

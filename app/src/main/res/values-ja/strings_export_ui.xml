@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">形式を選択してください。プレビューには保存ファイルと同じデータが使用されます。</string>
     <string name="export_ui_preparing" translatable="true">%1$sを準備中…</string>
     <string name="export_ui_format_preview" translatable="true">%1$sのプレビュー</string>
+    <string name="export_ui_pdf_preview_limited">プレビューは %2$d ページ中最初の %1$d ページを表示しています。</string>
+    <string name="export_ui_pdf_preview_unavailable">PDFプレビューを利用できません — ファイルは正常に作成されました。</string>
     <string name="export_ui_pdf_page" translatable="true">PDF %1$dページ</string>
     <string name="export_ui_export" translatable="true">エクスポート</string>
     <string name="export_ui_cancel" translatable="true">キャンセル</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">カンマ区切り値</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Excelブック</string>
     <string name="export_ui_no_rows" translatable="true">プレビューする行がありません。</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">あと%1$dページ</string>
 </resources>

@@ -52,15 +52,16 @@ object AiExerciseFactory {
         if (GibberishNameDetector.isGibberish(name)) return null
 
         val category = obj.optString("category", "").trim()
-        val validCategory = if (MuscleCategory.ALL.contains(category)) category else "Calisthenics"
-        val rawType = obj.optString("exerciseType", "").trim().uppercase()
-        val validType = when (rawType) {
-            ExerciseType.ADDED_WEIGHT -> ExerciseType.ADDED_WEIGHT
-            ExerciseType.PURE_BODYWEIGHT -> ExerciseType.PURE_BODYWEIGHT
-            ExerciseType.CARDIO -> ExerciseType.CARDIO
-            else -> ExerciseType.STANDARD_WEIGHT
-        }
-        val equipment = obj.optString("equipment", "").trim().ifBlank { "Bodyweight" }
+        // Canonicalize closed vocabularies case-insensitively at write time (08-006 writer side).
+        val validCategory = MuscleCategory.ALL.firstOrNull {
+            it.equals(category, ignoreCase = true)
+        } ?: MuscleCategory.CALISTHENICS
+        val rawType = obj.optString("exerciseType", "").trim()
+        val validType = ExerciseType.ALL.firstOrNull {
+            it.equals(rawType, ignoreCase = true)
+        } ?: ExerciseType.STANDARD_WEIGHT
+        val equipment = obj.optString("equipment", "").trim().replace(Regex("\\s+"), " ")
+            .ifBlank { "Bodyweight" }
         val description = obj.optString("description", "").trim().ifBlank {
             "$name performed with $equipment."
         }
@@ -71,22 +72,32 @@ object AiExerciseFactory {
         } else {
             ExerciseSchema.categoryToBodyPart(validCategory)
         }
-        val target = ExerciseSchema.canonicalTarget(
-            obj.optString("target", "").trim().ifBlank { fallbackTargetForCategory(validCategory) }
-        )
+        val rawTarget = obj.optString("target", "").trim()
+        val target = if (ExerciseSchema.isKnownTarget(rawTarget)) {
+            ExerciseSchema.canonicalTarget(rawTarget)
+        } else {
+            fallbackTargetForCategory(validCategory)
+        }
         val secondary = obj.optJSONArray("secondaryMuscles")?.let { arr ->
             (0 until arr.length())
-                .mapNotNull { ExerciseSchema.canonicalTarget(arr.optString(it)).takeIf(String::isNotBlank) }
+                .mapNotNull { index ->
+                    val raw = arr.optString(index)
+                    if (ExerciseSchema.isKnownTarget(raw)) {
+                        ExerciseSchema.canonicalTarget(raw)
+                    } else {
+                        null
+                    }
+                }
+                .distinct()
         }.orEmpty()
         val rawFields = obj.optJSONArray("supportedFields")
         val requestedFields = rawFields?.let { arr ->
             (0 until arr.length()).mapNotNull { index -> ExerciseField.fromId(arr.optString(index)) }
         }.orEmpty()
-        val fields = runCatching {
-            ExerciseFieldCatalog.validate(
-                requestedFields.ifEmpty { ExerciseFieldCatalog.defaultsForType(validType) }
-            )
-        }.getOrElse { ExerciseFieldCatalog.defaultsForType(validType) }
+        val fields = ExerciseFieldCatalog.safeExplicit(
+            requestedFields.ifEmpty { ExerciseFieldCatalog.defaultsForType(validType) },
+            validType
+        )
 
         return Exercise(
             name = name,

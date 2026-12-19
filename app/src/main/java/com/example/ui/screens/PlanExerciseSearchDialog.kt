@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -62,6 +64,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,11 +80,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
+import com.example.data.localization.LocalExerciseLocale
+import com.example.data.localization.LocalExerciseTranslations
 import com.example.data.localization.localized
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseDisplay
 import com.example.data.model.ExerciseSchema
 import com.example.data.model.ExerciseSearch
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.data.model.ReservedExerciseNames
+import com.example.ui.components.dialogs.ExerciseDetailDialog
 import com.example.ui.theme.CoralOrange
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -106,11 +113,19 @@ fun PlanExerciseSearchDialog(
     allExercises: List<Exercise>,
     alreadyAddedIds: Set<Long>,
     unitSuffix: String,
+    isCatalogReady: Boolean = true,
     onAdd: (Exercise) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** True while the AI is filling in an exercise the search could not find. */
+    isAiWorking: Boolean = false,
+    /** The last AI refusal, kept on screen so the two shortcuts never fail silently. */
+    aiErrorMessage: String? = null,
+    onAskAi: (String) -> Unit = {},
+    onCreateMissing: (String) -> Unit = {},
+    onClearAiError: () -> Unit = {}
 ) {
-    var query by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf(ALL_CATEGORIES) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var selectedCategory by rememberSaveable { mutableStateOf(ALL_CATEGORIES) }
     var visible by remember { mutableStateOf(false) }
     var detailExercise by remember { mutableStateOf<Exercise?>(null) }
     val scope = rememberCoroutineScope()
@@ -133,13 +148,76 @@ fun PlanExerciseSearchDialog(
         resultListState.scrollToItem(0)
     }
 
-    val results = remember(allExercises, query, selectedCategory) {
+    val trimmedQuery = query.trim()
+    // "user_generated" and "ai_generated" are flags rather than text: they list the athlete's own
+    // rows and the AI-registered rows. The routine picker used to rank them as ordinary words and
+    // returned nothing, while the same search worked on the workout page.
+    val isUserGeneratedFilter =
+        trimmedQuery.equals(ReservedExerciseNames.USER_GENERATED, ignoreCase = true)
+    val isAiGeneratedFilter =
+        trimmedQuery.equals(ReservedExerciseNames.AI_GENERATED, ignoreCase = true)
+    val isMagicTag = isUserGeneratedFilter || isAiGeneratedFilter
+    // Localized display text keyed by exercise id (25-009): rows show localized names, so the
+    // search must also match them, not only the canonical English name/category/equipment.
+    val exerciseTranslations = LocalExerciseTranslations.current
+    val exerciseLocale = LocalExerciseLocale.current
+    val localizedById = remember(allExercises, exerciseTranslations, exerciseLocale) {
+        allExercises.associate { exercise ->
+            exercise.id to ExerciseDisplay.from(
+                exercise,
+                exerciseTranslations[exercise.sourceId],
+                exerciseLocale
+            )
+        }
+    }
+    val hasLocalizedNames = remember(localizedById) {
+        localizedById.values.any { it.isTranslated }
+    }
+    val results = remember(allExercises, query, selectedCategory, localizedById, hasLocalizedNames) {
         val pool = if (selectedCategory == ALL_CATEGORIES) {
             allExercises
         } else {
             allExercises.filter { it.category.equals(selectedCategory, ignoreCase = true) }
         }
-        ExerciseSearch.rank(pool, query)
+        when {
+            isUserGeneratedFilter -> pool.filter { it.isCustom && !it.isAiGenerated }
+            isAiGeneratedFilter -> pool.filter { it.isAiGenerated }
+            else -> {
+                val canonical = ExerciseSearch.rank(pool, query)
+                if (!hasLocalizedNames || query.isBlank()) {
+                    canonical
+                } else {
+                    val localizedCopies = pool.map { exercise ->
+                        val display = localizedById[exercise.id]
+                        if (display == null || !display.isTranslated) {
+                            exercise
+                        } else {
+                            exercise.copy(
+                                name = display.name,
+                                category = display.category,
+                                equipment = display.equipment
+                            )
+                        }
+                    }
+                    val localizedRanked = ExerciseSearch.rank(localizedCopies, query)
+                    val normalizedQuery = ExerciseSearch.normalize(query)
+                    val exactLocalizedIds = if (normalizedQuery.isEmpty()) {
+                        emptyList()
+                    } else {
+                        localizedRanked
+                            .filter { exercise ->
+                                ExerciseSearch.normalize(localizedById[exercise.id]?.name.orEmpty()) ==
+                                    normalizedQuery
+                            }
+                            .map { it.id }
+                    }
+                    val byId = pool.associateBy { it.id }
+                    (exactLocalizedIds + canonical.map { it.id } + localizedRanked.map { it.id })
+                        .distinct()
+                        .mapNotNull { byId[it] }
+                }
+            }
+        }
     }
 
     val close: () -> Unit = {
@@ -231,7 +309,10 @@ fun PlanExerciseSearchDialog(
 
                         OutlinedTextField(
                             value = query,
-                            onValueChange = { query = it },
+                            onValueChange = { next ->
+                                query = next
+                                if (next.isNotBlank()) onClearAiError()
+                            },
                             placeholder = { Text(stringResource(R.string.plan_search_placeholder)) },
                             leadingIcon = {
                                 Icon(
@@ -314,7 +395,8 @@ fun PlanExerciseSearchDialog(
                                         stringResource(R.string.plan_search_all_count, results.size)
                                     query.isBlank() -> stringResource(
                                         R.string.plan_search_category_count,
-                                        selectedCategory,
+                                        categories.firstOrNull { it.first == selectedCategory }?.second
+                                            ?: selectedCategory,
                                         results.size
                                     )
                                     else -> pluralStringResource(
@@ -345,33 +427,53 @@ fun PlanExerciseSearchDialog(
                         Spacer(Modifier.height(6.dp))
 
                         if (results.isEmpty()) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Icon(
-                                    Icons.Default.Search,
-                                    contentDescription = null,
-                                    tint = TextMuted.copy(alpha = 0.55f),
-                                    modifier = Modifier.size(38.dp)
-                                )
-                                Spacer(Modifier.height(10.dp))
-                                Text(
-                                    stringResource(R.string.plan_search_empty_title),
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    color = TextWhite
-                                )
-                                Text(
-                                    stringResource(R.string.plan_search_empty_body),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = TextMuted,
-                                    textAlign = TextAlign.Center
-                                )
+                            if (trimmedQuery.isNotBlank() && !isMagicTag && isCatalogReady) {
+                                // Nothing in the catalog matches: offer the same two shortcuts
+                                // the older routine builder had, right here in the picker.
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f)
+                                        .verticalScroll(rememberScrollState()),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    NoExerciseFoundCard(
+                                        searchedName = trimmedQuery,
+                                        isAiWorking = isAiWorking,
+                                        aiErrorMessage = aiErrorMessage,
+                                        onAskAi = { onAskAi(trimmedQuery) },
+                                        onCreateIt = { onCreateMissing(trimmedQuery) }
+                                    )
+                                }
+                            } else {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Icon(
+                                        Icons.Default.Search,
+                                        contentDescription = null,
+                                        tint = TextMuted.copy(alpha = 0.55f),
+                                        modifier = Modifier.size(38.dp)
+                                    )
+                                    Spacer(Modifier.height(10.dp))
+                                    Text(
+                                        stringResource(R.string.plan_search_empty_title),
+                                        style = MaterialTheme.typography.titleMedium.copy(
+                                            fontWeight = FontWeight.Bold
+                                        ),
+                                        color = TextWhite
+                                    )
+                                    Text(
+                                        stringResource(R.string.plan_search_empty_body),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = TextMuted,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
                             }
                         } else {
                             LazyColumn(

@@ -52,8 +52,14 @@
     <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
     <string name="workout_removed_from_workout">已从此训练中移除 %1$s</string>
     <string name="workout_undo">撤销</string>
+    <string name="workout_duplicate_prescription_warning">%1$s 在此计划中被多次编排 — 本次锻炼仅显示一次；第二份仍保留在已保存的计划中。</string>
+    <string name="workout_stop_timer_a11y">停止休息计时器</string>
+    <string name="workout_restart_timer_a11y">重启休息计时器</string>
+    <string name="workout_exact_alarm_allow">允许精确闹钟</string>
+    <string name="workout_set_deleted">已删除该组</string>
     <string name="workout_no_exercises_yet">此训练中尚无动作。</string>
     <string name="workout_superset_title">超级组</string>
+    <string name="workout_superset_unavailable" translatable="true">目前无法链接相邻的练习。每个练习至少需要一组，并且不能已在超级组中。</string>
     <string name="workout_superset_description">将此动作与相邻动作关联。每个动作保留各自的组。</string>
     <string name="workout_close_superset_a11y">关闭超级组对话框</string>
     <string name="workout_link_previous">关联上一个</string>

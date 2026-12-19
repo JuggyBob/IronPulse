@@ -107,7 +107,8 @@ Worth knowing, because they are deliberate and should stay that way:
   permission, with a permission recheck, active-Schedule check, stale-signature check and one Room
   transaction. There is no general AI database-write tool.
 - **The API key is never committed.** `.env`, `local.properties`, `*.jks` and `*.keystore` are
-  gitignored, and CI scans every push for secrets.
+  gitignored, and CI scans every push for secrets, including the full commit history - so a
+  key that was committed and later removed still fails the scan, and still has to be rotated.
 - **Release signing keys are not in the repository.**
 - **Gallery picks are copied into app-private storage.** The picker's own `content://` grant is
   short-lived and cannot be persisted, so the bytes are copied at the moment of the pick and only
@@ -125,12 +126,6 @@ Worth knowing, because they are deliberate and should stay that way:
   whitespace or control characters are prefixed with an apostrophe, and XLSX text strips
   XML-illegal control characters, so a crafted backup cannot turn an export into an executable
   spreadsheet or a corrupt workbook.
-- **`MainActivity` is not exported.** It can only be started by the app's own components and
-  launcher aliases; other apps cannot launch it directly.
-- **Update downloads are bounded and named locally.** A release asset larger than 200 MB is
-  rejected, the download is checked against the published release before installation, and the
-  local file name is resolved inside the app's update directory so a remote name cannot place it
-  elsewhere.
 
 ---
 

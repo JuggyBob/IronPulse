@@ -68,6 +68,12 @@ class PlanRepository(private val db: AppDatabase) {
 
     suspend fun deleteRoutine(routineId: Long) {
         db.withTransaction {
+            // 08-001: clear future materialized rows of schedules that referenced this
+            // routine (past planned rows remain as history).
+            db.scheduleDao().deleteFutureScheduleDaysForRoutine(
+                routineId,
+                com.example.data.model.ActivityHeatmap.startOfDay(System.currentTimeMillis())
+            )
             scheduleDao.clearRoutineReferences(routineId)
             routineDao.deleteRoutineById(routineId)
         }
@@ -78,6 +84,10 @@ class PlanRepository(private val db: AppDatabase) {
         if (routineIds.isEmpty()) return
         db.withTransaction {
             routineIds.distinct().forEach { routineId ->
+                db.scheduleDao().deleteFutureScheduleDaysForRoutine(
+                    routineId,
+                    com.example.data.model.ActivityHeatmap.startOfDay(System.currentTimeMillis())
+                )
                 scheduleDao.clearRoutineReferences(routineId)
                 routineDao.deleteRoutineById(routineId)
             }
@@ -142,6 +152,7 @@ class PlanRepository(private val db: AppDatabase) {
     suspend fun deleteSchedule(scheduleId: Long) {
         db.withTransaction {
             scheduleDao.deleteDaysForSchedule(scheduleId)
+            db.scheduleDao().deleteScheduleDaysForOwner(scheduleId)
             scheduleDao.getScheduleById(scheduleId)?.let { scheduleDao.deleteSchedule(it) }
         }
     }
@@ -152,6 +163,7 @@ class PlanRepository(private val db: AppDatabase) {
         db.withTransaction {
             scheduleIds.distinct().forEach { scheduleId ->
                 scheduleDao.deleteDaysForSchedule(scheduleId)
+                db.scheduleDao().deleteScheduleDaysForOwner(scheduleId)
                 scheduleDao.getScheduleById(scheduleId)?.let { scheduleDao.deleteSchedule(it) }
             }
         }
@@ -162,6 +174,7 @@ class PlanRepository(private val db: AppDatabase) {
         db.withTransaction {
             scheduleDao.deleteAllScheduleSlots()
             scheduleDao.deleteAllSchedules()
+            db.scheduleDao().deleteAllScheduleDays()
         }
     }
 
@@ -257,14 +270,21 @@ class PlanRepository(private val db: AppDatabase) {
             return@withTransaction CreatedPlan(listOf(routineId), null)
         }
 
+        // Items with no (or an invalid) weekday join the earliest assigned day instead of
+        // becoming a routine no schedule slot references.
+        val unspecified = grouped[null].orEmpty()
+        val assignedWeekdays = grouped.keys.filterNotNull().sorted()
+        val hostWeekday = assignedWeekdays.firstOrNull()
         val createdByKey = linkedMapOf<String, Long>()
         val dayRoutine = mutableMapOf<Int, Long>()
         var index = 0
-        for ((weekday, dayItems) in grouped.entries.sortedBy { it.key ?: 8 }) {
+        for (weekday in assignedWeekdays) {
+            val dayItems = grouped.getValue(weekday) +
+                if (weekday == hostWeekday) unspecified else emptyList()
             val key = RoutineModelKey.of(dayItems)
             val routineId = createdByKey.getOrPut(key) {
                 val dayLabel = dayItems.firstOrNull { it.dayTitle.isNotBlank() }?.dayTitle
-                    ?: Weekday.name(weekday ?: Weekday.MONDAY)
+                    ?: Weekday.name(weekday)
                 routineDao.insertRoutine(
                     SavedRoutine(
                         name = "$name - $dayLabel".take(120),
@@ -278,7 +298,7 @@ class PlanRepository(private val db: AppDatabase) {
                     )
                 ).also { index++ }
             }
-            if (weekday != null) dayRoutine[weekday] = routineId
+            dayRoutine[weekday] = routineId
         }
 
         val scheduleId = scheduleDao.insertSchedule(

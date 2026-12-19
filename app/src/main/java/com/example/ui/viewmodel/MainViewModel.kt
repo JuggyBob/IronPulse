@@ -1,5 +1,7 @@
 package com.example.ui.viewmodel
 
+import com.example.data.localization.ExerciseLocalizationStore
+import com.example.data.model.display
 import android.app.Application
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -64,6 +66,7 @@ import com.example.data.model.ChatMessageStatus
 import com.example.data.model.ChatSession
 import com.example.data.model.EffortDisplay
 import com.example.data.model.Exercise
+import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.ExerciseSearch
 import com.example.data.model.GibberishNameDetector
@@ -173,6 +176,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 enum class ProgressMetric(val displayName: String, val unit: String) {
     MAX_REPS("Max Reps", "reps"),
@@ -234,6 +238,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private val chatSessionMutex = Mutex()
+    private val draftWriteMutex = Mutex()
+    private val draftWriteGeneration = java.util.concurrent.atomic.AtomicInteger(0)
+    private val profileWriteMutex = Mutex()
+
+    // Handles of the in-flight AI jobs, so a wipe or replacement import can cancel them (03-003)
+    // instead of letting a late reply write the cleared data back.
+    private val aiReplacementGeneration = java.util.concurrent.atomic.AtomicInteger(0)
+    private var aiExerciseCreationJob: Job? = null
+    private var generateRoutineJob: Job? = null
+    private var unstructuredParseJob: Job? = null
+    private var customPromptJob: Job? = null
+    private var monthlySummaryJob: Job? = null
+    private var workoutSummaryJob: Job? = null
+    private var proposalJob: Job? = null
+
+    // Exercises an AI parse declared but did not insert yet; inserted only when its routine is
+    // saved, so abandoning a generation leaves no orphan catalog rows (26-013, 26-015).
+    private var pendingCustomPromptExercises: List<Exercise> = emptyList()
+    private var pendingUnstructuredExercises: List<Exercise> = emptyList()
 
     private val db = AppDatabase.getInstance(application)
     private val repository = FitnessRepository(
@@ -245,7 +268,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         bodyWeightDao = db.bodyWeightDao(),
         chatDao = db.chatDao(),
         geminiSummaryDao = db.geminiSummaryDao(),
-        workoutAiSummaryDao = db.workoutAiSummaryDao()
+        workoutAiSummaryDao = db.workoutAiSummaryDao(),
+        schedulePlanDao = db.schedulePlanDao()
     )
 
     private val planRepository = com.example.data.repository.PlanRepository(db)
@@ -373,7 +397,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         repository = repository,
         scope = viewModelScope,
         geminiApiKeyProvider = { geminiApiKey.value },
-        legacyProfileProvider = { userProfile.value },
         aiErrorMessageProvider = { error, featureName -> aiErrorMessage(error, featureName) }
     )
 
@@ -391,8 +414,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveAiModel(modelName: String) = aiConfigurationController.saveModel(modelName)
 
-    suspend fun validateAndSaveAiModel(modelName: String): Result<Unit> =
-        aiConfigurationController.validateAndSaveModel(modelName)
+    suspend fun validateAndSaveAiModel(
+        modelName: String,
+        apiKey: String? = null,
+        baseUrl: String? = null
+    ): Result<Unit> {
+        if (apiKey == null && baseUrl == null) {
+            return aiConfigurationController.validateAndSaveModel(modelName)
+        }
+        return withContext(Dispatchers.IO) {
+            val provider = aiService.activeProviderFlow.first()
+            val cleanModel = modelName.trim().removePrefix("models/")
+            if (cleanModel.isBlank()) {
+                if (provider != AiProviderId.GOOGLE) {
+                    return@withContext Result.failure(
+                        AiException(
+                            AiErrorKind.CONFIGURATION,
+                            "Choose a model for ${provider.displayName} before testing."
+                        )
+                    )
+                }
+                aiService.saveModel(provider, "")
+                return@withContext Result.success(Unit)
+            }
+            val stored = aiService.configuration(provider)
+            val config = stored.copy(
+                model = cleanModel,
+                apiKey = apiKey?.trim()?.ifBlank { fallbackApiKey(provider) }
+                    ?: stored.apiKey.ifBlank { fallbackApiKey(provider) },
+                baseUrl = if (provider.isCustomEndpoint && baseUrl != null) baseUrl.trim() else stored.baseUrl
+            )
+            aiService.testConnection(provider, config).fold(
+                onSuccess = {
+                    aiService.saveModel(provider, cleanModel)
+                    Result.success(Unit)
+                },
+                onFailure = { Result.failure(it) }
+            )
+        }
+    }
 
     suspend fun testAiConnection(): Result<Unit> = aiConfigurationController.testConnection()
 
@@ -579,6 +639,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val cleanName = profile.name.trim().take(MAX_NAME_LENGTH)
         val toSave = profile.copy(name = cleanName)
         viewModelScope.launch(Dispatchers.IO) {
+            try {
+                // Serialized with the other profile writes so rapid edits cannot interleave
+                // their DataStore/Room steps and let the older edit win (03-007).
+                profileWriteMutex.withLock {
             val previous = repository.getUserProfile().firstOrNull()
             userPreferencesRepo.saveUserProfile(toSave)
             repository.saveUserProfile(toSave)
@@ -603,6 +667,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             refreshAndroidWidgets()
             cloudBackupScheduler.scheduleDebounced()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to save profile", e)
+            }
         }
     }
 
@@ -620,6 +690,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val aiExerciseCreationState: StateFlow<AiExerciseCreationState> = _aiExerciseCreationState.asStateFlow()
 
     fun resetAiExerciseCreationState() {
+        aiExerciseCreationJob?.cancel()
+        aiExerciseCreationJob = null
         _aiExerciseCreationState.value = AiExerciseCreationState.Idle
     }
 
@@ -630,6 +702,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun createSingleExerciseWithAI(exerciseName: String) {
         val cleanName = exerciseName.trim()
         if (cleanName.isBlank()) return
+        // Single-flight, like the chat path: a second ask while one is running is dropped (03-005).
+        if (_aiExerciseCreationState.value is AiExerciseCreationState.Working) return
 
         // Keyboard mash must never reach the model: it would get a confident, fictional exercise back
         if (GibberishNameDetector.isGibberish(cleanName)) {
@@ -651,7 +725,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         _aiExerciseCreationState.value = AiExerciseCreationState.Working(cleanName)
 
-        viewModelScope.launch(Dispatchers.IO) {
+        aiExerciseCreationJob = viewModelScope.launch(Dispatchers.IO) {
             val knownExercises = repository.getAllExercises().first()
             val existing = knownExercises.firstOrNull {
                 it.name.trim().equals(cleanName, ignoreCase = true)
@@ -708,6 +782,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             val result = runCatching { generateAiText(prompt) }
+            if (!isActive) return@launch
 
             result.fold(
                 onSuccess = { rawResponse ->
@@ -724,9 +799,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         if (alreadyThere != null) {
                             _aiExerciseCreationState.value = AiExerciseCreationState.Created(alreadyThere)
                         } else {
-                            val id = insertCustomExercise(created)
-                            _aiExerciseCreationState.value =
-                                AiExerciseCreationState.Created(created.copy(id = id))
+                            // The insert can be ignored on a name collision (-1); never report
+                            // that phantom id as a created exercise (03-004).
+                            val inserted = insertAiExerciseOrExisting(created)
+                            _aiExerciseCreationState.value = if (inserted != null) {
+                                AiExerciseCreationState.Created(inserted)
+                            } else {
+                                AiExerciseCreationState.Failed(
+                                    vmText(R.string.vm_exercise_save_failed)
+                                )
+                            }
                         }
                     }
                 },
@@ -747,24 +829,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // Stored outside the workout history: deleting the workout that set the record must not
     // remove it from the athlete profile. They are read-only in the UI.
     val benchmarkPullUps: StateFlow<Int> = userPreferencesRepo.benchmarkPullUpsFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val benchmarkPushUps: StateFlow<Int> = userPreferencesRepo.benchmarkPushUpsFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val benchmarkBulgarianSplitSquat: StateFlow<Int> =
         userPreferencesRepo.benchmarkBulgarianSplitSquatFlow
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
 
     // The load each record was done at, in kilograms. 0 = bodyweight. Kept beside the rep count
     // because a rep count on its own cannot tell the AI which kind of effort it was.
     val benchmarkPullUpsAddedWeight: StateFlow<Int> =
         userPreferencesRepo.benchmarkPullUpsAddedWeightFlow
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val benchmarkPushUpsAddedWeight: StateFlow<Int> =
         userPreferencesRepo.benchmarkPushUpsAddedWeightFlow
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
     val benchmarkBulgarianSplitSquatAddedWeight: StateFlow<Int> =
         userPreferencesRepo.benchmarkBulgarianSplitSquatAddedWeightFlow
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
 
     /**
      * One benchmark record: the rep count and the added load it was done with.
@@ -802,7 +884,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     // repetitions at all (a pure hold) is excluded from a rep benchmark.
                     if (set.reps <= 0) continue
                     if (!matcher(set.exerciseName.trim().lowercase())) continue
-                    val added = set.addedWeight.coerceAtLeast(0.0).toInt()
+                    // Rounded, not truncated: 0.9 kg of added load is not a bodyweight set (03-009).
+                    val added = set.addedWeight.coerceAtLeast(0.0).roundToInt()
                     val candidate = BenchmarkRecord(set.reps, added)
                     // More load wins regardless of reps; equal load is decided by reps.
                     val better = when {
@@ -815,11 +898,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 return best
             }
 
+            // Whole-movement tokens only: "Lat Pulldown"/"Triceps Pushdown" are not pull-up or
+            // push-up records, however many sets of them are logged (03-009).
             val pullUpBest = bestEffort { name ->
-                name.contains("pull") && !name.contains("chin") && !name.contains("band")
+                (name.contains("pull-up") || name.contains("pull up") || name.contains("pullup")) &&
+                    !name.contains("chin") && !name.contains("band")
             }
             val pushUpBest = bestEffort { name ->
-                name.contains("push") && !name.contains("handstand")
+                (name.contains("push-up") || name.contains("push up") || name.contains("pushup")) &&
+                    !name.contains("handstand")
             }
             // "Bulgarian split squat" is not a movement the app ships, and the only Bulgarian entry
             // in the dataset is the weighted one, so matching the word "bulgarian" found a row this
@@ -845,16 +932,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             raise(
-                benchmarkPullUps.value, benchmarkPullUpsAddedWeight.value, pullUpBest,
+                userPreferencesRepo.benchmarkPullUpsFlow.first(),
+                userPreferencesRepo.benchmarkPullUpsAddedWeightFlow.first(),
+                pullUpBest,
                 userPreferencesRepo::saveBenchmarkPullUps
             )
             raise(
-                benchmarkPushUps.value, benchmarkPushUpsAddedWeight.value, pushUpBest,
+                userPreferencesRepo.benchmarkPushUpsFlow.first(),
+                userPreferencesRepo.benchmarkPushUpsAddedWeightFlow.first(),
+                pushUpBest,
                 userPreferencesRepo::saveBenchmarkPushUps
             )
             raise(
-                benchmarkBulgarianSplitSquat.value,
-                benchmarkBulgarianSplitSquatAddedWeight.value,
+                userPreferencesRepo.benchmarkBulgarianSplitSquatFlow.first(),
+                userPreferencesRepo.benchmarkBulgarianSplitSquatAddedWeightFlow.first(),
                 bulgarianBest,
                 userPreferencesRepo::saveBenchmarkBulgarianSplitSquat
             )
@@ -985,6 +1076,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
+    val allExercisesReady: StateFlow<Boolean> = repository.getAllExercises()
+        .map { true }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     val searchQuery = MutableStateFlow("")
     val selectedCategory = MutableStateFlow<String?>("All")
 
@@ -1033,13 +1128,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         musclePart = _selectedMusclePart.value
     )
 
+    /**
+     * Localized display text per exercise id (11-002): search ranks against the names the
+     * athlete actually sees, in the active language, not only the canonical English columns.
+     */
+    private val exerciseLocalizationStore = ExerciseLocalizationStore(getApplication())
+    private val localizedDisplayById: kotlinx.coroutines.flow.Flow<Map<Long, com.example.data.model.ExerciseDisplay>> =
+        combine(allExercises, exerciseLocalizationStore.translations, exerciseLocalizationStore.activeLocaleTag) { exercises, translations, localeTag ->
+            exercises.associate { exercise ->
+                exercise.id to exercise.display(translations[exercise.sourceId], localeTag)
+            }
+        }
+
     @OptIn(FlowPreview::class)
     val filteredExercises: StateFlow<List<Exercise>> = combine(
         allExercises,
         searchQuery.debounce { if (it.isEmpty()) 0L else 120L },
         selectedCategory,
-        _selectedMusclePart
-    ) { exercises, query, category, musclePart ->
+        _selectedMusclePart,
+        localizedDisplayById
+    ) { exercises, query, category, musclePart, localizedById ->
         val trimmedQuery = query.trim()
         val isAllCategory = category == null || category == "All"
         val isUserGeneratedFilter = trimmedQuery.equals(userGeneratedFlag, ignoreCase = true)
@@ -1082,7 +1190,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             categoryMatches
         } else {
             // Ranked by how close the name is to what was typed, not alphabetically
-            ExerciseSearch.rank(categoryMatches, trimmedQuery)
+            ExerciseSearch.rank(categoryMatches, trimmedQuery, localizedById)
         }
     }
         .flowOn(Dispatchers.Default)
@@ -1112,11 +1220,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val candidates = allExercises.value.filter { it.id != excludeId }
         if (candidates.isEmpty()) return null
 
-        // 1. Exact name (case/whitespace insensitive) - the database enforces uniqueness on name
-        candidates.firstOrNull { it.name.trim().equals(name.trim(), ignoreCase = true) }?.let { return it }
-
-        // 2. Fuzzy match (punctuation, plurals, modifiers, token overlap)
-        return RoutineParser.findMatchingExercise(name, candidates)
+        // Only equivalent names count. The generous parser matcher is right for free text, but here
+        // it flagged "Wall Supported Handstand Push-Up" as a duplicate of "Handstand Push-Up" and
+        // refused to save a movement that is genuinely different.
+        return RoutineParser.findDuplicateExercise(name, candidates)
     }
 
     /**
@@ -1245,11 +1352,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
 
         viewModelScope.launch(Dispatchers.IO) {
-            val success = repository.updateUserExercise(updated)
-            _customExerciseResult.value = if (success) {
-                CustomExerciseResult.Success(updated)
-            } else {
-                CustomExerciseResult.Error(vmText(R.string.vm_exercise_library_modify_denied))
+            try {
+                // The snapshot guard above can miss on a cold catalog; re-check the database
+                // itself so an exact-name rename cannot reach the unique index (03-002).
+                val duplicate = repository.getAllExercises().first().firstOrNull {
+                    it.id != id && it.name.trim().equals(cleanName, ignoreCase = true)
+                }
+                if (duplicate != null) {
+                    _customExerciseResult.value = CustomExerciseResult.Duplicate(duplicate)
+                    return@launch
+                }
+                val success = repository.updateUserExercise(updated)
+                _customExerciseResult.value = if (success) {
+                    CustomExerciseResult.Success(updated)
+                } else {
+                    CustomExerciseResult.Error(vmText(R.string.vm_exercise_library_modify_denied))
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to update exercise", e)
+                _customExerciseResult.value =
+                    CustomExerciseResult.Error(vmText(R.string.vm_exercise_save_failed))
             }
         }
     }
@@ -1295,6 +1419,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteCustomExercise(exercise: Exercise) {
         viewModelScope.launch(Dispatchers.IO) {
             val success = repository.deleteUserExercise(exercise.id)
+            if (success) {
+                ExerciseMediaStore.delete(getApplication(), exercise.id)
+            }
             if (!success) {
                 _customExerciseResult.value =
                     CustomExerciseResult.Error(vmText(R.string.vm_exercise_library_delete_denied))
@@ -1324,37 +1451,71 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * The confirmation the athlete already gave is the guard; there is no second check here, because
      * this is the one path that is meant to write a shipped row.
      *
-     * A rename deliberately does not rewrite history. Logged sets keep the name they were recorded
-     * under, so past workouts stay exactly as they are and only future logging follows the new name.
+     * A rename rewrites logged-set history to the new name (FitnessRepository rename cascade),
+     * so history stays attached to the exercise; each set keeps the type it was recorded under.
      *
      * @return the previous name when it changed, so the caller can tell the athlete.
      */
     fun saveExerciseEdit(edited: Exercise) {
-        val previousName = allExercises.value.firstOrNull { it.id == edited.id }?.name
+        val cleanName = edited.name.trim()
+        val toSave = edited.copy(name = cleanName, normalizedName = cleanName.lowercase(Locale.ROOT))
         // One entry point that picks the write. The editor always offers the same fields, so an owned
         // exercise must get the same complete write a library row does: an exercise with the wrong
         // target muscle has to be fixable, not just its name and equipment.
         val owned = edited.isCustom || edited.isAiGenerated
         viewModelScope.launch(Dispatchers.IO) {
-            val success = if (owned) {
-                // Guarded on ownership, and writes every field the editor exposes.
-                repository.updateUserExercise(edited)
-            } else {
-                repository.updateLibraryExercise(edited)
-            }
+            try {
+                if (cleanName.isBlank() || ReservedExerciseNames.isReserved(cleanName)) {
+                    _libraryExerciseResult.value = LibraryExerciseResult.Failed(
+                        if (ReservedExerciseNames.isReserved(cleanName)) {
+                            ReservedExerciseNames.explanation(cleanName)
+                        } else {
+                            vmText(R.string.vm_exercise_edit_failed)
+                        }
+                    )
+                    return@launch
+                }
+                // Fresh read, not the Lazily-started snapshot: renaming onto a name that
+                // already exists must be refused here, never reach the unique index (03-002).
+                val fresh = repository.getAllExercises().first()
+                val previousName = fresh.firstOrNull { it.id == edited.id }?.name
+                    ?: allExercises.value.firstOrNull { it.id == edited.id }?.name
+                val duplicate = fresh.firstOrNull {
+                    it.id != edited.id && it.name.trim().equals(cleanName, ignoreCase = true)
+                }
+                if (duplicate != null) {
+                    _libraryExerciseResult.value = LibraryExerciseResult.Failed(
+                        vmText(R.string.vm_exercise_save_failed)
+                    )
+                    return@launch
+                }
+                val success = if (owned) {
+                    // Guarded on ownership, and writes every field the editor exposes.
+                    repository.updateUserExercise(toSave)
+                } else {
+                    repository.updateLibraryExercise(toSave)
+                }
 
-            if (success && !owned) {
-                // Remembered so the dataset reseed that runs on open leaves this row alone. Without
-                // it, a release that bumps the dataset would silently undo the edit.
-                LibraryEditTracker.recordEdit(getApplication(), edited.id)
-            }
+                if (success && !owned) {
+                    // Remembered so the dataset reseed that runs on open leaves this row alone. Without
+                    // it, a release that bumps the dataset would silently undo the edit.
+                    LibraryEditTracker.recordEdit(getApplication(), edited.id)
+                }
 
-            _libraryExerciseResult.value = if (success) {
-                LibraryExerciseResult.Saved(
-                    renamedFrom = previousName?.takeIf { it != edited.name.trim() }
-                )
-            } else {
-                LibraryExerciseResult.Failed(vmText(R.string.vm_exercise_edit_failed))
+                _libraryExerciseResult.value = if (success) {
+                    LibraryExerciseResult.Saved(
+                        renamedFrom = previousName?.takeIf { it != cleanName }
+                    )
+                } else {
+                    LibraryExerciseResult.Failed(vmText(R.string.vm_exercise_edit_failed))
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A lost race against the unique index lands here instead of crashing (03-002).
+                Log.e("MainViewModel", "failed to save exercise edit", e)
+                _libraryExerciseResult.value =
+                    LibraryExerciseResult.Failed(vmText(R.string.vm_exercise_edit_failed))
             }
         }
     }
@@ -1366,7 +1527,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     data class RevertFeedback(
         val libraryRestored: Int,
         val removedUserCreated: Int,
-        val removedAiCreated: Int
+        val removedAiCreated: Int,
+        val failed: Boolean = false
     )
 
     /**
@@ -1386,6 +1548,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         keepAiCreated: Boolean
     ) {
         viewModelScope.launch(Dispatchers.IO) {
+            try {
             // The seeded rows are refreshed from the asset first, so a library row that was edited or
             // renamed goes back to what the dataset says. Matching is by dataset id as well as name,
             // so a renamed row is still found and restored rather than duplicated.
@@ -1400,6 +1563,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 removedUserCreated = report.removedUserCreated,
                 removedAiCreated = report.removedAiCreated
             )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to revert catalog to database", e)
+                _revertReport.value = RevertFeedback(0, 0, 0, failed = true)
+            }
         }
     }
 
@@ -1506,6 +1675,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
 
     val activeSession: StateFlow<WorkoutSession?> get() = quickWorkoutController.activeSession
+    val quickTimerPaused: StateFlow<Boolean> get() = quickWorkoutController.timerPaused
+    val quickTimerAccumulatedMillis: StateFlow<Long> get() = quickWorkoutController.timerAccumulatedMillis
+    val quickTimerSegmentStartMillis: StateFlow<Long> get() = quickWorkoutController.timerSegmentStartMillis
     val activeSets: StateFlow<List<LoggedSet>> get() = quickWorkoutController.activeSets
     val activeSessionExercises: StateFlow<List<Exercise>>
         get() = quickWorkoutController.activeSessionExercises
@@ -1519,7 +1691,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun addDropSetToActiveSession(parent: LoggedSet) = quickWorkoutController.addDropSet(parent)
 
-    fun toggleActiveSetCompletion(setToUpdate: LoggedSet, completed: Boolean) =
+    fun toggleActiveSetCompletion(setToUpdate: LoggedSet, completed: Boolean): Boolean =
         quickWorkoutController.toggleSetCompletion(setToUpdate, completed)
 
     fun removeExerciseFromActiveSession(exerciseId: Long): RemovedActiveExercise? =
@@ -1545,8 +1717,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteActiveSet(setToDel: LoggedSet) = quickWorkoutController.deleteSet(setToDel)
 
+    /** Undo (27-005): restores a deleted set branch, re-adding its exercise if needed. */
+    fun restoreActiveSets(sets: List<LoggedSet>) {
+        val exercise = sets.firstOrNull()?.let { removed ->
+            allExercises.value.firstOrNull { it.id == removed.exerciseId }
+        }
+        quickWorkoutController.restoreSets(sets, exercise)
+    }
+
     fun finishAndSaveActiveSession(notes: String = "") =
         quickWorkoutController.finishAndSave(notes)
+
+    /** Set when a quick-workout finish save fails; the live session is kept so it can be retried. */
+    val quickFinishFailed: StateFlow<Boolean> get() = quickWorkoutController.finishFailed
 
     fun discardActiveSession() = quickWorkoutController.discard()
 
@@ -1584,12 +1767,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 UserPreferencesRepository.DEFAULT_AUTO_SAVE_INTERVAL_SECONDS
             )
 
+    /** Pauses whichever workout timer is live (routine first, then quick). */
+    fun pauseActiveWorkoutTimer() {
+        if (routineWorkoutController.activeRoutineWorkout.value != null) {
+            routineWorkoutController.pauseTimer()
+        } else {
+            quickWorkoutController.pauseTimer()
+        }
+    }
+
+    /** Resumes whichever workout timer is live (routine first, then quick). */
+    fun resumeActiveWorkoutTimer() {
+        if (routineWorkoutController.activeRoutineWorkout.value != null) {
+            routineWorkoutController.resumeTimer()
+        } else {
+            quickWorkoutController.resumeTimer()
+        }
+    }
+
+    /** Toggles the live workout timer between running and paused. */
+    fun toggleActiveWorkoutTimer() {
+        if (routineWorkoutController.activeRoutineWorkout.value != null) {
+            routineWorkoutController.toggleTimer()
+        } else {
+            quickWorkoutController.toggleTimer()
+        }
+    }
+
     /**
      * Writes the workout in progress to disk.
      *
      * Does nothing when no workout is running, so the loop can call it unconditionally.
      */
-    fun saveActiveWorkoutDraftNow() {
+    suspend fun saveActiveWorkoutDraftNow() {
         // A replacement import owns the preference file while it is applying. The autosave loop
         // must not write a stale draft over the draft that was just restored.
         if (dataTransferController.isImportApplying()) return
@@ -1614,7 +1824,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 scheduleId = routine.scheduleId,
                 scheduleGoal = routine.scheduleGoal,
                 routineItems = routine.routineItems,
-                sessionOnlyExerciseIds = routine.sessionOnlyExerciseIds
+                sessionOnlyExerciseIds = routine.sessionOnlyExerciseIds,
+                timerAccumulatedMillis = routine.timerAccumulatedMillis,
+                timerSegmentStartMillis = routine.timerSegmentStartMillis,
+                timerPaused = routine.timerPaused
             )
         } else {
             WorkoutDraft(
@@ -1622,11 +1835,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 title = session?.title.orEmpty(),
                 startTime = session?.startTime ?: System.currentTimeMillis(),
                 exerciseIds = quickWorkoutController.activeSessionExercises.value.map { it.id },
-                sets = quickWorkoutController.activeSets.value
+                sets = quickWorkoutController.activeSets.value,
+                timerAccumulatedMillis = quickWorkoutController.timerAccumulatedMillis.value,
+                timerSegmentStartMillis = quickWorkoutController.timerSegmentStartMillis.value,
+                timerPaused = quickWorkoutController.timerPaused.value
             )
         }
 
-        viewModelScope.launch(Dispatchers.IO) {
+        val writeGeneration = draftWriteGeneration.incrementAndGet()
+        draftWriteMutex.withLock {
+            if (writeGeneration != draftWriteGeneration.get()) return@withLock
             userPreferencesRepo.saveWorkoutDraft(WorkoutDraftCodec.encode(draft))
             _lastAutoSaveAt.value = System.currentTimeMillis()
         }
@@ -1634,9 +1852,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Forgets the saved workout. Called when the workout ends, is saved, or is discarded. */
     private fun clearWorkoutDraft() {
+        val writeGeneration = draftWriteGeneration.incrementAndGet()
         viewModelScope.launch(Dispatchers.IO) {
-            userPreferencesRepo.clearWorkoutDraft()
-            _lastAutoSaveAt.value = null
+            draftWriteMutex.withLock {
+                if (writeGeneration != draftWriteGeneration.get()) return@withLock
+                userPreferencesRepo.clearWorkoutDraft()
+                _lastAutoSaveAt.value = null
+            }
         }
     }
 
@@ -1651,73 +1873,89 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val draft = _pendingWorkoutDraft.value ?: return
         _pendingWorkoutDraft.value = null
 
-        val all = allExercises.value
-        val byId = all.associateBy { it.id }
-        val byName = all.associateBy { it.name.trim().lowercase() }
+        viewModelScope.launch(Dispatchers.IO) {
+            // Fresh read rather than allExercises.value: on a cold start the Lazily-started
+            // snapshot can still be empty, which used to rebuild blank stub exercises (03-006).
+            val all = repository.getAllExercises().first()
+            val byId = all.associateBy { it.id }
+            val byName = all.associateBy { it.name.trim().lowercase() }
 
-        // An exercise that has since been deleted is rebuilt from the sets that mention it, so the
-        // athlete keeps the work they actually did even if the catalog row is gone.
-        fun resolve(id: Long, name: String, type: String): Exercise =
-            byId[id] ?: byName[name.trim().lowercase()] ?: Exercise(
-                id = id,
-                name = name,
-                category = "",
-                exerciseType = type,
-                equipment = "Bodyweight"
-            )
+            // An exercise that has since been deleted is rebuilt from the sets that mention it, so the
+            // athlete keeps the work they actually did even if the catalog row is gone.
+            fun resolve(id: Long, name: String, type: String): Exercise =
+                byId[id] ?: byName[name.trim().lowercase()] ?: Exercise(
+                    id = id,
+                    name = name,
+                    category = "",
+                    exerciseType = type,
+                    equipment = "Bodyweight"
+                )
 
-        if (draft.isRoutine) {
-            val exercises = draft.routineItems.mapIndexed { index, item ->
-                val fromSets = draft.sets.firstOrNull { it.exerciseId == item.exerciseId }
-                resolve(item.exerciseId, item.exerciseName, fromSets?.exerciseType ?: item.exerciseType)
-            }.ifEmpty {
-                draft.exerciseIds.map { id ->
+            if (draft.isRoutine) {
+                val exercises = draft.routineItems.mapIndexed { index, item ->
+                    val fromSets = draft.sets.firstOrNull { it.exerciseId == item.exerciseId }
+                    resolve(item.exerciseId, item.exerciseName, fromSets?.exerciseType ?: item.exerciseType)
+                }.ifEmpty {
+                    draft.exerciseIds.map { id ->
+                        val fromSets = draft.sets.firstOrNull { it.exerciseId == id }
+                        resolve(id, fromSets?.exerciseName.orEmpty(), fromSets?.exerciseType ?: ExerciseType.STANDARD_WEIGHT)
+                    }
+                }
+                withContext(Dispatchers.Main) {
+                    routineWorkoutController.restore(
+                        ActiveRoutineWorkoutState(
+                            routineId = draft.routineId,
+                            routineName = draft.title,
+                            routineGoal = draft.routineGoal,
+                            startTime = draft.startTime,
+                            exercises = exercises,
+                            routineItems = draft.routineItems,
+                            sets = draft.sets,
+                            weekday = draft.weekday,
+                            dayTitle = draft.dayTitle,
+                            dayNote = draft.dayNote,
+                            plannedDate = draft.plannedDate,
+                            plannedDateKey = draft.plannedDateKey,
+                            scheduleId = draft.scheduleId,
+                            scheduleGoal = draft.scheduleGoal,
+                            sessionOnlyExerciseIds = draft.sessionOnlyExerciseIds,
+                            timerAccumulatedMillis = draft.timerAccumulatedMillis,
+                            timerSegmentStartMillis = draft.timerSegmentStartMillis,
+                            timerPaused = draft.timerPaused
+                        )
+                    )
+                }
+            } else {
+                val exercises = draft.exerciseIds.mapTo(mutableListOf()) { id ->
                     val fromSets = draft.sets.firstOrNull { it.exerciseId == id }
                     resolve(id, fromSets?.exerciseName.orEmpty(), fromSets?.exerciseType ?: ExerciseType.STANDARD_WEIGHT)
                 }
-            }
-            routineWorkoutController.restore(
-                ActiveRoutineWorkoutState(
-                    routineId = draft.routineId,
-                    routineName = draft.title,
-                    routineGoal = draft.routineGoal,
-                    startTime = draft.startTime,
-                    exercises = exercises,
-                    routineItems = draft.routineItems,
-                    sets = draft.sets,
-                    weekday = draft.weekday,
-                    dayTitle = draft.dayTitle,
-                    dayNote = draft.dayNote,
-                    plannedDate = draft.plannedDate,
-                    plannedDateKey = draft.plannedDateKey,
-                    scheduleId = draft.scheduleId,
-                    scheduleGoal = draft.scheduleGoal,
-                    sessionOnlyExerciseIds = draft.sessionOnlyExerciseIds
-                )
-            )
-        } else {
-            val exercises = draft.exerciseIds.mapTo(mutableListOf()) { id ->
-                val fromSets = draft.sets.firstOrNull { it.exerciseId == id }
-                resolve(id, fromSets?.exerciseName.orEmpty(), fromSets?.exerciseType ?: ExerciseType.STANDARD_WEIGHT)
-            }
-            // An exercise with no set yet still belongs to the session: the athlete added it and
-            // has not logged the first set.
-            if (exercises.isEmpty()) {
-                draft.sets.map { it.exerciseId }.distinct().forEach { id ->
-                    val fromSets = draft.sets.firstOrNull { it.exerciseId == id }
-                    exercises.add(resolve(id, fromSets?.exerciseName.orEmpty(), fromSets?.exerciseType ?: ExerciseType.STANDARD_WEIGHT))
+                // An exercise with no set yet still belongs to the session: the athlete added it and
+                // has not logged the first set.
+                if (exercises.isEmpty()) {
+                    draft.sets.map { it.exerciseId }.distinct().forEach { id ->
+                        val fromSets = draft.sets.firstOrNull { it.exerciseId == id }
+                        exercises.add(resolve(id, fromSets?.exerciseName.orEmpty(), fromSets?.exerciseType ?: ExerciseType.STANDARD_WEIGHT))
+                    }
+                }
+                withContext(Dispatchers.Main) {
+                    quickWorkoutController.restore(
+                        session = WorkoutSession(
+                            id = 0L,
+                            title = draft.title.ifBlank { "Quick Workout" },
+                            startTime = draft.startTime,
+                            endTime = draft.startTime
+                        ),
+                        exercises = exercises,
+                        sets = draft.sets
+                    )
+                    quickWorkoutController.restoreTimerState(
+                        draft.timerAccumulatedMillis,
+                        draft.timerSegmentStartMillis,
+                        draft.timerPaused
+                    )
                 }
             }
-            quickWorkoutController.restore(
-                session = WorkoutSession(
-                    id = 0L,
-                    title = draft.title.ifBlank { "Quick Workout" },
-                    startTime = draft.startTime,
-                    endTime = draft.startTime
-                ),
-                exercises = exercises,
-                sets = draft.sets
-            )
         }
     }
 
@@ -1743,10 +1981,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteSession(session: WorkoutSession) {
         viewModelScope.launch(Dispatchers.IO) {
-            // Deletes the session AND every logged set attached to it, so the exercises
-            // immediately disappear from the Progress page analytics.
-            repository.deleteSession(session)
-            refreshAndroidWidgets()
+            try {
+                // Deletes the session AND every logged set attached to it, so the exercises
+                // immediately disappear from the Progress page analytics.
+                repository.deleteSession(session)
+                refreshAndroidWidgets()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to delete session", e)
+            }
         }
     }
 
@@ -1772,9 +2016,47 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         get() = progressAnalyticsController.availableAddedWeights
     val progressChartPoints: StateFlow<List<ChartPoint>>
         get() = progressAnalyticsController.progressChartPoints
+    // 05-011: gates the controller's init collectors so Progress keeps no full-history
+    // subscription alive while the tab is not shown.
+    fun setProgressVisible(visible: Boolean) = progressAnalyticsController.setProgressVisible(visible)
+
+    // 08-007: one-time import of the pre-v24 Room api-key column (stashed by
+    // MIGRATION_23_24) into the encrypted DataStore slot, then drop the stash table.
+    private suspend fun importLegacyApiKeyStash() {
+        try {
+            val database = AppDatabase.getInstance(getApplication())
+            var legacyKey = ""
+            database.openHelper.readableDatabase.query(
+                "SELECT `key` FROM `legacy_api_key_stash` LIMIT 1"
+            ).use { cursor ->
+                if (cursor.moveToFirst()) legacyKey = cursor.getString(0).orEmpty()
+            }
+            database.openHelper.writableDatabase.execSQL("DROP TABLE IF EXISTS `legacy_api_key_stash`")
+            if (legacyKey.isNotBlank() && userPreferencesRepo.geminiApiKeyFlow.first().isBlank()) {
+                userPreferencesRepo.saveGeminiApiKey(legacyKey)
+            }
+        } catch (_: Exception) {
+            // No stash table on fresh installs or already-imported upgrades.
+        }
+    }
 
     // Auto-select first exercise if none selected
     init {
+        // 19-002: replay a persisted pre-restore journal first, so a restore interrupted by
+        // process death is rolled back at startup instead of surfacing mixed state. Best effort:
+        // on failure the journal stays in place and the backup manager retries lazily.
+        viewModelScope.launch(Dispatchers.IO) { importLegacyApiKeyStash() }
+
+        viewModelScope.launch {
+            try {
+                backupManager.reconcilePendingRestore()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("MainViewModel", "pending restore reconcile failed; will retry on next backup operation", e)
+            }
+        }
+
         // One off: flag the AI generated exercises stored by older app versions.
         // Waits for the library so a fresh install (still seeding) is not skipped.
         viewModelScope.launch {
@@ -1794,6 +2076,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // draft is left alone until the athlete decides, so the copy on disk stays intact in case
         // they pick "Continue".
         viewModelScope.launch {
+            AppDatabase.awaitInitialization()
             val raw = userPreferencesRepo.activeWorkoutDraftFlow.first { true } ?: return@launch
             val draft = WorkoutDraftCodec.decode(raw) ?: run {
                 // Unreadable draft: throw it away rather than leaving it to fail again.
@@ -1874,7 +2157,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val bodyWeightChartPoints: StateFlow<List<ChartPoint>> = weightLogs.combine(flowOf(Unit)) { logs, _ ->
-        val dateFormat = DATE_FORMAT_CHART.get() ?: SimpleDateFormat("MMM d", Locale.getDefault())
+        val dateFormat = chartFormatter()
         logs.map { log ->
             ChartPoint(
                 timestamp = log.timestamp,
@@ -1888,7 +2171,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun addWeightLog(weightKg: Double, note: String = "") {
+        // Central guard (30-003 residual): never persist non-finite or implausible body weights
+        // from any entry point; dialogs validate for UX, this is the defence in depth.
+        if (!weightKg.isFinite() || weightKg <= 0.0 || weightKg > 500.0) return
         viewModelScope.launch(Dispatchers.IO) {
+          try {
+            profileWriteMutex.withLock {
             repository.insertWeightLog(
                 BodyWeightLog(
                     weightKg = weightKg,
@@ -1902,6 +2190,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             userPreferencesRepo.saveUserProfile(updated)
             repository.saveUserProfile(updated)
             refreshAndroidWidgets()
+            }
+          } catch (e: CancellationException) {
+              throw e
+          } catch (e: Exception) {
+              Log.e("MainViewModel", "failed to add weight log", e)
+          }
         }
     }
 
@@ -1956,6 +2250,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
+     * Cancels every in-flight AI job and invalidates the monthly-summary reply, so a late
+     * completion cannot write cleared or replaced data back (03-003).
+     */
+    private fun cancelInFlightAiJobs() {
+        aiReplacementGeneration.incrementAndGet()
+        aiExerciseCreationJob?.cancel()
+        aiExerciseCreationJob = null
+        generateRoutineJob?.cancel()
+        generateRoutineJob = null
+        unstructuredParseJob?.cancel()
+        unstructuredParseJob = null
+        customPromptJob?.cancel()
+        customPromptJob = null
+        monthlySummaryJob?.cancel()
+        monthlySummaryJob = null
+        workoutSummaryJob?.cancel()
+        workoutSummaryJob = null
+        proposalJob?.cancel()
+        proposalJob = null
+        cancelChatRequest()
+        monthlySummaryRequestId++
+        pendingCustomPromptExercises = emptyList()
+        pendingUnstructuredExercises = emptyList()
+        _aiExerciseCreationState.value = AiExerciseCreationState.Idle
+        isGeneratingRoutine.value = false
+    }
+
+    /**
      * Deletes every piece of user data stored by the app: workout sessions, logged sets,
      * saved routines, weigh-ins, AI coach chat history, the Gemini API key / model, the saved
      * profile and any rest timer state.
@@ -1963,6 +2285,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun deleteAllAppData() {
         // Immediate, in-memory cleanup so no stale session / timer survives the wipe.
+        cancelInFlightAiJobs()
         stopRestTimer()
         discardActiveSession()
         routineWorkoutController.clearLiveState()
@@ -1980,10 +2303,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             // Clear the normalized Schedule layer first: its slots reference the routines that
             // are removed next, and the active Schedule must never survive a complete wipe.
-            planController.clearAllPlans()
-            repository.clearAllUserData()
+            try {
+                planController.clearAllPlans()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "delete-all: schedule layer clear failed; continuing wipe", e)
+            }
+            try {
+                repository.clearAllUserData()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "delete-all: database clear failed; continuing wipe", e)
+            }
             // Hold the photo lock so a picker result cannot land after the wipe and write a new
             // widget photo path into preferences that were just cleared.
+            try {
             widgetPhotoMutex.withLock {
                 userPreferencesRepo.setActiveScheduleId(0L)
                 userPreferencesRepo.clearAllPreferences()
@@ -2001,11 +2337,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 // removed their only references.
                 WidgetPhotoStore.deleteUnreferenced(getApplication(), emptySet())
             }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "delete-all: preferences/media clear failed after database wipe; re-run delete to finish", e)
+            }
+            try {
             refreshAndroidWidgets()
             // Hand the coach a brand new, empty session so the chat stays usable after the wipe.
             val freshSession = ensureDefaultChatSession()
             withContext(Dispatchers.Main) {
                 currentChatSession.value = freshSession
+            }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "delete-all: post-wipe widget/session refresh failed", e)
             }
         }
     }
@@ -2253,6 +2600,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private suspend fun resetTransientStateForReplacement() {
+        cancelInFlightAiJobs()
         stopRestTimer()
         quickWorkoutController.clearLiveState()
         routineWorkoutController.clearLiveState()
@@ -2264,6 +2612,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _unstructuredParseState.value = UnstructuredParseState.Idle
         _customRoutinePromptState.value = CustomRoutinePromptState.Idle
         _monthlySummaryState.value = MonthlySummaryState.Idle
+        _workoutSummaryState.value = WorkoutSummaryState.Idle
         aiConfigurationController.resetModelDiscovery()
     }
 
@@ -2309,7 +2658,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Retries only when no summary exists; an existing immutable summary is never replaced. */
     fun retryWorkoutSummary(workoutId: Long) {
-        viewModelScope.launch(Dispatchers.IO) {
+        workoutSummaryJob = viewModelScope.launch(Dispatchers.IO) {
             if (repository.getWorkoutAiSummary(workoutId) != null) {
                 openWorkoutSummary(workoutId)
                 return@launch
@@ -2328,7 +2677,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun maybeGenerateWorkoutSummary(workoutId: Long) {
-        viewModelScope.launch(Dispatchers.IO) {
+        workoutSummaryJob = viewModelScope.launch(Dispatchers.IO) {
             if (!userPreferencesRepo.postWorkoutAiSummariesFlow.first()) return@launch
             if (repository.getWorkoutAiSummary(workoutId) != null) return@launch
             generateWorkoutSummary(workoutId)
@@ -2407,6 +2756,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun dismissMonthlySummary() {
         monthlySummaryRequestId++
+        monthlySummaryJob?.cancel()
+        monthlySummaryJob = null
         _monthlySummaryState.value = MonthlySummaryState.Idle
     }
 
@@ -2432,7 +2783,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val requestId = ++monthlySummaryRequestId
         _monthlySummaryState.value = MonthlySummaryState.Loading(exerciseName)
 
-        viewModelScope.launch(Dispatchers.IO) {
+        monthlySummaryJob = viewModelScope.launch(Dispatchers.IO) {
             val exerciseType = allExercises.value.firstOrNull { it.name == exerciseName }?.exerciseType
                 ?: exerciseHistorySets.value.firstOrNull()?.exerciseType
                 ?: ExerciseType.STANDARD_WEIGHT
@@ -2827,6 +3178,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setAutoPauseWorkoutOnClose(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) { userPreferencesRepo.setAutoPauseWorkoutOnClose(enabled) }
+    }
+
+    fun setAutoPauseWorkoutInactivityEnabled(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) { userPreferencesRepo.setAutoPauseWorkoutInactivityEnabled(enabled) }
+    }
+
+    fun setWorkoutInactivityTimeoutSeconds(seconds: Int) {
+        viewModelScope.launch(Dispatchers.IO) { userPreferencesRepo.setWorkoutInactivityTimeoutSeconds(seconds) }
+    }
+
     /** Whether a newer release is looked up automatically when the app starts. */
     fun setAutoCheckUpdatesOnStart(enabled: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -3123,6 +3486,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val targetKg = WeightConversion.toKg(targetWeightKg, unit)
         val heightCmValue = heightCm
         viewModelScope.launch(Dispatchers.IO) {
+          try {
+            profileWriteMutex.withLock {
             // Start from whatever profile is already on disk rather than assuming there is none, so
             // the only fields that change are the ones the athlete just filled in. If onboarding ever
             // happens to be shown to someone who has a profile, nothing else about it is thrown away.
@@ -3136,7 +3501,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 age = age,
                 preferredUnit = unit.suffix,
                 fitnessLevel = fitnessLevel,
-                customApiKey = existing?.customApiKey ?: ""
             )
             userPreferencesRepo.saveUserProfile(profile)
             repository.saveUserProfile(profile)
@@ -3156,6 +3520,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             completeOnboarding()
             cloudBackupScheduler.scheduleDebounced()
+            }
+          } catch (e: CancellationException) {
+              throw e
+          } catch (e: Exception) {
+              Log.e("MainViewModel", "failed to complete onboarding", e)
+          }
         }
     }
 
@@ -3187,6 +3557,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val savedRoutines: StateFlow<List<SavedRoutine>> get() = planController.routines
     val schedules: StateFlow<List<com.example.data.model.SchedulePlan>> get() = planController.schedules
+    val routinesReady: StateFlow<Boolean> get() = planController.routinesReady
+    val schedulesReady: StateFlow<Boolean> get() = planController.schedulesReady
+    val scheduleSlotsReady: StateFlow<Boolean> get() = planController.scheduleSlotsReady
     val scheduleSlots: StateFlow<List<com.example.data.model.ScheduleDaySlot>> get() = planController.scheduleSlots
     val activeRoutineId: StateFlow<Long> get() = planController.activeScheduleId
     val activeRoutine: StateFlow<com.example.data.model.SchedulePlan?> get() = planController.activeSchedule
@@ -3264,6 +3637,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val activityDays: StateFlow<List<ActivityDay>> get() = homeDashboardController.activityDays
     val workoutHistory: StateFlow<List<SessionWithSets>> get() = homeDashboardController.workoutHistory
+    val homeHistoryReady: StateFlow<Boolean> get() = homeDashboardController.historyReady
     val homeHeatmap: StateFlow<List<HomeDashboard.DayCell>> get() = homeDashboardController.homeHeatmap
     val lifetimeTrainingDays: StateFlow<Int> get() = homeDashboardController.lifetimeTrainingDays
     val weekTotals: StateFlow<HomeDashboard.WeekTotals> get() = homeDashboardController.weekTotals
@@ -3294,15 +3668,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         daysPerWeek: Int,
         goal: String,
         exercises: List<RoutineExerciseItem>,
-        onSaved: (Long) -> Unit = {}
+        onSaved: (Long) -> Unit = {},
+        onFailure: () -> Unit = {}
     ) {
         viewModelScope.launch(Dispatchers.IO) {
-            val id = planRepository.createRoutine(
-                name = name,
-                description = description,
-                goal = goal,
-                items = exercises
-            )
+            val id = try {
+                planRepository.createRoutine(
+                    name = name,
+                    description = description,
+                    goal = goal,
+                    items = exercises
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to create routine", e)
+                withContext(Dispatchers.Main) { onFailure() }
+                return@launch
+            }
             refreshAndroidWidgets()
             withContext(Dispatchers.Main) { onSaved(id) }
         }
@@ -3321,15 +3704,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveEditedRoutine(routine: SavedRoutine, onSaved: () -> Unit = {}) {
+    fun saveEditedRoutine(routine: SavedRoutine, onSaved: () -> Unit = {}, onFailure: () -> Unit = {}) {
         viewModelScope.launch(Dispatchers.IO) {
-            planController.saveRoutine(
-                routine.copy(
-                    daysPerWeek = 1,
-                    modelVersion = 2,
-                    scheduleVersion = 1
+            try {
+                planController.saveRoutine(
+                    routine.copy(
+                        daysPerWeek = 1,
+                        modelVersion = 2,
+                        scheduleVersion = 1
+                    )
                 )
-            )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to save routine", e)
+                withContext(Dispatchers.Main) { onFailure() }
+                return@launch
+            }
             withContext(Dispatchers.Main) { onSaved() }
         }
     }
@@ -3448,6 +3839,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Kept for the legacy starter-routine sheet; it now creates a real Schedule. */
     fun adoptPredefinedRoutine(template: PredefinedRoutines.Template) {
         viewModelScope.launch(Dispatchers.IO) {
+          try {
             val catalog = allExercises.value
             val resolved = template.days.flatMap { day ->
                 day.entries.map { entry ->
@@ -3473,6 +3865,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 items = resolved
             )
             refreshAndroidWidgets()
+          } catch (e: CancellationException) {
+              throw e
+          } catch (e: Exception) {
+              Log.e("MainViewModel", "failed to adopt predefined routine", e)
+          }
         }
     }
 
@@ -3504,7 +3901,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         onSessionSaved = {
             maybeGenerateWorkoutSummary(it)
             cloudBackupScheduler.scheduleAfterWorkout()
-        }
+        },
+        refreshBenchmarks = { refreshBenchmarkRecords() }
     )
 
     val activeRoutineWorkout: StateFlow<ActiveRoutineWorkoutState?>
@@ -3512,6 +3910,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startRoutineWorkout(routine: SavedRoutine, targetWeekday: Int? = null) =
         routineWorkoutController.start(routine, targetWeekday)
+
+    // 04-010: duplicate prescriptions dropped from a session are surfaced by the UI.
+    val droppedDuplicateExercise: StateFlow<String?>
+        get() = routineWorkoutController.droppedDuplicateExercise
+
+    fun consumeDroppedDuplicateExercise() = routineWorkoutController.consumeDroppedDuplicateExercise()
 
     fun startRoutineById(routineId: Long, onStarted: () -> Unit = {}) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -3555,6 +3959,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun updateRoutineWorkoutSet(setToUpdate: LoggedSet, updated: LoggedSet) =
         routineWorkoutController.updateSet(setToUpdate, updated)
 
+    /** Undo (27-005): restores a deleted set branch in the routine session. */
+    fun restoreRoutineWorkoutSets(sets: List<LoggedSet>) =
+        routineWorkoutController.restoreSets(sets)
+
     fun deleteRoutineWorkoutSet(index: Int) = routineWorkoutController.deleteSet(index)
 
     fun deleteRoutineWorkoutSet(setToDelete: LoggedSet) =
@@ -3568,7 +3976,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun addDropSetToRoutineWorkout(parent: LoggedSet) = routineWorkoutController.addDropSet(parent)
 
-    fun toggleRoutineWorkoutSetCompletion(setToUpdate: LoggedSet, completed: Boolean) =
+    fun toggleRoutineWorkoutSetCompletion(setToUpdate: LoggedSet, completed: Boolean): Boolean =
         routineWorkoutController.toggleSetCompletion(setToUpdate, completed)
 
     fun removeExerciseFromRoutineWorkout(exerciseId: Long): RemovedActiveExercise? =
@@ -3628,6 +4036,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var aiChatRequestId = 0L
 
     fun createNewChatSession() {
+        cancelChatRequest()
         viewModelScope.launch(Dispatchers.IO) {
             val newSession = ChatSession(
                 title = "New Chat",
@@ -3647,15 +4056,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun selectChatSession(session: ChatSession) {
+    /** Cancels the in-flight coach reply so create/delete cannot misroute it (29-005). */
+    fun cancelChatRequest() {
         aiChatJob?.cancel()
         aiChatJob = null
         aiChatRequestId++
         _isChatLoading.value = false
+    }
+
+    fun selectChatSession(session: ChatSession) {
+        cancelChatRequest()
         currentChatSession.value = session
     }
 
     fun deleteChatSession(session: ChatSession) {
+        cancelChatRequest()
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteChatSession(session.id)
             val remaining = repository.getAllChatSessions().firstOrNull() ?: emptyList()
@@ -3672,16 +4087,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun sendChatMessage(userText: String) {
+    fun sendChatMessage(userText: String): Boolean {
         val cleanText = userText.trim()
-        if (cleanText.isBlank()) return
-        val session = currentChatSession.value ?: return
+        if (cleanText.isBlank()) return false
+        val session = currentChatSession.value ?: return false
 
         // A single in-flight chat request per ViewModel. The UI also disables the send control.
-        if (_isChatLoading.value) return
+        if (_isChatLoading.value) return false
 
         // No key -> explicit error dialog, never mock advice
-        if (ensureApiKeyOrExplain("AI Coach")) return
+        if (ensureApiKeyOrExplain("AI Coach")) return false
 
         val requestId = ++aiChatRequestId
         aiChatJob?.cancel()
@@ -3830,6 +4245,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
         aiChatJob = job
+        return true
     }
 
     /**
@@ -3841,7 +4257,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun approveRoutineProposal(message: ChatMessage) {
         if (message.status != ChatMessageStatus.PENDING) return
         val proposal = RoutineModificationProposal.fromJson(message.payloadJson)
-        viewModelScope.launch(Dispatchers.IO) {
+        proposalJob?.cancel()
+        proposalJob = viewModelScope.launch(Dispatchers.IO) {
             // Consume the card atomically before doing any work: a double tap or a stale screen
             // cannot apply the same proposal twice.
             val claimed = db.chatDao().updateMessageStatusIf(
@@ -3927,7 +4344,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun rejectRoutineProposal(message: ChatMessage) {
         if (message.status != ChatMessageStatus.PENDING) return
         val proposal = RoutineModificationProposal.fromJson(message.payloadJson)
-        viewModelScope.launch(Dispatchers.IO) {
+        proposalJob?.cancel()
+        proposalJob = viewModelScope.launch(Dispatchers.IO) {
             val claimed = db.chatDao().updateMessageStatusIf(
                 message.id,
                 ChatMessageStatus.REJECTED,
@@ -3972,7 +4390,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun approveNewRoutineProposal(message: ChatMessage) {
         if (message.status != ChatMessageStatus.PENDING) return
         val proposal = NewRoutineProposal.fromJson(message.payloadJson)
-        viewModelScope.launch(Dispatchers.IO) {
+        proposalJob?.cancel()
+        proposalJob = viewModelScope.launch(Dispatchers.IO) {
             val claimed = db.chatDao().updateMessageStatusIf(
                 message.id,
                 ChatMessageStatus.EXPIRED,
@@ -4042,7 +4461,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun rejectNewRoutineProposal(message: ChatMessage) {
         if (message.status != ChatMessageStatus.PENDING) return
         val proposal = NewRoutineProposal.fromJson(message.payloadJson)
-        viewModelScope.launch(Dispatchers.IO) {
+        proposalJob?.cancel()
+        proposalJob = viewModelScope.launch(Dispatchers.IO) {
             val claimed = db.chatDao().updateMessageStatusIf(
                 message.id,
                 ChatMessageStatus.REJECTED,
@@ -4252,9 +4672,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // AI Routine Generator Form State
-    val routineGoal = MutableStateFlow("Strength & Muscle Growth")
+    // Stable keys, not display strings: the old English defaults matched no chip in any
+    // locale (goal) or only an English one (equipment) (29-006).
+    val routineGoal = MutableStateFlow("STRENGTH_POWER")
     val routineDaysPerWeek = MutableStateFlow(4)
-    val routineEquipment = MutableStateFlow("Pull-up Bar, Dip Bars, & Dumbbells")
+    val routineEquipment = MutableStateFlow("PULLUP_DIPS_DUMBBELLS")
+
+    private fun routineGoalForPrompt(): String = when (routineGoal.value) {
+        "STRENGTH_POWER" -> vmText(R.string.ai_goal_strength_power)
+        "HYPERTROPHY" -> vmText(R.string.ai_goal_hypertrophy)
+        "CALISTHENICS" -> vmText(R.string.ai_goal_calisthenics)
+        "FAT_LOSS" -> vmText(R.string.ai_goal_fat_loss)
+        else -> routineGoal.value
+    }
+
+    private fun routineEquipmentForPrompt(): String = when (routineEquipment.value) {
+        "PULLUP_DIPS_DUMBBELLS" -> vmText(R.string.ai_equipment_pullup_dips_dumbbells)
+        "FULL_GYM" -> vmText(R.string.ai_equipment_full_gym)
+        "BODYWEIGHT" -> vmText(R.string.ai_equipment_bodyweight)
+        "RINGS_VEST" -> vmText(R.string.ai_equipment_rings_vest)
+        else -> routineEquipment.value
+    }
     val generatedRoutine = MutableStateFlow<String>("")
     val isGeneratingRoutine = MutableStateFlow(false)
 
@@ -4361,18 +4799,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun generateRoutineWithAI() {
+        if (isGeneratingRoutine.value) return
         // No key -> explicit error dialog, never a mocked routine
         if (ensureApiKeyOrExplain("The AI routine generator")) return
         isGeneratingRoutine.value = true
-        viewModelScope.launch(Dispatchers.IO) {
+        generateRoutineJob = viewModelScope.launch(Dispatchers.IO) {
             val candidates = catalogForPrompt(catalogNameBudget)
             val knownExercises = repository.getAllExercises().first()
             val prompt = buildString {
                 append("You are an expert strength and calisthenics coach.\n")
                 append(
                     "Generate a structured ${routineDaysPerWeek.value}-day weekly workout routine " +
-                            "for an athlete with the goal: '${routineGoal.value}', " +
-                            "using equipment: '${routineEquipment.value}'.\n\n"
+                            "for an athlete with the goal: '${routineGoalForPrompt()}', " +
+                            "using equipment: '${routineEquipmentForPrompt()}'.\n\n"
                 )
                 append(athleteContextPromptBlock())
 
@@ -4431,6 +4870,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             val result = runCatching { generateAiText(prompt) }
+            if (!isActive) return@launch
             result.fold(
                 onSuccess = { rawResponse ->
                     // The model may still wrap the object in prose: parse it, never store it raw
@@ -4519,9 +4959,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 },
                 fallbackName = item.exerciseName
             ) ?: continue
-            val id = insertCustomExercise(prototype.copy(id = 0))
-            if (id <= 0L) continue
-            created.add(prototype.copy(id = id))
+            val inserted = insertAiExerciseOrExisting(prototype) ?: continue
+            created.add(inserted)
             existingKeys.add(key)
         }
         return created
@@ -4580,6 +5019,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val unstructuredParseState: StateFlow<UnstructuredParseState> = _unstructuredParseState.asStateFlow()
 
     fun resetUnstructuredParseState() {
+        unstructuredParseJob?.cancel()
+        unstructuredParseJob = null
+        pendingUnstructuredExercises = emptyList()
         _unstructuredParseState.value = UnstructuredParseState.Idle
     }
 
@@ -4597,6 +5039,48 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     suspend fun insertCustomExercise(exercise: Exercise): Long {
         return repository.createAiGeneratedExercise(exercise)
+    }
+
+    /**
+     * Inserts an AI exercise and returns the stored row. The DAO insert ignores conflicts and
+     * returns -1, so on -1 the conflicting row is re-read by name instead of propagating the
+     * phantom id into routines and UI state (03-004). Null only when no such row exists.
+     */
+    private suspend fun insertAiExerciseOrExisting(exercise: Exercise): Exercise? {
+        val id = insertCustomExercise(exercise.copy(id = 0))
+        if (id > 0L) return exercise.copy(id = id)
+        val cleanName = exercise.name.trim()
+        return repository.getAllExercises().first().firstOrNull {
+            it.name.trim().equals(cleanName, ignoreCase = true)
+        }
+    }
+
+    /**
+     * Inserts the deferred exercises of a parsed AI routine, then creates its plan from a fresh
+     * catalog read. Returns the first created routine id; throws when the plan has no routine,
+     * which the callers map to their error states (03-008, 26-013, 26-015).
+     */
+    private suspend fun persistParsedAiRoutine(
+        routine: SavedRoutine,
+        pendingExercises: List<Exercise>
+    ): Long {
+        for (pending in pendingExercises) {
+            insertAiExerciseOrExisting(pending)
+        }
+        val catalog = repository.getAllExercises().first()
+        val items = RoutineParser.parseExercises(
+            routine.exercisesJson,
+            catalog,
+            weekStartsOnMonday = weekStartsOnMonday()
+        )
+        val created = planRepository.createPlanFromItems(
+            name = routine.name,
+            description = routine.description,
+            goal = routine.goal,
+            items = items
+        )
+        return created.routineIds.firstOrNull()
+            ?: error("The generated plan contains no Routine.")
     }
 
     /**
@@ -4618,6 +5102,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun backfillAiGeneratedExercises() {
         viewModelScope.launch(Dispatchers.IO) {
+            // 06-006: never race the open-time reseed/migrations with stale catalog reads.
+            AppDatabase.awaitInitialization()
             val edited = LibraryEditTracker.editedIds(getApplication())
             val candidates = allExercises.value.filter { !it.isCustom && !it.isAiGenerated && it.id !in edited }
             if (candidates.isEmpty()) return@launch
@@ -4635,6 +5121,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun parseAndImportUnstructuredWorkout(rawText: String, customName: String = "") {
+        if (_unstructuredParseState.value is UnstructuredParseState.Loading) return
         val trimmedInput = rawText.trim()
         if (trimmedInput.isBlank()) {
             _unstructuredParseState.value =
@@ -4655,7 +5142,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         _unstructuredParseState.value = UnstructuredParseState.Loading
 
-        viewModelScope.launch(Dispatchers.IO) {
+        unstructuredParseJob = viewModelScope.launch(Dispatchers.IO) {
             val currentExercises = repository.getAllExercises().first()
             // Includes built-in, AI generated and user created exercises
             val candidateSummary = catalogForPrompt(catalogNameBudget)
@@ -4747,6 +5234,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             """.trimIndent() + "\n" + weekdayPromptRules(usesDaysArray = false)
             val geminiResult = runCatching { generateAiText(prompt) }
+            if (!isActive) return@launch
 
             if (geminiResult.isSuccess) {
                 val rawResponse = geminiResult.getOrThrow()
@@ -4779,8 +5267,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             // supported fields instead of rebuilding a bare row and losing them.
                             val newEx = AiExerciseFactory.fromJsonObject(obj, fallbackName = name)
                                 ?: continue
-                            val insertedId = insertCustomExercise(newEx)
-                            val created = newEx.copy(id = insertedId)
+                            // Deferred (26-013, 26-015): inserted only when the routine is saved.
+                            val created = newEx.copy(id = 0)
                             newlyCreatedExercises.add(created)
                             existingByName[name.lowercase()] = created
                         }
@@ -4818,11 +5306,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                     supportedFields = ExerciseFieldCatalog.serialize(
                                         ExerciseFieldCatalog.defaultsForType(
                                             ExerciseType.STANDARD_WEIGHT
-                                        )
+                                        ) + ExerciseField.HOLD_SECONDS
                                     )
                                 )
-                                val id = insertCustomExercise(fallbackEx)
-                                val created = fallbackEx.copy(id = id)
+                                // Deferred (26-013, 26-015): inserted only when the routine is saved.
+                                val created = fallbackEx.copy(id = 0)
                                 newlyCreatedExercises.add(created)
                                 existingByName[name.trim().lowercase()] = created
                                 created
@@ -4847,7 +5335,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     val goal = parsed.routineGoal.ifBlank { vmText(R.string.vm_custom_workout_goal) }
                     val daysCount = parsed.trainingDays.coerceAtLeast(1)
 
-                    val createdPlan = planRepository.createPlanFromItems(
+                    // Parse-without-saving (26-015): nothing is persisted here, so a re-parse
+                    // cannot accumulate duplicate routines. The dialog saves explicitly.
+                    pendingUnstructuredExercises =
+                        newlyCreatedExercises.filter { it.id <= 0L }
+                    val unsavedRoutine = SavedRoutine(
                         name = finalTitle,
                         description = vmQuantityText(
                             R.plurals.vm_parsed_program_description,
@@ -4855,19 +5347,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             routineItems.size,
                             daysCount
                         ),
+                        daysPerWeek = daysCount,
                         goal = goal,
-                        items = routineItems
+                        exercisesJson = RoutineParser.serializeExercises(routineItems)
                     )
-                    val firstId = createdPlan.routineIds.firstOrNull()
-                        ?: error("The parsed plan contains no Routine.")
-                    val savedRoutine = planRepository.getRoutine(firstId)
-                        ?: error("The saved Routine could not be read back.")
                     _unstructuredParseState.value = UnstructuredParseState.Success(
-                        routine = savedRoutine,
+                        routine = unsavedRoutine,
                         newExercisesCreated = newlyCreatedExercises,
                         exerciseCount = routineItems.size
                     )
                     return@launch
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e("MainViewModel", "Failed to parse the Gemini JSON response of the parser", e)
                     _unstructuredParseState.value = UnstructuredParseState.Error(
@@ -4888,44 +5379,97 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+
+    /**
+     * Saves the routine a successful unstructured parse produced, inserting its deferred
+     * exercises first. A routine that already carries a database id is not created twice.
+     */
+    fun saveUnstructuredParseRoutine(
+        routine: SavedRoutine,
+        onSaved: ((Long) -> Unit)? = null,
+        onFailed: (() -> Unit)? = null
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                if (routine.id > 0L) {
+                    withContext(Dispatchers.Main) { onSaved?.invoke(routine.id) }
+                    return@launch
+                }
+                val firstId = persistParsedAiRoutine(routine, pendingUnstructuredExercises)
+                val first = planRepository.getRoutine(firstId) ?: routine.copy(id = firstId)
+                pendingUnstructuredExercises = emptyList()
+                withContext(Dispatchers.Main) {
+                    val current = _unstructuredParseState.value
+                    if (current is UnstructuredParseState.Success) {
+                        _unstructuredParseState.value = current.copy(routine = first, isSaved = true)
+                    }
+                    onSaved?.invoke(firstId)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to save parsed routine", e)
+                withContext(Dispatchers.Main) {
+                    _unstructuredParseState.value = UnstructuredParseState.Error(
+                        vmText(R.string.vm_parser_unreadable_answer)
+                    )
+                    onFailed?.invoke()
+                }
+            }
+        }
+    }
+
     // === PROMPT FOR A WORKOUT ROUTINE (GEMINI 3.5 FLASH LITE) ===
     private val _customRoutinePromptState = MutableStateFlow<CustomRoutinePromptState>(CustomRoutinePromptState.Idle)
     val customRoutinePromptState: StateFlow<CustomRoutinePromptState> = _customRoutinePromptState.asStateFlow()
 
     fun resetCustomRoutinePromptState() {
+        customPromptJob?.cancel()
+        customPromptJob = null
+        pendingCustomPromptExercises = emptyList()
         _customRoutinePromptState.value = CustomRoutinePromptState.Idle
     }
 
-    fun saveCustomPromptRoutine(routine: SavedRoutine, onSaved: ((Long) -> Unit)? = null) {
+    fun saveCustomPromptRoutine(
+        routine: SavedRoutine,
+        onSaved: ((Long) -> Unit)? = null,
+        onFailed: (() -> Unit)? = null
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
-            val items = RoutineParser.parseExercises(
-                routine.exercisesJson,
-                allExercises.value,
-                weekStartsOnMonday = weekStartsOnMonday()
-            )
-            val created = planRepository.createPlanFromItems(
-                name = routine.name,
-                description = routine.description,
-                goal = routine.goal,
-                items = items
-            )
-            val firstId = created.routineIds.firstOrNull()
-                ?: error("The generated plan contains no Routine.")
-            val first = planRepository.getRoutine(firstId) ?: routine.copy(id = firstId)
-            withContext(Dispatchers.Main) {
-                val current = _customRoutinePromptState.value
-                if (current is CustomRoutinePromptState.Success) {
-                    _customRoutinePromptState.value = current.copy(
-                        routine = first,
-                        isSaved = true
-                    )
+            try {
+                if (routine.id > 0L) {
+                    withContext(Dispatchers.Main) { onSaved?.invoke(routine.id) }
+                    return@launch
                 }
-                onSaved?.invoke(firstId)
+                val firstId = persistParsedAiRoutine(routine, pendingCustomPromptExercises)
+                val first = planRepository.getRoutine(firstId) ?: routine.copy(id = firstId)
+                pendingCustomPromptExercises = emptyList()
+                withContext(Dispatchers.Main) {
+                    val current = _customRoutinePromptState.value
+                    if (current is CustomRoutinePromptState.Success) {
+                        _customRoutinePromptState.value = current.copy(
+                            routine = first,
+                            isSaved = true
+                        )
+                    }
+                    onSaved?.invoke(firstId)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "failed to save custom prompt routine", e)
+                withContext(Dispatchers.Main) {
+                    _customRoutinePromptState.value = CustomRoutinePromptState.Error(
+                        vmText(R.string.vm_prompt_unreadable_answer)
+                    )
+                    onFailed?.invoke()
+                }
             }
         }
     }
 
     fun generateRoutineFromCustomPrompt(userPrompt: String, customName: String = "") {
+        if (_customRoutinePromptState.value is CustomRoutinePromptState.Loading) return
         val trimmedInput = userPrompt.trim()
         if (trimmedInput.isBlank()) {
             _customRoutinePromptState.value = CustomRoutinePromptState.Error(
@@ -4956,7 +5500,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         _customRoutinePromptState.value = CustomRoutinePromptState.Loading
 
-        viewModelScope.launch(Dispatchers.IO) {
+        customPromptJob = viewModelScope.launch(Dispatchers.IO) {
             val currentExercises = repository.getAllExercises().first()
             // Includes built-in, AI generated and user created exercises
             val candidateSummary = catalogForPrompt(catalogNameBudget)
@@ -5054,6 +5598,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             """.trimIndent() + "\n" + weekdayPromptRules()
 
             val geminiResult = runCatching { generateAiText(prompt) }
+            if (!isActive) return@launch
 
             if (geminiResult.isSuccess) {
                 val rawResponse = geminiResult.getOrThrow()
@@ -5083,8 +5628,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
                             val newEx = AiExerciseFactory.fromJsonObject(obj, fallbackName = name)
                                 ?: continue
-                            val insertedId = insertCustomExercise(newEx)
-                            val created = newEx.copy(id = insertedId)
+                            // Deferred (26-013, 26-015): inserted only when the routine is saved.
+                            val created = newEx.copy(id = 0)
                             newlyCreatedExercises.add(created)
                             existingByName[name.lowercase()] = created
                         }
@@ -5109,11 +5654,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                     supportedFields = ExerciseFieldCatalog.serialize(
                                         ExerciseFieldCatalog.defaultsForType(
                                             ExerciseType.STANDARD_WEIGHT
-                                        )
+                                        ) + ExerciseField.HOLD_SECONDS
                                     )
                                 )
-                                val id = insertCustomExercise(fallbackEx)
-                                val created = fallbackEx.copy(id = id)
+                                // Deferred (26-013, 26-015): inserted only when the routine is saved.
+                                val created = fallbackEx.copy(id = 0)
                                 newlyCreatedExercises.add(created)
                                 existingByName[name.trim().lowercase()] = created
                                 created
@@ -5151,7 +5696,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         exercisesJson = RoutineParser.serializeExercises(routineItems)
                     )
 
-                    // Emitted as Success (unpersisted until user chooses to save)
+                    // Emitted as Success (unpersisted until user chooses to save). The declared
+                    // exercises stay uninserted prototypes until saveCustomPromptRoutine (26-013).
+                    pendingCustomPromptExercises =
+                        newlyCreatedExercises.filter { it.id <= 0L }
                     _customRoutinePromptState.value = CustomRoutinePromptState.Success(
                         routine = generatedRoutine,
                         newExercisesCreated = newlyCreatedExercises,
@@ -5159,6 +5707,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         isSaved = false
                     )
                     return@launch
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e("MainViewModel", "Failed to parse the Gemini JSON prompt routine", e)
                     _customRoutinePromptState.value = CustomRoutinePromptState.Error(
@@ -5219,11 +5769,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
          */
         const val WEIGH_IN_NOTE_PROFILE_UPDATE = "Profile update"
 
-        private val DATE_FORMAT_DAY = object : ThreadLocal<SimpleDateFormat>() {
-            override fun initialValue() = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        // 22-004: cached formatters key on the locale they were built with, so an in-app
+        // language change (Locale.setDefault) never freezes month names in the old language.
+        private val DATE_FORMAT_DAY = object : ThreadLocal<Pair<Locale, SimpleDateFormat>>() {
+            override fun initialValue(): Pair<Locale, SimpleDateFormat> {
+                val locale = Locale.getDefault()
+                return locale to SimpleDateFormat("yyyy-MM-dd", locale)
+            }
         }
-        private val DATE_FORMAT_CHART = object : ThreadLocal<SimpleDateFormat>() {
-            override fun initialValue() = SimpleDateFormat("MMM d", Locale.getDefault())
+        private val DATE_FORMAT_CHART = object : ThreadLocal<Pair<Locale, SimpleDateFormat>>() {
+            override fun initialValue(): Pair<Locale, SimpleDateFormat> {
+                val locale = Locale.getDefault()
+                return locale to SimpleDateFormat("MMM d", locale)
+            }
+        }
+
+        private fun dayFormatter(): SimpleDateFormat {
+            val locale = Locale.getDefault()
+            val cached = DATE_FORMAT_DAY.get()
+            if (cached == null || cached.first != locale) {
+                val created = locale to SimpleDateFormat("yyyy-MM-dd", locale)
+                DATE_FORMAT_DAY.set(created)
+                return created.second
+            }
+            return cached.second
+        }
+
+        private fun chartFormatter(): SimpleDateFormat {
+            val locale = Locale.getDefault()
+            val cached = DATE_FORMAT_CHART.get()
+            if (cached == null || cached.first != locale) {
+                val created = locale to SimpleDateFormat("MMM d", locale)
+                DATE_FORMAT_CHART.set(created)
+                return created.second
+            }
+            return cached.second
         }
     }
 }

@@ -91,9 +91,9 @@ object BodyWeightTimeline {
      * today's profile weight.
      */
     fun matchesIsolatedWeight(set: LoggedSet, tag: Double, bodyWeightKg: Double?): Boolean =
-        set.weight == tag ||
-            set.addedWeight == tag ||
-            (isBodyweightTagCandidate(set) && bodyWeightKg == tag)
+        kotlin.math.abs(set.weight - tag) < 0.05 ||
+            kotlin.math.abs(set.addedWeight - tag) < 0.05 ||
+            (isBodyweightTagCandidate(set) && bodyWeightKg != null && kotlin.math.abs(bodyWeightKg - tag) < 0.05)
 
     /**
      * The same value, but with the fallback applied so a number is always returned.

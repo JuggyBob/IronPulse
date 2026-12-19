@@ -349,11 +349,28 @@ class HomeDashboardTest {
     }
 
     @Test
-    fun `the week start does not change which dates the rolling heat map covers`() {
-        // The rolling window always ends today, whatever the athlete's week looks like.
-        val mondayFirst = HomeDashboard.rollingWindow(reference)
-        val sundayFirst = HomeDashboard.rollingWindow(reference)
-        assertEquals(mondayFirst, sundayFirst)
+    fun `the rolling window is the seven calendar days ending today`() {
+        // The previous version called rollingWindow(reference) twice and compared the result
+        // to itself. Pin the actual contract instead: exactly seven consecutive calendar
+        // days ending at the start of the reference day, oldest first. The window takes no
+        // week-start parameter at all (that choice belongs to weekDates/weekTotals), so it
+        // cannot change with the athlete's week start; those APIs are asserted to differ
+        // for Monday-first vs Sunday-first weeks on the same reference day.
+        val start = ActivityHeatmap.startOfDay(reference)
+        val expected = (0..6).map { ActivityHeatmap.addDays(start, it - 6) }
+        val window = HomeDashboard.rollingWindow(reference)
+        assertEquals(7, window.size)
+        assertEquals(expected, window)
+        assertEquals(start, window.last())
+        assertEquals(ActivityHeatmap.addDays(start, -6), window.first())
+        window.zipWithNext().forEach { (a, b) ->
+            assertEquals(ActivityHeatmap.addDays(a, 1), b)
+        }
+        assertTrue(
+            "Monday-first and Sunday-first weeks start on different days",
+            HomeDashboard.weekDates(reference, weekStartsOnMonday = true).first() !=
+                HomeDashboard.weekDates(reference, weekStartsOnMonday = false).first()
+        )
     }
 
     @Test

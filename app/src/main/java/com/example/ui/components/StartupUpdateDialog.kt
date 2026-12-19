@@ -54,6 +54,9 @@ import com.example.ui.theme.MintGreen
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
 
 /**
  * The update prompt the app opens by itself when a newer release exists.
@@ -75,7 +78,8 @@ fun StartupUpdateDialog(
     onDownload: () -> Unit,
     onInstall: () -> Unit,
     onClose: () -> Unit,
-    onDontShowAgain: () -> Unit
+    onDontShowAgain: () -> Unit,
+    expressive: Boolean = false
 ) {
     var dontShowAgain by remember(release.tagName) { mutableStateOf(false) }
 
@@ -83,27 +87,41 @@ fun StartupUpdateDialog(
         if (dontShowAgain) onDontShowAgain() else onClose()
     }
 
-    AlertDialog(
-        onDismissRequest = close,
-        containerColor = DarkSurface,
+        IronPulseDialog(
+        title = stringResource(R.string.update_available_title),
+        icon = Icons.Default.NewReleases,
+        iconTint = ElectricCyan,
+        onDismiss = close,
         modifier = Modifier.testTag("startup_update_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.NewReleases,
-                    contentDescription = null,
-                    tint = ElectricCyan,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.update_available_title),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
+        leftButton = IronDialogButton(
+            text = stringResource(R.string.update_close),
+            role = IronDialogButtonRole.NEUTRAL,
+            testTag = "startup_update_close_button",
+            onClick = close
+        ),
+        rightButton = when (state) {
+            is UpdateState.Available -> if (state.asset != null) IronDialogButton(
+                text = stringResource(R.string.update_download),
+                role = IronDialogButtonRole.CONFIRM,
+                icon = Icons.Default.Download,
+                testTag = "startup_update_download_button",
+                onClick = onDownload
+            ) else null
+            is UpdateState.ReadyToInstall -> IronDialogButton(
+                text = stringResource(R.string.update_install),
+                role = IronDialogButtonRole.CONFIRM,
+                testTag = "startup_update_install_button",
+                onClick = onInstall
+            )
+            is UpdateState.Failed -> IronDialogButton(
+                text = stringResource(R.string.update_try_again),
+                role = IronDialogButtonRole.CONFIRM,
+                testTag = "startup_update_retry_button",
+                onClick = onDownload
+            )
+            else -> null
         },
-        text = {
+        content = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stringResource(
@@ -194,13 +212,14 @@ fun StartupUpdateDialog(
                             )
                         }
                         Spacer(modifier = Modifier.height(6.dp))
-                        LinearProgressIndicator(
-                            progress = { percent / 100f },
+                        ExpressiveProgressBar(
+                            progress = percent / 100f,
+                            expressive = expressive,
+                            color = ElectricCyan,
+                            trackColor = DarkSurfaceVariant,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("startup_update_progress"),
-                            color = ElectricCyan,
-                            trackColor = DarkSurfaceVariant
+                                .testTag("startup_update_progress")
                         )
                     }
 
@@ -235,72 +254,5 @@ fun StartupUpdateDialog(
                 }
             }
         },
-        confirmButton = {
-            when (state) {
-                is UpdateState.Available -> {
-                    if (state.asset != null) {
-                        Button(
-                            onClick = onDownload,
-                            colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.testTag("startup_update_download_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Download,
-                                contentDescription = null,
-                                tint = OnAccent,
-                                modifier = Modifier.size(17.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(R.string.update_download),
-                                color = OnAccent,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                is UpdateState.ReadyToInstall -> {
-                    Button(
-                        onClick = onInstall,
-                        colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.testTag("startup_update_install_button")
-                    ) {
-                        Text(
-                            text = stringResource(R.string.update_install),
-                            color = OnAccent,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                is UpdateState.Failed -> {
-                    Button(
-                        onClick = onDownload,
-                        colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.testTag("startup_update_retry_button")
-                    ) {
-                        Text(
-                            text = stringResource(R.string.update_try_again),
-                            color = OnAccent,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                else -> Unit
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = close,
-                modifier = Modifier.testTag("startup_update_close_button")
-            ) {
-                Text(stringResource(R.string.update_close), color = ElectricCyan)
-            }
-        }
     )
 }

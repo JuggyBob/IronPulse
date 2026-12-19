@@ -9,7 +9,7 @@ import androidx.compose.ui.test.performClick
 import com.example.ui.components.HomePhotoWidget
 import com.example.ui.components.HomeWeeklyGoalWidget
 import com.example.ui.components.HomeWidgetsEmptyState
-import com.example.ui.components.WeeklyGoalDialog
+import com.example.ui.components.dialogs.WeeklyGoalDialog
 import com.example.ui.components.WeeklyGoalStepper
 import com.example.ui.theme.MyApplicationTheme
 import org.junit.Assert.assertEquals

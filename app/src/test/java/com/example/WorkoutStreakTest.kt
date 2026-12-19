@@ -15,11 +15,14 @@ import com.example.data.model.SessionWithSets
 import com.example.data.model.StreakDayStatus
 import com.example.data.model.WorkoutSession
 import com.example.data.model.WorkoutStreak
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 
 /**
@@ -31,7 +34,31 @@ import java.util.TimeZone
  */
 class WorkoutStreakTest {
 
-    private val today = ActivityHeatmap.startOfDay(System.currentTimeMillis())
+    private lateinit var previousTimeZone: TimeZone
+    private lateinit var previousLocale: Locale
+
+    // Pin zone and locale for every scenario (39-011) and anchor today to a fixed
+    // calendar date in that zone. The previous version read the wall clock at instance
+    // construction, so a midnight crossing between construction and calculate could
+    // flake a scenario, and the zone came from the runner.
+    @Before
+    fun setUp() {
+        previousTimeZone = TimeZone.getDefault()
+        previousLocale = Locale.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        Locale.setDefault(Locale.US)
+    }
+
+    @After
+    fun tearDown() {
+        TimeZone.setDefault(previousTimeZone)
+        Locale.setDefault(previousLocale)
+    }
+
+    private val today: Long = Calendar.getInstance(TimeZone.getTimeZone("America/New_York")).apply {
+        clear()
+        set(2026, Calendar.OCTOBER, 6, 0, 0, 0)
+    }.timeInMillis
 
     private fun day(offset: Int): Long = ActivityHeatmap.addDays(today, offset)
 

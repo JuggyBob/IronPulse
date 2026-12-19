@@ -81,7 +81,7 @@ internal object MediaStore {
                 return null
             }
             target.absolutePath
-        } catch (e: IOException) {
+        } catch (e: Exception) {
             staging.delete()
             Log.w(TAG, "picked media could not be copied", e)
             null

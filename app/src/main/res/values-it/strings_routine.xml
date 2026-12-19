@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Strategia dell\'obiettivo *</string>
     <string name="routine_week_schedule_section" translatable="true">PIANO SETTIMANALE</string>
     <string name="routine_rest_day_label" translatable="true">Riposo</string>
+    <string name="routine_stepper_increase">Aumenta %1$s</string>
+    <string name="routine_stepper_decrease">Diminuisci %1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">Un giorno senza esercizi è un giorno di riposo. Tocca un giorno per aprirlo: i nuovi esercizi verranno aggiunti al giorno che hai toccato.</string>
     <string name="routine_description_label" translatable="true">Descrizione / note del coach (facoltativo)</string>
     <string name="routine_description_placeholder" translatable="true">es. Concentrati su trazioni esplosive e dip con esecuzione rigorosa...</string>

@@ -80,6 +80,7 @@
     <string name="profile_accent_subtitle" translatable="true">Scegli una tonalità, poi regola saturazione e luminosità.</string>
     <string name="profile_accent_close_content_desc" translatable="true">Chiudi</string>
     <string name="profile_accent_live_preview" translatable="true">Anteprima in tempo reale</string>
+    <string name="profile_accent_adjusted_note">Regolato automaticamente per mantenere un contrasto leggibile nel tema attuale.</string>
     <string name="profile_accent_hex_label" translatable="false">HEX</string>
     <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
     <string name="profile_accent_hex_error" translatable="true">Inserisci un colore HEX a sei cifre, ad esempio #3985E8.</string>

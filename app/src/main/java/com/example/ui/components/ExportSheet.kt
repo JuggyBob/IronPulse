@@ -58,10 +58,13 @@ import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.DarkSurfaceVariant
 import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.MintGreen
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.viewmodel.MainViewModel
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.IconButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,16 +103,31 @@ fun ExportSheet(viewModel: MainViewModel) {
         ) {
             when (val current = state) {
                 is ExportState.Choosing -> {
-                    Text(
-                        text = stringResource(R.string.export_ui_title, targetLabel(current.target)),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        text = stringResource(R.string.export_ui_choose_format),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.export_ui_title, targetLabel(current.target)),
+                                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                                color = TextWhite
+                            )
+                            Text(
+                                text = stringResource(R.string.export_ui_choose_format),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TextMuted
+                            )
+                        }
+                        IconButton(onClick = { viewModel.closeExport() }) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                tint = TextMuted,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
                     Spacer(modifier = Modifier.height(16.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         ExportFormat.entries.forEach { format ->
@@ -173,6 +191,25 @@ fun ExportSheet(viewModel: MainViewModel) {
                     } else {
                         DataPreview(current)
                     }
+                    // 20-007: the preview stops at PDF_PREVIEW_PAGE_LIMIT pages (and can fail
+                    // outright) while the file itself is complete - say so instead of implying
+                    // the document ends where the preview does.
+                    if (current.format == ExportFormat.PDF && current.pdfPageCount > current.pdfPages.size) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = if (current.pdfPages.isEmpty()) {
+                                stringResource(R.string.export_ui_pdf_preview_unavailable)
+                            } else {
+                                stringResource(
+                                    R.string.export_ui_pdf_preview_limited,
+                                    current.pdfPages.size,
+                                    current.pdfPageCount
+                                )
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = TextMuted
+                        )
+                    }
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Box(
@@ -180,7 +217,7 @@ fun ExportSheet(viewModel: MainViewModel) {
                                 .weight(1f)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(ElectricCyan)
-                                .clickable {
+                                .clickable(enabled = !current.isSaving) {
                                     when (current.format) {
                                         ExportFormat.PDF -> pdfLauncher.launch(current.suggestedName)
                                         ExportFormat.CSV -> csvLauncher.launch(current.suggestedName)
@@ -190,15 +227,43 @@ fun ExportSheet(viewModel: MainViewModel) {
                                 .padding(vertical = 12.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = stringResource(R.string.export_ui_export),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = OnAccent
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (current.isSaving) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        color = OnAccent,
+                                        strokeWidth = 2.dp
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text(
+                                    text = stringResource(R.string.export_ui_export),
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = OnAccent
+                                )
+                            }
                         }
                         ExportTextAction(stringResource(R.string.export_ui_cancel), TextMuted, modifier = Modifier.weight(1f)) {
                             viewModel.closeExport()
                         }
+                    }
+                    if (current.saved && !current.isSaving) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        // Interim shared string until an export-specific confirmation is added to
+                        // every locale (string resources sit outside this change's file set).
+                        Text(
+                            text = stringResource(R.string.plan_action_saved),
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                            color = MintGreen
+                        )
+                    }
+                    current.saveError?.let { message ->
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CoralOrange
+                        )
                     }
                 }
 

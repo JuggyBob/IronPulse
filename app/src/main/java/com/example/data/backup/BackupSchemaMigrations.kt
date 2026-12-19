@@ -118,7 +118,10 @@ object BackupSchemaMigrations {
             val sets = workouts["sets"] as? JsonNode.Arr ?: return
             sets.values.forEachIndexed { index, node ->
                 val set = node as? JsonNode.Obj ?: return@forEachIndexed
-                val id = (set["id"] as? JsonNode.Num)?.toLong() ?: 0L
+                // A non-integer/overflowing literal must not abort migration with a raw
+                // NumberFormatException: fall back to the index UID and let typed parsing
+                // and the validator reject the id itself.
+                val id = (set["id"] as? JsonNode.Num)?.literal?.toLongOrNull() ?: 0L
                 if (set["setUid"] == null || (set["setUid"] as? JsonNode.Str)?.value.isNullOrBlank()) {
                     set["setUid"] = JsonNode.Str(if (id > 0L) "legacy-$id" else "legacy-set-$index")
                 }
@@ -208,7 +211,17 @@ object BackupSchemaMigrations {
                 "No migration path exists from backup schema v$current to v${current + 1}.",
                 BackupErrorCode.UNSUPPORTED_SCHEMA
             )
-            step.migrate(sections)
+            try {
+                step.migrate(sections)
+            } catch (e: BackupException) {
+                throw e
+            } catch (e: NumberFormatException) {
+                throw BackupException(
+                    "The backup contains a legacy value this app cannot read. Nothing was changed.",
+                    BackupErrorCode.INVALID_DATA,
+                    e
+                )
+            }
             current = step.toVersion
         }
         return sections

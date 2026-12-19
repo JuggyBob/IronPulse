@@ -1,0 +1,678 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_onboarding.xml",
+  "entry_count": 60,
+  "entries": [
+    {
+      "key": "onboarding_ai_bullet_chat",
+      "en": "The coach chat answers questions about the session you just logged.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_ai_bullet_goal",
+      "en": "Describe a goal and get a plan built from the exercises the app actually has.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_ai_bullet_import",
+      "en": "Paste any workout program in any format and it becomes a structured routine.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_ai_bullet_key",
+      "en": "You bring your own API key, so the AI parts work only when you want them to.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_ai_bullet_privacy",
+      "en": "Nothing personal is ever sent unless you turn sharing on in Settings, and it is off.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_ai_subtitle",
+      "en": "Entirely optional, and off by default for your data",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_ai_title",
+      "en": "AI when you want it",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: AI page"
+      ]
+    },
+    {
+      "key": "onboarding_data_choose_backup",
+      "en": "Choose backup",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_data_import_description",
+      "en": "Choose a .ironpulse file and review what it contains before anything is replaced.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_data_import_title",
+      "en": "Import a backup",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_data_intro",
+      "en": "If you already have an IronPulse backup, you can restore it now instead of finishing setup and hunting through Settings. You can also connect a cloud folder for automatic backups.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_data_later_note",
+      "en": "Not interested right now? Continue to the next page. The same options live in Settings, under Data Management.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_data_subtitle",
+      "en": "Optional, and you can change all of it later",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_data_title",
+      "en": "Bring your data",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Data page"
+      ]
+    },
+    {
+      "key": "onboarding_dismiss",
+      "en": "Dismiss",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_field_age",
+      "en": "Age",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_field_current_weight",
+      "en": "Current weight (%1$s)",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_field_height",
+      "en": "Height (cm)",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_field_name",
+      "en": "Name",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_field_target_weight",
+      "en": "Target weight (%1$s)",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_fitness_level_label",
+      "en": "Fitness level",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_level_advanced",
+      "en": "Advanced",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_level_beginner",
+      "en": "Beginner",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_level_intermediate",
+      "en": "Intermediate",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_log_bullet_preview",
+      "en": "Tap an exercise name mid set to check the movement, without leaving the workout.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_log_bullet_quick",
+      "en": "Quick workout: start it, tap the exercises you did, tick the sets off as you go.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_log_bullet_ready",
+      "en": "Three ready made routines, so you have somewhere to start before you build your own.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_log_bullet_routine",
+      "en": "Saved routine: run a routine you built once, and pick which day of the week it is.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_log_bullet_timer",
+      "en": "The rest timer and the set renumbering are handled for you while you lift.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_log_subtitle",
+      "en": "Three ways in, depending on the session",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_log_title",
+      "en": "Log a workout",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Log page"
+      ]
+    },
+    {
+      "key": "onboarding_media_bullet_autoplay",
+      "en": "Prefer to tap first? Turn autoplay off in Settings.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_media_bullet_list",
+      "en": "The exercise list stays still: an animation appears once you open an exercise.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_media_bullet_own",
+      "en": "On your own exercises you can attach a photo or video of your exact variation.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_media_bullet_stream",
+      "en": "Animations stream on demand, so the app stays small.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_media_bullet_tap",
+      "en": "Tap any exercise to see it demonstrated before you log it.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_media_subtitle",
+      "en": "An animation for nearly every exercise",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_media_title",
+      "en": "See the movement",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Media page"
+      ]
+    },
+    {
+      "key": "onboarding_next",
+      "en": "Next",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_previous",
+      "en": "Previous",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_profile_note",
+      "en": "Your current weight also becomes your first weigh-in, so the Progress tab has a starting point. You can change anything later on the profile tab.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_profile_subtitle",
+      "en": "The app needs these to show your progress and progression",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_profile_title",
+      "en": "About you",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: \"About you\" profile form. %1$s = the selected weight-unit suffix."
+      ]
+    },
+    {
+      "key": "onboarding_progress_bullet_search",
+      "en": "Your history is searchable and filtered by exercise, so you can see one lift\\'s trend.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_progress_bullet_sets",
+      "en": "Every set is remembered with the weight, reps and, for cardio, the distance you ran.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_progress_bullet_summary",
+      "en": "A monthly summary written from your logged numbers, not from a guess.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_progress_bullet_volume",
+      "en": "Volume, best estimated one rep max, and your training streak, all from your own sets.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_progress_bullet_weigh_ins",
+      "en": "Weigh-ins on the profile tab, plotted over time.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_progress_subtitle",
+      "en": "What actually changed this month",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_progress_title",
+      "en": "See your progress",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Progress page"
+      ]
+    },
+    {
+      "key": "onboarding_skip",
+      "en": "Skip",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Navigation"
+      ]
+    },
+    {
+      "key": "onboarding_start_training",
+      "en": "Start training",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_transfer_restoring",
+      "en": "Restoring your backup",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_transfer_saving",
+      "en": "Saving your backup",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_welcome_bullet_exercises",
+      "en": "1,300+ built in exercises, each with an animation of the movement.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_welcome_bullet_library",
+      "en": "A library sorted into muscle groups, equipment and movement type, so searching by body part finds what you actually did.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_welcome_bullet_local",
+      "en": "Everything is stored on your phone. No account to make, and nothing uploaded unless you ask for AI help.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_welcome_bullet_routine",
+      "en": "Build a Routine for each workout, then arrange them into a weekly Schedule with rest days wherever you want them.",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "onboarding_welcome_subtitle",
+      "en": "A workout logger that keeps the numbers straight",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "onboarding_welcome_title",
+      "en": "Welcome to IronPulse",
+      "feature_file": "strings_onboarding.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Welcome page"
+      ]
+    }
+  ]
+}

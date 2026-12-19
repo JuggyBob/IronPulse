@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.locale.AppLocale
 import com.example.data.model.AboutState
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -53,6 +54,10 @@ import com.example.ui.theme.OnAccent
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
+import com.example.ui.components.dialogs.IronDialogButtonView
 
 /**
  * The About sheet: what this build is, and what is new in the official releases.
@@ -72,45 +77,26 @@ fun AboutDialog(
 ) {
     val scrollState = rememberScrollState()
     val datePattern = stringResource(R.string.about_release_date_pattern)
-    val dateFormat = remember(datePattern, Locale.getDefault()) {
+    // Locale.getDefault() alone can go stale in a cached formatter after a process-global
+    // switch; the epoch AppLocale bumps on every setProcessDefault is part of the key.
+    val dateFormat = remember(datePattern, Locale.getDefault(), AppLocale.processDefaultEpoch) {
         SimpleDateFormat(datePattern, Locale.getDefault())
     }
 
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
+        IronPulseDialog(
+        title = stringResource(R.string.about_app_name),
+        subtitle = stringResource(R.string.about_installed_version, state.installedVersion),
+        icon = Icons.Default.NewReleases,
+        iconTint = ElectricCyan,
+        onDismiss = onDismiss,
         modifier = Modifier.testTag("about_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(38.dp)
-                        .background(ElectricCyan.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.NewReleases,
-                        contentDescription = null,
-                        tint = ElectricCyan,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.about_app_name),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        text = stringResource(R.string.about_installed_version, state.installedVersion),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                }
-            }
-        },
-        text = {
+        rightButton = IronDialogButton(
+            text = stringResource(R.string.about_close),
+            role = IronDialogButtonRole.ACCENT,
+            testTag = "about_close_button",
+            onClick = onDismiss
+        ),
+        content = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -168,27 +154,16 @@ fun AboutDialog(
 
                 if (state.hasUpdate) {
                     Spacer(modifier = Modifier.height(10.dp))
-                    Button(
-                        onClick = onCheckForUpdates,
-                        colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("about_update_action")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SystemUpdateAlt,
-                            contentDescription = null,
-                            tint = OnAccent,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
+                    IronDialogButtonView(
+                        button = IronDialogButton(
                             text = stringResource(R.string.about_update_available),
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                            color = OnAccent
-                        )
-                    }
+                            role = IronDialogButtonRole.CONFIRM,
+                            icon = Icons.Default.SystemUpdateAlt,
+                            testTag = "about_update_action",
+                            onClick = onCheckForUpdates
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
 
                 if (state.error != null) {
@@ -228,35 +203,18 @@ fun AboutDialog(
                 Spacer(modifier = Modifier.height(14.dp))
                 val page = state.latestRelease?.htmlUrl?.takeIf { it.isNotBlank() }
                 if (page != null) {
-                    OutlinedButton(
-                        onClick = { onOpenReleasePage(page) },
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("about_release_page_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.OpenInNew,
-                            contentDescription = null,
-                            tint = ElectricCyan,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
+                    IronDialogButtonView(
+                        button = IronDialogButton(
                             text = stringResource(R.string.about_open_release_page),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = ElectricCyan
-                        )
-                    }
+                            role = IronDialogButtonRole.ACCENT,
+                            icon = Icons.Default.OpenInNew,
+                            testTag = "about_release_page_button",
+                            onClick = { onOpenReleasePage(page) }
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag("about_close_button")) {
-                Text(stringResource(R.string.about_close), color = ElectricCyan)
-            }
-        }
     )
 }

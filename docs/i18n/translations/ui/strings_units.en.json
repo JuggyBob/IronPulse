@@ -1,0 +1,58 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_units.xml",
+  "entry_count": 4,
+  "entries": [
+    {
+      "key": "unit_distance_km",
+      "en": "km",
+      "feature_file": "strings_units.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "unit_distance_mi",
+      "en": "mi",
+      "feature_file": "strings_units.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "unit_weight_kg",
+      "en": "kg",
+      "feature_file": "strings_units.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: the conversion and numeric formatting logic stays in Kotlin and is untouched."
+      ]
+    },
+    {
+      "key": "unit_weight_lb",
+      "en": "lb",
+      "feature_file": "strings_units.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    }
+  ]
+}

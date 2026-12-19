@@ -1,0 +1,2277 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_routine.xml",
+  "entry_count": 203,
+  "entries": [
+    {
+      "key": "routine_add_button",
+      "en": "Add",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_add_drop_set_button",
+      "en": "Add drop set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_add_exercises_section",
+      "en": "ADD EXERCISES FROM LOCAL DATABASE",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: CreateRoutineScreen - exercise search and list"
+      ]
+    },
+    {
+      "key": "routine_add_more_button",
+      "en": "Add More",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_added_weight_badge",
+      "en": "+%1$s %2$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: CreateRoutineScreen - selected exercise row and defaults"
+      ]
+    },
+    {
+      "key": "routine_added_weight_field_label",
+      "en": "Added weight (%1$s)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_ai_created_banner_title",
+      "en": "Exercise ready",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_ai_creating_message",
+      "en": "Your AI provider is filling in the exercise fields...",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_ask_ai_action",
+      "en": "Ask AI",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_ask_ai_hint",
+      "en": "Ask AI to generate it, or create it yourself.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_assign_to_label",
+      "en": "Assign added exercises to:",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_cancel_button",
+      "en": "Cancel",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Shared routine actions"
+      ]
+    },
+    {
+      "key": "routine_clear_button",
+      "en": "Clear",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_clear_content_desc",
+      "en": "Clear",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_close_button",
+      "en": "Close",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_collapse_defaults_content_desc",
+      "en": "Collapse set defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_collapse_drop_set_content_desc",
+      "en": "Collapse drop set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_collapse_main_set_content_desc",
+      "en": "Collapse main set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_create_it_action",
+      "en": "Create it",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_create_routine_title",
+      "en": "Create New Routine",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_add_button",
+      "en": "Add Exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_add_title",
+      "en": "Add Custom Exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_ai_subtitle",
+      "en": "AI generated • saved to your local database",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "routine_custom_description_label",
+      "en": "Short Description *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_description_placeholder",
+      "en": "How is it performed? e.g. Grip the bar narrower than shoulder width...",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_custom_description_tip",
+      "en": "Tip: a clear description helps the AI coach give you better cues.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_custom_duplicate_content_desc",
+      "en": "Duplicate exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_duplicate_hint",
+      "en": "Use the existing one or pick a different name.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_duplicate_message",
+      "en": "The database already contains an exercise named \\\"%1$s\\\"",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "Android quoted value - leading/trailing space is significant",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_custom_edit_ai_title",
+      "en": "Edit AI Exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_edit_own_title",
+      "en": "Edit Your Exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_media_attached",
+      "en": "Photo or video attached",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_media_empty",
+      "en": "No photo or video yet",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_media_hint",
+      "en": "Shown instead of the built-in animation, so you see your own version of the movement.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_custom_media_section",
+      "en": "Your media",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_name_label",
+      "en": "Exercise Name *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_name_placeholder",
+      "en": "e.g. Z-Bar Curl",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_no_description",
+      "en": "No description",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_reserved_name_content_desc",
+      "en": "Reserved name",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_save_button",
+      "en": "Save Changes",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_type_added_weight",
+      "en": "Added Weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_type_bodyweight",
+      "en": "Bodyweight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_type_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_type_section_label",
+      "en": "Exercise Type *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_custom_type_standard_weight",
+      "en": "Standard Weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: CustomExerciseComponents and AnimatedDropdownField"
+      ]
+    },
+    {
+      "key": "routine_day_exercise_count_compact",
+      "en": "• %1$d ex",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "routine_day_exercise_count_short",
+      "en": "%1$s (%2$d ex)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_day_preview",
+      "en": "%1$s Preview: %2$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_default_added_weight_hint",
+      "en": "Filled in when you start this split. Leave it empty for bodyweight.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_default_added_weight_label",
+      "en": "Default added weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_default_rest_label",
+      "en": "Default rest after each set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_delete_ai_note",
+      "en": "This exercise was AI generated, not created by you.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_delete_ai_title",
+      "en": "Delete AI Exercise?",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_delete_button",
+      "en": "Delete",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_delete_message",
+      "en": "\\\"%1$s\\\" will be removed from your local database. Workout history where you logged it stays untouched.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_delete_own_title",
+      "en": "Delete Your Exercise?",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_description_label",
+      "en": "Description / Coaching Notes (Optional)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_description_placeholder",
+      "en": "e.g. Focus on explosive pull-ups and strict form dips...",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_details_section",
+      "en": "ROUTINE DETAILS",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_drop_set_count",
+      "en": "%1$d drop set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d drop set",
+        "other": "%1$d drop sets"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "routine_drop_set_label",
+      "en": "Drop set %1$d",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_dropdown_close_content_desc",
+      "en": "Close",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_dropdown_open_content_desc",
+      "en": "Open",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_edit_main_set_content_desc",
+      "en": "Edit main set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_edit_routine_title",
+      "en": "Edit Routine",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_animation_file_label",
+      "en": "Animation file",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_body_part_label",
+      "en": "Body Part *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_dataset_keys_section",
+      "en": "DATASET KEYS (NOT EDITABLE)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_editor_dataset_record_label",
+      "en": "Dataset record",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_equipment_label",
+      "en": "Equipment *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_exercise_type_hint",
+      "en": "Classification and badge. Supported input fields are configured separately below.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_editor_exercise_type_section",
+      "en": "EXERCISE TYPE",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_editor_instructions_label",
+      "en": "How it is performed",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_instructions_placeholder",
+      "en": "Step by step, as the AI coach would read it back to you",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_instructions_section",
+      "en": "INSTRUCTIONS",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_editor_library_subtitle",
+      "en": "IronPulse library exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_media_attached",
+      "en": "Your photo or video is shown instead of the built-in animation",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_editor_media_empty",
+      "en": "No photo or video attached",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_media_section",
+      "en": "YOUR MEDIA",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_editor_muscle_group_label",
+      "en": "Muscle Group Tag *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_name_label",
+      "en": "Name",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_none_value",
+      "en": "none",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_saved_label",
+      "en": "Saved",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_saved_subtitle",
+      "en": "Saved in your local database",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_secondary_label",
+      "en": "Comma separated",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_secondary_placeholder",
+      "en": "e.g. Triceps, Shoulders",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_secondary_section",
+      "en": "SECONDARY MUSCLES",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_editor_target_label",
+      "en": "Primary muscle worked *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_title",
+      "en": "Edit exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: ExerciseEditorDialog"
+      ]
+    },
+    {
+      "key": "routine_editor_type_added_weight",
+      "en": "Added weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_bodyweight",
+      "en": "Bodyweight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_defaults_added_weight",
+      "en": "Defaults: Added weight + Reps",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_defaults_reps_hold",
+      "en": "Defaults: Reps + Hold",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_defaults_time_distance",
+      "en": "Defaults: Time + Distance",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_defaults_weight_reps",
+      "en": "Defaults: Weight + Reps",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_editor_type_standard_weight",
+      "en": "Standard weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_exercise_defaults_content_desc",
+      "en": "Exercise defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_exercise_meta",
+      "en": "%1$s • %2$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "routine_exercises_added",
+      "en": "%1$d exercise added",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d exercise added",
+        "other": "%1$d exercises added"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "routine_exercises_section",
+      "en": "ROUTINE EXERCISES (%1$d)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_expand_defaults_content_desc",
+      "en": "Expand set defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_expand_drop_set_content_desc",
+      "en": "Expand drop set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_added_weight_label",
+      "en": "Added weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_distance_label",
+      "en": "Distance",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_hold_seconds_label",
+      "en": "Hold (s)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_reps_label",
+      "en": "Reps",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_selector_help",
+      "en": "The first two are shown inline during a set; the rest appear in the set\\'s details. Changing the type no longer removes fields you chose.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_field_time_minutes_label",
+      "en": "Time (min)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_field_weight_label",
+      "en": "Weight",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_fields_details_label",
+      "en": "\"  ·  Details: %1$s\"",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points",
+        "Android quoted value - leading/trailing space is significant"
+      ]
+    },
+    {
+      "key": "routine_fields_incompatible_warning",
+      "en": "Weight and added weight cannot be combined. Hold and time share one duration value, so choose one.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_fields_inline_label",
+      "en": "Inline: %1$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_goal_calisthenics_mastery",
+      "en": "Calisthenics Mastery",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_goal_conditioning_fat_loss",
+      "en": "Conditioning &amp; Fat Loss",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "routine_goal_hypertrophy_muscle_growth",
+      "en": "Hypertrophy &amp; Muscle Growth",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "routine_goal_label",
+      "en": "Goal Strategy *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_goal_strength_muscle_growth",
+      "en": "Strength &amp; Muscle Growth",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "xml context: CreateRoutineScreen - goals"
+      ]
+    },
+    {
+      "key": "routine_goal_strength_power",
+      "en": "Strength &amp; Power",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "routine_hide_defaults_content_desc",
+      "en": "Hide exercise defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_bullet_history",
+      "en": "Sets already logged keep the fields they were recorded under, so your history does not change.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_library_edit_bullet_logging",
+      "en": "Logging will use the new fields from now on.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_bullet_overwrite",
+      "en": "Your change overwrites what the app shipped with.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_bullet_revert",
+      "en": "Settings has \\\"Revert to original database\\\" if you want the shipped row back.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_library_edit_confirm",
+      "en": "Edit it anyway",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_dismiss",
+      "en": "Keep the original",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_message",
+      "en": "\\\"%1$s\\\" is part of the IronPulse exercise library, not an exercise you created.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_library_edit_title",
+      "en": "Edit the shipped library?",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_library_edit_warning",
+      "en": "Edit it only when the library really is wrong.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_link_superset_content_desc",
+      "en": "Link superset",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_main_set_label",
+      "en": "Main set %1$d",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_main_sets_label",
+      "en": "Main sets",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_manage_superset_content_desc",
+      "en": "Manage superset",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_media_add_button",
+      "en": "Add",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_media_import_failed_message",
+      "en": "The file could not be read from your gallery, so no media was attached. Try picking it again.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_media_import_failed_title",
+      "en": "Could not add that media",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: CreateRoutineScreen - header, details and week planner"
+      ]
+    },
+    {
+      "key": "routine_media_remove_button",
+      "en": "Remove",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_media_replace_button",
+      "en": "Replace",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_move_down_content_desc",
+      "en": "Move Down",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_move_up_content_desc",
+      "en": "Move Up",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_name_label",
+      "en": "Routine Name *",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_name_placeholder",
+      "en": "e.g. Upper Body Strength &amp; Pull",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "routine_no_defaults",
+      "en": "No defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_no_exercise_found_title",
+      "en": "Exercise does not exist yet.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_no_exercises_message",
+      "en": "Type in the search bar above to find and add exercises from the 800+ database, the AI registered ones and your own custom exercises, in your desired sequence.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_no_exercises_title",
+      "en": "No exercises added yet",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_off_label",
+      "en": "Off",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_ok_button",
+      "en": "OK",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_prescribed_exercises",
+      "en": "%1$d prescribed exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d prescribed exercise",
+        "other": "%1$d prescribed exercises"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_prescribed_exercises_preview",
+      "en": "%1$d prescribed exercise: %2$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s",
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": {
+        "one": "%1$d prescribed exercise: %2$s",
+        "other": "%1$d prescribed exercises: %2$s"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_remove_drop_set_content_desc",
+      "en": "Remove drop set",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_remove_exercise_content_desc",
+      "en": "Remove Exercise",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_reorder_hint",
+      "en": "Use arrows to reorder",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_rest_auto_hint",
+      "en": "Starts automatically when you tick a set in this routine. Manual timer changes never rewrite it.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_rest_badge",
+      "en": "%1$ds rest",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_rest_day_hint",
+      "en": "%1$s is a rest day in this routine. Add an exercise above and it lands here.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_rest_day_label",
+      "en": "Rest",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_rest_label",
+      "en": "Rest %1$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_rest_manual_hint",
+      "en": "Off: the rest timer stays manual for this exercise.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_rest_seconds_value",
+      "en": "%1$ds",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_save_button",
+      "en": "Save",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_save_workout_routine_button",
+      "en": "Save Workout Routine",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_search_content_desc",
+      "en": "Search",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_search_placeholder",
+      "en": "Search 800+ exercises",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_search_suggestions_label",
+      "en": "Search Suggestions (%1$d):",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_searched_name_missing",
+      "en": "\\\"%1$s\\\" is not in the database yet.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_seconds_unit",
+      "en": "s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_select_placeholder",
+      "en": "Select...",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_select_training_day_message",
+      "en": "This routine trains on %1$d day a week. Select which workout you want to perform today:",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "This routine trains on %1$d day a week. Select which workout you want to perform today:",
+        "other": "This routine trains on %1$d days a week. Select which workout you want to perform today:"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_select_training_day_title",
+      "en": "Select Training Day",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: RoutineComponents - day picker and saved-routine cards"
+      ]
+    },
+    {
+      "key": "routine_set_defaults_section",
+      "en": "SET DEFAULTS &amp; DROP SETS",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "xml context: CreateRoutineScreen - drop sets and field values"
+      ]
+    },
+    {
+      "key": "routine_sets_label",
+      "en": "Sets",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_start_button",
+      "en": "Start",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_supported_set_fields_label",
+      "en": "SUPPORTED SET FIELDS",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: ExerciseFieldSelector"
+      ]
+    },
+    {
+      "key": "routine_tap_to_collapse",
+      "en": "Tap to collapse ▲",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: ▲ - preserve code points"
+      ]
+    },
+    {
+      "key": "routine_tap_to_expand",
+      "en": "Tap to expand routine details ▼",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: ▼ - preserve code points"
+      ]
+    },
+    {
+      "key": "routine_target_effort_label",
+      "en": "Target effort",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_undo_effort_content_desc",
+      "en": "Undo target effort change",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_update_button",
+      "en": "Update",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_update_workout_routine_button",
+      "en": "Update Workout Routine",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_use_defaults_button",
+      "en": "Use defaults",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_value_minutes",
+      "en": "%1$d min",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_value_minutes_decimal",
+      "en": "%1$.1f min",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$.1f"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_value_seconds",
+      "en": "%1$d s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_week_schedule_hint",
+      "en": "A day with no exercise is a rest day. Tap a day to open it, and new exercises land on the day you tap.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_week_schedule_section",
+      "en": "WEEK SCHEDULE",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "routine_weight_badge",
+      "en": "%1$s %2$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_complete_dialog_title",
+      "en": "Complete Workout",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_continue_button",
+      "en": "Continue Workout",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_elapsed",
+      "en": "Elapsed: %1$s",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_exercises_in_progress",
+      "en": "%1$d exercise • In-Progress",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d exercise • In-Progress",
+        "other": "%1$d exercises • In-Progress"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_workout_exit_action",
+      "en": "Exit Workout",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_exit_button",
+      "en": "Exit",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_exit_dialog_message",
+      "en": "Are you sure you want to stop this routine workout? Any in-progress sets from this session will be discarded.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_workout_exit_dialog_title",
+      "en": "Exit Workout?",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_finish_button",
+      "en": "Finish",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_finish_message",
+      "en": "You ticked %1$d of %2$d sets as done in %3$s. Only the ticked sets are saved to your profile and appear on the Progress page.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_workout_no_sets_ticked",
+      "en": "No sets are ticked, so finishing now will not save a workout.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "routine_workout_none_active",
+      "en": "No active routine workout in progress.",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: RoutineWorkoutScreen"
+      ]
+    },
+    {
+      "key": "routine_workout_notes_label",
+      "en": "Workout Notes (optional)",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_notes_placeholder",
+      "en": "Felt strong, hit target reps...",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "routine_workout_save_complete_button",
+      "en": "Save &amp; Complete",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "routine_workout_sets_completed",
+      "en": "%1$d / %2$d Sets Completed",
+      "feature_file": "strings_routine.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    }
+  ]
+}

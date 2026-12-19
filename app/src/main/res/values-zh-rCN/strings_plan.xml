@@ -160,6 +160,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">独立训练</string>
     <string name="plan_routine_back_a11y" translatable="true">返回</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">未保存的更改</string>
+    <string name="plan_routine_unsaved_message" translatable="true">离开此训练前要保存更改吗？如果丢弃，将保留上次保存的版本。</string>
+    <string name="plan_routine_save_changes" translatable="true">保存更改</string>
+    <string name="plan_routine_discard_changes" translatable="true">放弃更改</string>
+    <string name="plan_routine_keep_editing" translatable="true">继续编辑</string>
+    <string name="plan_routine_save_failed_title" translatable="true">无法保存此训练</string>
+    <string name="plan_routine_save_failed" translatable="true">无法保存此训练。您的更改仍在 — 请重试。</string>
     <string name="plan_create_new_routine" translatable="true">创建新方案</string>
     <string name="plan_edit_routine" translatable="true">编辑方案</string>
     <string name="plan_routine_details_header" translatable="true">方案详情</string>

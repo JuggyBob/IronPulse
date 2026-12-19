@@ -1,0 +1,1124 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_progress.xml",
+  "entry_count": 93,
+  "entries": [
+    {
+      "key": "progress_ai_analysis",
+      "en": "AI analysis • %1$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "progress_ai_monthly_summary",
+      "en": "AI Monthly Summary",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_ai_monthly_summary_header",
+      "en": "AI MONTHLY SUMMARY",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Gemini monthly summary card"
+      ]
+    },
+    {
+      "key": "progress_all_weights",
+      "en": "All Weights",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_analysing_summary",
+      "en": "Analysing the last %1$d days of \\\"%2$s\\\"...",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_back_label",
+      "en": "BACK",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "progress_body_parts_in_progress",
+      "en": "%1$d body parts in progress",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Muscle body map illustration"
+      ]
+    },
+    {
+      "key": "progress_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_back_to_progress",
+      "en": "Back to Progress",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_clear_search",
+      "en": "Clear search",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_close_menu",
+      "en": "Close Menu",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_close_summaries",
+      "en": "Close summaries",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_close_summary",
+      "en": "Close summary",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_collapse",
+      "en": "Collapse",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_delete_drop_set",
+      "en": "Delete Drop Set",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_delete_set",
+      "en": "Delete Set",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_delete_summary",
+      "en": "Delete summary",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_expand",
+      "en": "Expand",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_export_exercise_history",
+      "en": "Export exercise history",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_open_menu",
+      "en": "Open Menu",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_saved_monthly_summaries",
+      "en": "Saved monthly summaries",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_search",
+      "en": "Search",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_selected",
+      "en": "Selected",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_session_options",
+      "en": "Session options",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_cd_workout_history",
+      "en": "Workout History",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_chart_date_detail",
+      "en": "%1$s • %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "progress_chart_delta",
+      "en": "%1$s%2$s %3$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_chart_latest_hint",
+      "en": "Latest: %1$s • Tap graph nodes to inspect",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_chart_no_data",
+      "en": "No progression data for selected filter",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Progression line chart"
+      ]
+    },
+    {
+      "key": "progress_chart_no_data_hint",
+      "en": "Log workout sets or adjust your added-weight tag to see chart curves.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_chart_value_unit",
+      "en": "%1$s %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_coach_reports_stored",
+      "en": "%1$d Coach Report Stored On This Device",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d Coach Report Stored On This Device",
+        "other": "%1$d Coach Reports Stored On This Device"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_completed_count",
+      "en": "%1$d completed",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_delete_all_sets",
+      "en": "Delete All %1$d Sets for This Date",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_done",
+      "en": "Done",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_drop_label",
+      "en": "D%1$d",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_effort_suffix",
+      "en": "\" · %1$s\"",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points",
+        "Android quoted value - leading/trailing space is significant",
+        "xml context: Quoted to keep the leading space of the separator."
+      ]
+    },
+    {
+      "key": "progress_export_workout",
+      "en": "Export workout",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_front_label",
+      "en": "FRONT",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "progress_generated_window",
+      "en": "Generated %1$s • last %2$d days",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_isolated_added_weight_header",
+      "en": "ISOLATED ADDED WEIGHT TAG",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Isolated added-weight filter"
+      ]
+    },
+    {
+      "key": "progress_isolated_weight_header",
+      "en": "ISOLATED WEIGHT TAG",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "progress_isolates_logged_weight",
+      "en": "Isolates by logged weight",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_isolates_weighted_curve",
+      "en": "Isolates weighted curve",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_last_n_days",
+      "en": "Last %1$d days",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_load_more",
+      "en": "Load More",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_loading",
+      "en": "Loading...",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_loading_history",
+      "en": "Loading history...",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_logged_days",
+      "en": "%1$d logged day",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d logged day",
+        "other": "%1$d logged days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "progress_muscles_trained",
+      "en": "Muscles trained",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_muscles_trained_header",
+      "en": "MUSCLES TRAINED",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Selected-exercise muscle map card"
+      ]
+    },
+    {
+      "key": "progress_muscles_trained_label",
+      "en": "Muscles trained: %1$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_no_completed_exercises_yet",
+      "en": "No completed exercises logged yet",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_no_exercises_history_hint",
+      "en": "No exercises logged. Log a workout and tick the sets you completed to see them here.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_no_exercises_logged",
+      "en": "No exercises logged",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_no_history_sets",
+      "en": "No history sets found for this exercise.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_no_matching_exercise",
+      "en": "No completed exercise matching \\\"%1$s\\\"",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "Android quoted value - leading/trailing space is significant",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_no_saved_summaries",
+      "en": "No saved summaries yet",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_no_sets_match_filter",
+      "en": "No loaded sets match the selected weight filter.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_pick_exercise_hint",
+      "en": "Pick an exercise above and tap \\\"AI Summary\\\" to generate one.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_reps_value",
+      "en": "%1$d reps",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_saved_monthly_summaries",
+      "en": "Saved Monthly Summaries",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_search_placeholder",
+      "en": "Search %1$d completed exercises...",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_select_completed_exercise",
+      "en": "Select a completed exercise",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_select_exercise_anatomy",
+      "en": "Select an exercise to see its anatomy.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_select_exercise_header",
+      "en": "SELECT EXERCISE",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Searchable exercise selector"
+      ]
+    },
+    {
+      "key": "progress_session_history_header",
+      "en": "SESSION HISTORY",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Session history"
+      ]
+    },
+    {
+      "key": "progress_set_label",
+      "en": "Set %1$d",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_sets_count",
+      "en": "• %1$d sets",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "xml context: Per-day session history rows"
+      ]
+    },
+    {
+      "key": "progress_stat_all_time_best",
+      "en": "All-Time Best",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_stat_latest",
+      "en": "Latest",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_stat_sets_logged",
+      "en": "Sets Logged",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_subtitle_analytics_progress",
+      "en": "Training, body weight and exercise progression",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_subtitle_exercise_progression",
+      "en": "Selected exercise analytics, history and AI summary",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_summary_cta_no_selection",
+      "en": "Select an exercise above to analyse its strength trend with AI.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_summary_cta_with_selection",
+      "en": "Send the last %1$d days of \\\"%2$s\\\" to your AI provider and get a strength trend analysis for it.",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_summary_meta",
+      "en": "%1$s • %2$d sets • %3$d day",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d",
+        "%3$d",
+        "%1$s",
+        "%2$d",
+        "%3$d"
+      ],
+      "plural": {
+        "one": "%1$s • %2$d sets • %3$d day",
+        "other": "%1$s • %2$d sets • %3$d days"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "progress_summary_trend",
+      "en": "\"Est. 1RM %1$s %2$s  trend %3$s%%\"",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal percent %% - not a format token; do not convert",
+        "Android quoted value - leading/trailing space is significant",
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Quoted to keep the double space before \"trend\"; %% renders the literal percent sign."
+      ]
+    },
+    {
+      "key": "progress_summary_unavailable",
+      "en": "Summary Unavailable",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Monthly-summary dialogs (loading / report / saved list)"
+      ]
+    },
+    {
+      "key": "progress_superset_label",
+      "en": "A1·A2",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points"
+      ]
+    },
+    {
+      "key": "progress_tap_muscle_filter",
+      "en": "Tap a muscle to filter the exercises",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_tap_report_header",
+      "en": "TAP A REPORT TO READ IT",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "progress_tap_to_expand",
+      "en": "Tap to expand",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_title_analytics_progress",
+      "en": "Analytics &amp; Progress",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "xml context: Progress / analytics screen: header"
+      ]
+    },
+    {
+      "key": "progress_title_exercise_progression",
+      "en": "Exercise Progression",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_unit_reps",
+      "en": "reps",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Chart units and summary statistic boxes"
+      ]
+    },
+    {
+      "key": "progress_unit_total_volume",
+      "en": "%1$s-reps",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_value_with_unit",
+      "en": "%1$s %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_weight_filter_added",
+      "en": "+%1$s %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_weight_filter_bodyweight",
+      "en": "BW: %1$s %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_weight_filter_logged",
+      "en": "%1$s %2$s",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "progress_what_is_monthly_summary",
+      "en": "💡 What Is A Monthly Summary?",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 💡 - preserve code points"
+      ]
+    },
+    {
+      "key": "progress_what_is_summary_body",
+      "en": "The IronPulse coach reads your last %1$d days of logged sets for one exercise and writes a coach-style report: Total volume, best estimated 1RM, progression trend, consistency and what to change next. Every report is stored offline on this device, so you can re-read it any time (they are removed with \\\"Delete App Data\\\").",
+      "feature_file": "strings_progress.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    }
+  ]
+}

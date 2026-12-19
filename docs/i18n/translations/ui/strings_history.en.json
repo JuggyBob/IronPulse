@@ -1,0 +1,854 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_history.xml",
+  "entry_count": 74,
+  "entries": [
+    {
+      "key": "history_all_dates",
+      "en": "All dates",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_all_exercises",
+      "en": "All exercises",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_back_a11y",
+      "en": "Back",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_back_to_history_a11y",
+      "en": "Back to History",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Session detail."
+      ]
+    },
+    {
+      "key": "history_body_weight_timeline",
+      "en": "BODY WEIGHT TIMELINE",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Body weight timeline and weigh-in logs (moved from Profile to Progress)."
+      ]
+    },
+    {
+      "key": "history_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_clear_date_filter_a11y",
+      "en": "Clear date filter",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_clear_exercise_filter_a11y",
+      "en": "Clear exercise filter",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_clear_exercise_search_a11y",
+      "en": "Clear exercise search",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_clear_filters",
+      "en": "Clear Filters",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_clear_search_a11y",
+      "en": "Clear search",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_completed_a11y",
+      "en": "Completed",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_date_filter_with_date",
+      "en": "%1$s: %2$s",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_delete",
+      "en": "Delete",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_delete_confirm",
+      "en": "Are you sure you want to delete \\'%1$s\\' and all sets recorded for this workout?",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "history_delete_session_a11y",
+      "en": "Delete Session",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_delete_workout_session",
+      "en": "Delete Workout Session",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Delete confirmation."
+      ]
+    },
+    {
+      "key": "history_diary_notes",
+      "en": "Diary Breakthrough &amp; Notes",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "history_drop_count",
+      "en": "%1$d Drop",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d Drop",
+        "other": "%1$d Drops"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "history_drop_set_label",
+      "en": "D%1$d",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_empty_no_match",
+      "en": "No workouts match your search, date or exercise filter.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_empty_no_workouts",
+      "en": "No past workouts logged yet.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_enter_morning_weigh_in",
+      "en": "Enter morning weigh-in:",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_exercises_sets_title",
+      "en": "Exercises &amp; Sets Performed",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "history_filter_after_date",
+      "en": "After Date",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_filter_all_dates",
+      "en": "All Dates",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Workout history list, filters and session detail."
+      ]
+    },
+    {
+      "key": "history_filter_before_date",
+      "en": "Before Date",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_filter_by_exercise",
+      "en": "Filter by exercise",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise filter dialog."
+      ]
+    },
+    {
+      "key": "history_filter_on_date",
+      "en": "On Date",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_hide_all",
+      "en": "Hide all",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_log_body_weight",
+      "en": "Log Body Weight",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Log weigh-in dialog."
+      ]
+    },
+    {
+      "key": "history_log_today",
+      "en": "Log Today",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_max_today",
+      "en": "Max: Today",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_month_year",
+      "en": "%1$s %2$d",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_next_month_a11y",
+      "en": "Next Month",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_no_ai_summary_a11y",
+      "en": "No AI summary for this workout",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_no_logged_exercise_match",
+      "en": "No logged exercise matches \\\"%1$s\\\".",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "history_no_sets_logged",
+      "en": "No individual sets or exercises logged for this workout session.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "history_no_weigh_ins_hint",
+      "en": "No weigh-in logs recorded yet. Tap \\'Log Today\\' above to start tracking.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "history_note_hint",
+      "en": "Note (e.g. Fasted, post-workout)",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_open_ai_summary_a11y",
+      "en": "Open AI workout summary",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_previous_month_a11y",
+      "en": "Previous Month",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_save_weigh_in",
+      "en": "Save Weigh-in",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_search_exercise_hint",
+      "en": "Search exercise...",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_search_hint",
+      "en": "Search workout by name or notes...",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_select_date",
+      "en": "Select Date",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Calendar dialog."
+      ]
+    },
+    {
+      "key": "history_session_unavailable",
+      "en": "This workout is no longer available.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_set_count",
+      "en": "%1$d Set",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d Set",
+        "other": "%1$d Sets"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "history_set_drop_summary",
+      "en": "%1$s + %2$s",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_stat_exercises",
+      "en": "EXERCISES",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_stat_total_sets",
+      "en": "TOTAL SETS",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_stat_volume",
+      "en": "VOLUME",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_superset_a11y",
+      "en": "Superset %1$s",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_superset_label",
+      "en": "A%1$d",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_table_done_header",
+      "en": "DONE",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_table_reps_duration_load",
+      "en": "REPS / DURATION · LOAD",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_table_set_header",
+      "en": "SET",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_tap_to_view_sets",
+      "en": "Tap to view exercises &amp; sets",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "history_target_reference_hint",
+      "en": "Target reference line in green",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_target_reference_label",
+      "en": "Target %1$s",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_title",
+      "en": "Workout History",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_volume_unit",
+      "en": "%1$s-reps",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_weigh_in_logs_header",
+      "en": "WEIGH-IN LOGS (%1$d)",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "history_weight_example",
+      "en": "e.g. 77.5",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "history_workouts_count",
+      "en": "%1$d of %2$d workout",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d",
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": {
+        "one": "%1$d of %2$d workout",
+        "other": "%1$d of %2$d workouts"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "summary_close",
+      "en": "Close",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_close_a11y",
+      "en": "Close",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_comparing",
+      "en": "Comparing this workout with the closest previous session...",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_generation_failed",
+      "en": "Summary could not be generated",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_saved_without_ai",
+      "en": "The workout itself was saved successfully. No summary was stored.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "summary_title",
+      "en": "Workout Summary",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_title_subtitle",
+      "en": "%1$s · %2$s",
+      "feature_file": "strings_history.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: · - preserve code points"
+      ]
+    },
+    {
+      "key": "summary_try_again",
+      "en": "Try again",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "summary_unavailable",
+      "en": "No summary is available for this workout.",
+      "feature_file": "strings_history.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

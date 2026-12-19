@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -63,6 +64,7 @@ fun DayDropdown(
     weekStartsOnMonday: Boolean = true,
     exerciseCount: Map<Int, Int> = emptyMap()
 ) {
+    val context = LocalContext.current
     val safeSelected = selectedDay.coerceIn(1, Weekday.COUNT)
 
     var expanded by remember { mutableStateOf(false) }
@@ -79,7 +81,7 @@ fun DayDropdown(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = Weekday.name(safeSelected),
+                text = Weekday.name(context, safeSelected),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                 color = MintGreen
             )
@@ -106,7 +108,7 @@ fun DayDropdown(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = Weekday.name(day),
+                            text = Weekday.name(context, day),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                             ),

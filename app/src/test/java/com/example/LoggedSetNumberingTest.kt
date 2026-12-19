@@ -152,6 +152,43 @@ class LoggedSetNumberingTest {
         assertEquals(listOf(1, 2, 1, 2), listOf(positions[1L], positions[2L], positions[3L], positions[4L]))
     }
 
+    @Test
+    fun `numbering does not depend on input order`() {
+        // 39-016: positionsBySetId sorts by timestamp then id, so a shuffled input list
+        // (for example sets assembled from several queries) numbers identically.
+        val sets = listOf(
+            set(3L, 3, day1 + 2000),
+            set(1L, 1, day1),
+            set(2L, 2, day1 + 1000)
+        )
+        val positions = LoggedSetNumbering.positionsBySetId(sets)
+        assertEquals(listOf(1, 2, 3), listOf(positions[1L], positions[2L], positions[3L]))
+    }
+
+    @Test
+    fun `equal timestamps are ordered by id, not by input position`() {
+        val sets = listOf(
+            set(9L, 3, day1),
+            set(7L, 1, day1),
+            set(8L, 2, day1)
+        )
+        val positions = LoggedSetNumbering.positionsBySetId(sets)
+        assertEquals(listOf(1, 2, 3), listOf(positions[7L], positions[8L], positions[9L]))
+    }
+
+    @Test
+    fun `positionsBySetId counts drop sets in the day numbering`() {
+        // Contrast with mainSetPositionsBySetId (which skips drops): the plain per-day
+        // numbering counts every set, drop children included.
+        val main1 = set(1L, 1, day1).copy(setUid = "m1")
+        val drop = set(10L, 1, day1 + 100).copy(setUid = "d1", parentSetUid = "m1", dropIndex = 1)
+        val main2 = set(2L, 2, day1 + 200).copy(setUid = "m2")
+        val positions = LoggedSetNumbering.positionsBySetId(listOf(main2, drop, main1))
+        assertEquals(1, positions[1L])
+        assertEquals(2, positions[10L])
+        assertEquals(3, positions[2L])
+    }
+
     private fun timestampOf(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
             clear()

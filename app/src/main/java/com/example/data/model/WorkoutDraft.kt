@@ -49,7 +49,13 @@ data class WorkoutDraft(
     /** The prescribed targets of the day, so the routine workout can be rebuilt exactly. */
     val routineItems: List<RoutineExerciseItem> = emptyList(),
     /** Exercises added during this session that are not part of the saved routine. */
-    val sessionOnlyExerciseIds: Set<Long> = emptySet()
+    val sessionOnlyExerciseIds: Set<Long> = emptySet(),
+    /** Workout-timer pause state: elapsed milliseconds banked before the current segment. */
+    val timerAccumulatedMillis: Long = 0L,
+    /** Wall-clock start of the current timer segment; 0 means [startTime]. */
+    val timerSegmentStartMillis: Long = 0L,
+    /** Whether the workout timer was paused when the draft was saved. */
+    val timerPaused: Boolean = false
 ) {
     val isRoutine: Boolean get() = kind == KIND_ROUTINE
 
@@ -75,6 +81,9 @@ object WorkoutDraftCodec {
             put("startTime", draft.startTime)
             put("exerciseIds", JSONArray().apply { draft.exerciseIds.forEach { put(it) } })
             put("sets", JSONArray().apply { draft.sets.forEach { put(encodeSet(it)) } })
+            put("timerAccumulatedMillis", draft.timerAccumulatedMillis)
+            put("timerSegmentStartMillis", draft.timerSegmentStartMillis)
+            put("timerPaused", draft.timerPaused)
             if (draft.isRoutine) {
                 put("routineId", draft.routineId)
                 put("routineGoal", draft.routineGoal)
@@ -158,7 +167,10 @@ object WorkoutDraftCodec {
                 scheduleId = root.optLong("scheduleId", 0L),
                 scheduleGoal = root.optString("scheduleGoal", ""),
                 routineItems = routineItems,
-                sessionOnlyExerciseIds = sessionOnlyIds
+                sessionOnlyExerciseIds = sessionOnlyIds,
+                timerAccumulatedMillis = root.optLong("timerAccumulatedMillis", 0L),
+                timerSegmentStartMillis = root.optLong("timerSegmentStartMillis", 0L),
+                timerPaused = root.optBoolean("timerPaused", false)
             )
         } catch (e: Exception) {
             // A truncated or hand edited draft is not worth crashing over.

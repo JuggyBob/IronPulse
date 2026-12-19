@@ -52,8 +52,14 @@
     <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
     <string name="workout_removed_from_workout">%1$sをこのワークアウトから取り除きました</string>
     <string name="workout_undo">元に戻す</string>
+    <string name="workout_duplicate_prescription_warning">%1$s はこのルーティンで複数回プログラムされています — このワークアウトでは1回だけ表示されます。2回目は保存済みルーティンに残ります。</string>
+    <string name="workout_stop_timer_a11y">レストタイマーを停止</string>
+    <string name="workout_restart_timer_a11y">レストタイマーを再起動</string>
+    <string name="workout_exact_alarm_allow">正確なアラームを許可</string>
+    <string name="workout_set_deleted">セットを削除しました</string>
     <string name="workout_no_exercises_yet">このワークアウトにはまだエクササイズがありません。</string>
     <string name="workout_superset_title">スーパーセット</string>
+    <string name="workout_superset_unavailable" translatable="true">現在、隣接するエクササイズをリンクできません。各エクササイズには少なくとも1セット必要で、すでにスーパーセットに含まれていてはなりません。</string>
     <string name="workout_superset_description">このエクササイズを隣のエクササイズとリンクします。それぞれ独自のセットを保持します。</string>
     <string name="workout_close_superset_a11y">スーパーセットのダイアログを閉じる</string>
     <string name="workout_link_previous">前のエクササイズとリンク</string>

@@ -158,4 +158,89 @@ class QuickWorkoutSessionControllerTest {
 
         assertEquals(90, controller.activeSets.value.single().restSecondsOverride)
     }
+    @Test
+    fun `double finish saves exactly one session`() = runBlocking {
+        var savedCount = 0
+        var savedId: Long? = null
+        val controller = controller(onSessionSaved = { savedCount++; savedId = it })
+        controller.startNewSession("Double Finish")
+        controller.addExercise(exercise())
+        val set = controller.activeSets.value.single()
+        controller.updateSet(set.copy(isCompleted = true, reps = 5))
+
+        controller.finishAndSave("one")
+        controller.finishAndSave("two")
+
+        withTimeout(5_000) {
+            while (savedId == null) {
+                shadowOf(Looper.getMainLooper()).idle()
+                kotlinx.coroutines.delay(10)
+            }
+        }
+        kotlinx.coroutines.delay(300)
+        assertEquals(1, savedCount)
+        assertEquals(1, repository.getAllSessionsWithSets().first().size)
+    }
+
+    @Test
+    fun `finish with nothing ticked saves no session`() = runBlocking {
+        var savedId: Long? = null
+        val controller = controller(onSessionSaved = { savedId = it })
+        controller.startNewSession("Untouched")
+        controller.addExercise(exercise())
+
+        controller.finishAndSave("none")
+
+        withTimeout(5_000) {
+            while (controller.activeSession.value != null) {
+                shadowOf(Looper.getMainLooper()).idle()
+                kotlinx.coroutines.delay(10)
+            }
+        }
+        kotlinx.coroutines.delay(200)
+        assertNull(savedId)
+        assertTrue(repository.getAllSessionsWithSets().first().isEmpty())
+    }
+
+    @Test
+    fun `discard during finish aborts the save`() = runBlocking {
+        var savedId: Long? = null
+        val controller = controller(onSessionSaved = { savedId = it })
+        controller.startNewSession("Discarded Mid-Save")
+        controller.addExercise(exercise())
+        val set = controller.activeSets.value.single()
+        controller.updateSet(set.copy(isCompleted = true, reps = 5))
+
+        controller.finishAndSave("x")
+        controller.discard()
+        kotlinx.coroutines.delay(600)
+
+        assertNull(savedId)
+        assertTrue(repository.getAllSessionsWithSets().first().isEmpty())
+    }
+
+    @Test
+    fun `finish preserves per-set timestamps, nudging duplicates to stay monotonic`() = runBlocking {
+        val controller = controller()
+        controller.startNewSession("Timestamps")
+        val ex = exercise()
+        controller.addExercise(ex)
+        controller.addExercise(ex)
+        controller.addExercise(ex)
+        val sets = controller.activeSets.value
+        assertEquals(3, sets.size)
+        controller.updateSet(sets[0].copy(isCompleted = true, reps = 5, timestamp = 1_000L))
+        controller.updateSet(sets[1].copy(isCompleted = true, reps = 6, timestamp = 1_000L))
+        controller.updateSet(sets[2].copy(isCompleted = true, reps = 7, timestamp = 500L))
+
+        controller.finishAndSave("ts")
+
+        val saved = withTimeout(5_000) {
+            repository.getAllSessionsWithSets().first { sessions -> sessions.any { it.sets.isNotEmpty() } }
+        }.single()
+        val byReps = saved.sets.sortedBy { it.reps }
+        assertEquals(listOf(5, 6, 7), byReps.map { it.reps })
+        assertEquals(listOf(1_000L, 1_001L, 1_002L), byReps.map { it.timestamp })
+    }
+
 }

@@ -25,6 +25,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import coil.compose.SubcomposeAsyncImage
@@ -66,11 +70,14 @@ import com.example.ui.theme.TextWhite
 // @OptIn on this declaration and would report the same usage twice.
 @OptIn(androidx.media3.common.util.UnstableApi::class)
 @Suppress("UnsafeOptInUsageError")
-private fun makeVideoPlayerView(context: Context, uri: String): PlayerView {
+private fun makeVideoPlayerView(context: Context, uri: String, onError: () -> Unit): PlayerView {
     val player = ExoPlayer.Builder(context).build().apply {
         setMediaItem(MediaItem.fromUri(uri))
         repeatMode = ExoPlayer.REPEAT_MODE_ONE
         playWhenReady = true
+        addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) { onError() }
+        })
         prepare()
     }
     return PlayerView(context).apply {
@@ -108,7 +115,12 @@ fun ExerciseGif(
     cornerRadius: Int = 12
 ) {
     val source = ExerciseMedia.resolve(localUri, localIsVideo, mediaPath)
-    var started by remember(source) { mutableStateOf(autoplay) }
+    // Keyed by autoplay as well as source: when a covering editor has taken over (the detail
+    // dialog passes autoplay = false then), playback must stop instead of continuing behind it.
+    var started by remember(source, autoplay) { mutableStateOf(autoplay) }
+    val videoUri = localUri.trim()
+    var videoError by remember(videoUri) { mutableStateOf(false) }
+    var videoRetry by remember(videoUri) { mutableIntStateOf(0) }
 
     Box(
         modifier = modifier
@@ -125,12 +137,28 @@ fun ExerciseGif(
             // A picked video has to be played by a real video player: Coil will decode its first
             // frame but has no way to advance through it.
             source == ExerciseMedia.Source.LOCAL_VIDEO && started -> {
-                val uri = localUri.trim()
+                if (videoError) {
+                    // A broken or deleted file used to leave a dead black box with no way back;
+                    // tapping retries the player for the current uri.
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clickable {
+                                videoError = false
+                                videoRetry++
+                            }
+                            .testTag("exercise_local_video_error"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        ExerciseGifUnavailable(modifier = Modifier.fillMaxSize())
+                    }
+                } else {
+                // Keyed by uri so replacing the attachment rebuilds the player with the new
+                // MediaItem instead of leaving the old video playing. No update block forces
+                // playWhenReady, so a pause made with the player controls survives recomposition.
+                key(videoUri, videoRetry) {
                 AndroidView(
-                    factory = { context -> makeVideoPlayerView(context, uri) },
-                    update = { view ->
-                        view.player?.playWhenReady = true
-                    },
+                    factory = { context -> makeVideoPlayerView(context, videoUri) { videoError = true } },
                     onRelease = { view ->
                         // Released with the composable, otherwise the decoder keeps the file handle
                         // and the audio focus after the dialog is dismissed.
@@ -139,6 +167,8 @@ fun ExerciseGif(
                     },
                     modifier = Modifier.fillMaxSize().testTag("exercise_local_video")
                 )
+                }
+                }
             }
 
             source == ExerciseMedia.Source.LOCAL_VIDEO -> PlayOverlay(
@@ -261,7 +291,7 @@ fun ExerciseGifThumbnail(
                 modifier = Modifier.fillMaxSize(),
                 filterQuality = FilterQuality.Low,
                 loading = { ExerciseGifLoading(modifier = Modifier.fillMaxSize(), pulse = false) },
-                error = { ExerciseGifLoading(modifier = Modifier.fillMaxSize(), pulse = false) }
+                error = { ExerciseGifThumbnailError(modifier = Modifier.fillMaxSize()) }
             )
         }
 
@@ -330,6 +360,22 @@ private fun ExerciseGifLoading(
             contentDescription = stringResource(R.string.common_loading_animation),
             tint = ElectricCyan.copy(alpha = pulseValue * 0.6f),
             modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+/** Failed thumbnail: distinct from the loading state, without text that cannot fit a 56dp row. */
+@Composable
+private fun ExerciseGifThumbnailError(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.background(ElectricCyan.copy(alpha = 0.05f)),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Default.CloudOff,
+            contentDescription = stringResource(R.string.common_could_not_load_animation),
+            tint = TextMuted,
+            modifier = Modifier.size(22.dp)
         )
     }
 }

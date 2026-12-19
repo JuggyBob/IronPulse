@@ -54,10 +54,14 @@ import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Calendar
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 @Immutable
 data class ChartPoint(
@@ -119,7 +123,28 @@ fun ProgressionLineChart(
     var selectedPointIndex by remember(points) { mutableStateOf<Int?>(null) }
     val selectedPoint = selectedPointIndex?.let { points.getOrNull(it) }
 
-    val sortedPoints = remember(points) { points.sortedBy { it.timestamp } }
+    // Same-day weigh-ins collapse to their daily average at local midnight: plotting each
+    // one drew near-vertical spikes at (almost) one x whenever the athlete weighed in
+    // twice in a day, which made the line look broken.
+    val sortedPoints = remember(points) {
+        fun dayStart(ts: Long): Long {
+            val cal = Calendar.getInstance().apply {
+                timeInMillis = ts
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            return cal.timeInMillis
+        }
+        points.sortedBy { it.timestamp }
+            .groupBy { dayStart(it.timestamp) }
+            .entries
+            .map { (day, group) ->
+                group.last().copy(timestamp = day, value = group.map { it.value }.average())
+            }
+            .sortedBy { it.timestamp }
+    }
     val minVal = remember(sortedPoints, referenceLineValue) {
         val ptsMin = sortedPoints.minOf { it.value }
         if (referenceLineValue != null) min(ptsMin, referenceLineValue) else ptsMin
@@ -128,10 +153,24 @@ fun ProgressionLineChart(
         val ptsMax = sortedPoints.maxOf { it.value }
         if (referenceLineValue != null) max(ptsMax, referenceLineValue) else ptsMax
     }
-    val valueRange = if (maxVal == minVal) 1.0 else maxVal - minVal
+    // A flat or single-point series is padded symmetrically so it sits mid-chart instead
+    // of being pinned to the bottom axis at fraction 0 (30-007).
+    val rangePad = if (maxVal == minVal) maxOf(0.5, abs(minVal) * 0.05) else (maxVal - minVal) * 0.12
+    val chartMinVal = minVal - rangePad
+    val chartMaxVal = maxVal + rangePad
+    val valueRange = chartMaxVal - chartMinVal
 
-    val dateFormat = remember(Locale.getDefault()) {
-        SimpleDateFormat("MMM d", Locale.getDefault())
+    // Charts spanning over a year need the year on their labels, or dates repeat
+    // ambiguously (30-009). Short charts keep the compact month-day form.
+    val spanIncludesYear = sortedPoints.lastOrNull()?.timestamp?.let { last ->
+        last - (sortedPoints.firstOrNull()?.timestamp ?: last) > 365L * 24L * 60L * 60L * 1000L
+    } ?: false
+    val dateFormat = remember(Locale.getDefault(), spanIncludesYear) {
+        if (spanIncludesYear) {
+            java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, Locale.getDefault())
+        } else {
+            SimpleDateFormat("MMM d", Locale.getDefault())
+        }
     }
     val density = LocalDensity.current
     val palette = LocalAppPalette.current
@@ -238,24 +277,32 @@ fun ProgressionLineChart(
                         .pointerInput(sortedPoints) {
                             detectTapGestures { tapOffset ->
                                 val width = size.width
-                                val paddingLeft = 40f
-                                val paddingRight = 24f
+                                // Same dp paddings as drawing (30-006), and x by timestamp like
+                                // drawing (30-008), so tap mapping matches the drawn points.
+                                val paddingLeft = 44.dp.toPx()
+                                val paddingRight = 20.dp.toPx()
                                 val usableWidth = width - paddingLeft - paddingRight
 
                                 if (sortedPoints.isNotEmpty()) {
-                                    val step = if (sortedPoints.size > 1) usableWidth / (sortedPoints.size - 1) else 0f
+                                    val firstTime = sortedPoints.first().timestamp
+                                    val timeSpan = sortedPoints.last().timestamp - firstTime
                                     var closestIndex = 0
                                     var minDistance = Float.MAX_VALUE
 
-                                    sortedPoints.forEachIndexed { index, _ ->
-                                        val pointX = if (sortedPoints.size == 1) paddingLeft + usableWidth / 2f else paddingLeft + index * step
+                                    sortedPoints.forEachIndexed { index, point ->
+                                        val pointX = when {
+                                            timeSpan > 0L -> paddingLeft +
+                                                ((point.timestamp - firstTime).toFloat() / timeSpan.toFloat()) * usableWidth
+                                            sortedPoints.size == 1 -> paddingLeft + usableWidth / 2f
+                                            else -> paddingLeft + (index.toFloat() / (sortedPoints.size - 1)) * usableWidth
+                                        }
                                         val distance = kotlin.math.abs(tapOffset.x - pointX)
                                         if (distance < minDistance) {
                                             minDistance = distance
                                             closestIndex = index
                                         }
                                     }
-                                    selectedPointIndex = if (minDistance < 60f) closestIndex else null
+                                    selectedPointIndex = if (minDistance < 20.dp.toPx()) closestIndex else null
                                 }
                             }
                         }
@@ -263,20 +310,22 @@ fun ProgressionLineChart(
                     val width = size.width
                     val height = size.height
 
-                    val paddingLeft = 44f
-                    val paddingRight = 20f
-                    val paddingTop = 24f
-                    val paddingBottom = 32f
+                    // dp-based paddings (30-006): raw pixels shrink to ~15dp on high-density
+                    // screens, too narrow for the sp-sized axis labels drawn inside them.
+                    val paddingLeft = 44.dp.toPx()
+                    val paddingRight = 20.dp.toPx()
+                    val paddingTop = 24.dp.toPx()
+                    val paddingBottom = 32.dp.toPx()
 
                     val usableWidth = width - paddingLeft - paddingRight
                     val usableHeight = height - paddingTop - paddingBottom
 
                     // Draw 3 horizontal grid lines (min, mid, max)
-                    val gridSteps = 3
+                    val gridSteps = 4
                     for (i in 0..gridSteps) {
                         val fraction = i.toFloat() / gridSteps
                         val y = paddingTop + (1f - fraction) * usableHeight
-                        val gridValue = minVal + fraction * valueRange
+                        val gridValue = chartMinVal + fraction * valueRange
 
                         drawLine(
                             color = palette.border.copy(alpha = 0.6f),
@@ -285,10 +334,13 @@ fun ProgressionLineChart(
                             strokeWidth = 1f
                         )
 
-                        // Label
+                        // Label, right-aligned inside the left padding so wide values
+                        // (e.g. total volume) never overrun into the plot (30-006).
+                        val gridLabel = if (valueRange < 5.0) "%.1f".format(gridValue) else "%.0f".format(gridValue)
+                        val gridLabelX = (paddingLeft - 8.dp.toPx() - textPaint.measureText(gridLabel)).coerceAtLeast(0f)
                         drawContext.canvas.nativeCanvas.drawText(
-                            "%.0f".format(gridValue),
-                            4f,
+                            gridLabel,
+                            gridLabelX,
                             y + 4f,
                             textPaint
                         )
@@ -296,7 +348,7 @@ fun ProgressionLineChart(
 
                     // Optional Reference line (e.g. Target Weight)
                     referenceLineValue?.let { refVal ->
-                        val refFraction = ((refVal - minVal) / valueRange).toFloat().coerceIn(0f, 1f)
+                        val refFraction = ((refVal - chartMinVal) / valueRange).toFloat().coerceIn(0f, 1f)
                         val refY = paddingTop + (1f - refFraction) * usableHeight
                         drawLine(
                             color = MintGreen.copy(alpha = 0.8f),
@@ -306,9 +358,12 @@ fun ProgressionLineChart(
                             cap = StrokeCap.Round
                         )
                         referenceLineLabel?.let { label ->
+                            val labelWidth = refPaint.measureText(label)
+                            val maxLabelX = max(paddingLeft, width - paddingRight - labelWidth)
+                            val labelX = (width - paddingRight - labelWidth).coerceIn(paddingLeft, maxLabelX)
                             drawContext.canvas.nativeCanvas.drawText(
                                 label,
-                                width - paddingRight - 80f,
+                                labelX,
                                 refY - 6f,
                                 refPaint
                             )
@@ -317,27 +372,66 @@ fun ProgressionLineChart(
 
                     if (sortedPoints.isEmpty()) return@Canvas
 
-                    // Calculate point offsets
+                    // Calculate point offsets. X is by timestamp (30-008), so a one-day gap
+                    // and a three-month gap no longer occupy identical horizontal steps.
+                    val firstTimestamp = sortedPoints.first().timestamp
+                    val timestampSpan = sortedPoints.last().timestamp - firstTimestamp
                     val offsets = sortedPoints.mapIndexed { index, point ->
-                        val x = if (sortedPoints.size == 1) {
-                            paddingLeft + usableWidth / 2f
-                        } else {
-                            paddingLeft + (index.toFloat() / (sortedPoints.size - 1)) * usableWidth
+                        val x = when {
+                            timestampSpan > 0L -> paddingLeft +
+                                ((point.timestamp - firstTimestamp).toFloat() / timestampSpan.toFloat()) * usableWidth
+                            sortedPoints.size == 1 -> paddingLeft + usableWidth / 2f
+                            else -> paddingLeft + (index.toFloat() / (sortedPoints.size - 1)) * usableWidth
                         }
-                        val yFraction = ((point.value - minVal) / valueRange).toFloat().coerceIn(0f, 1f)
+                        val yFraction = ((point.value - chartMinVal) / valueRange).toFloat().coerceIn(0f, 1f)
                         val y = paddingTop + (1f - yFraction) * usableHeight
                         Offset(x, y)
                     }
 
-                    // Build path
+                    // Build path with monotone cubic Hermite interpolation (Fritsch-Carlson
+                    // tangents): the curve passes through every point without the overshoot
+                    // humps/spikes the midpoint cubic invented between sparse or same-day
+                    // points, which made body-weight lines look jagged and wrong.
                     if (offsets.size > 1) {
+                        val slopes = (0 until offsets.size - 1).map { i ->
+                            val dx = (offsets[i + 1].x - offsets[i].x).coerceAtLeast(0.001f)
+                            (offsets[i + 1].y - offsets[i].y) / dx
+                        }
+                        val tangents = FloatArray(offsets.size) { idx ->
+                            when {
+                                idx == 0 -> slopes[0]
+                                idx == offsets.lastIndex -> slopes.last()
+                                slopes[idx - 1] * slopes[idx] <= 0f -> 0f
+                                else -> (slopes[idx - 1] + slopes[idx]) / 2f
+                            }
+                        }
                         val path = Path().apply {
                             moveTo(offsets[0].x, offsets[0].y)
                             for (i in 0 until offsets.size - 1) {
                                 val p0 = offsets[i]
                                 val p1 = offsets[i + 1]
-                                val cx = (p0.x + p1.x) / 2f
-                                cubicTo(cx, p0.y, cx, p1.y, p1.x, p1.y)
+                                val dx = (p1.x - p0.x).coerceAtLeast(0.001f)
+                                val slope = slopes[i]
+                                var m0 = tangents[i]
+                                var m1 = tangents[i + 1]
+                                if (slope == 0f) {
+                                    m0 = 0f
+                                    m1 = 0f
+                                } else {
+                                    val a = m0 / slope
+                                    val b = m1 / slope
+                                    val h = a * a + b * b
+                                    if (h > 9f) {
+                                        val tau = 3f / sqrt(h)
+                                        m0 *= tau
+                                        m1 *= tau
+                                    }
+                                }
+                                cubicTo(
+                                    p0.x + dx / 3f, p0.y + m0 * dx / 3f,
+                                    p1.x - dx / 3f, p1.y - m1 * dx / 3f,
+                                    p1.x, p1.y
+                                )
                             }
                         }
 
@@ -370,8 +464,14 @@ fun ProgressionLineChart(
                     }
 
                     // Draw circles at data points
+                    val labelEvery = ceil(sortedPoints.size / 5.0).toInt().coerceAtLeast(1)
                     offsets.forEachIndexed { index, offset ->
                         val isSelected = selectedPointIndex == index
+                        // Dense series: only endpoints and the selection keep dots, so the
+                        // line itself stays readable instead of hiding under a row of blobs.
+                        val showDot = offsets.size <= 24 || index == 0 ||
+                            index == offsets.lastIndex || isSelected
+                        if (showDot) {
                         if (isSelected) {
                             drawCircle(
                                 color = lineColor.copy(alpha = 0.25f),
@@ -389,14 +489,18 @@ fun ProgressionLineChart(
                             radius = if (isSelected) 4.5.dp.toPx() else 3.dp.toPx(),
                             center = offset
                         )
+                        }
 
                         // Date label on bottom axis for selected or edge points
-                        if (sortedPoints.size <= 5 || index == 0 || index == sortedPoints.lastIndex || isSelected) {
+                        if (isSelected || index == 0 || index == sortedPoints.lastIndex || index % labelEvery == 0) {
                             val dateStr = dateFormat.format(Date(sortedPoints[index].timestamp))
+                            val dateLabelWidth = textPaint.measureText(dateStr)
+                            val maxDateLabelX = max(paddingLeft, width - paddingRight - dateLabelWidth)
+                            val dateLabelX = (offset.x - dateLabelWidth / 2f).coerceIn(paddingLeft, maxDateLabelX)
                             drawContext.canvas.nativeCanvas.drawText(
                                 dateStr,
-                                offset.x - 20f,
-                                height - 8f,
+                                dateLabelX,
+                                height - 8.dp.toPx(),
                                 textPaint
                             )
                         }

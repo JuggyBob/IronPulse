@@ -22,6 +22,7 @@
     <string name="update_install_update" translatable="true">Installer la mise à jour</string>
     <string name="update_try_again" translatable="true">Réessayer</string>
     <string name="update_cancelled" translatable="true">La vérification a été annulée.</string>
+    <string name="update_cancel_download">Annuler le téléchargement</string>
     <string name="update_check_again" translatable="true">Vérifier à nouveau</string>
     <string name="update_close" translatable="true">Fermer</string>
 

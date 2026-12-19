@@ -1,7 +1,5 @@
 package com.example.data.model
 
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 /**
@@ -13,15 +11,16 @@ import java.util.Locale
  */
 object LoggedSetNumbering {
 
-    private val DAY_KEY_FORMAT = object : ThreadLocal<SimpleDateFormat>() {
-        // A day key is a machine identifier, not display text. It must stay ASCII/Gregorian
-        // even when the app language changes the process default locale.
-        override fun initialValue() = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-    }
-
+    // 12-003: derive from LocalDateKey (fresh Calendar per call) so a timezone change is
+    // picked up immediately; a cached ThreadLocal formatter froze the creation-time zone.
+    // Format stays yyyy-MM-dd (machine identifier, Locale.US digits).
     fun dayKey(timestamp: Long): String {
-        val format = DAY_KEY_FORMAT.get() ?: SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        return format.format(Date(timestamp))
+        val key = LocalDateKey.keyOf(timestamp)
+        if (key <= 0L) return "0000-00-00"
+        val year = (key / 10_000L).toInt()
+        val month = ((key / 100L) % 100L).toInt()
+        val day = (key % 100L).toInt()
+        return String.format(Locale.US, "%04d-%02d-%02d", year, month, day)
     }
 
     /**

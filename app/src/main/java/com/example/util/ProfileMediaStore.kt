@@ -35,8 +35,12 @@ object ProfileMediaStore {
         // Written to a sibling first: a half written file would leave the avatar broken.
         val staging = File(target.parentFile, "${target.name}.part")
         return try {
-            FileOutputStream(staging).use { output ->
+            val compressed = FileOutputStream(staging).use { output ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)
+            }
+            if (!compressed) {
+                staging.delete()
+                return null
             }
             if (staging.length() == 0L) {
                 staging.delete()
@@ -48,6 +52,9 @@ object ProfileMediaStore {
                 return null
             }
             target.absolutePath
+        } catch (e: OutOfMemoryError) {
+            staging.delete()
+            null
         } catch (e: Exception) {
             staging.delete()
             null

@@ -19,6 +19,10 @@ import com.example.R
  */
 object WorkoutMetrics {
 
+    // 12-002: Epley estimates above this rep count are noise (36x factor at 36+ reps crowned
+    // high-rep bodyweight sets as absurd PRs). Best-set selection and the shared formula both cap here.
+    private const val MAX_ESTIMATED_REPS = 20
+
     /** The minutes a session lasted. */
     fun minutes(session: WorkoutSession, sets: List<LoggedSet>): Int {
         val setTimestamps = sets.map { it.timestamp }
@@ -140,7 +144,7 @@ object WorkoutMetrics {
         sets: List<LoggedSet>,
         bodyWeightForSet: (LoggedSet) -> Double?
     ): LoggedSet? = workingSets(sets)
-        .filter { it.reps > 0 && effectiveWeightKg(it, bodyWeightForSet(it)) != null }
+        .filter { it.reps in 1..MAX_ESTIMATED_REPS && effectiveWeightKg(it, bodyWeightForSet(it)) != null }
         .maxByOrNull {
             estimateOneRepMax(effectiveWeightKg(it, bodyWeightForSet(it)) ?: 0.0, it.reps)
         }
@@ -157,7 +161,7 @@ object WorkoutMetrics {
         // report an estimated 1RM equal to the athlete's body weight.
         reps <= 0 -> 0.0
         reps == 1 -> effectiveWeight
-        else -> effectiveWeight * (36.0 / (37.0 - reps.coerceAtMost(36).toDouble()))
+        else -> effectiveWeight * (36.0 / (37.0 - reps.coerceAtMost(MAX_ESTIMATED_REPS).toDouble()))
     }
 
     /**

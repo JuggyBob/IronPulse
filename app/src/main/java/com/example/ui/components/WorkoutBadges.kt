@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -71,6 +72,9 @@ fun WarmupBadge(
                 fontSize = if (compact) 8.sp else 9.sp
             ),
             color = CoralOrange,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = if (compact) 4.dp else 6.dp, vertical = 1.dp)
         )
     }
@@ -93,10 +97,14 @@ fun ExerciseTypeTag(
             text = exerciseTypeTagLabel(exerciseType),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                fontSize = 9.sp
+                // 9sp was too small next to the rest of the 2.0 type scale, and the old
+                // 100/124dp width cap clipped longer labels. The tag now sizes to its text.
+                fontSize = 10.sp
             ),
             color = color,
             maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
         )
     }

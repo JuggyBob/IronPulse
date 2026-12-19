@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.text.KeyboardOptions
@@ -7,7 +9,12 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -84,12 +91,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.example.ui.components.PredefinedRoutinesSheet
@@ -141,7 +150,6 @@ import com.example.ui.components.AiUnavailableDialog
 import com.example.ui.components.MarkdownView
 import com.example.ui.components.parseInlineMarkdown
 import com.example.ui.components.RoutineExerciseListDisplay
-import com.example.ui.components.SelectRoutineDayDialog
 import com.example.data.model.Exercise
 import com.example.data.model.RoutineDay
 import com.example.data.model.RoutineParser
@@ -149,9 +157,13 @@ import com.example.data.ai.NewRoutineProposal
 import com.example.data.ai.RoutineModificationProposal
 import com.example.data.model.ChatMessageKind
 import com.example.data.model.ChatMessageStatus
+import com.example.ui.components.dialogs.SelectRoutineDayDialog
 import com.example.data.model.Weekday
 import com.example.ui.viewmodel.ChatMessage
 import com.example.ui.viewmodel.MainViewModel
+import com.example.ui.components.dialogs.DeleteChatSessionDialog
+import com.example.ui.components.dialogs.ExitQuickWorkoutPromptDialog
+import com.example.ui.components.dialogs.DeleteRoutineConfirmDialog
 
 @Composable
 fun AiCoachScreen(
@@ -161,7 +173,7 @@ fun AiCoachScreen(
     onChatDrawerOpenChanged: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    var selectedSubTab by remember { mutableIntStateOf(0) }
+    var selectedSubTab by rememberSaveable { mutableIntStateOf(0) }
     val subTabs = listOf(
         stringResource(R.string.ai_tab_chat),
         stringResource(R.string.ai_tab_routine_generator)
@@ -294,19 +306,59 @@ fun AiChatView(
         onDispose { onChatDrawerOpenChanged(false) }
     }
 
-    var inputQuery by remember { mutableStateOf("") }
-    val listState = rememberLazyListState()
+    var inputQuery by rememberSaveable { mutableStateOf("") }
+    var sessionPendingDeletion by remember { mutableStateOf<ChatSession?>(null) }
+    val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
 
-    LaunchedEffect(messages.size) {
-        if (messages.isNotEmpty()) {
-            listState.animateScrollToItem(messages.lastIndex)
+    // True while the tail of the conversation is on screen (allowing for the loading row).
+    val isAtBottom by remember(listState, messages.size) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            if (info.totalItemsCount == 0 || messages.isEmpty()) {
+                true
+            } else {
+                val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: 0
+                lastVisible >= info.totalItemsCount - 2
+            }
+        }
+    }
+    var previousFirstMessageId by remember { mutableStateOf<String?>(null) }
+    var previousLastMessageId by remember { mutableStateOf<String?>(null) }
+    var previousMessageCount by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(messages) {
+        if (messages.isEmpty()) {
+            previousFirstMessageId = null
+            previousLastMessageId = null
+            previousMessageCount = 0
+            return@LaunchedEffect
+        }
+        val followTail = isAtBottom
+        val firstId = messages.first().id
+        val lastId = messages.last().id
+        val isNewList = previousFirstMessageId != firstId
+        val appended =
+            !isNewList && previousLastMessageId != lastId && messages.size > previousMessageCount
+        previousFirstMessageId = firstId
+        previousLastMessageId = lastId
+        previousMessageCount = messages.size
+        when {
+            isNewList -> listState.scrollToItem(messages.lastIndex)
+            appended && followTail -> listState.animateScrollToItem(messages.lastIndex)
         }
     }
 
     val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
-    LaunchedEffect(imeBottom) {
-        if (imeBottom > 0 && messages.isNotEmpty()) {
-            listState.animateScrollToItem(messages.lastIndex)
+    val imeVisible = imeBottom > 0
+    LaunchedEffect(imeVisible) {
+        if (imeVisible && messages.isNotEmpty()) {
+            val followTail = isAtBottom
+            // One instant jump once the keyboard has settled, instead of competing with every
+            // inset-animation frame.
+            delay(250)
+            if (followTail && messages.isNotEmpty()) {
+                listState.scrollToItem(messages.lastIndex)
+            }
         }
     }
 
@@ -400,9 +452,10 @@ fun AiChatView(
                             viewModel.createNewChatSession()
                             coroutineScope.launch { drawerState.close() }
                         },
+                        enabled = !isLoading,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp)
+                            .heightIn(min = 48.dp)
                             .testTag("side_panel_new_chat_button"),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricCyan,
@@ -480,7 +533,7 @@ fun AiChatView(
                                 Card(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable {
+                                        .clickable(enabled = !isLoading) {
                                             viewModel.selectChatSession(session)
                                             coroutineScope.launch { drawerState.close() }
                                         }
@@ -528,7 +581,8 @@ fun AiChatView(
                                         }
 
                                         IconButton(
-                                            onClick = { viewModel.deleteChatSession(session) },
+                                            onClick = { sessionPendingDeletion = session },
+                                            enabled = !isLoading,
                                             modifier = Modifier
                                                 .size(36.dp)
                                                 .testTag("delete_chat_${session.id}")
@@ -576,7 +630,7 @@ fun AiChatView(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .background(DarkSurface)
                     .border(1.dp, DarkBorder, RoundedCornerShape(0.dp))
                     .padding(horizontal = 12.dp),
@@ -620,7 +674,7 @@ fun AiChatView(
                         .size(32.dp)
                         .background(DarkSurfaceVariant, CircleShape)
                         .border(1.dp, ElectricCyan.copy(alpha = 0.5f), CircleShape)
-                        .clickable { viewModel.createNewChatSession() }
+                        .clickable(enabled = !isLoading) { viewModel.createNewChatSession() }
                         .testTag("chat_header_new_chat_button"),
                     contentAlignment = Alignment.Center
                 ) {
@@ -731,17 +785,20 @@ fun AiChatView(
 
                     IconButton(
                         onClick = {
-                            if (!isLoading && inputQuery.isNotBlank()) {
+                            if (isLoading) {
+                                viewModel.cancelChatRequest()
+                            } else if (inputQuery.isNotBlank() && currentSession != null &&
                                 viewModel.sendChatMessage(inputQuery)
+                            ) {
                                 inputQuery = ""
                             }
                         },
-                        enabled = !isLoading && inputQuery.isNotBlank(),
+                        enabled = isLoading || inputQuery.isNotBlank(),
                         modifier = Modifier
                             .padding(bottom = 4.dp)
                             .size(44.dp)
                             .background(
-                                if (isLoading || inputQuery.isBlank()) {
+                                if (inputQuery.isBlank() && !isLoading) {
                                     ElectricCyan.copy(alpha = 0.35f)
                                 } else {
                                     ElectricCyan
@@ -751,8 +808,8 @@ fun AiChatView(
                             .testTag("ai_chat_send_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Send,
-                            contentDescription = stringResource(R.string.ai_send_content_desc),
+                            imageVector = if (isLoading) Icons.Default.Close else Icons.Default.Send,
+                            contentDescription = stringResource(if (isLoading) R.string.ai_cancel else R.string.ai_send_content_desc),
                             tint = OnAccent,
                             modifier = Modifier.size(20.dp)
                         )
@@ -760,6 +817,17 @@ fun AiChatView(
                 }
             }
         }
+    }
+
+    sessionPendingDeletion?.let { session ->
+        DeleteChatSessionDialog(
+            sessionTitle = session.title,
+            onConfirm = {
+                sessionPendingDeletion = null
+                viewModel.deleteChatSession(session)
+            },
+            onDismiss = { sessionPendingDeletion = null }
+        )
     }
 }
 
@@ -1220,6 +1288,108 @@ fun ChatBubble(
 /** How long the "Copied" confirmation stays visible. */
 private const val COPIED_FEEDBACK_MS = 1_600L
 
+/**
+ * A routine launch waiting behind the exit-quick-workout prompt, as data (29-008).
+ * The old pending lambda could not be saved, so process death silently aborted the
+ * launch; these variants round-trip through [pendingRoutineLaunchSaver] instead.
+ */
+private sealed interface PendingRoutineLaunch {
+    data class StartById(val routineId: Long) : PendingRoutineLaunch
+    data class StartSaved(val routine: SavedRoutine, val weekday: Int) : PendingRoutineLaunch
+    data class StartExisting(val routine: SavedRoutine, val weekday: Int?) : PendingRoutineLaunch
+    data object NavigateOnly : PendingRoutineLaunch
+}
+
+private val aiCoachSavedRoutineSaver = listSaver<SavedRoutine?, Any>(
+    save = { routine ->
+        if (routine == null) {
+            emptyList()
+        } else {
+            listOf<Any>(
+                routine.id, routine.name, routine.description, routine.daysPerWeek,
+                routine.goal, routine.exercisesJson, routine.createdAt,
+                routine.scheduleVersion, routine.modelVersion
+            )
+        }
+    },
+    restore = { saved ->
+        if (saved.isEmpty()) {
+            null
+        } else {
+            SavedRoutine(
+                id = saved[0] as Long,
+                name = saved[1] as String,
+                description = saved[2] as String,
+                daysPerWeek = saved[3] as Int,
+                goal = saved[4] as String,
+                exercisesJson = saved[5] as String,
+                createdAt = saved[6] as Long,
+                scheduleVersion = saved[7] as Int,
+                modelVersion = saved[8] as Int
+            )
+        }
+    }
+ )
+
+private val pendingRoutineLaunchSaver = listSaver<PendingRoutineLaunch?, Any>(
+    save = { pending ->
+        when (pending) {
+            null -> emptyList()
+            is PendingRoutineLaunch.StartById -> listOf<Any>("id", pending.routineId)
+            is PendingRoutineLaunch.StartSaved -> listOf<Any>(
+                "saved",
+                pending.routine.id, pending.routine.name, pending.routine.description,
+                pending.routine.daysPerWeek, pending.routine.goal, pending.routine.exercisesJson,
+                pending.routine.createdAt, pending.routine.scheduleVersion, pending.routine.modelVersion,
+                pending.weekday
+            )
+            is PendingRoutineLaunch.StartExisting -> listOf<Any>(
+                "existing",
+                pending.routine.id, pending.routine.name, pending.routine.description,
+                pending.routine.daysPerWeek, pending.routine.goal, pending.routine.exercisesJson,
+                pending.routine.createdAt, pending.routine.scheduleVersion, pending.routine.modelVersion,
+                pending.weekday ?: -1
+            )
+            PendingRoutineLaunch.NavigateOnly -> listOf<Any>("nav")
+        }
+    },
+    restore = { saved ->
+        when (saved.firstOrNull()) {
+            "id" -> PendingRoutineLaunch.StartById(saved[1] as Long)
+            "saved" -> PendingRoutineLaunch.StartSaved(
+                SavedRoutine(
+                    id = saved[1] as Long,
+                    name = saved[2] as String,
+                    description = saved[3] as String,
+                    daysPerWeek = saved[4] as Int,
+                    goal = saved[5] as String,
+                    exercisesJson = saved[6] as String,
+                    createdAt = saved[7] as Long,
+                    scheduleVersion = saved[8] as Int,
+                    modelVersion = saved[9] as Int
+                ),
+                saved[10] as Int
+            )
+            "existing" -> PendingRoutineLaunch.StartExisting(
+                SavedRoutine(
+                    id = saved[1] as Long,
+                    name = saved[2] as String,
+                    description = saved[3] as String,
+                    daysPerWeek = saved[4] as Int,
+                    goal = saved[5] as String,
+                    exercisesJson = saved[6] as String,
+                    createdAt = saved[7] as Long,
+                    scheduleVersion = saved[8] as Int,
+                    modelVersion = saved[9] as Int
+                ),
+                (saved[10] as Int).takeIf { it >= 0 }
+            )
+            "nav" -> PendingRoutineLaunch.NavigateOnly
+            else -> null
+        }
+    }
+ )
+
 @Composable
 fun AiRoutineGeneratorView(
     viewModel: MainViewModel,
@@ -1232,35 +1402,70 @@ fun AiRoutineGeneratorView(
     val equipment by viewModel.routineEquipment.collectAsStateWithLifecycle()
     val generatedText by viewModel.generatedRoutine.collectAsStateWithLifecycle()
     val isGenerating by viewModel.isGeneratingRoutine.collectAsStateWithLifecycle()
-    var showUnstructuredDialog by remember { mutableStateOf(false) }
-    var showPromptWorkoutRoutineDialog by remember { mutableStateOf(false) }
-    var generatedRoutineForDayPicker by remember { mutableStateOf<SavedRoutine?>(null) }
+    var showUnstructuredDialog by rememberSaveable { mutableStateOf(false) }
+    var showPromptWorkoutRoutineDialog by rememberSaveable { mutableStateOf(false) }
+    var generatedRoutineForDayPicker by rememberSaveable(stateSaver = aiCoachSavedRoutineSaver) { mutableStateOf<SavedRoutine?>(null) }
     val activeQuickWorkout by viewModel.activeSession.collectAsStateWithLifecycle()
-    var showExitQuickWorkoutPrompt by remember { mutableStateOf(false) }
-    var pendingRoutineLaunch by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var showExitQuickWorkoutPrompt by rememberSaveable { mutableStateOf(false) }
+    // 29-008: the pending launch is saveable data, so the prompt and its intent both
+    // survive process death instead of the launch silently vanishing.
+    var pendingRoutineLaunch by rememberSaveable(stateSaver = pendingRoutineLaunchSaver) {
+        mutableStateOf<PendingRoutineLaunch?>(null)
+    }
+    var isSavingGeneratedRoutine by remember { mutableStateOf(false) }
+    var generatedFeedbackRes by remember { mutableStateOf<Int?>(null) }
 
-    val safeStartRoutine: (() -> Unit) -> Unit = { action ->
-        if (activeQuickWorkout != null) {
-            pendingRoutineLaunch = action
-            showExitQuickWorkoutPrompt = true
-        } else {
-            action()
+    fun executePendingRoutineLaunch(pending: PendingRoutineLaunch) {
+        when (pending) {
+            is PendingRoutineLaunch.StartById ->
+                viewModel.startRoutineById(pending.routineId) { onStartRoutine() }
+            is PendingRoutineLaunch.StartSaved -> {
+                viewModel.saveRoutine(pending.routine)
+                viewModel.startRoutineWorkout(pending.routine, targetWeekday = pending.weekday)
+                onStartRoutine()
+            }
+            is PendingRoutineLaunch.StartExisting -> {
+                viewModel.startRoutineWorkout(pending.routine, targetWeekday = pending.weekday)
+                onStartRoutine()
+            }
+            PendingRoutineLaunch.NavigateOnly -> onStartRoutine()
         }
     }
 
-    val goals = listOf(
-        stringResource(R.string.ai_goal_strength_power),
-        stringResource(R.string.ai_goal_hypertrophy),
-        stringResource(R.string.ai_goal_calisthenics),
-        stringResource(R.string.ai_goal_fat_loss)
+    val safeStartRoutine: (PendingRoutineLaunch) -> Unit = { pending ->
+        if (activeQuickWorkout != null) {
+            pendingRoutineLaunch = pending
+            showExitQuickWorkoutPrompt = true
+        } else {
+            executePendingRoutineLaunch(pending)
+        }
+    }
+
+    // 29-006: the ViewModel holds stable keys; labels are resolved at render time so the
+    // selection survives locale changes and fresh installs preselect the first chip.
+    val goalOptions = listOf(
+        "STRENGTH_POWER" to stringResource(R.string.ai_goal_strength_power),
+        "HYPERTROPHY" to stringResource(R.string.ai_goal_hypertrophy),
+        "CALISTHENICS" to stringResource(R.string.ai_goal_calisthenics),
+        "FAT_LOSS" to stringResource(R.string.ai_goal_fat_loss)
     )
 
     val equipmentOptions = listOf(
-        stringResource(R.string.ai_equipment_pullup_dips_dumbbells),
-        stringResource(R.string.ai_equipment_full_gym),
-        stringResource(R.string.ai_equipment_bodyweight),
-        stringResource(R.string.ai_equipment_rings_vest)
+        "PULLUP_DIPS_DUMBBELLS" to stringResource(R.string.ai_equipment_pullup_dips_dumbbells),
+        "FULL_GYM" to stringResource(R.string.ai_equipment_full_gym),
+        "BODYWEIGHT" to stringResource(R.string.ai_equipment_bodyweight),
+        "RINGS_VEST" to stringResource(R.string.ai_equipment_rings_vest)
     )
+
+    LaunchedEffect(goal, equipment) {
+        if (goalOptions.none { it.first == goal }) {
+            viewModel.routineGoal.value = goalOptions.first().first
+        }
+        if (equipmentOptions.none { it.first == equipment }) {
+            viewModel.routineEquipment.value = equipmentOptions.first().first
+        }
+    }
+    val goalLabel = goalOptions.firstOrNull { it.first == goal }?.second ?: goal
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -1329,9 +1534,7 @@ fun AiRoutineGeneratorView(
                                 text = stringResource(R.string.ai_prompt_routine),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = OnAccent,
-                                maxLines = 1,
-                                softWrap = false
+                                color = OnAccent
                             )
                         }
                     }
@@ -1342,11 +1545,11 @@ fun AiRoutineGeneratorView(
                     Text(stringResource(R.string.ai_fitness_goal), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(goals) { g ->
+                        items(goalOptions) { (goalKey, goalText) ->
                             FilterChip(
-                                selected = goal == g,
-                                onClick = { viewModel.routineGoal.value = g },
-                                label = { Text(g, fontSize = 11.sp) },
+                                selected = goal == goalKey,
+                                onClick = { viewModel.routineGoal.value = goalKey },
+                                label = { Text(goalText, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = ElectricCyan,
                                     selectedLabelColor = OnAccent,
@@ -1432,11 +1635,11 @@ fun AiRoutineGeneratorView(
                     Text(stringResource(R.string.ai_available_equipment), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(equipmentOptions) { eq ->
+                        items(equipmentOptions) { (equipmentKey, equipmentText) ->
                             FilterChip(
-                                selected = equipment == eq,
-                                onClick = { viewModel.routineEquipment.value = eq },
-                                label = { Text(eq, fontSize = 11.sp) },
+                                selected = equipment == equipmentKey,
+                                onClick = { viewModel.routineEquipment.value = equipmentKey },
+                                label = { Text(equipmentText, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = VioletPurple,
                                     selectedLabelColor = TextWhite,
@@ -1450,7 +1653,10 @@ fun AiRoutineGeneratorView(
                     Spacer(modifier = Modifier.height(18.dp))
 
                     Button(
-                        onClick = { viewModel.generateRoutineWithAI() },
+                        onClick = {
+                            generatedFeedbackRes = null
+                            viewModel.generateRoutineWithAI()
+                        },
                         enabled = !isGenerating,
                         colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),
                         shape = RoundedCornerShape(12.dp),
@@ -1547,16 +1753,35 @@ fun AiRoutineGeneratorView(
                             Button(
                                 onClick = {
                                     val items = RoutineParser.parseExercises(generatedText, allExercises)
-                                    if (items.isNotEmpty()) {
+                                    if (items.isEmpty()) {
+                                        generatedFeedbackRes = R.string.vm_parser_no_exercises
+                                    } else if (!isSavingGeneratedRoutine) {
+                                        isSavingGeneratedRoutine = true
+                                        generatedFeedbackRes = null
                                         viewModel.createPlanFromItems(
                                             name = generatedRoutineName,
                                             description = generatedRoutineDescription,
-                                            goal = goal,
-                                            items = items
+                                            goal = goalLabel,
+                                            items = items,
+                                            onCreated = { created ->
+                                                isSavingGeneratedRoutine = false
+                                                generatedFeedbackRes =
+                                                    if (created.routineIds.isEmpty()) {
+                                                        R.string.vm_parser_no_exercises
+                                                    } else {
+                                                        R.string.ai_new_routine_saved
+                                                    }
+                                            }
                                         )
                                     }
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
+                                enabled = !isSavingGeneratedRoutine,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MintGreen,
+                                    contentColor = OnAccent,
+                                    disabledContainerColor = MintGreen.copy(alpha = 0.5f),
+                                    disabledContentColor = OnAccent
+                                ),
                                 shape = RoundedCornerShape(8.dp),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                 modifier = Modifier.testTag("save_routine_button")
@@ -1607,27 +1832,40 @@ fun AiRoutineGeneratorView(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         // Start Workout
-                        val sessionName = stringResource(R.string.ai_session_name_template, goal)
+                        val sessionName = stringResource(R.string.ai_session_name_template, goalLabel)
                         val sessionDescription = stringResource(R.string.ai_program_protocol)
                         Button(
                             onClick = {
                                 val items = RoutineParser.parseExercises(generatedText, allExercises)
-                                if (items.isNotEmpty()) {
-                                    val realDays = items.map { it.weekday }.distinct().size.coerceAtLeast(1)
+                                if (items.isEmpty()) {
+                                    generatedFeedbackRes = R.string.vm_parser_no_exercises
+                                } else if (!isSavingGeneratedRoutine) {
+                                    isSavingGeneratedRoutine = true
+                                    generatedFeedbackRes = null
                                     viewModel.createPlanFromItems(
                                         name = sessionName,
                                         description = sessionDescription,
-                                        goal = goal,
+                                        goal = goalLabel,
                                         items = items,
                                         onCreated = { created ->
-                                            created.routineIds.firstOrNull()?.let { firstId ->
-                                                viewModel.startRoutineById(firstId) { onStartRoutine() }
+                                            isSavingGeneratedRoutine = false
+                                            val firstId = created.routineIds.firstOrNull()
+                                            if (firstId == null) {
+                                                generatedFeedbackRes = R.string.vm_parser_no_exercises
+                                            } else {
+                                                safeStartRoutine(PendingRoutineLaunch.StartById(firstId))
                                             }
                                         }
                                     )
                                 }
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
+                            enabled = !isSavingGeneratedRoutine,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MintGreen,
+                                contentColor = OnAccent,
+                                disabledContainerColor = MintGreen.copy(alpha = 0.5f),
+                                disabledContentColor = OnAccent
+                            ),
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1640,6 +1878,15 @@ fun AiRoutineGeneratorView(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(stringResource(R.string.ai_start_workout), color = OnAccent, fontWeight = FontWeight.Bold)
+                        }
+
+                        generatedFeedbackRes?.let { res ->
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(res),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (res == R.string.ai_new_routine_saved) MintGreen else FireRed
+                            )
                         }
                     }
                 }
@@ -1657,11 +1904,7 @@ fun AiRoutineGeneratorView(
                 onSelectDay = { day ->
                     val r = generatedRoutineForDayPicker!!
                     generatedRoutineForDayPicker = null
-                    safeStartRoutine {
-                        viewModel.saveRoutine(r)
-                        viewModel.startRoutineWorkout(r, targetWeekday = day.weekday)
-                        onStartRoutine()
-                    }
+                    safeStartRoutine(PendingRoutineLaunch.StartSaved(r, day.weekday))
                 },
                 onDismiss = { generatedRoutineForDayPicker = null }
             )
@@ -1669,53 +1912,16 @@ fun AiRoutineGeneratorView(
 
         // Prompt user if they attempt to launch a routine while a quick workout is active
         if (showExitQuickWorkoutPrompt) {
-            AlertDialog(
-                onDismissRequest = {
+            ExitQuickWorkoutPromptDialog(
+                onConfirm = {
                     showExitQuickWorkoutPrompt = false
+                    viewModel.discardActiveSession()
+                    pendingRoutineLaunch?.let { executePendingRoutineLaunch(it) }
                     pendingRoutineLaunch = null
                 },
-                containerColor = DarkSurface,
-                title = {
-                    Text(
-                        text = stringResource(R.string.ai_workout_in_progress_title),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                },
-                text = {
-                    Text(
-                        text = stringResource(R.string.ai_exit_workout_dialog_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted
-                    )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            showExitQuickWorkoutPrompt = false
-                            viewModel.discardActiveSession()
-                            pendingRoutineLaunch?.invoke()
-                            pendingRoutineLaunch = null
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.ai_exit_start_routine),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = OnDanger
-                        )
-                    }
-                },
-                dismissButton = {
-                    TextButton(
-                        onClick = {
-                            showExitQuickWorkoutPrompt = false
-                            pendingRoutineLaunch = null
-                        }
-                    ) {
-                        Text(stringResource(R.string.ai_keep_current_workout), color = ElectricCyan)
-                    }
+                onDismiss = {
+                    showExitQuickWorkoutPrompt = false
+                    pendingRoutineLaunch = null
                 }
             )
         }
@@ -1730,9 +1936,7 @@ fun AiRoutineGeneratorView(
                 },
                 onStartWorkoutDirectly = {
                     showUnstructuredDialog = false
-                    safeStartRoutine {
-                        onStartRoutine()
-                    }
+                    safeStartRoutine(PendingRoutineLaunch.NavigateOnly)
                 }
             )
         }
@@ -1747,9 +1951,7 @@ fun AiRoutineGeneratorView(
                 },
                 onStartWorkoutDirectly = {
                     showPromptWorkoutRoutineDialog = false
-                    safeStartRoutine {
-                        onStartRoutine()
-                    }
+                    safeStartRoutine(PendingRoutineLaunch.NavigateOnly)
                 }
             )
         }
@@ -1767,20 +1969,47 @@ fun SavedRoutinesView(
     val activeRoutineId by viewModel.activeRoutineId.collectAsStateWithLifecycle()
     var showCreateRoutineDialog by remember { mutableStateOf(false) }
     var routineBeingEdited by remember { mutableStateOf<SavedRoutine?>(null) }
+    // Retained while the creator fades out: onDismiss clears routineBeingEdited in the same
+    // frame the overlay starts exiting, and AnimatedVisibility keeps composing it meanwhile.
+    var lastRoutineBeingEdited by remember { mutableStateOf<SavedRoutine?>(null) }
+    LaunchedEffect(showCreateRoutineDialog, routineBeingEdited) {
+        if (showCreateRoutineDialog) lastRoutineBeingEdited = routineBeingEdited
+    }
     var routinePendingDeletion by remember { mutableStateOf<SavedRoutine?>(null) }
     var routineForDayPicker by remember { mutableStateOf<SavedRoutine?>(null) }
     val activeQuickWorkout by viewModel.activeSession.collectAsStateWithLifecycle()
-    var showExitQuickWorkoutPrompt by remember { mutableStateOf(false) }
-    var pendingRoutineLaunch by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var showExitQuickWorkoutPrompt by rememberSaveable { mutableStateOf(false) }
+    var pendingRoutineLaunch by rememberSaveable(stateSaver = pendingRoutineLaunchSaver) {
+        mutableStateOf<PendingRoutineLaunch?>(null)
+    }
     // The starter routine browser, opened from the square button beside "Create New Routine".
     var showPredefinedRoutines by remember { mutableStateOf(false) }
 
-    val safeStartRoutine: (() -> Unit) -> Unit = { action ->
+    fun executePendingRoutineLaunch(pending: PendingRoutineLaunch) {
+        when (pending) {
+            is PendingRoutineLaunch.StartById ->
+                viewModel.startRoutineById(pending.routineId) {
+                    routines.firstOrNull { it.id == pending.routineId }?.let(onLaunchRoutine)
+                }
+            is PendingRoutineLaunch.StartSaved -> {
+                viewModel.saveRoutine(pending.routine)
+                viewModel.startRoutineWorkout(pending.routine, targetWeekday = pending.weekday)
+                onLaunchRoutine(pending.routine)
+            }
+            is PendingRoutineLaunch.StartExisting -> {
+                viewModel.startRoutineWorkout(pending.routine, targetWeekday = pending.weekday)
+                onLaunchRoutine(pending.routine)
+            }
+            PendingRoutineLaunch.NavigateOnly -> Unit
+        }
+    }
+
+    val safeStartRoutine: (PendingRoutineLaunch) -> Unit = { pending ->
         if (activeQuickWorkout != null) {
-            pendingRoutineLaunch = action
+            pendingRoutineLaunch = pending
             showExitQuickWorkoutPrompt = true
         } else {
-            action()
+            executePendingRoutineLaunch(pending)
         }
     }
 
@@ -1872,10 +2101,7 @@ fun SavedRoutinesView(
                             if (days.count { !it.isRestDay } > 1) {
                                 routineForDayPicker = routine
                             } else {
-                                safeStartRoutine {
-                                    viewModel.startRoutineWorkout(routine)
-                                    onLaunchRoutine(routine)
-                                }
+                                safeStartRoutine(PendingRoutineLaunch.StartExisting(routine, null))
                             }
                         },
                         onDelete = { routinePendingDeletion = routine },
@@ -1985,10 +2211,7 @@ fun SavedRoutinesView(
                 onSelectDay = { day ->
                     val r = routineForDayPicker!!
                     routineForDayPicker = null
-                    safeStartRoutine {
-                        viewModel.startRoutineWorkout(r, targetWeekday = day.weekday)
-                        onLaunchRoutine(r)
-                    }
+                    safeStartRoutine(PendingRoutineLaunch.StartExisting(r, day.weekday))
                 },
                 onDismiss = { routineForDayPicker = null }
             )
@@ -1996,62 +2219,39 @@ fun SavedRoutinesView(
 
         // Prompt user if they attempt to launch a routine while a quick workout is active
         if (showExitQuickWorkoutPrompt) {
-            AlertDialog(
-                onDismissRequest = {
+            ExitQuickWorkoutPromptDialog(
+                onConfirm = {
                     showExitQuickWorkoutPrompt = false
+                    viewModel.discardActiveSession()
+                    pendingRoutineLaunch?.let { executePendingRoutineLaunch(it) }
                     pendingRoutineLaunch = null
                 },
-                containerColor = DarkSurface,
-                title = {
-                    Text(
-                        text = stringResource(R.string.ai_workout_in_progress_title),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                },
-                text = {
-                    Text(
-                        text = stringResource(R.string.ai_exit_workout_dialog_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted
-                    )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            showExitQuickWorkoutPrompt = false
-                            viewModel.discardActiveSession()
-                            pendingRoutineLaunch?.invoke()
-                            pendingRoutineLaunch = null
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.ai_exit_start_routine),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = OnDanger
-                        )
-                    }
-                },
-                dismissButton = {
-                    TextButton(
-                        onClick = {
-                            showExitQuickWorkoutPrompt = false
-                            pendingRoutineLaunch = null
-                        }
-                    ) {
-                        Text(stringResource(R.string.ai_keep_current_workout), color = ElectricCyan)
-                    }
+                onDismiss = {
+                    showExitQuickWorkoutPrompt = false
+                    pendingRoutineLaunch = null
                 }
             )
         }
 
-        // Create Routine Screen Overlay (also used to edit an existing routine)
-        if (showCreateRoutineDialog) {
+        // Create Routine Screen Overlay (also used to edit an existing routine). It fades and
+        // settles in/out instead of snapping: the top-left X used to drop the athlete straight
+        // back onto this page with no transition at all.
+        AnimatedVisibility(
+            visible = showCreateRoutineDialog,
+            enter = fadeIn(tween(220)) +
+                slideInVertically(
+                    animationSpec = tween(280, easing = FastOutSlowInEasing),
+                    initialOffsetY = { it / 12 }
+                ),
+            exit = fadeOut(tween(260)) +
+                slideOutVertically(
+                    animationSpec = tween(260, easing = FastOutSlowInEasing),
+                    targetOffsetY = { it / 12 }
+                )
+        ) {
             CreateRoutineScreen(
                 viewModel = viewModel,
-                editingRoutine = routineBeingEdited,
+                editingRoutine = routineBeingEdited ?: lastRoutineBeingEdited,
                 onDismiss = {
                     showCreateRoutineDialog = false
                     routineBeingEdited = null
@@ -2069,68 +2269,7 @@ fun SavedRoutinesView(
  * Confirmation dialog shown before a saved routine is deleted, so a mis-tap on the trash icon can
  * never destroy a program the user built or generated.
  */
-@Composable
-private fun DeleteRoutineConfirmDialog(
-    routine: SavedRoutine,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.testTag("delete_routine_confirm_dialog"),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = FireRed,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.ai_delete_routine_title),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            }
-        },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(R.string.ai_delete_routine_body, routine.name),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.ai_delete_routine_irreversible),
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = FireRed
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                shape = RoundedCornerShape(8.dp),
-                modifier = Modifier.testTag("confirm_delete_routine_button")
-            ) {
-                Text(stringResource(R.string.ai_delete), color = OnDanger, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("cancel_delete_routine_button")
-            ) {
-                Text(stringResource(R.string.ai_cancel), color = TextMuted)
-            }
-        }
-    )
-}
+
 
 @Composable
 private fun SavedRoutineCard(

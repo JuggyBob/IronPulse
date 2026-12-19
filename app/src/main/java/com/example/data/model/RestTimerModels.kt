@@ -1,5 +1,6 @@
 package com.example.data.model
 
+import java.util.Locale
 import androidx.compose.runtime.Immutable
 import java.util.UUID
 
@@ -12,7 +13,7 @@ data class CustomRestTimer(
     val minutes: Int get() = (totalSeconds.coerceAtLeast(0)) / 60
     val seconds: Int get() = (totalSeconds.coerceAtLeast(0)) % 60
     val formattedDuration: String
-        get() = String.format("%02d:%02d", minutes, seconds)
+        get() = String.format(Locale.ROOT, "%02d:%02d", minutes, seconds)
 }
 
 @Immutable
@@ -35,6 +36,6 @@ data class ActiveRestTimerState(
             val clamped = remainingSeconds.coerceAtLeast(0)
             val m = clamped / 60
             val s = clamped % 60
-            return String.format("%02d:%02d", m, s)
+            return String.format(Locale.ROOT, "%02d:%02d", m, s)
         }
 }

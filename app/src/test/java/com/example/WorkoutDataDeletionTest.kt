@@ -149,7 +149,7 @@ class WorkoutDataDeletionTest {
         repository.saveRoutine(SavedRoutine(name = "My Split", description = "test"))
         repository.insertWeightLog(BodyWeightLog(weightKg = 80.0, timestamp = 11_000L, note = "Fasted"))
         repository.saveUserProfile(
-            UserProfile(id = 1, name = "Ivan", currentWeightKg = 80.0, customApiKey = "AIza-secret")
+            UserProfile(id = 1, name = "Ivan", currentWeightKg = 80.0)
         )
         val chatSession = ChatSession(title = "Coach chat")
         repository.insertChatSession(chatSession)

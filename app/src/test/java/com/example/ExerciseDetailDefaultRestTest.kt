@@ -18,7 +18,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseType
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
 import com.example.ui.theme.MyApplicationTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

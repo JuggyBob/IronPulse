@@ -17,6 +17,18 @@ import kotlin.math.roundToInt
  */
 object ExerciseFieldValues {
 
+    // 11-001: saturate writes instead of overflowing roundToInt() (throws outside Int range)
+    // or persisting absurd magnitudes. Ceilings match RoutineModels caps.
+    private const val MAX_REPS = 1000
+    private const val MAX_SECONDS = 86_400
+    private const val MAX_LOAD = 1000.0
+
+    private fun sanitize(value: Double): Double =
+        if (value.isFinite()) value.coerceAtLeast(0.0) else 0.0
+
+    private fun integral(value: Double, max: Int): Int =
+        sanitize(value).coerceAtMost(max.toDouble()).roundToInt()
+
     fun read(set: LoggedSet, field: ExerciseField): Double = when (field) {
         ExerciseField.REPS -> set.reps.toDouble()
         ExerciseField.WEIGHT -> set.weight
@@ -27,16 +39,16 @@ object ExerciseFieldValues {
     }
 
     fun write(set: LoggedSet, field: ExerciseField, value: Double): LoggedSet {
-        val safe = if (value.isFinite()) value.coerceAtLeast(0.0) else 0.0
+        val safe = sanitize(value)
         return when (field) {
-            ExerciseField.REPS -> set.copy(reps = safe.roundToInt().coerceAtLeast(0))
-            ExerciseField.WEIGHT -> set.copy(weight = safe)
-            ExerciseField.ADDED_WEIGHT -> set.copy(addedWeight = safe)
+            ExerciseField.REPS -> set.copy(reps = integral(safe, MAX_REPS))
+            ExerciseField.WEIGHT -> set.copy(weight = safe.coerceAtMost(MAX_LOAD))
+            ExerciseField.ADDED_WEIGHT -> set.copy(addedWeight = safe.coerceAtMost(MAX_LOAD))
             ExerciseField.HOLD_SECONDS,
             ExerciseField.TIME_SECONDS -> set.copy(
-                holdDurationSeconds = safe.roundToInt().coerceAtLeast(0)
+                holdDurationSeconds = integral(safe, MAX_SECONDS)
             )
-            ExerciseField.DISTANCE_KM -> set.copy(distanceKm = safe)
+            ExerciseField.DISTANCE_KM -> set.copy(distanceKm = safe.coerceAtMost(MAX_LOAD))
         }
     }
 
@@ -53,16 +65,16 @@ object ExerciseFieldValues {
     }
 
     fun write(target: RoutineExerciseItem, field: ExerciseField, value: Double): RoutineExerciseItem {
-        val safe = if (value.isFinite()) value.coerceAtLeast(0.0) else 0.0
+        val safe = sanitize(value)
         return when (field) {
-            ExerciseField.REPS -> target.copy(targetReps = safe.roundToInt().coerceAtLeast(0))
-            ExerciseField.WEIGHT -> target.copy(targetWeight = safe)
-            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe)
+            ExerciseField.REPS -> target.copy(targetReps = integral(safe, MAX_REPS))
+            ExerciseField.WEIGHT -> target.copy(targetWeight = safe.coerceAtMost(MAX_LOAD))
+            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe.coerceAtMost(MAX_LOAD))
             ExerciseField.HOLD_SECONDS,
             ExerciseField.TIME_SECONDS -> target.copy(
-                targetHoldSeconds = safe.roundToInt().coerceAtLeast(0)
+                targetHoldSeconds = integral(safe, MAX_SECONDS)
             )
-            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe)
+            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe.coerceAtMost(MAX_LOAD))
         }
     }
 
@@ -80,16 +92,16 @@ object ExerciseFieldValues {
         field: ExerciseField,
         value: Double
     ): RoutineMainSetDefault {
-        val safe = if (value.isFinite()) value.coerceAtLeast(0.0) else 0.0
+        val safe = sanitize(value)
         return when (field) {
-            ExerciseField.REPS -> target.copy(targetReps = safe.roundToInt().coerceAtLeast(0))
-            ExerciseField.WEIGHT -> target.copy(targetWeight = safe)
-            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe)
+            ExerciseField.REPS -> target.copy(targetReps = integral(safe, MAX_REPS))
+            ExerciseField.WEIGHT -> target.copy(targetWeight = safe.coerceAtMost(MAX_LOAD))
+            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe.coerceAtMost(MAX_LOAD))
             ExerciseField.HOLD_SECONDS,
             ExerciseField.TIME_SECONDS -> target.copy(
-                targetHoldSeconds = safe.roundToInt().coerceAtLeast(0)
+                targetHoldSeconds = integral(safe, MAX_SECONDS)
             )
-            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe)
+            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe.coerceAtMost(MAX_LOAD))
         }
     }
 
@@ -103,16 +115,16 @@ object ExerciseFieldValues {
     }
 
     fun write(target: RoutineDropSet, field: ExerciseField, value: Double): RoutineDropSet {
-        val safe = if (value.isFinite()) value.coerceAtLeast(0.0) else 0.0
+        val safe = sanitize(value)
         return when (field) {
-            ExerciseField.REPS -> target.copy(targetReps = safe.roundToInt().coerceAtLeast(0))
-            ExerciseField.WEIGHT -> target.copy(targetWeight = safe)
-            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe)
+            ExerciseField.REPS -> target.copy(targetReps = integral(safe, MAX_REPS))
+            ExerciseField.WEIGHT -> target.copy(targetWeight = safe.coerceAtMost(MAX_LOAD))
+            ExerciseField.ADDED_WEIGHT -> target.copy(targetAddedWeightKg = safe.coerceAtMost(MAX_LOAD))
             ExerciseField.HOLD_SECONDS,
             ExerciseField.TIME_SECONDS -> target.copy(
-                targetHoldSeconds = safe.roundToInt().coerceAtLeast(0)
+                targetHoldSeconds = integral(safe, MAX_SECONDS)
             )
-            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe)
+            ExerciseField.DISTANCE_KM -> target.copy(targetDistanceKm = safe.coerceAtMost(MAX_LOAD))
         }
     }
 

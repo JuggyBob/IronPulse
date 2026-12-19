@@ -97,6 +97,30 @@ class ExerciseFieldValuesTest {
         assertEquals(0.0, updated.weight, 0.001)
         val nan = ExerciseFieldValues.write(set(), ExerciseField.DISTANCE_KM, Double.NaN)
         assertEquals(0.0, nan.distanceKm, 0.001)
+        // +Infinity (a corrupt backup or imported set) sanitises to zero, never stored:
+        // isFinite rejects it before any ceiling arithmetic can turn it into a stored load.
+        val infinite = ExerciseFieldValues.write(set(), ExerciseField.WEIGHT, Double.POSITIVE_INFINITY)
+        assertEquals(0.0, infinite.weight, 0.001)
+        val negativeInfinite = ExerciseFieldValues.write(set(), ExerciseField.REPS, Double.NEGATIVE_INFINITY)
+        assertEquals(0, negativeInfinite.reps)
+        assertFalse(ExerciseFieldValues.hasValue(infinite, ExerciseField.WEIGHT))
+    }
+
+    @Test
+    fun `fractional integral fields round to the nearest whole number`() {
+        // 39-016: reps/hold writes go through roundToInt, so 12.9 reps is stored as 13
+        // and 12.4 as 12, rather than truncating or throwing.
+        assertEquals(13, ExerciseFieldValues.write(set(), ExerciseField.REPS, 12.9).reps)
+        assertEquals(12, ExerciseFieldValues.write(set(), ExerciseField.REPS, 12.4).reps)
+        assertEquals(46, ExerciseFieldValues.write(set(), ExerciseField.HOLD_SECONDS, 45.6).holdDurationSeconds)
+        assertEquals(45, ExerciseFieldValues.write(set(), ExerciseField.TIME_SECONDS, 45.4).holdDurationSeconds)
+    }
+
+    @Test
+    fun `absurd magnitudes saturate at the production ceilings instead of overflowing`() {
+        assertEquals(1000, ExerciseFieldValues.write(set(), ExerciseField.REPS, 5000.0).reps)
+        assertEquals(1000.0, ExerciseFieldValues.write(set(), ExerciseField.WEIGHT, 5000.0).weight, 0.001)
+        assertEquals(86_400, ExerciseFieldValues.write(set(), ExerciseField.HOLD_SECONDS, 100_000.0).holdDurationSeconds)
     }
 
     @Test

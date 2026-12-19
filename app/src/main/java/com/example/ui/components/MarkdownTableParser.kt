@@ -31,12 +31,17 @@ data class ParsedMarkdownTable(
  */
 object MarkdownTableParser {
 
+    // Generous guardrails so one pathological AI table cannot stall a LazyColumn item's
+    // measure/layout; ordinary tables are far below both limits.
+    private const val MAX_TABLE_COLUMNS = 12
+    private const val MAX_TABLE_ROWS = 200
+
     private val separatorCell = Regex("^:?-{3,}:?$")
 
     fun parse(lines: List<String>, startIndex: Int): ParsedMarkdownTable? {
         val headerLine = lines.getOrNull(startIndex) ?: return null
         if (!containsUnescapedPipe(headerLine)) return null
-        val header = splitRow(headerLine)
+        val header = splitRow(headerLine).take(MAX_TABLE_COLUMNS)
         if (header.size < 2) return null
 
         val separatorLine = lines.getOrNull(startIndex + 1) ?: return null
@@ -47,7 +52,7 @@ object MarkdownTableParser {
         val alignments = separator.take(header.size).map(::alignmentOf)
         val rows = mutableListOf<List<String>>()
         var index = startIndex + 2
-        while (index < lines.size) {
+        while (index < lines.size && rows.size < MAX_TABLE_ROWS) {
             val line = lines[index]
             if (line.isBlank() || !containsUnescapedPipe(line)) break
             val cells = splitRow(line)

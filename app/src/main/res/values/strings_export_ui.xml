@@ -11,6 +11,8 @@
     <string name="export_ui_choose_format" translatable="true">Choose a format. The preview uses the same data as the saved file.</string>
     <string name="export_ui_preparing" translatable="true">Preparing %1$s…</string>
     <string name="export_ui_format_preview" translatable="true">%1$s preview</string>
+    <string name="export_ui_pdf_preview_limited">Preview shows the first %1$d of %2$d pages.</string>
+    <string name="export_ui_pdf_preview_unavailable">PDF preview unavailable — the file was created successfully.</string>
     <string name="export_ui_pdf_page" translatable="true">PDF page %1$d</string>
     <string name="export_ui_export" translatable="true">Export</string>
     <string name="export_ui_cancel" translatable="true">Cancel</string>
@@ -21,4 +23,5 @@
     <string name="export_ui_format_csv_desc" translatable="true">Comma-separated values</string>
     <string name="export_ui_format_xlsx_desc" translatable="true">Excel workbook</string>
     <string name="export_ui_no_rows" translatable="true">No rows to preview.</string>
+    <string name="export_ui_pdf_more_pages" translatable="true">+%1$d more pages</string>
 </resources>

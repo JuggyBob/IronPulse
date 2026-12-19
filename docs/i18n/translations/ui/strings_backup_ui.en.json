@@ -1,0 +1,289 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_backup_ui.xml",
+  "entry_count": 26,
+  "entries": [
+    {
+      "key": "backup_ui_auto_detail_disabled",
+      "en": "Turn on to save after workouts and once a day. Manual backups still work.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_auto_detail_enabled",
+      "en": "Saving after workouts, after a restore and once a day.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_auto_detail_paused",
+      "en": "Choose a working folder to resume automatic backups.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_auto_disabled",
+      "en": "Automatic backups disabled",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Automatic-backup switch: title/detail pairs for disabled, paused and enabled."
+      ]
+    },
+    {
+      "key": "backup_ui_auto_enabled",
+      "en": "Automatic backups enabled",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_auto_failed",
+      "en": "The last automatic backup failed. Try Back up now, or check the folder.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_auto_in_progress",
+      "en": "Automatic backup in progress",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_auto_off",
+      "en": "Automatic backups off",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_auto_paused",
+      "en": "Automatic backups paused",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_back_up_now",
+      "en": "Back up now",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_backing_up",
+      "en": "Backing up now",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_change_folder",
+      "en": "Change folder",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_choose_folder",
+      "en": "Choose folder",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_cloud_backup",
+      "en": "Cloud backup",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_description",
+      "en": "Save the same .ironpulse backup you can export manually into a folder you choose, such as Google Drive or OneDrive. Automatic backups run after a workout, after a restore, and once a day as a safety net.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_disconnect",
+      "en": "Disconnect",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_last_backup",
+      "en": "Last cloud backup",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_no_backup",
+      "en": "No cloud backup yet. Turn on automatic backups, or use Back up now.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_no_backup_pending",
+      "en": "No cloud backup has completed yet. The first one will start shortly.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_permission_error",
+      "en": "IronPulse no longer has permission to write to this folder. Choose it again or pick another folder.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_privacy_note",
+      "en": "Cloud backups contain personal data and are not encrypted. Choose a private folder. API keys, your profile picture and exercise images/GIFs are never included. IronPulse keeps the five most recent cloud backups and never overwrites an older one with a failed attempt.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_provider_hint",
+      "en": "Google Drive, OneDrive and other document providers appear in the system picker when they are installed. Choose any folder you can write to.",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "backup_ui_selected_folder",
+      "en": "Selected folder",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_status_disconnected",
+      "en": "Cloud backup disconnected",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_status_needs_attention",
+      "en": "Cloud backup needs attention",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "backup_ui_status_saved",
+      "en": "Cloud backup saved",
+      "feature_file": "strings_backup_ui.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Titles for the shared OperationStatusCard, resolved from the runtime message."
+      ]
+    }
+  ]
+}

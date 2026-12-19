@@ -48,9 +48,16 @@ object GeminiProtocol {
         put(
             "generationConfig",
             JSONObject().apply {
-                put("temperature", request.generation.temperature)
-                put("topP", request.generation.topP)
-                request.generation.maxOutputTokens?.let { put("maxOutputTokens", it) }
+                // Non-finite/out-of-range values are dropped or clamped (15-008).
+                request.generation.temperature.takeIf { it.isFinite() }?.let {
+                    put("temperature", it.coerceIn(0.0, 2.0))
+                }
+                request.generation.topP.takeIf { it.isFinite() }?.let {
+                    put("topP", it.coerceIn(0.0, 1.0))
+                }
+                request.generation.maxOutputTokens?.takeIf { it > 0 }?.let {
+                    put("maxOutputTokens", it)
+                }
             }
         )
         if (includeTools && request.tools.isNotEmpty()) {
@@ -110,25 +117,30 @@ object GeminiProtocol {
                         // The text protocol has no functionCall parts. Keep the model's own JSON
                         // envelope in the transcript so it can see what it asked for, without
                         // creating a native call Gemini would demand a thought signature for.
-                        val text = message.text.ifBlank {
-                            if (message.toolCalls.isEmpty()) "" else
-                                JSONObject().put(
-                                    "tool_calls",
-                                    JSONArray().apply {
-                                        message.toolCalls.forEach { call ->
-                                            put(
-                                                JSONObject().apply {
-                                                    put("name", call.name)
-                                                    put(
-                                                        "arguments",
-                                                        runCatching { JSONObject(call.argumentsJson) }
-                                                            .getOrElse { JSONObject() }
-                                                    )
-                                                }
-                                            )
-                                        }
+                        // Pure compatibility text already is that envelope; mixed native turns
+                        // need it appended so their calls are not dropped (15-007).
+                        val envelope = if (message.toolCalls.isEmpty()) "" else
+                            JSONObject().put(
+                                "tool_calls",
+                                JSONArray().apply {
+                                    message.toolCalls.forEach { call ->
+                                        put(
+                                            JSONObject().apply {
+                                                put("name", call.name)
+                                                put(
+                                                    "arguments",
+                                                    OpenAiProtocol.compatEnvelopeArguments(call.argumentsJson)
+                                                )
+                                            }
+                                        )
                                     }
-                                ).toString()
+                                }
+                            ).toString()
+                        val text = when {
+                            message.text.isBlank() -> envelope
+                            envelope.isBlank() -> message.text
+                            AiCompatibilityProtocol.looksLikeToolRequest(message.text) -> message.text
+                            else -> message.text + "\n" + envelope
                         }
                         if (text.isNotBlank()) append("model", JSONObject().put("text", text))
                     } else {
@@ -142,8 +154,11 @@ object GeminiProtocol {
                                     put("name", call.name)
                                     put(
                                         "args",
+                                        // Malformed arguments are flagged, not silently {} (15-005).
                                         runCatching { JSONObject(call.argumentsJson) }
-                                            .getOrElse { JSONObject() }
+                                            .getOrElse {
+                                                JSONObject().put("_invalid_arguments", call.argumentsJson)
+                                            }
                                     )
                                 }
                             )
@@ -209,6 +224,12 @@ object GeminiProtocol {
             }
         }
 
+        // Gemini requires the first content to be a user turn (15-002); stored history can
+        // start with the seeded model welcome, so leading model turns are dropped.
+        while (turns.isNotEmpty() && turns.first().role != "user") {
+            turns.removeAt(0)
+        }
+
         return JSONArray().apply {
             turns.forEach { turn ->
                 put(
@@ -240,6 +261,35 @@ object GeminiProtocol {
     }
 
     fun parseGenerateContentResponse(json: JSONObject): AiResponse {
+        // Error envelopes and prompt blocks can arrive inside HTTP 200 (15-004); surface
+        // them typed instead of a generic "no candidates" parse failure.
+        json.optJSONObject("error")?.let { error ->
+            val kind = when (error.optInt("code", 0)) {
+                401 -> AiErrorKind.AUTHENTICATION
+                403 -> AiErrorKind.PERMISSION
+                404 -> AiErrorKind.MODEL_NOT_FOUND
+                429 -> AiErrorKind.RATE_LIMIT
+                in 500..599 -> AiErrorKind.SERVER
+                else -> AiErrorKind.INVALID_REQUEST
+            }
+            val safe = AiHttp.sanitizeErrorMessage(
+                error.optString("message").ifBlank { error.optString("status") }
+            )
+            throw AiException(kind, safe.ifBlank { "The AI provider returned an error." })
+        }
+        val promptFeedback = json.optJSONObject("promptFeedback")
+        val blockReason = promptFeedback?.optString("blockReason").orEmpty()
+        if (blockReason.isNotBlank() && blockReason != "BLOCK_REASON_UNSPECIFIED") {
+            val detail = AiHttp.sanitizeErrorMessage(promptFeedback?.optString("blockReasonMessage").orEmpty())
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                if (detail.isNotBlank()) {
+                    "The provider blocked this prompt ($blockReason): $detail"
+                } else {
+                    "The provider blocked this prompt ($blockReason). Try rephrasing the request."
+                }
+            )
+        }
         val candidate = json.optJSONArray("candidates")?.optJSONObject(0)
             ?: throw AiException(AiErrorKind.PARSE, "The AI provider returned no candidates.")
         val parts = candidate.optJSONObject("content")?.optJSONArray("parts")
@@ -272,9 +322,16 @@ object GeminiProtocol {
         val finish = when (rawFinish) {
             "STOP" -> if (calls.isEmpty()) AiFinishReason.COMPLETE else AiFinishReason.TOOL_CALLS
             "MAX_TOKENS" -> AiFinishReason.LENGTH
-            "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII" ->
+            "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII",
+            "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT", "IMAGE_RECITATION" ->
                 AiFinishReason.CONTENT_FILTER
             else -> if (calls.isEmpty()) AiFinishReason.UNKNOWN else AiFinishReason.TOOL_CALLS
+        }
+        if (finish == AiFinishReason.CONTENT_FILTER && text.isEmpty() && calls.isEmpty()) {
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                "The AI provider filtered this response for safety. Try rephrasing the request."
+            )
         }
         return AiResponse(
             text = text.toString(),

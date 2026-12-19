@@ -52,8 +52,14 @@
     <!-- Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt). -->
     <string name="workout_removed_from_workout">%1$s aus diesem Training entfernt</string>
     <string name="workout_undo">Rückgängig</string>
+    <string name="workout_duplicate_prescription_warning">%1$s ist in diesem Trainingsplan mehrfach programmiert — es erscheint einmal in diesem Training; die zweite Kopie bleibt in deinem gespeicherten Plan.</string>
+    <string name="workout_stop_timer_a11y">Ruhe-Timer stoppen</string>
+    <string name="workout_restart_timer_a11y">Ruhe-Timer neu starten</string>
+    <string name="workout_exact_alarm_allow">Exakte Alarme erlauben</string>
+    <string name="workout_set_deleted">Satz gelöscht</string>
     <string name="workout_no_exercises_yet">Noch keine Übungen in diesem Training.</string>
     <string name="workout_superset_title">Supersatz</string>
+    <string name="workout_superset_unavailable" translatable="true">Derzeit kann kein angrenzender Eintrag verbunden werden. Jede Übung braucht mindestens einen Satz und darf nicht bereits in einem Supersatz sein.</string>
     <string name="workout_superset_description">Verknüpfe diese Übung mit einer benachbarten Übung. Beide behalten ihre eigenen Sätze.</string>
     <string name="workout_close_superset_a11y">Supersatz-Dialog schließen</string>
     <string name="workout_link_previous">Vorherige verknüpfen</string>

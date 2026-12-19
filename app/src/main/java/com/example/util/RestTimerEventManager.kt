@@ -5,11 +5,11 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 
 object RestTimerEventManager {
-    private val _timerFinishedFlow = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    private val _timerFinishedFlow = MutableSharedFlow<Long>(extraBufferCapacity = 1)
     val timerFinishedFlow = _timerFinishedFlow.asSharedFlow()
 
-    fun notifyFinished() {
-        _timerFinishedFlow.tryEmit(Unit)
+    fun notifyFinished(endTimeMillis: Long) {
+        _timerFinishedFlow.tryEmit(endTimeMillis)
     }
 }
 

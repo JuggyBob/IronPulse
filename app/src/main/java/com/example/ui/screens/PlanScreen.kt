@@ -6,7 +6,9 @@
  */
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -20,9 +22,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -95,9 +99,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -136,7 +143,9 @@ import com.example.data.model.ScheduleTemplates
 import com.example.data.model.Weekday
 import com.example.data.model.WeightUnit
 import com.example.ui.components.AnimatedDropdownField
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.CustomExerciseDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
+import com.example.ui.components.ExerciseEditorDialog
 import com.example.ui.theme.CoralOrange
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
@@ -151,8 +160,116 @@ import com.example.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.example.ui.components.dialogs.AssignRoutineDialog
+import com.example.ui.components.dialogs.ConfirmDeleteDialog
+import com.example.ui.components.dialogs.CustomExerciseDuplicateDialog
+import com.example.ui.components.dialogs.CustomExerciseErrorDialog
+import com.example.ui.components.dialogs.PlanSaveErrorDialog
+import com.example.ui.components.dialogs.PlanUnsavedChangesDialog
+import com.example.ui.components.dialogs.ScheduleInfoDialog
+import com.example.ui.components.dialogs.StartScheduleDialog
+import com.example.ui.components.dialogs.SupersetEditorDialog
 
 private data class PlanEditorTarget(val routine: SavedRoutine?)
+
+// Saveable (25-003): the editor target must survive process death, so the routine is
+// flattened field-by-field like the start-day picker's saver, plus a marker for a
+// brand-new routine (target present, routine null) versus no editor at all.
+private const val PLAN_EDITOR_NEW_MARKER = "plan-editor:new"
+private const val PLAN_EDITOR_EXISTING_MARKER = "plan-editor:existing"
+
+private val planSavedRoutineSaver = listSaver<SavedRoutine?, Any>(
+    save = { routine ->
+        if (routine == null) {
+            emptyList()
+        } else {
+            listOf<Any>(
+                routine.id, routine.name, routine.description, routine.daysPerWeek,
+                routine.goal, routine.exercisesJson, routine.createdAt,
+                routine.scheduleVersion, routine.modelVersion
+            )
+        }
+    },
+    restore = { saved ->
+        if (saved.isEmpty()) {
+            null
+        } else {
+            SavedRoutine(
+                id = saved[0] as Long,
+                name = saved[1] as String,
+                description = saved[2] as String,
+                daysPerWeek = saved[3] as Int,
+                goal = saved[4] as String,
+                exercisesJson = saved[5] as String,
+                createdAt = saved[6] as Long,
+                scheduleVersion = saved[7] as Int,
+                modelVersion = saved[8] as Int
+            )
+        }
+    }
+)
+
+private val planEditorTargetSaver = listSaver<PlanEditorTarget?, Any>(
+    save = { target ->
+        when {
+            target == null -> emptyList()
+            target.routine == null -> listOf<Any>(PLAN_EDITOR_NEW_MARKER)
+            else -> listOf<Any>(
+                PLAN_EDITOR_EXISTING_MARKER,
+                target.routine.id, target.routine.name, target.routine.description,
+                target.routine.daysPerWeek, target.routine.goal, target.routine.exercisesJson,
+                target.routine.createdAt, target.routine.scheduleVersion, target.routine.modelVersion
+            )
+        }
+    },
+    restore = { saved ->
+        when {
+            saved.isEmpty() -> null
+            saved[0] == PLAN_EDITOR_NEW_MARKER -> PlanEditorTarget(routine = null)
+            else -> PlanEditorTarget(
+                routine = SavedRoutine(
+                    id = saved[1] as Long,
+                    name = saved[2] as String,
+                    description = saved[3] as String,
+                    daysPerWeek = saved[4] as Int,
+                    goal = saved[5] as String,
+                    exercisesJson = saved[6] as String,
+                    createdAt = saved[7] as Long,
+                    scheduleVersion = saved[8] as Int,
+                    modelVersion = saved[9] as Int
+                )
+            )
+        }
+    }
+)
+
+private val planAssignmentSaver = listSaver<Pair<Long, Int>?, Any>(
+    save = { pair ->
+        if (pair == null) emptyList() else listOf<Any>(pair.first, pair.second)
+    },
+    restore = { saved ->
+        if (saved.isEmpty()) null else (saved[0] as Long) to (saved[1] as Int)
+    }
+)
+
+/** Whole routine-items list as one serialized chunk (25-003), so superset pairs survive restore. */
+private val routineItemsSaver = listSaver<List<RoutineExerciseItem>, Any>(
+    save = { items ->
+        listOf<Any>(
+            runCatching { RoutineParser.serializeExercises(items) }.getOrDefault("[]")
+        )
+    },
+    restore = { saved ->
+        runCatching {
+            RoutineParser.parseSingleWorkout(saved.firstOrNull() as? String ?: "[]", emptyList())
+        }.getOrDefault(emptyList())
+    }
+)
+
+/** Id-first lookup (25-007): a name-first match opens the wrong row for duplicate catalog names. */
+private fun exerciseForItem(allExercises: List<Exercise>, item: RoutineExerciseItem): Exercise? =
+    allExercises.firstOrNull { item.exerciseId > 0L && it.id == item.exerciseId }
+        ?: allExercises.firstOrNull { it.name.equals(item.exerciseName, ignoreCase = true) }
 
 @Composable
 fun PlanScreen(
@@ -160,11 +277,11 @@ fun PlanScreen(
     onLaunchRoutine: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var selectedPage by remember { mutableStateOf(0) }
-    var editorTarget by remember { mutableStateOf<PlanEditorTarget?>(null) }
+    var selectedPage by rememberSaveable { mutableStateOf(0) }
+    var editorTarget by rememberSaveable(stateSaver = planEditorTargetSaver) { mutableStateOf<PlanEditorTarget?>(null) }
     var lastEditorTarget by remember { mutableStateOf<PlanEditorTarget?>(null) }
-    var createRoutineForAssignment by remember { mutableStateOf<Pair<Long, Int>?>(null) }
-    var pendingAssignment by remember { mutableStateOf<Pair<Long, Int>?>(null) }
+    var createRoutineForAssignment by rememberSaveable(stateSaver = planAssignmentSaver) { mutableStateOf<Pair<Long, Int>?>(null) }
+    var pendingAssignment by rememberSaveable(stateSaver = planAssignmentSaver) { mutableStateOf<Pair<Long, Int>?>(null) }
     val pages = listOf(
         stringResource(R.string.plan_tab_schedules),
         stringResource(R.string.plan_tab_routines)
@@ -214,10 +331,11 @@ fun PlanScreen(
                 animationSpec = tween(280, easing = FastOutSlowInEasing),
                 initialOffsetX = { it }
             ) + fadeIn(tween(180)),
-            exit = slideOutHorizontally(
-                animationSpec = tween(220, easing = FastOutSlowInEasing),
-                targetOffsetX = { it }
-            ) + fadeOut(tween(150))
+            exit = fadeOut(tween(260)) +
+                slideOutHorizontally(
+                    animationSpec = tween(260, easing = FastOutSlowInEasing),
+                    targetOffsetX = { it / 8 }
+                )
         ) {
             val target = editorTarget ?: lastEditorTarget
             if (target != null) {
@@ -321,6 +439,7 @@ private fun RoutinesPage(
     listState: LazyListState
 ) {
     val routines by viewModel.savedRoutines.collectAsStateWithLifecycleCompat()
+    val routinesReady by viewModel.routinesReady.collectAsStateWithLifecycleCompat()
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycleCompat()
     var deleteTarget by remember { mutableStateOf<SavedRoutine?>(null) }
     var selectionMode by remember { mutableStateOf(false) }
@@ -461,7 +580,16 @@ private fun RoutinesPage(
             }
         }
 
-        if (routines.isEmpty()) {
+        if (!routinesReady) {
+            item(key = "routines_loading") {
+                Box(
+                    Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MintGreen)
+                }
+            }
+        } else if (routines.isEmpty()) {
             item {
                 EmptyPlanCard(
                     title = stringResource(R.string.plan_routines_empty_title),
@@ -474,6 +602,7 @@ private fun RoutinesPage(
             items(routines, key = { it.id }) { routine ->
                 val isExpanded = expanded[routine.id] == true
                 RoutineCard(
+                    modifier = Modifier.animateItem(),
                     routine = routine,
                     exercises = RoutineParser.parseSingleWorkout(routine.exercisesJson, allExercises),
                     allExercises = allExercises,
@@ -550,6 +679,7 @@ private fun RoutinesPage(
 
 @Composable
 private fun RoutineCard(
+    modifier: Modifier = Modifier,
     routine: SavedRoutine,
     exercises: List<RoutineExerciseItem>,
     allExercises: List<Exercise>,
@@ -573,7 +703,7 @@ private fun RoutineCard(
     // gets ellipsized to "Sta...". Give it a full-width row and move the icon actions below.
     val largeFont = LocalDensity.current.fontScale >= 1.5f
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateContentSize(tween(220))
             .clickable(enabled = selectionMode) { onToggleSelected() }
@@ -771,9 +901,7 @@ private fun ExerciseLine(
 ) {
     // The routine row keeps the canonical snapshot for logic; only the visible name is localized.
     val exercise = remember(item.exerciseId, item.exerciseName, allExercises) {
-        allExercises.firstOrNull {
-            it.id == item.exerciseId || it.name.equals(item.exerciseName, ignoreCase = true)
-        }
+        exerciseForItem(allExercises, item)
     }
     val displayName = if (exercise != null) exercise.localized().name else item.exerciseName
     Row(
@@ -845,8 +973,11 @@ private fun SchedulesPage(
     listState: LazyListState
 ) {
     val schedules by viewModel.schedules.collectAsStateWithLifecycleCompat()
+    val schedulesReady by viewModel.schedulesReady.collectAsStateWithLifecycleCompat()
+    val scheduleSlotsReady by viewModel.scheduleSlotsReady.collectAsStateWithLifecycleCompat()
     val slots by viewModel.scheduleSlots.collectAsStateWithLifecycleCompat()
     val routines by viewModel.savedRoutines.collectAsStateWithLifecycleCompat()
+    val routinesReady by viewModel.routinesReady.collectAsStateWithLifecycleCompat()
     val activeId by viewModel.activeRoutineId.collectAsStateWithLifecycleCompat()
     val weekStartsOnMonday by viewModel.weekStartFlow.collectAsStateWithLifecycleCompat()
     var createDialog by remember { mutableStateOf(false) }
@@ -1004,7 +1135,16 @@ private fun SchedulesPage(
             }
         }
 
-        if (schedules.isEmpty()) {
+        if (!(schedulesReady && scheduleSlotsReady && routinesReady)) {
+            item(key = "schedules_loading") {
+                Box(
+                    Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MintGreen)
+                }
+            }
+        } else if (schedules.isEmpty()) {
             item {
                 EmptyPlanCard(
                     title = stringResource(R.string.plan_schedules_empty_title),
@@ -1017,11 +1157,12 @@ private fun SchedulesPage(
             items(schedules, key = { it.id }) { schedule ->
                 val isExpanded = expanded[schedule.id] == true
                 val days = weekdayOrder.map { weekday ->
-                    schedule to slots.firstOrNull {
+                    weekday to slots.firstOrNull {
                         it.scheduleId == schedule.id && it.weekday == weekday
                     }
                 }
                 ScheduleCard(
+                    modifier = Modifier.animateItem(),
                     schedule = schedule,
                     active = schedule.id == activeId,
                     expanded = isExpanded,
@@ -1287,13 +1428,14 @@ private fun SchedulesPage(
 
 @Composable
 private fun ScheduleCard(
+    modifier: Modifier = Modifier,
     schedule: SchedulePlan,
     active: Boolean,
     expanded: Boolean,
     selectionMode: Boolean,
     selected: Boolean,
     onToggleSelected: () -> Unit,
-    days: List<Pair<SchedulePlan, ScheduleDaySlot?>>,
+    days: List<Pair<Int, ScheduleDaySlot?>>,
     routineById: Map<Long, SavedRoutine>,
     onToggle: () -> Unit,
     onActivate: () -> Unit,
@@ -1317,7 +1459,7 @@ private fun ScheduleCard(
         slot?.routineId?.let(routineById::get) != null
     }
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateContentSize(tween(230))
             .clickable(enabled = selectionMode) { onToggleSelected() }
@@ -1407,18 +1549,18 @@ private fun ScheduleCard(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Spacer(Modifier.height(8.dp))
-                    days.forEach { (_, slot) ->
+                    days.forEach { (weekday, slot) ->
                         val routine = slot?.routineId?.let(routineById::get)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(DarkBg, RoundedCornerShape(10.dp))
-                                .clickable { onDayClick(slot?.weekday ?: 1) }
+                                .clickable { onDayClick(weekday) }
                                 .padding(horizontal = 10.dp, vertical = 9.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                Weekday.shortName(slot?.weekday ?: 1),
+                                Weekday.shortName(weekday),
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextMuted,
                                 modifier = Modifier.width(48.dp)
@@ -1687,429 +1829,13 @@ private fun EmptyPlanCard(title: String, body: String, action: String, onAction:
     }
 }
 
-@Composable
-private fun ScheduleInfoDialog(
-    existing: SchedulePlan?,
-    onDismiss: () -> Unit,
-    onSave: (String, String, String) -> Unit
-) {
-    val context = LocalContext.current
-    var name by remember { mutableStateOf(existing?.name.orEmpty()) }
-    var description by remember { mutableStateOf(existing?.description.orEmpty()) }
-    var goal by remember { mutableStateOf(existing?.goal ?: PlanGoals.all.first()) }
-    var goalOpen by remember { mutableStateOf(false) }
-    var visible by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
 
-    LaunchedEffect(Unit) { visible = true }
 
-    fun closeWithAnimation() {
-        if (!visible) return
-        visible = false
-        scope.launch {
-            delay(150)
-            onDismiss()
-        }
-    }
 
-    Dialog(
-        onDismissRequest = { closeWithAnimation() },
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
-    ) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .imePadding()
-                .padding(horizontal = 16.dp, vertical = 20.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            val maxDialogHeight = maxHeight * 0.9f
-            AnimatedVisibility(
-                visible = visible,
-                enter = fadeIn(tween(180)) +
-                    scaleIn(tween(220), initialScale = 0.96f),
-                exit = fadeOut(tween(140)) +
-                    scaleOut(tween(170), targetScale = 0.97f)
-            ) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .widthIn(max = 560.dp)
-                        .heightIn(max = maxDialogHeight)
-                        .animateContentSize(tween(220))
-                        .testTag("schedule_info_dialog"),
-                    color = DarkSurface,
-                    shape = RoundedCornerShape(22.dp),
-                    border = BorderStroke(1.dp, DarkBorder),
-                    shadowElevation = 18.dp
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .verticalScroll(rememberScrollState())
-                            .padding(18.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    stringResource(
-                                        if (existing == null) R.string.plan_create_schedule
-                                        else R.string.plan_edit_schedule
-                                    ),
-                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = TextWhite
-                                )
-                                Text(
-                                    stringResource(R.string.plan_schedule_info_subtitle),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = TextMuted
-                                )
-                            }
-                            IconButton(onClick = { closeWithAnimation() }) {
-                                Icon(
-                                    Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.plan_action_close),
-                                    tint = TextMuted
-                                )
-                            }
-                        }
 
-                        Spacer(Modifier.height(10.dp))
 
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            OutlinedTextField(
-                                value = name,
-                                onValueChange = { name = it },
-                                label = { Text(stringResource(R.string.plan_schedule_name_label)) },
-                                singleLine = true,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = planFieldColors(),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("schedule_name_input")
-                            )
-                            OutlinedTextField(
-                                value = description,
-                                onValueChange = { description = it },
-                                label = { Text(stringResource(R.string.plan_description_optional)) },
-                                placeholder = { Text(stringResource(R.string.plan_schedule_description_hint)) },
-                                minLines = 2,
-                                maxLines = 4,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = planFieldColors(),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            val goalLabels = PlanGoals.all.associateWith {
-                                PlanGoals.label(context, it)
-                            }
-                            AnimatedDropdownField(
-                                label = stringResource(R.string.plan_goal_strategy_label),
-                                value = goalLabels[goal] ?: PlanGoals.label(context, goal),
-                                icon = Icons.Default.Flag,
-                                accent = ElectricCyan,
-                                options = goalLabels.values.toList(),
-                                expanded = goalOpen,
-                                onExpandedChange = { goalOpen = it },
-                                onOptionSelected = { displayed ->
-                                    goalLabels.entries
-                                        .firstOrNull { it.value == displayed }
-                                        ?.key
-                                        ?.let { goal = it }
-                                    goalOpen = false
-                                },
-                                fieldTestTag = "schedule_goal_dropdown",
-                                optionTestTagPrefix = "schedule_goal_option"
-                            )
-                            Text(
-                                text = PlanGoals.description(context, goal),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted,
-                                lineHeight = 16.sp,
-                                modifier = Modifier
-                                    .animateContentSize(tween(180))
-                                    .testTag("schedule_goal_description")
-                            )
-                            Spacer(Modifier.height(2.dp))
-                        }
 
-                        Spacer(Modifier.height(12.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            TextButton(onClick = { closeWithAnimation() }) {
-                                Text(stringResource(R.string.plan_action_cancel), color = TextMuted)
-                            }
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Button(
-                                onClick = {
-                                    if (name.isNotBlank()) {
-                                        onSave(name.trim(), description.trim(), goal)
-                                    }
-                                },
-                                enabled = name.isNotBlank(),
-                                shape = RoundedCornerShape(11.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = ElectricCyan,
-                                    contentColor = OnAccent
-                                ),
-                                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
-                                modifier = Modifier.testTag("schedule_info_save")
-                            ) {
-                                Text(
-                                    stringResource(R.string.plan_action_save),
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
-@Composable
-private fun StartScheduleDialog(
-    schedule: SchedulePlan,
-    assignedDays: List<Pair<Int, SavedRoutine>>,
-    onSelect: (Int, SavedRoutine) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(20.dp),
-        title = {
-            Column {
-                Text(
-                    stringResource(R.string.plan_start_a_workout),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    schedule.name,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        },
-        text = {
-            if (assignedDays.isEmpty()) {
-                Text(
-                    stringResource(R.string.plan_start_schedule_no_days),
-                    color = TextMuted
-                )
-            } else {
-                Column(
-                    modifier = Modifier
-                        .heightIn(max = 420.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.plan_start_schedule_choose_day),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                    assignedDays.forEach { (weekday, routine) ->
-                        val exerciseCount = RoutineParser
-                            .parseSingleWorkout(routine.exercisesJson, emptyList())
-                            .size
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(DarkBg, RoundedCornerShape(12.dp))
-                                .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
-                                .clickable { onSelect(weekday, routine) }
-                                .padding(12.dp)
-                                .testTag("plan_start_schedule_day_$weekday"),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .background(ElectricCyan.copy(alpha = 0.13f), RoundedCornerShape(10.dp)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    Weekday.shortName(weekday),
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = ElectricCyan
-                                )
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    routine.name,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                    color = TextWhite,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    pluralStringResource(
-                                        R.plurals.plan_start_schedule_exercise_goal,
-                                        exerciseCount,
-                                        exerciseCount,
-                                        PlanGoals.label(context, schedule.goal)
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = TextMuted
-                                )
-                            }
-                            Icon(
-                                Icons.Default.PlayArrow,
-                                contentDescription = stringResource(
-                                    R.string.plan_start_routine_a11y,
-                                    routine.name
-                                ),
-                                tint = ElectricCyan
-                            )
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.plan_action_close), color = TextMuted)
-            }
-        }
-    )
-}
-
-@Composable
-private fun AssignRoutineDialog(
-    schedule: SchedulePlan,
-    weekday: Int,
-    routines: List<SavedRoutine>,
-    selectedRoutineId: Long?,
-    onSelect: (Long?) -> Unit,
-    onCreateRoutine: () -> Unit,
-    onOpenRoutines: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(18.dp),
-        title = {
-            Text(
-                stringResource(
-                    R.string.plan_assign_day_title,
-                    Weekday.name(weekday),
-                    schedule.name
-                ),
-                color = TextWhite,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            if (routines.isEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        stringResource(R.string.plan_assign_no_routines),
-                        color = TextMuted,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Button(
-                        onClick = onCreateRoutine,
-                        colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent)
-                    ) { Text(stringResource(R.string.plan_create_routine)) }
-                    OutlinedButton(onClick = onOpenRoutines, border = BorderStroke(1.dp, ElectricCyan)) {
-                        Text(stringResource(R.string.plan_open_routines), color = ElectricCyan)
-                    }
-                }
-            } else {
-                Column(
-                    modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    routines.forEach { routine ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    if (routine.id == selectedRoutineId) ElectricCyan.copy(alpha = 0.15f)
-                                    else DarkBg,
-                                    RoundedCornerShape(10.dp)
-                                )
-                                .clickable { onSelect(routine.id) }
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(routine.name, color = TextWhite, fontWeight = FontWeight.SemiBold)
-                                Text(
-                                    pluralStringResource(
-                                        R.plurals.plan_exercise_count,
-                                        RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size,
-                                        RoutineParser.parseSingleWorkout(routine.exercisesJson, emptyList()).size
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = TextMuted
-                                )
-                            }
-                            if (routine.id == selectedRoutineId) {
-                                Icon(Icons.Default.Check, contentDescription = null, tint = ElectricCyan)
-                            }
-                        }
-                    }
-                    TextButton(onClick = { onSelect(null) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            stringResource(R.string.plan_assign_clear_day),
-                            color = CoralOrange
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.plan_action_close), color = TextMuted)
-            }
-        }
-    )
-}
-
-@Composable
-private fun ConfirmDeleteDialog(
-    title: String,
-    message: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(18.dp),
-        title = { Text(title, color = TextWhite, fontWeight = FontWeight.Bold) },
-        text = { Text(message, color = TextMuted) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(
-                    stringResource(R.string.plan_action_delete),
-                    color = CoralOrange,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.plan_action_cancel), color = TextMuted) } }
-    )
-}
 
 @Composable
 private fun RoutineEditorScreen(
@@ -2126,15 +1852,59 @@ private fun RoutineEditorScreen(
         .collectAsState(initial = EffortDisplay.RIR)
     val exerciseDefaultRests by viewModel.exerciseDefaultRests.collectAsStateWithLifecycleCompat()
     val autoplayExerciseDemos by viewModel.autoplayExerciseDemos.collectAsStateWithLifecycleCompat()
+    val aiCreationState by viewModel.aiExerciseCreationState.collectAsStateWithLifecycleCompat()
+    val libraryExerciseResult by viewModel.libraryExerciseResult.collectAsStateWithLifecycleCompat()
+    val customExerciseResult by viewModel.customExerciseResult.collectAsStateWithLifecycleCompat()
+    val editorScope = rememberCoroutineScope()
     var exerciseShowingDetails by remember { mutableStateOf<Exercise?>(null) }
-    var name by remember { mutableStateOf(routine?.name.orEmpty()) }
-    var description by remember { mutableStateOf(routine?.description.orEmpty()) }
-    var showExerciseSearch by remember { mutableStateOf(false) }
+    // The full exercise editor, opened from the card's Configure action or the detail sheet's pen.
+    var exerciseBeingEditedFull by remember { mutableStateOf<Exercise?>(null) }
+    // Draft fields are saveable keyed by routine id (25-003): process death restores the draft
+    // instead of silently dropping it, and the delayed reset on close clears discarded work.
+    var name by rememberSaveable(routine?.id) { mutableStateOf(routine?.name.orEmpty()) }
+    var description by rememberSaveable(routine?.id) { mutableStateOf(routine?.description.orEmpty()) }
+    var showExerciseSearch by rememberSaveable(routine?.id) { mutableStateOf(false) }
+    var showCreateMissingExercise by rememberSaveable(routine?.id) { mutableStateOf(false) }
+    var missingExerciseName by rememberSaveable(routine?.id) { mutableStateOf("") }
+    // True only while the AI request started from this editor's picker is in flight. The AI state
+    // lives in the view model, so without this a result requested from another screen could be
+    // appended to a routine the athlete never searched from.
+    var aiRequestFromThisEditor by rememberSaveable(routine?.id) { mutableStateOf(false) }
+    var aiRequestedName by rememberSaveable(routine?.id) { mutableStateOf("") }
+    var aiErrorFromThisEditor by remember { mutableStateOf(false) }
+    var customRequestFromThisEditor by rememberSaveable(routine?.id) { mutableStateOf(false) }
+    var customDuplicateExercise by remember { mutableStateOf<Exercise?>(null) }
+    var customExerciseErrorMessage by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
+    var saveError by remember { mutableStateOf(false) }
+    // True from the first edit until the next successful save. Only used to guard the X: a clean
+    // editor closes immediately, a dirty one asks.
+    var hasUnsavedChanges by rememberSaveable(routine?.id) { mutableStateOf(false) }
+    // Bumped by every edit (25-005) so a save finishing after a further edit stays dirty.
+    var editRevision by remember(routine?.id) { mutableIntStateOf(0) }
+    // True after the first catalog-backed parse for this routine (25-002). Once set, the editor
+    // never refills items from the stored routine again, so an emptied routine stays empty.
+    var editorLoadedForRoutine by rememberSaveable(routine?.id) { mutableStateOf(routine == null) }
+
+    fun markDirty() {
+        hasUnsavedChanges = true
+        editRevision++
+        editorLoadedForRoutine = true
+    }
+
+    var showUnsavedDialog by remember { mutableStateOf(false) }
+    var savedFlash by remember { mutableStateOf(false) }
+    // The row that was actually written. A new routine has no id until its first save; keeping the
+    // saved snapshot locally means a second save updates it instead of creating a duplicate.
+    var persistedRoutine by rememberSaveable(routine?.id, stateSaver = planSavedRoutineSaver) {
+        mutableStateOf(routine)
+    }
     val standaloneGoal = stringResource(R.string.plan_standalone_workout)
-    var expandedExerciseIndex by remember { mutableStateOf<Int?>(null) }
-    var supersetDialogIndex by remember { mutableStateOf<Int?>(null) }
-    val routineItems = remember(routine?.id) {
+    var expandedExerciseIndex by rememberSaveable(routine?.id) { mutableStateOf<Int?>(null) }
+    var supersetDialogIndex by rememberSaveable(routine?.id) { mutableStateOf<Int?>(null) }
+    // Saveable as one serialized chunk (25-003): the whole list in a single string, so a
+    // restored superset pair survives parseSingleWorkout's normalization intact.
+    val routineItems = rememberSaveable(routine?.id, stateSaver = routineItemsSaver) {
         mutableStateOf(
             routine?.let { saved ->
                 runCatching { RoutineParser.parseSingleWorkout(saved.exercisesJson, allExercises) }
@@ -2144,26 +1914,74 @@ private fun RoutineEditorScreen(
     }
 
     androidx.compose.runtime.LaunchedEffect(routine?.id, allExercises.size) {
-        if (routine != null && allExercises.isNotEmpty() && routineItems.value.isEmpty()) {
-            routineItems.value = runCatching {
-                RoutineParser.parseSingleWorkout(routine.exercisesJson, allExercises)
-            }.getOrElse { emptyList() }
+        if (routine != null && !editorLoadedForRoutine && allExercises.isNotEmpty()) {
+            editorLoadedForRoutine = true
+            if (routineItems.value.isEmpty()) {
+                routineItems.value = runCatching {
+                    RoutineParser.parseSingleWorkout(routine.exercisesJson, allExercises)
+                }.getOrElse { emptyList() }
+            }
         }
     }
 
     val normalizedItems = routineItems.value.map { item ->
-        val fields = allExercises.firstOrNull {
-            it.id == item.exerciseId || it.name.equals(item.exerciseName, ignoreCase = true)
-        }?.exerciseFields
+        val fields = exerciseForItem(allExercises, item)?.exerciseFields
         val sanitized = if (fields == null) item else item.sanitizedFor(fields)
         sanitized.copy(
             weekday = 0,
             dayTitle = "",
-            dayNote = "",
-            prescription = RoutineParser.buildPrescription(sanitized)
+            dayNote = ""
         )
     }
     val canSave = name.isNotBlank() && normalizedItems.isNotEmpty() && !saving
+
+    // Stable per-occurrence keys (25-008): distinct exercises key by id, legacy duplicates
+    // (same id, different targets) by id plus their occurrence ordinal in the current list.
+    fun routineItemKeys(items: List<RoutineExerciseItem>): List<String> {
+        val occurrences = mutableMapOf<String, Int>()
+        return items.map { item ->
+            val base = if (item.exerciseId > 0L) "id:${item.exerciseId}"
+                else "name:${item.exerciseName.lowercase()}"
+            val occurrence = occurrences[base] ?: 0
+            occurrences[base] = occurrence + 1
+            "$base#$occurrence"
+        }
+    }
+
+    // Computed (not remembered) so the keys always match the items list in the same
+    // composition; a remembered copy can lag one frame behind an add and crash the
+    // LazyList key provider with an out-of-bounds index.
+    val itemKeys = routineItemKeys(routineItems.value)
+
+    // Clears the saveable draft after a close so reopening cannot resurrect discarded work
+    // (25-003). The delay lands inside the 220ms exit animation, before disposal saves state,
+    // so the slide-out still shows the draft the athlete just closed.
+    fun scheduleDraftReset(
+        resetName: String,
+        resetDescription: String,
+        resetItems: List<RoutineExerciseItem>,
+        resetPersisted: SavedRoutine?
+    ) {
+        editorScope.launch {
+            delay(180)
+            name = resetName
+            description = resetDescription
+            routineItems.value = resetItems
+            persistedRoutine = resetPersisted
+            hasUnsavedChanges = false
+            expandedExerciseIndex = null
+            supersetDialogIndex = null
+            showExerciseSearch = false
+            showCreateMissingExercise = false
+            missingExerciseName = ""
+            aiRequestFromThisEditor = false
+            aiRequestedName = ""
+            aiErrorFromThisEditor = false
+            customRequestFromThisEditor = false
+            customDuplicateExercise = null
+            customExerciseErrorMessage = null
+        }
+    }
 
     fun requestRoutineSuperset(index: Int) {
         val items = routineItems.value
@@ -2173,47 +1991,179 @@ private fun RoutineEditorScreen(
         // dialog so the athlete can unlink it.
         if (!linked && index == 0) {
             routineItems.value = SupersetRules.link(items, index, 1)
+            markDirty()
             return
         }
         if (!linked && index == items.lastIndex) {
             routineItems.value = SupersetRules.link(items, index, -1)
+            markDirty()
             return
         }
         supersetDialogIndex = index
     }
 
-    fun saveRoutine() {
+    fun saveRoutine(closeAfterSave: Boolean = false) {
         if (!canSave) return
+        val revisionAtSave = editRevision
         saving = true
-        if (routine == null) {
+        saveError = false
+        // The create path truncates to 120 chars in the repository; applying the same limit here
+        // keeps the editor snapshot identical to the stored row on every later save (25-011).
+        val targetName = name.trim().take(120)
+        val targetDescription = description.trim()
+        val savedItems = normalizedItems
+        val json = RoutineParser.serializeExercises(savedItems)
+        val complete: () -> Unit = {
+            saving = false
+            // Only an unchanged snapshot is clean: edits made during the flight stay dirty
+            // instead of being silently marked saved (25-005).
+            if (editRevision == revisionAtSave) {
+                hasUnsavedChanges = false
+                name = targetName
+                description = targetDescription
+                routineItems.value = savedItems
+                savedFlash = true
+                if (closeAfterSave) {
+                    if (routine == null) {
+                        scheduleDraftReset("", "", emptyList(), null)
+                    }
+                    onSaved()
+                }
+            } else {
+                hasUnsavedChanges = true
+            }
+        }
+        val base = persistedRoutine
+        if (base == null) {
             viewModel.saveCustomRoutine(
-                name = name,
-                description = description,
+                name = targetName,
+                description = targetDescription,
                 daysPerWeek = 1,
                 goal = standaloneGoal,
-                exercises = normalizedItems,
-                onSaved = {
+                exercises = savedItems,
+                onSaved = { id ->
+                    persistedRoutine = SavedRoutine(
+                        id = id,
+                        name = targetName,
+                        description = targetDescription,
+                        daysPerWeek = 1,
+                        goal = standaloneGoal,
+                        exercisesJson = json,
+                        scheduleVersion = 1,
+                        modelVersion = 2
+                    )
+                    complete()
+                },
+                onFailure = {
                     saving = false
-                    onSaved()
+                    hasUnsavedChanges = true
+                    saveError = true
                 }
             )
         } else {
-            viewModel.saveEditedRoutine(
-                routine.copy(
-                    name = name.trim(),
-                    description = description.trim(),
-                    exercisesJson = RoutineParser.serializeExercises(normalizedItems),
-                    daysPerWeek = 1,
-                    modelVersion = 2,
-                    scheduleVersion = 1
-                ),
-                onSaved = {
-                    saving = false
-                    onSaved()
-                }
+            // Second and later saves go to the same row. Saving a newly created routine with
+            // saveCustomRoutine again would silently create a duplicate. The persisted snapshot
+            // is only committed in the success callback, never before the write (25-004).
+            val updated = base.copy(
+                name = targetName,
+                description = targetDescription,
+                exercisesJson = json,
+                daysPerWeek = 1,
+                modelVersion = 2,
+                scheduleVersion = 1
             )
+            viewModel.saveEditedRoutine(updated, onSaved = {
+                persistedRoutine = updated
+                complete()
+            }, onFailure = {
+                saving = false
+                hasUnsavedChanges = true
+                saveError = true
+            })
         }
     }
+
+    // The X and the system back button leave through the same gate. A routine that has already
+    // been written keeps its assignment; one that was never written is simply dropped.
+    fun finishClose() {
+        val persisted = persistedRoutine
+        if (routine == null) {
+            scheduleDraftReset("", "", emptyList(), null)
+        } else {
+            scheduleDraftReset(
+                resetName = persisted?.name.orEmpty(),
+                resetDescription = persisted?.description.orEmpty(),
+                resetItems = persisted?.let { saved ->
+                    runCatching {
+                        RoutineParser.parseSingleWorkout(saved.exercisesJson, allExercises)
+                    }.getOrDefault(emptyList())
+                }.orEmpty(),
+                resetPersisted = persisted
+            )
+        }
+        if (persisted != null) onSaved() else onDismiss()
+    }
+
+    fun requestClose() {
+        // A save in flight must finish first: closing now would discard on screen while the
+        // write still commits underneath (25-005).
+        if (saving) return
+        if (hasUnsavedChanges) showUnsavedDialog = true else finishClose()
+    }
+
+    // The checkmark is a confirmation, not a mode: it returns to Save/Update after a moment.
+    LaunchedEffect(savedFlash) {
+        if (savedFlash) {
+            delay(2200)
+            savedFlash = false
+        }
+    }
+
+    // The AI finished (or failed): consume every terminal state here (25-010). A result this
+    // editor did not ask for is reset instead of leaking into the next search; a failure this
+    // editor did ask for stays in the view model so the picker can show it until dismissed.
+    // A created exercise is also scoped by the requested name, not just this editor session.
+    LaunchedEffect(aiCreationState) {
+        when (val state = aiCreationState) {
+            is MainViewModel.AiExerciseCreationState.Created -> {
+                if (!aiRequestFromThisEditor) {
+                    viewModel.resetAiExerciseCreationState()
+                    return@LaunchedEffect
+                }
+                val requestedName = aiRequestedName
+                aiRequestFromThisEditor = false
+                aiRequestedName = ""
+                aiErrorFromThisEditor = false
+                viewModel.resetAiExerciseCreationState()
+                if (requestedName.isNotBlank() &&
+                    !state.exercise.name.equals(requestedName.trim(), ignoreCase = true)
+                ) {
+                    return@LaunchedEffect
+                }
+                if (routineItems.value.none { it.exerciseId == state.exercise.id }) {
+                    routineItems.value = routineItems.value + defaultRoutineItemFor(
+                        state.exercise,
+                        weekday = 0,
+                        defaultRestSeconds = exerciseDefaultRests[state.exercise.id] ?: 0
+                    )
+                    markDirty()
+                }
+            }
+            is MainViewModel.AiExerciseCreationState.Failed -> {
+                if (aiRequestFromThisEditor) {
+                    aiRequestFromThisEditor = false
+                    aiRequestedName = ""
+                    aiErrorFromThisEditor = true
+                } else {
+                    aiErrorFromThisEditor = false
+                    viewModel.resetAiExerciseCreationState()
+                }
+            }
+            else -> Unit
+        }
+    }
+
+    BackHandler { requestClose() }
 
     Column(
         modifier = Modifier
@@ -2236,7 +2186,9 @@ private fun RoutineEditorScreen(
                 ) {
                     Text(
                         stringResource(
-                            if (routine == null) R.string.plan_create_new_routine
+                            // Follows the persisted row, not the editor's entry point: after the
+                            // first save this is an edit, and the title should say so.
+                            if (persistedRoutine == null) R.string.plan_create_new_routine
                             else R.string.plan_edit_routine
                         ),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
@@ -2258,7 +2210,10 @@ private fun RoutineEditorScreen(
             val saveButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                 Button(
                     onClick = { saveRoutine() },
-                    enabled = canSave,
+                    // Visual state ignores the in-flight flag: the button stays accent-toned
+                    // while saving instead of flashing grey for a frame (saveRoutine still
+                    // guards on canSave, which excludes an in-flight save).
+                    enabled = name.isNotBlank() && normalizedItems.isNotEmpty(),
                     shape = RoundedCornerShape(11.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ElectricCyan,
@@ -2269,20 +2224,59 @@ private fun RoutineEditorScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                     modifier = buttonModifier.testTag("plan_routine_save")
                 ) {
-                    if (saving) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            color = OnAccent,
-                            strokeWidth = 2.dp
-                        )
-                    } else {
-                        Text(
-                            stringResource(
-                                if (routine == null) R.string.plan_action_save
-                                else R.string.plan_action_update
-                            ),
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                        )
+                    // The spinner/check/label swap pops (scale + fade) and animates the button
+                    // size, so the weighted title beside it glides instead of jumping sideways
+                    // when Update is tapped.
+                    AnimatedContent(
+                        targetState = when {
+                            saving -> 0
+                            savedFlash -> 1
+                            else -> 2
+                        },
+                        transitionSpec = {
+                            (scaleIn(
+                                initialScale = 0.6f,
+                                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)
+                            ) + fadeIn(tween(160))) togetherWith
+                                (scaleOut(
+                                    targetScale = 0.6f,
+                                    animationSpec = tween(120)
+                                ) + fadeOut(tween(120))) using SizeTransform(clip = false)
+                        },
+                        label = "plan_routine_save_pop"
+                    ) { saveState ->
+                        when (saveState) {
+                            0 -> CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                color = OnAccent,
+                                strokeWidth = 2.dp
+                            )
+                            1 -> Row(verticalAlignment = Alignment.CenterVertically) {
+                                // Stay on the editor and confirm the write instead of navigating
+                                // back to Plan: the athlete can keep editing, and only the X leaves.
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = OnAccent,
+                                    modifier = Modifier
+                                        .size(17.dp)
+                                        .testTag("plan_routine_saved_confirmation")
+                                )
+                                Spacer(Modifier.width(5.dp))
+                                Text(
+                                    stringResource(R.string.plan_action_saved),
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                    color = OnAccent
+                                )
+                            }
+                            else -> Text(
+                                stringResource(
+                                    if (persistedRoutine == null) R.string.plan_action_save
+                                    else R.string.plan_action_update
+                                ),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
                     }
                 }
             }
@@ -2291,7 +2285,7 @@ private fun RoutineEditorScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = onDismiss,
+                    onClick = { requestClose() },
                     modifier = Modifier.testTag("plan_routine_close")
                 ) {
                     Icon(
@@ -2334,7 +2328,10 @@ private fun RoutineEditorScreen(
                         )
                         OutlinedTextField(
                             value = name,
-                            onValueChange = { name = it },
+                            onValueChange = {
+                                name = it
+                                markDirty()
+                            },
                             label = { Text(stringResource(R.string.plan_routine_name_label)) },
                             placeholder = { Text(stringResource(R.string.plan_routine_name_hint)) },
                             singleLine = true,
@@ -2346,7 +2343,10 @@ private fun RoutineEditorScreen(
                         )
                         OutlinedTextField(
                             value = description,
-                            onValueChange = { description = it },
+                            onValueChange = {
+                                description = it
+                                markDirty()
+                            },
                             label = { Text(stringResource(R.string.plan_description_optional)) },
                             placeholder = { Text(stringResource(R.string.plan_routine_description_hint)) },
                             minLines = 2,
@@ -2477,51 +2477,82 @@ private fun RoutineEditorScreen(
                 }
             }
 
-            itemsIndexed(routineItems.value) { index, item ->
+            itemsIndexed(routineItems.value, key = { index, item ->
+                itemKeys.getOrElse(index) { "item#$index:${item.exerciseId}" }
+            }) { index, item ->
                 SelectedRoutineExerciseRow(
                     index = index,
                     item = item,
                     unit = unit,
                     expanded = expandedExerciseIndex == index,
-                    supportedFields = allExercises.firstOrNull {
-                        it.id == item.exerciseId ||
-                            it.name.equals(item.exerciseName, ignoreCase = true)
-                    }?.exerciseFields ?: com.example.data.model.ExerciseFieldCatalog.defaultsForType(item.exerciseType),
+                    supportedFields = exerciseForItem(allExercises, item)?.exerciseFields
+                        ?: com.example.data.model.ExerciseFieldCatalog.defaultsForType(item.exerciseType),
                     canMoveUp = index > 0,
                     canMoveDown = index < routineItems.value.lastIndex,
                     onMoveUp = {
+                        // Follow the exercise that was open, not the slot. The old code moved the
+                        // expanded index to the destination unconditionally, which opened the
+                        // added-weight panel on reorder without a tap.
+                        val expandedItem = expandedExerciseIndex?.let { routineItems.value.getOrNull(it) }
                         val moved = SupersetRules.moveBlock(routineItems.value, index, index - 1)
                         if (moved != routineItems.value) {
                             routineItems.value = moved
-                            expandedExerciseIndex = (index - 1).coerceAtLeast(0)
+                            expandedExerciseIndex = expandedItem?.let { target ->
+                                moved.indexOfFirst { it === target }.takeIf { it >= 0 }
+                                    ?: moved.indexOfFirst { it == target }.takeIf { it >= 0 }
+                            }
+                            markDirty()
                         }
                     },
                     onMoveDown = {
+                        val expandedItem = expandedExerciseIndex?.let { routineItems.value.getOrNull(it) }
                         val moved = SupersetRules.moveBlock(routineItems.value, index, index + 1)
                         if (moved != routineItems.value) {
                             routineItems.value = moved
-                            expandedExerciseIndex = (index + 1).coerceAtMost(moved.lastIndex)
+                            expandedExerciseIndex = expandedItem?.let { target ->
+                                moved.indexOfFirst { it === target }.takeIf { it >= 0 }
+                                    ?: moved.indexOfFirst { it == target }.takeIf { it >= 0 }
+                            }
+                            markDirty()
                         }
                     },
                     onToggleExpanded = {
                         expandedExerciseIndex = if (expandedExerciseIndex == index) null else index
                     },
                     onShowDetails = {
-                        allExercises.firstOrNull {
-                            it.id == item.exerciseId ||
-                                it.name.equals(item.exerciseName, ignoreCase = true)
-                        }?.let { exerciseShowingDetails = it }
+                        exerciseForItem(allExercises, item)?.let { exerciseShowingDetails = it }
                     },
                     onUpdate = { updated ->
-                        routineItems.value = routineItems.value.toMutableList().also {
-                            it[index] = updated
+                        // Address the row by its stable key, not the captured index: a deferred
+                        // update (drop-set removal) can land after a reorder (25-008).
+                        val capturedKey = itemKeys.getOrNull(index)
+                        val targetIndex = if (capturedKey == null) -1 else routineItemKeys(routineItems.value)
+                            .indexOfFirst { it == capturedKey }
+                        if (targetIndex >= 0) {
+                            routineItems.value = routineItems.value.toMutableList().also {
+                                it[targetIndex] = updated
+                            }
+                            markDirty()
                         }
                     },
                     onDelete = {
-                        routineItems.value = routineItems.value.toMutableList().also {
-                            it.removeAt(index)
+                        // Normalize after removal (25-001): deleting one superset member would
+                        // otherwise orphan the survivor's group id.
+                        val remaining = routineItems.value.toMutableList().apply {
+                            if (index in indices) removeAt(index)
                         }
-                        expandedExerciseIndex = null
+                        routineItems.value = SupersetRules.normalize(remaining)
+                        expandedExerciseIndex = when {
+                            expandedExerciseIndex == index -> null
+                            (expandedExerciseIndex ?: -1) > index -> expandedExerciseIndex!! - 1
+                            else -> expandedExerciseIndex
+                        }
+                        supersetDialogIndex = when {
+                            supersetDialogIndex == index -> null
+                            (supersetDialogIndex ?: -1) > index -> supersetDialogIndex!! - 1
+                            else -> supersetDialogIndex
+                        }
+                        markDirty()
                     },
                     isSuperset = !item.supersetGroupId.isNullOrBlank(),
                     showSupersetAction = routineItems.value.size > 1,
@@ -2533,11 +2564,107 @@ private fun RoutineEditorScreen(
         }
     }
 
+    if (saveError) {
+        PlanSaveErrorDialog(onDismiss = { saveError = false })
+    }
+
+    if (showUnsavedDialog) {
+        PlanUnsavedChangesDialog(
+            canSave = canSave,
+            saving = saving,
+            onSave = {
+                showUnsavedDialog = false
+                saveRoutine(closeAfterSave = true)
+            },
+            onDiscard = {
+                showUnsavedDialog = false
+                finishClose()
+            },
+            onDismiss = { showUnsavedDialog = false }
+        )
+    }
+    // Consume every terminal custom-exercise result (25-010): a success this editor asked for
+    // is added even if its dialog was cancelled meanwhile, duplicate/error outcomes are shown
+    // instead of leaving the dialog silently open, and results from other screens are dropped
+    // rather than leaking into this routine or the next visit to this dialog.
+    LaunchedEffect(customExerciseResult) {
+        val result = customExerciseResult ?: return@LaunchedEffect
+        when (result) {
+            is MainViewModel.CustomExerciseResult.Success -> {
+                if (customRequestFromThisEditor) {
+                    customRequestFromThisEditor = false
+                    if (routineItems.value.none { it.exerciseId == result.exercise.id }) {
+                        routineItems.value = routineItems.value + defaultRoutineItemFor(
+                            result.exercise,
+                            weekday = 0,
+                            defaultRestSeconds = exerciseDefaultRests[result.exercise.id] ?: 0
+                        )
+                        markDirty()
+                    }
+                    showCreateMissingExercise = false
+                }
+                viewModel.consumeCustomExerciseResult()
+            }
+            is MainViewModel.CustomExerciseResult.Duplicate -> {
+                if (customRequestFromThisEditor) {
+                    customRequestFromThisEditor = false
+                    customDuplicateExercise = result.existing
+                }
+                viewModel.consumeCustomExerciseResult()
+            }
+            is MainViewModel.CustomExerciseResult.Error -> {
+                if (customRequestFromThisEditor) {
+                    customRequestFromThisEditor = false
+                    customExerciseErrorMessage = result.message
+                }
+                viewModel.consumeCustomExerciseResult()
+            }
+        }
+    }
+
+    customDuplicateExercise?.let { existing ->
+        CustomExerciseDuplicateDialog(
+            existingName = existing.name,
+            onDismiss = { customDuplicateExercise = null }
+        )
+    }
+
+    customExerciseErrorMessage?.let { message ->
+        CustomExerciseErrorDialog(
+            message = message,
+            onDismiss = { customExerciseErrorMessage = null }
+        )
+    }
+
     if (showExerciseSearch) {
         PlanExerciseSearchDialog(
             allExercises = allExercises,
             alreadyAddedIds = routineItems.value.map { it.exerciseId }.toSet(),
             unitSuffix = unit.suffix,
+            isCatalogReady = allExercises.isNotEmpty(),
+            isAiWorking = aiCreationState is MainViewModel.AiExerciseCreationState.Working,
+            aiErrorMessage = if (aiErrorFromThisEditor) {
+                (aiCreationState as? MainViewModel.AiExerciseCreationState.Failed)?.message
+            } else {
+                null
+            },
+            onAskAi = { requestedName ->
+                aiRequestFromThisEditor = true
+                aiRequestedName = requestedName
+                aiErrorFromThisEditor = false
+                viewModel.resetAiExerciseCreationState()
+                viewModel.createSingleExerciseWithAI(requestedName)
+            },
+            onCreateMissing = { requestedName ->
+                missingExerciseName = requestedName
+                showCreateMissingExercise = true
+            },
+            onClearAiError = {
+                aiErrorFromThisEditor = false
+                if (aiCreationState is MainViewModel.AiExerciseCreationState.Failed) {
+                    viewModel.resetAiExerciseCreationState()
+                }
+            },
             onAdd = { exercise ->
                 if (routineItems.value.none { it.exerciseId == exercise.id }) {
                     routineItems.value = routineItems.value + defaultRoutineItemFor(
@@ -2545,9 +2672,38 @@ private fun RoutineEditorScreen(
                         weekday = 0,
                         defaultRestSeconds = exerciseDefaultRests[exercise.id] ?: 0
                     )
+                    markDirty()
                 }
             },
-            onDismiss = { showExerciseSearch = false }
+            onDismiss = {
+                showExerciseSearch = false
+                if (aiErrorFromThisEditor) {
+                    aiErrorFromThisEditor = false
+                    viewModel.resetAiExerciseCreationState()
+                }
+            }
+        )
+    }
+
+    if (showCreateMissingExercise) {
+        CustomExerciseDialog(
+            existingExercise = null,
+            prefillName = missingExerciseName,
+            findSimilar = { viewModel.findSimilarExercise(it) },
+            onSave = { createdName, category, equipment, exerciseType, description, supportedFields ->
+                customRequestFromThisEditor = true
+                customDuplicateExercise = null
+                customExerciseErrorMessage = null
+                viewModel.createCustomExercise(
+                    createdName,
+                    category,
+                    equipment,
+                    exerciseType,
+                    description,
+                    supportedFields
+                )
+            },
+            onDismiss = { showCreateMissingExercise = false }
         )
     }
 
@@ -2558,149 +2714,51 @@ private fun RoutineEditorScreen(
             onLink = { direction ->
                 routineItems.value = SupersetRules.link(routineItems.value, index, direction)
                 supersetDialogIndex = null
+                markDirty()
             },
             onUnlink = {
                 routineItems.value = SupersetRules.unlink(routineItems.value, index)
                 supersetDialogIndex = null
+                markDirty()
             },
             onDismiss = { supersetDialogIndex = null }
         )
     }
 
-    // Same read-only sheet as the Create/Edit Routine page: no pen and no live Add Set.
+    // Exercise detail: no live Add Set (this is a routine, not a running workout), but the pen
+    // opens the full editor so a custom exercise's supported fields can be fixed in place. The
+    // sheet reads the live row so the edit is visible as soon as it lands.
     exerciseShowingDetails?.let { detailExercise ->
+        val liveDetail = allExercises.firstOrNull { it.id == detailExercise.id } ?: detailExercise
         ExerciseDetailDialog(
-            exercise = detailExercise,
+            exercise = liveDetail,
             unit = unit.suffix,
             onAddSet = null,
             onDismiss = { exerciseShowingDetails = null },
             autoplayDemos = autoplayExerciseDemos,
-            onEdit = null
+            onEdit = { exerciseBeingEditedFull = liveDetail }
+        )
+    }
+
+    exerciseBeingEditedFull?.let { edited ->
+        LaunchedEffect(edited.id) { viewModel.consumeLibraryExerciseResult() }
+        ExerciseEditorDialog(
+            exercise = allExercises.firstOrNull { it.id == edited.id } ?: edited,
+            onSave = { viewModel.saveExerciseEdit(it) },
+            onDismiss = { exerciseBeingEditedFull = null },
+            findSimilar = viewModel::findSimilarExercise,
+            saveResult = libraryExerciseResult,
+            onConsumeSaveResult = { viewModel.consumeLibraryExerciseResult() }
         )
     }
 }
 
-@Composable
-private fun SupersetEditorDialog(
-    items: List<RoutineExerciseItem>,
-    index: Int,
-    onLink: (Int) -> Unit,
-    onUnlink: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val linked = !items.getOrNull(index)?.supersetGroupId.isNullOrBlank()
-    val canPrevious = SupersetRules.canLink(items, index, -1)
-    val canNext = SupersetRules.canLink(items, index, 1)
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            color = DarkSurface,
-            shape = RoundedCornerShape(16.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.plan_superset_title),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = TextWhite
-                        )
-                        Text(
-                            text = stringResource(R.string.plan_superset_explanation),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextMuted
-                        )
-                    }
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.plan_superset_close_a11y),
-                            tint = TextMuted,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(14.dp))
-                if (canPrevious && canNext) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        SupersetEditorAction(
-                            stringResource(R.string.plan_superset_link_previous),
-                            modifier = Modifier.weight(1f)
-                        ) { onLink(-1) }
-                        SupersetEditorAction(
-                            stringResource(R.string.plan_superset_link_following),
-                            modifier = Modifier.weight(1f)
-                        ) { onLink(1) }
-                    }
-                } else {
-                    if (canPrevious) {
-                        SupersetEditorAction(
-                            stringResource(R.string.plan_superset_link_previous),
-                            Modifier.fillMaxWidth()
-                        ) { onLink(-1) }
-                    }
-                    if (canNext) {
-                        SupersetEditorAction(
-                            stringResource(R.string.plan_superset_link_following),
-                            Modifier.fillMaxWidth()
-                        ) { onLink(1) }
-                    }
-                }
-                if (linked) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    SupersetEditorAction(
-                        stringResource(R.string.plan_superset_unlink),
-                        Modifier.fillMaxWidth(),
-                        CoralOrange,
-                        onUnlink
-                    )
-                }
-            }
-        }
-    }
-}
+
+
+
 
 @Composable
-private fun SupersetEditorAction(
-    label: String,
-    modifier: Modifier = Modifier,
-    color: Color = ElectricCyan,
-    onClick: () -> Unit
-) {
-    Surface(
-        modifier = modifier,
-        color = color.copy(alpha = 0.12f),
-        shape = RoundedCornerShape(10.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.55f))
-    ) {
-        Box(
-            modifier = Modifier
-                .clickable(onClick = onClick)
-                .padding(horizontal = 10.dp, vertical = 12.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = color,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-@Composable
-private fun planFieldColors() = OutlinedTextFieldDefaults.colors(
+internal fun planFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedContainerColor = DarkBg,
     unfocusedContainerColor = DarkBg,
     focusedBorderColor = ElectricCyan,

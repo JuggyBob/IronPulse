@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,28 +78,30 @@ import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.OnDanger
+import com.example.ui.components.dialogs.RemoveMediaConfirmationDialog
+import com.example.ui.components.dialogs.DiscardChangesConfirmationDialog
+import com.example.ui.components.dialogs.IronPulseDialog
+import com.example.ui.components.dialogs.IronDialogButton
+import com.example.ui.components.dialogs.IronDialogButtonRole
 
 /**
- * The equipment options offered when creating or editing an exercise.
+ * The single equipment list offered when creating or editing an exercise.
  *
- * Internal rather than private because the full exercise editor in `ExerciseEditorDialog` reuses this
- * same list. Two lists would drift, and an athlete who could pick "Dumbbells" while creating would be
- * offered "Dumbbell" while editing the same exercise.
+ * Both this dialog and the full exercise editor in `ExerciseEditorDialog` use it, so the two
+ * cannot drift. Legacy rows saved with the old custom-dialog spelling "Resistance Band" are
+ * canonicalised to the dataset spelling "Band" when an editor opens them.
  */
 internal val COMMON_EQUIPMENT = listOf(
-    "Bodyweight",
-    "Barbell",
-    "Dumbbells",
-    "Kettlebell",
-    "Cable",
-    "Machine",
-    "Resistance Band",
-    "Pull-up Bar",
-    "Rings",
-    "Dip Belt",
-    "Smith Machine",
-    "Weight Vest"
+    "Bodyweight", "Barbell", "Dumbbells", "Kettlebell", "Cable", "Machine",
+    "Lever", "Smith Machine", "E-Z Bar", "Trap Bar", "Band", "Rings",
+    "Pull-up Bar", "Dip Bar", "Bench", "Stability Ball", "Foam Roller", "Mat",
+    "Treadmill", "Stationary Bike", "Elliptical Machine", "Rowing Machine",
+    "Jump Rope", "Sled", "Tire", "Other"
 )
+
+/** Maps the legacy custom-dialog equipment spelling onto the canonical list entry. */
+internal fun canonicalEquipment(value: String): String =
+    if (value.equals("Resistance Band", ignoreCase = true)) "Band" else value
 
 private val EXERCISE_TYPE_OPTIONS = listOf(
     ExerciseType.STANDARD_WEIGHT,
@@ -156,29 +159,35 @@ fun CustomExerciseDialog(
     /** Whether media is attached right now, so the row can offer remove instead of attach. */
     hasAttachedMedia: Boolean = false
 ) {
-    var nameInput by remember { mutableStateOf(existingExercise?.name ?: prefillName) }
-    var categoryInput by remember { mutableStateOf(existingExercise?.category ?: MuscleCategory.CHEST) }
-    var equipmentInput by remember { mutableStateOf(existingExercise?.equipment ?: "Bodyweight") }
-    var typeInput by remember { mutableStateOf(existingExercise?.exerciseType ?: ExerciseType.STANDARD_WEIGHT) }
-    var supportedFieldsInput by remember {
+    // Keyed by the exercise being edited (or -1 for create) so swapping the argument cannot show
+    // one exercise's typed values against another, and saveable so rotation/process death keeps
+    // the typed form (32-005).
+    val formKey = existingExercise?.id ?: -1L
+    var nameInput by rememberSaveable(formKey, prefillName) { mutableStateOf(existingExercise?.name ?: prefillName) }
+    var categoryInput by rememberSaveable(formKey) { mutableStateOf(existingExercise?.category ?: MuscleCategory.CHEST) }
+    var equipmentInput by rememberSaveable(formKey) { mutableStateOf(canonicalEquipment(existingExercise?.equipment ?: "Bodyweight")) }
+    var typeInput by rememberSaveable(formKey) { mutableStateOf(existingExercise?.exerciseType ?: ExerciseType.STANDARD_WEIGHT) }
+    var supportedFieldsInput by rememberSaveable(formKey, stateSaver = exerciseFieldListSaver()) {
         mutableStateOf(
-            existingExercise?.exerciseFields
-                ?: ExerciseFieldCatalog.defaultsForType(ExerciseType.STANDARD_WEIGHT)
+            sanitizedExerciseFields(
+                existingExercise?.exerciseFields
+                    ?: ExerciseFieldCatalog.defaultsForType(ExerciseType.STANDARD_WEIGHT)
+            )
         )
     }
-    var fieldsCustomized by remember {
+    var fieldsCustomized by rememberSaveable(formKey) {
         mutableStateOf(existingExercise?.supportedFields?.isNotBlank() == true)
     }
-    var descriptionInput by remember { mutableStateOf(existingExercise?.description.orEmpty()) }
+    var descriptionInput by rememberSaveable(formKey) { mutableStateOf(existingExercise?.description.orEmpty()) }
 
     // An exercise registered by the AI is never presented as if the user had typed it
     val isEditingAiExercise = existingExercise?.isAiGenerated == true
     val headerColor = if (isEditingAiExercise) AiBlue else ElectricCyan
 
-    var categoryMenuExpanded by remember { mutableStateOf(false) }
-    var equipmentMenuExpanded by remember { mutableStateOf(false) }
-    var categoryError by remember { mutableStateOf(false) }
-    var equipmentError by remember { mutableStateOf(false) }
+    var categoryMenuExpanded by remember(formKey) { mutableStateOf(false) }
+    var equipmentMenuExpanded by remember(formKey) { mutableStateOf(false) }
+    var categoryError by remember(formKey) { mutableStateOf(false) }
+    var equipmentError by remember(formKey) { mutableStateOf(false) }
 
     val duplicate = remember(nameInput) {
         if (nameInput.isBlank()) null else findSimilar(nameInput)
@@ -192,49 +201,63 @@ fun CustomExerciseDialog(
     val isEquipmentValid = equipmentInput.isNotBlank()
     val canSave = isNameValid && isCategoryValid && isEquipmentValid && duplicate == null
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        shape = RoundedCornerShape(20.dp),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .background(headerColor.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (isEditingAiExercise) Icons.Default.AutoAwesome else Icons.Default.Check,
-                        contentDescription = null,
-                        tint = headerColor,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-                Column {
-                    Text(
-                        text = when {
-                            existingExercise == null -> stringResource(R.string.routine_custom_add_title)
-                            isEditingAiExercise -> stringResource(R.string.routine_custom_edit_ai_title)
-                            else -> stringResource(R.string.routine_custom_edit_own_title)
-                        },
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        text = if (isEditingAiExercise) {
-                            stringResource(R.string.routine_custom_ai_subtitle)
-                        } else {
-                            stringResource(R.string.routine_editor_saved_subtitle)
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted
-                    )
-                }
-            }
+    // Discard guard: back press, scrim tap or Cancel with unsaved typing asks first (32-006).
+    val initialFormValues = remember(formKey) {
+        listOf(nameInput, categoryInput, equipmentInput, typeInput, supportedFieldsInput, descriptionInput)
+    }
+    val isDirty = listOf(
+        nameInput, categoryInput, equipmentInput, typeInput, supportedFieldsInput, descriptionInput
+    ) != initialFormValues
+    var showDiscardConfirmation by remember(formKey) { mutableStateOf(false) }
+    var showRemoveMediaConfirmation by remember(formKey) { mutableStateOf(false) }
+    fun requestDismiss() {
+        if (isDirty) showDiscardConfirmation = true else onDismiss()
+    }
+
+    IronPulseDialog(
+        title = when {
+            existingExercise == null -> stringResource(R.string.routine_custom_add_title)
+            isEditingAiExercise -> stringResource(R.string.routine_custom_edit_ai_title)
+            else -> stringResource(R.string.routine_custom_edit_own_title)
         },
-        text = {
+        subtitle = if (isEditingAiExercise) {
+            stringResource(R.string.routine_custom_ai_subtitle)
+        } else {
+            stringResource(R.string.routine_editor_saved_subtitle)
+        },
+        icon = if (isEditingAiExercise) Icons.Default.AutoAwesome else Icons.Default.Check,
+        iconTint = headerColor,
+        onDismiss = { requestDismiss() },
+        leftButton = IronDialogButton(
+            text = stringResource(R.string.routine_cancel_button),
+            role = IronDialogButtonRole.NEUTRAL,
+            onClick = { requestDismiss() }
+        ),
+        rightButton = IronDialogButton(
+            text = stringResource(
+                if (existingExercise == null) R.string.routine_custom_add_button
+                else R.string.routine_custom_save_button
+            ),
+            role = IronDialogButtonRole.CONFIRM,
+            testTag = "save_custom_exercise_button",
+            enabled = canSave,
+            onClick = {
+                onSave(
+                    nameInput.trim(),
+                    categoryInput,
+                    equipmentInput.trim().ifBlank { "Bodyweight" },
+                    typeInput,
+                    descriptionInput.trim(),
+                    ExerciseFieldCatalog.serialize(
+                        ExerciseFieldCatalog.safeExplicit(
+                            sanitizedExerciseFields(supportedFieldsInput),
+                            typeInput
+                        )
+                    )
+                )
+            }
+        ),
+        content = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -414,14 +437,15 @@ fun CustomExerciseDialog(
                     selected = supportedFieldsInput,
                     onToggle = { field ->
                         fieldsCustomized = true
-                        supportedFieldsInput = if (field in supportedFieldsInput) {
-                            if (supportedFieldsInput.size > 1) {
-                                supportedFieldsInput - field
+                        val currentFields = sanitizedExerciseFields(supportedFieldsInput)
+                        supportedFieldsInput = if (field in currentFields) {
+                            if (currentFields.size > 1) {
+                                currentFields - field
                             } else {
-                                supportedFieldsInput
+                                currentFields
                             }
                         } else {
-                            supportedFieldsInput + field
+                            currentFields + field
                         }
                     },
                     onUseTypeDefaults = {
@@ -524,7 +548,7 @@ fun CustomExerciseDialog(
                             }
                             if (hasAttachedMedia && onRemoveMedia != null) {
                                 TextButton(
-                                    onClick = onRemoveMedia,
+                                    onClick = { showRemoveMediaConfirmation = true },
                                     modifier = Modifier.testTag("custom_exercise_remove_media_button")
                                 ) {
                                     Text(stringResource(R.string.routine_media_remove_button), color = FireRed)
@@ -547,7 +571,7 @@ fun CustomExerciseDialog(
                                                 descriptionInput.trim(),
                                                 ExerciseFieldCatalog.serialize(
                                                     ExerciseFieldCatalog.safeExplicit(
-                                                        supportedFieldsInput,
+                                                        sanitizedExerciseFields(supportedFieldsInput),
                                                         typeInput
                                                     )
                                                 )
@@ -555,6 +579,7 @@ fun CustomExerciseDialog(
                                         }
                                         onAttachMedia()
                                     },
+                                    enabled = existingExercise != null || canSave,
                                     modifier = Modifier.testTag("custom_exercise_attach_media_button")
                                 ) {
                                     Text(stringResource(R.string.routine_media_add_button), color = ElectricCyan)
@@ -565,49 +590,33 @@ fun CustomExerciseDialog(
                 }
             }
         },
-        confirmButton = {
-            Button(
-                onClick = {
-                    onSave(
-                        nameInput.trim(),
-                        categoryInput,
-                        equipmentInput.trim().ifBlank { "Bodyweight" },
-                        typeInput,
-                        descriptionInput.trim(),
-                        ExerciseFieldCatalog.serialize(
-                            ExerciseFieldCatalog.safeExplicit(
-                                supportedFieldsInput,
-                                typeInput
-                            )
-                        )
-                    )
-                },
-                enabled = canSave,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MintGreen,
-                    contentColor = OnAccent,
-                    disabledContainerColor = DarkSurfaceVariant,
-                    disabledContentColor = TextMuted
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("save_custom_exercise_button")
-            ) {
-                Text(
-                    text = stringResource(
-                        if (existingExercise == null) R.string.routine_custom_add_button
-                        else R.string.routine_custom_save_button
-                    ),
-                    color = if (canSave) OnAccent else TextMuted,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
-            }
-        }
     )
+
+    // Removing attached media deletes the underlying file at once, so it asks first instead of
+    // firing from a single tap next to a form the athlete may still cancel.
+    if (showRemoveMediaConfirmation) {
+        RemoveMediaConfirmationDialog(
+            titleText = stringResource(R.string.routine_media_remove_button),
+            confirmTestTag = "custom_exercise_confirm_remove_media_button",
+            onConfirm = {
+                showRemoveMediaConfirmation = false
+                onRemoveMedia?.invoke()
+            },
+            onDismiss = { showRemoveMediaConfirmation = false }
+        )
+    }
+
+    // Back press, scrim tap or Cancel with unsaved typing asks before anything is thrown away.
+    if (showDiscardConfirmation) {
+        DiscardChangesConfirmationDialog(
+            confirmTestTag = "custom_exercise_discard_confirm_button",
+            onConfirm = {
+                showDiscardConfirmation = false
+                onDismiss()
+            },
+            onDismiss = { showDiscardConfirmation = false }
+        )
+    }
 }
 
 /**
@@ -764,94 +773,7 @@ fun AnimatedDropdownField(
 /**
  * Confirmation dialog shown before deleting an exercise the user owns (their own or an AI one).
  */
-@Composable
-fun DeleteCustomExerciseDialog(
-    exercise: Exercise,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val isAiExercise = exercise.isAiGenerated
-    val displayName = exercise.localized().name
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                    tint = FireRed,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(
-                        if (isAiExercise) R.string.routine_delete_ai_title
-                        else R.string.routine_delete_own_title
-                    ),
-                    color = TextWhite,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(R.string.routine_delete_message, displayName),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-                if (isAiExercise) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(AiBlue.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
-                            .border(1.dp, AiBlue.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = null,
-                            tint = AiBlue,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.routine_delete_ai_note),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AiBlue
-                        )
-                    }
-                }
-            }
-        },
-        modifier = if (isAiExercise) {
-            Modifier.testTag("delete_ai_generated_exercise_dialog")
-        } else {
-            Modifier.testTag("delete_user_exercise_dialog")
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("confirm_delete_custom_exercise_button")
-            ) {
-                Text(
-                    stringResource(R.string.routine_delete_button),
-                    color = OnDanger, fontWeight = FontWeight.Bold
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
-            }
-        }
-    )
-}
+
 
 @Composable
 private fun customExerciseFieldColors() = OutlinedTextFieldDefaults.colors(

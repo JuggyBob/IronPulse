@@ -4,6 +4,7 @@ import com.example.data.model.Exercise
 import com.example.data.model.RoutineParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -211,8 +212,10 @@ class ModifierParsingTest {
             library
         )
 
-        // "barbell" is itself a modifier word, so this line participates; the point is it resolves to
-        // exactly the exercise the AI named, so recovery is a no-op here.
-        assertEquals(null, resolved?.takeIf { it.name != "Barbell Bench Press" })
+        // "barbell" is itself a modifier word, so this line participates. The production
+        // contract is exact: with no extra token beyond the AI name, recovery returns null
+        // and the caller keeps the AI name unchanged. (The previous assertion also passed
+        // if recovery died and returned null for a line it should have resolved.)
+        assertNull(resolved)
     }
 }

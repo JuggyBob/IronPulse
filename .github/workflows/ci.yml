@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -20,11 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -52,11 +53,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -75,6 +76,61 @@ jobs:
           path: app/build/reports/tests/
           retention-days: 14
 
+  i18n:
+    name: i18n validators
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 22-001: resource parity, exercise translations incl. the shipped merged
+      # assets under app/src/main/assets/exercise-translations, and glossaries.
+      # All three exit non-zero on errors (warnings stay warnings until --strict).
+      - name: Validate string resources
+        run: python scripts/i18n/validate_resources.py
+
+      - name: Validate exercise translations and shipped assets
+        run: python scripts/i18n/validate_exercise_translations.py --require-all-locales
+
+      - name: Validate glossaries
+        run: python scripts/i18n/validate_glossaries.py
+
+  instrumented:
+    name: Instrumented tests (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 40-010: androidTest actually runs on an emulator (PdfWriter, editor dialog,
+      # app smoke) instead of only existing as a template assert.
+      - name: Run instrumented tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: ./gradlew connectedDebugAndroidTest --stacktrace
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -84,11 +140,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -103,3 +159,45 @@ jobs:
           name: lint-report
           path: app/build/reports/lint-results-debug.html
           retention-days: 14
+
+  validate-release-signing:
+    name: Validate release signing
+    # Tag builds only. Branch pushes and pull requests build the debug variant and must
+    # never need signing secrets (a fork PR never has them). On a release tag this fails
+    # fast - naming only the missing items, never any secret value - instead of letting
+    # a broken signing setup surface at manual publish time.
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check release signing credentials are present
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=0
+          if [ -z "${STORE_PASSWORD:-}" ]; then
+            echo "::error::Release signing secret STORE_PASSWORD is not set. Configure it before tagging a release."
+            missing=1
+          fi
+          if [ -z "${KEY_PASSWORD:-}" ]; then
+            echo "::error::Release signing secret KEY_PASSWORD is not set. Configure it before tagging a release."
+            missing=1
+          fi
+          # KEY_ALIAS is optional: app/build.gradle.kts defaults it to ironpulsekey.
+          # KEYSTORE_PATH is optional in Gradle (default my-upload-key.jks at the root);
+          # on a CI tag build the file must actually be present at whichever path applies.
+          keystore_path=${KEYSTORE_PATH:-my-upload-key.jks}
+          if [ ! -f "$keystore_path" ]; then
+            echo "::error::Release keystore not found (KEYSTORE_PATH is unset or points at a missing file). Provide the keystore file on the runner before tagging a release."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          echo "Release signing credentials are present (values not shown)."

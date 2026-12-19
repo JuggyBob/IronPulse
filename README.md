@@ -39,44 +39,21 @@ workouts, schedules, widgets and backups keep working. The full record is in
 
 ## What was new in 5.1
 
-- **Supersets.** Link two adjacent exercises with the paperclip in the Routine editor or an active
-  workout. Paired chips carry a dark/cyan border, history shows compact A1/A2 paperclip badges, and
-  a superset can be combined with drop sets on either member. Each member keeps its own sets,
-  warm-ups, rest and completion state, and the pair moves together when reordered.
-- **Effort tracking.** Record an optional RPE 6–10 per set; RIR is the same value shown as
-  `10 − RPE`. A per-set Effort field, a Routine Target effort stepper and the RIR/RPE toggle in
-  Training Preferences all work on that one stored value, so switching display never rewrites
+- **Supersets.** Link exactly two adjacent exercises in a Routine or an active workout. Each member
+  keeps its own sets, drop sets, warm-ups, rest and completion state, and the pair stays together
+  when reordered or viewed in history.
+- **Effort tracking.** Log an optional RPE 6–10 per set and an optional target per Routine exercise.
+  RIR is a display of the same stored value, so switching between RIR and RPE never rewrites
   history.
-- **Training-data export.** A new sheet saves a Routine, Schedule, completed Workout or exercise
-  History as PDF, CSV or Excel. Formats are full-width rows, PDF exercise cards are two-column with
-  indented drop sets and superset labels, and files are saved through Android's document picker with
-  no storage permission.
-- **Workout History.** Full-screen routes inside Progress, a date filter (All / On / After / Before),
-  an exercise filter, two-line set rows, D1 branches, warm-up badges and A1/A2 paperclips.
-- **Home.** Last Workout now shows Set N, D1/D2, A1/A2 and WARM. The widget drag outline animates in
-  the accent colour, and a one-shot accent wave appears only after a reorder is actually committed.
-- **AI Coach.** Provider failures now distinguish DNS, refused connections, TLS, timeout, truncated
-  replies and HTTP 401/403/400/404/429/5xx. Tool calls are bounded, proposals understand effort and
-  supersets, and a proposal is consumed atomically so it cannot be applied twice.
-- **Security hardening.** Provider keys travel in headers rather than URLs, hosted providers refuse
-  redirects, release builds require a user-supplied key, OS backup is off, MainActivity is not
-  exported, CSV/XLSX escaping is safer and update downloads are capped.
-- Home and history data loading is also more efficient, including on large histories.
-
-### Screenshots
-
-From the **5.1.0 (15)** build — the Last Workout superset/drop rows, the Routine superset editor,
-the export format sheet and the PDF preview:
-
-<p align="center">
-  <img src="docs/screenshots/5.1.0/02-home-last-workout.png" width="22%" alt="Last Workout with A1/A2 paperclip badges and D1 drop rows" />
-  <img src="docs/screenshots/5.1.0/04-routine-superset-editor.png" width="22%" alt="Routine editor with the paperclip superset link" />
-  <img src="docs/screenshots/5.1.0/07-export-format-sheet.png" width="22%" alt="Export sheet with PDF, CSV and Excel" />
-  <img src="docs/screenshots/5.1.0/08-export-pdf.png" width="22%" alt="PDF preview with two-column exercise cards" />
-</p>
-
-The [5.1.0 screenshot portfolio](docs/screenshots/5.1.0/README.md) lists all ten images and their
-capture settings; the [screenshot index](docs/screenshots/README.md) also covers the 5.0.0 set.
+- **Export anywhere.** Save a Routine, a Schedule, a completed workout or an exercise's history as
+  PDF, CSV or a real Excel workbook through Android's document picker. The preview uses the same
+  document that is written to disk.
+- **A steadier AI Coach.** Requests have bounded tool calls, timeouts and history, cancellation is
+  clean, and the sidebar no longer fights the keyboard. AI tools and proposals understand supersets
+  and effort, and no AI change reaches a Routine without explicit approval.
+- **Security hardening.** Release builds never embed a provider key, hosted AI redirects are
+  refused, the Gemini key travels in a header instead of the URL, OS backup of app data is off, and
+  export writers sanitise spreadsheet and XML edge cases.
 
 <p align="center">
   <img src="docs/screenshots/5.0.0/01-home-dashboard.png" width="30%" alt="Home: today's workout and the week" />
@@ -208,8 +185,8 @@ Starting a Routine opens the exercise-selector interface:
   the prescribed target.
 - **Set rows** show the first two configured fields inline. Any additional fields live in the set's
   expandable details. Field names appear once in an aligned header.
-- **Set options** open from the set-number circle: a per-set rest override, a warm-up toggle and an
-  optional Effort value. Completing a set starts the floating rest timer with the resolved duration.
+- **Set options** open from the set-number circle: a per-set rest override and a warm-up toggle.
+  Completing a set starts the floating rest timer with the resolved duration.
 - **Add Set**, **Add drop set** and **Remove exercise** are part of the same exercise surface.
 - **The body-part map** colours every trained region by completed/total sets and lists the counts per
   body part.
@@ -322,8 +299,7 @@ athlete has before training:
 - **This week** reduces the week to workouts, time and volume.
 - **Body weight** shows the latest weigh-in, the change since the previous one and Log Weight.
 - **Last workout** expands in place with exercise names, one line per logged set and a full-history
-  link. Set numbers include `Set N`, `D1`/`D2` drop branches, `A1`/`A2` superset badges and `WARM`
-  markers, so branch and pair information stays visible outside Progress.
+  link.
 - **Home widgets** can be reordered, hidden, restored, given a weekly goal or given a motivation
   photo. The layout and photo survive restarts and updates.
 
@@ -364,11 +340,8 @@ Progress combines four views:
   volume, an isolated-weight tag, all-time best, latest, sets logged, the graph and the optional AI
   Monthly Summary.
 
-Session History starts collapsed and pages five logged days at a time. Individual workouts open on
-their own full-screen route inside Progress. A date filter covers All dates, On, After and Before a
-chosen day, and an exercise filter narrows to movements that appear in logged history. Set rows use a
-two-line work/load layout; warm-ups carry a `WARM` badge, drop sets stay under their `D1`/`D2` branch
-and supersets show compact `A1`/`A2` paperclip badges.
+Session History starts collapsed and pages five logged days at a time. Warm-ups carry a `WARM` badge;
+drop sets stay under their parent branch.
 
 <p align="center">
   <img src="docs/screenshots/5.0.0/16-progress.png" width="45%" alt="The activity heat map and body-weight timeline" />
@@ -592,10 +565,9 @@ Android still asks for install permission. No token or credential is built into 
 - **Public 4.4.0 installs upgrade in place.** The package and signing certificate are unchanged, so
   Android keeps the database. Room migrates 15 → 20, each legacy multi-day routine becomes a
   Schedule plus standalone Routines, and completed sessions and sets are preserved.
-- **Public 5.1.0 installs update in place to 5.2.0.** The package and signing certificate are
-  unchanged; Room stays at 20 and backup data schema stays at 7, so no migration is required.
-- **Public 5.0.0 and 5.0.1 installs upgrade in place.** Room migrates 19 → 20 and adds nullable
-  effort and superset columns; existing rows stay ungrouped and effort-free.
+- **Public 5.0.0, 5.0.1 and 5.1.0 installs upgrade in place to 5.2.0.** Room migrates 19 → 20 for
+  5.0.x installs and adds nullable effort and superset columns; existing rows stay ungrouped and
+  effort-free. Public 5.1.x installs update in place with no schema change.
 - **Backups from 4.4.0 and earlier** import through the v1-v7 migration chain. A schema-2 4.4.0
   archive was restored into a fresh install during release validation, including its logged sets
   and active Schedule.
@@ -649,7 +621,7 @@ Never commit the keystore, a password file, `.env`, `local.properties` or a sign
 ### Tests and lint
 
 ```bash
-./gradlew testDebugUnitTest     # 1,043 JVM/Robolectric tests, 0 failures, 1 skipped
+./gradlew testDebugUnitTest     # 1,043 JVM/Robolectric tests, 0 failures
 ./gradlew lintDebug             # lint gates the build
 ```
 
@@ -664,7 +636,6 @@ SHA-256 checksum file.
 | Version | File |
 |---|---|
 | **v5.2.0** | [`IronPulse-5.2.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.2.0/IronPulse-5.2.0.apk) |
-| v5.1.0 | [`IronPulse-5.1.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.1.0/IronPulse-5.1.0.apk) |
 | v5.0.1 | [`IronPulse-5.0.1.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.0.1/IronPulse-5.0.1.apk) |
 | v5.0.0 | [`IronPulse-5.0.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v5.0.0/IronPulse-5.0.0.apk) |
 | v4.4.0 | [`IronPulse-4.4.0.apk`](https://github.com/JuggyBob/IronPulse/releases/download/v4.4.0/IronPulse-4.4.0.apk) |
@@ -724,7 +695,7 @@ IronPulse/
 │   │   └── res/                        # Icons, strings, themes, backup rules
 │   └── src/test/                       # 1,043 JVM tests (JUnit + Robolectric)
 ├── docs/
-│   ├── screenshots/5.1.0,5.0.0/        # Final 5.1 and 5.0 screenshots used in the READMEs
+│   ├── screenshots/5.0.0/              # Final 5.0 screenshots used below and in the README
 │   ├── ARCHITECTURE.md
 │   ├── DATABASE.md
 │   ├── BACKUP_FORMAT.md

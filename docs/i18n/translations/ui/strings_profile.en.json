@@ -1,0 +1,674 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_profile.xml",
+  "entry_count": 59,
+  "entries": [
+    {
+      "key": "profile_accent_apply",
+      "en": "Apply",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_channel_b",
+      "en": "B",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "profile_accent_channel_g",
+      "en": "G",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "profile_accent_channel_r",
+      "en": "R",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "profile_accent_close_content_desc",
+      "en": "Close",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_hex_error",
+      "en": "Enter a six-digit HEX color, for example #3985E8.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_hex_label",
+      "en": "HEX",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "profile_accent_hex_placeholder",
+      "en": "#3985E8",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "profile_accent_live_preview",
+      "en": "Live preview",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_rgb_error",
+      "en": "R, G and B must each be between 0 and 255.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_subtitle",
+      "en": "Pick a hue, then tune saturation and brightness.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_accent_title",
+      "en": "Custom Accent Color",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Accent colour picker"
+      ]
+    },
+    {
+      "key": "profile_accent_wheel_content_desc",
+      "en": "Hue, saturation and brightness picker",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_age_label",
+      "en": "Age",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_avatar_dialog_body",
+      "en": "You can pick a different picture, or take this one away. The copy in this app is deleted when you remove it; the original in your gallery is not touched.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Avatar actions dialog"
+      ]
+    },
+    {
+      "key": "profile_avatar_import_failed_body",
+      "en": "The file could not be copied into the app. Pick another one.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "profile_avatar_import_failed_title",
+      "en": "Could not use that picture",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_change_picture",
+      "en": "Change picture",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_cropper_instructions",
+      "en": "Drag to move, pinch to zoom. It is cropped square.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_cropper_title",
+      "en": "Frame your picture",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Avatar cropper"
+      ]
+    },
+    {
+      "key": "profile_cropper_use",
+      "en": "Use this picture",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_current_wt_label",
+      "en": "Current Wt",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_delete_weigh_in_content_desc",
+      "en": "Delete weigh-in",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_edit_content_desc",
+      "en": "Edit Profile",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_edit_title",
+      "en": "Edit Athlete Profile",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Edit profile dialog"
+      ]
+    },
+    {
+      "key": "profile_enter_weigh_in",
+      "en": "Enter morning weigh-in:",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_entry_type_update",
+      "en": "Profile update",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_entry_type_weigh_in",
+      "en": "Weigh-in",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_fitness_advanced",
+      "en": "Advanced",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_fitness_beginner",
+      "en": "Beginner",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: existing data are unchanged; only what the athlete reads is localized."
+      ]
+    },
+    {
+      "key": "profile_fitness_intermediate",
+      "en": "Intermediate",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_fitness_level_label",
+      "en": "Fitness Level:",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_goal_deficit",
+      "en": "%1$s %2$s to target (Cutting / Lean Deficit)",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "profile_goal_maintenance",
+      "en": "Target reached! Maintenance phase.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_goal_strategy",
+      "en": "Goal Strategy: %1$s",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_goal_surplus",
+      "en": "+%1$s %2$s to target (Bulking / Strength Surplus)",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: %1$s = formatted weight difference (already signed where needed), %2$s = weight unit suffix."
+      ]
+    },
+    {
+      "key": "profile_header_subtitle",
+      "en": "Your profile and physical stats",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_header_title",
+      "en": "Athlete Profile &amp; Metrics",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "xml context: Profile header"
+      ]
+    },
+    {
+      "key": "profile_height_label",
+      "en": "Height (cm)",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_log_weight_title",
+      "en": "Log Body Weight",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Log weigh-in dialog"
+      ]
+    },
+    {
+      "key": "profile_metric_bmi",
+      "en": "BMI",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "profile_metric_current_weight",
+      "en": "CURRENT WEIGHT",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Summary card metrics and goal strategy"
+      ]
+    },
+    {
+      "key": "profile_metric_target_weight",
+      "en": "TARGET WEIGHT",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "profile_metrics_line",
+      "en": "%1$s • %2$d yrs • %3$d cm",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d",
+        "%3$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: %1$s = fitness level (stored value), %2$d = age, %3$d = height in cm."
+      ]
+    },
+    {
+      "key": "profile_name_fallback",
+      "en": "Athlete",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_name_label",
+      "en": "Name (max %1$d characters)",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: %1$d = MainViewModel.MAX_NAME_LENGTH."
+      ]
+    },
+    {
+      "key": "profile_ok",
+      "en": "OK",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_picture",
+      "en": "Profile picture",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_remove",
+      "en": "Remove",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_save_changes",
+      "en": "Save Changes",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_save_weigh_in",
+      "en": "Save Weigh-in",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_target_wt_label",
+      "en": "Target Wt",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_view_all",
+      "en": "View all",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_weigh_in_count",
+      "en": "%1$d weigh-in recorded",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d weigh-in recorded",
+        "other": "%1$d weigh-ins recorded"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "xml context: Weigh-in history"
+      ]
+    },
+    {
+      "key": "profile_weigh_in_hint",
+      "en": "Tap view all to view all weigh in logs.",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_weight_date_pattern",
+      "en": "MMM d, yyyy • h:mm a",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "xml context: SimpleDateFormat pattern: the letters are pattern codes, not words."
+      ]
+    },
+    {
+      "key": "profile_weight_example",
+      "en": "e.g. 77.5",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "profile_weight_note_example",
+      "en": "Note (e.g. Fasted, post-workout)",
+      "feature_file": "strings_profile.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

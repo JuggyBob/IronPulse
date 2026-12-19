@@ -162,6 +162,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">Standalone Workout</string>
     <string name="plan_routine_back_a11y" translatable="true">Back</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">Unsaved changes</string>
+    <string name="plan_routine_unsaved_message" translatable="true">Save your changes before leaving this routine? If you discard them, the last saved version stays.</string>
+    <string name="plan_routine_save_changes" translatable="true">Save changes</string>
+    <string name="plan_routine_discard_changes" translatable="true">Discard changes</string>
+    <string name="plan_routine_keep_editing" translatable="true">Keep editing</string>
+    <string name="plan_routine_save_failed_title" translatable="true">Could not save the routine</string>
+    <string name="plan_routine_save_failed" translatable="true">Could not save the routine. Your changes are still here — try again.</string>
     <string name="plan_create_new_routine" translatable="true">Create New Routine</string>
     <string name="plan_edit_routine" translatable="true">Edit Routine</string>
     <string name="plan_routine_details_header" translatable="true">ROUTINE DETAILS</string>

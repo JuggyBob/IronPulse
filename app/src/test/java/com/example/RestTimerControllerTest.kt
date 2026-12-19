@@ -98,4 +98,57 @@ class RestTimerControllerTest {
         }
         timers
     }
+    @Test
+    fun `pause freezes remaining, addSeconds while paused extends it, resume and stop behave`() = runBlocking {
+        controller.start(120, "Rest")
+        withTimeout(5_000) {
+            controller.activeRestTimer.first { it.isRunning && !it.isPaused }
+        }
+        controller.pause()
+        val paused = controller.activeRestTimer.value
+        assertTrue(paused.isPaused)
+        assertTrue(
+            "paused remaining should be near the full duration, was ${paused.remainingSeconds}",
+            paused.remainingSeconds in 115..120
+        )
+
+        controller.addSeconds(30)
+        assertEquals(
+            paused.remainingSeconds + 30,
+            controller.activeRestTimer.value.remainingSeconds
+        )
+        assertTrue(controller.activeRestTimer.value.isPaused)
+
+        controller.resume()
+        assertTrue(!controller.activeRestTimer.value.isPaused)
+        assertTrue(controller.activeRestTimer.value.isRunning)
+
+        controller.stop()
+        val stopped = controller.activeRestTimer.value
+        assertTrue(!stopped.isRunning)
+        assertEquals(0, stopped.remainingSeconds)
+    }
+
+    @Test
+    fun `addSeconds while running extends the total`() = runBlocking {
+        controller.start(120, "Rest")
+        withTimeout(5_000) { controller.activeRestTimer.first { it.isRunning } }
+        controller.addSeconds(30)
+        assertEquals(150, controller.activeRestTimer.value.totalSeconds)
+        controller.stop()
+    }
+
+    @Test
+    fun `pause immediately after start keeps one second instead of dead-ending at zero`() = runBlocking {
+        controller.start(1, "Rest")
+        controller.pause()
+        val paused = controller.activeRestTimer.value
+        assertTrue(paused.isPaused)
+        assertTrue(
+            "ceiling division must keep >=1s when pausing with <1s left, was ${paused.remainingSeconds}",
+            paused.remainingSeconds >= 1
+        )
+        controller.stop()
+    }
+
 }

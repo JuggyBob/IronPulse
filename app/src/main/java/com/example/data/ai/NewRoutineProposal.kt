@@ -12,6 +12,7 @@ import com.example.data.model.RoutineExerciseItem
 import com.example.data.model.RoutineParser
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 import java.util.UUID
 
 /** One exercise inside an AI Coach routine proposal. Never written before approval. */
@@ -97,6 +98,20 @@ data class ProposedRoutineExercise(
     }
 
     companion object {
+        private const val MAX_WEIGHT_KG = 1000.0
+        private const val MAX_DISTANCE_KM = 1000.0
+
+        /** 0 for a non-finite load/distance, otherwise clamped to [0, max] (17-004). */
+        private fun finiteClamped(value: Double, max: Double): Double =
+            if (value.isFinite()) value.coerceIn(0.0, max) else 0.0
+
+        private fun formatKm(value: Double): String =
+            if (value % 1.0 == 0.0) {
+                value.toInt().toString()
+            } else {
+                String.format(Locale.US, "%.2f", value).trimEnd('0').trimEnd('.')
+            }
+
         /**
          * Reads optional drop-set children. A missing array is no drop sets, and a child is clamped
          * to a real main set so a malformed proposal can never create an orphan.
@@ -115,13 +130,18 @@ data class ProposedRoutineExercise(
                     dropIndex = drop.optInt("drop", drop.optInt("dropIndex", i + 1)).coerceAtLeast(1),
                     targetReps = drop.optInt("reps", 0).coerceIn(0, 100),
                     targetHoldSeconds = drop.optInt("holdSeconds", 0).coerceIn(0, 600),
-                    targetDistanceKm = drop.optDouble("distanceKm", 0.0).coerceAtLeast(0.0),
-                    targetWeight = drop.optDouble("weightKg", drop.optDouble("weight", 0.0))
-                        .coerceAtLeast(0.0),
-                    targetAddedWeightKg = drop.optDouble(
-                        "addedWeightKg",
-                        drop.optDouble("addedWeight", 0.0)
-                    ).coerceAtLeast(0.0),
+                    targetDistanceKm = finiteClamped(drop.optDouble("distanceKm", 0.0), MAX_DISTANCE_KM),
+                    targetWeight = finiteClamped(
+                        drop.optDouble("weightKg", drop.optDouble("weight", 0.0)),
+                        MAX_WEIGHT_KG
+                    ),
+                    targetAddedWeightKg = finiteClamped(
+                        drop.optDouble(
+                            "addedWeightKg",
+                            drop.optDouble("addedWeight", 0.0)
+                        ),
+                        MAX_WEIGHT_KG
+                    ),
                     restSeconds = drop.optInt("restSeconds", 0).coerceIn(0, 600)
                 )
             }
@@ -147,7 +167,9 @@ data class ProposedRoutineExercise(
             val sets = obj.optInt("sets", 3).coerceIn(1, 10)
             var reps = obj.optInt("reps", 8).coerceIn(0, 100)
             val hold = obj.optInt("holdSeconds", 0).coerceIn(0, 600)
-            if (reps <= 0 && hold <= 0) reps = 8
+            val distanceKm = finiteClamped(obj.optDouble("distanceKm", 0.0), MAX_DISTANCE_KM)
+            // Only invent reps when there is no hold/distance work either (17-004).
+            if (reps <= 0 && hold <= 0 && distanceKm <= 0.0) reps = 8
             val equipment = obj.optString("equipment", "")
                 .ifBlank { generated?.equipment.orEmpty() }
             val rawPrescription = obj.optString("prescription", "")
@@ -156,24 +178,33 @@ data class ProposedRoutineExercise(
                     when {
                         hold > 0 && reps > 0 -> "$sets sets x $reps reps / ${hold}s"
                         hold > 0 -> "$sets sets x ${hold}s"
+                        distanceKm > 0.0 && reps <= 0 && hold <= 0 ->
+                            "$sets sets x ${formatKm(distanceKm)} km"
                         else -> "$sets sets x $reps reps"
                     }
                 }
+            val exerciseType = ExerciseType.ALL.firstOrNull {
+                it.equals(obj.optString("exerciseType", "").trim(), ignoreCase = true)
+            } ?: ExerciseType.ALL.firstOrNull {
+                it.equals(generated?.exerciseType.orEmpty(), ignoreCase = true)
+            } ?: ExerciseType.PURE_BODYWEIGHT
             return ProposedRoutineExercise(
                 name = name,
                 exerciseId = exerciseId,
                 category = obj.optString("category", "")
                     .ifBlank { generated?.category.orEmpty() },
                 equipment = equipment,
-                exerciseType = obj.optString("exerciseType", "")
-                    .ifBlank { generated?.exerciseType ?: ExerciseType.PURE_BODYWEIGHT },
+                exerciseType = exerciseType,
                 generatedExercise = generated,
                 targetSets = sets,
                 targetReps = reps,
-                targetWeightKg = obj.optDouble("weightKg", 0.0).coerceAtLeast(0.0),
-                targetAddedWeightKg = obj.optDouble("addedWeightKg", 0.0).coerceAtLeast(0.0),
+                targetWeightKg = finiteClamped(obj.optDouble("weightKg", 0.0), MAX_WEIGHT_KG),
+                targetAddedWeightKg = finiteClamped(
+                    obj.optDouble("addedWeightKg", 0.0),
+                    MAX_WEIGHT_KG
+                ),
                 targetHoldSeconds = hold,
-                targetDistanceKm = obj.optDouble("distanceKm", 0.0).coerceAtLeast(0.0),
+                targetDistanceKm = distanceKm,
                 restSeconds = obj.optInt("restSeconds", 90).coerceIn(0, 600),
                 prescription = prescription,
                 targetEffortRpe = com.example.data.model.EffortScale.normalize(

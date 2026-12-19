@@ -140,7 +140,7 @@ object PredefinedRoutines {
                 listOf(
                     "Barbell Full Squat (4 x 8)",
                     "Barbell Romanian Deadlift (3 x 10)",
-                    "Barbell Lying Leg Curl (3 x 12)",
+                    "Lever Lying Leg Curl (3 x 12)",
                     "Bodyweight Standing Calf Raise (4 x 15)"
                 )
             )

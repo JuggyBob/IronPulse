@@ -160,6 +160,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">Treino avulso</string>
     <string name="plan_routine_back_a11y" translatable="true">Voltar</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">Alterações não salvas</string>
+    <string name="plan_routine_unsaved_message" translatable="true">Salvar suas alterações antes de sair desta rotina? Se você descartá-las, a última versão salva será mantida.</string>
+    <string name="plan_routine_save_changes" translatable="true">Salvar alterações</string>
+    <string name="plan_routine_discard_changes" translatable="true">Descartar alterações</string>
+    <string name="plan_routine_keep_editing" translatable="true">Continuar editando</string>
+    <string name="plan_routine_save_failed_title" translatable="true">Não foi possível salvar a rotina</string>
+    <string name="plan_routine_save_failed" translatable="true">Não foi possível salvar a rotina. Suas alterações ainda estão aqui — tente novamente.</string>
     <string name="plan_create_new_routine" translatable="true">Criar nova rotina</string>
     <string name="plan_edit_routine" translatable="true">Editar rotina</string>
     <string name="plan_routine_details_header" translatable="true">DETALHES DA ROTINA</string>

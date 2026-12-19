@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.data.model.ExerciseField
 import com.example.data.model.ExerciseType
@@ -27,9 +28,9 @@ import org.robolectric.annotation.GraphicsMode
  * The routine row's two separate affordances.
  *
  * The name opens the read-only exercise sheet (the same detail the workout shows). The small tune
- * button, present only when the exercise records an added weight, opens the exercise-level defaults
- * panel. Keeping them apart means a standard-weight exercise no longer has a name tap that does
- * nothing, and the defaults are still reachable for weighted calisthenics.
+ * button, present on every exercise, opens the exercise-level defaults panel for the fields that
+ * are not already inline. Keeping them apart means a standard-weight exercise no longer has a
+ * name tap that does nothing, and the defaults are reachable on every exercise.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -84,7 +85,7 @@ class RoutineAddedWeightTest {
         composeTestRule.onNodeWithTag("routine_added_weight_badge_0").assertIsDisplayed()
         composeTestRule.onNodeWithTag("routine_added_weight_badge_0").assertTextEquals("+20 kg")
         // The panel is closed, so the field it holds is not on screen.
-        composeTestRule.onNodeWithTag("routine_added_weight_field_0").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Added (kg)").assertDoesNotExist()
     }
 
     @Test
@@ -99,33 +100,38 @@ class RoutineAddedWeightTest {
         var opened = 0
         setContent(item(20.0), onShowDetails = { opened += 1 })
 
-        composeTestRule.onNodeWithTag("routine_added_weight_field_0").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Added (kg)").assertDoesNotExist()
 
         composeTestRule.onNodeWithTag("routine_exercise_name_0").performClick()
         composeTestRule.waitForIdle()
 
         assertEquals(1, opened)
         // Opening the details must not also open the defaults panel.
-        composeTestRule.onNodeWithTag("routine_added_weight_field_0").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Added (kg)").assertDoesNotExist()
     }
 
     @Test
     fun `the defaults button opens the added weight panel`() {
         setContent(item(20.0))
 
-        composeTestRule.onNodeWithTag("routine_added_weight_field_0").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Added (kg)").assertDoesNotExist()
 
         composeTestRule.onNodeWithTag("routine_exercise_defaults_0").performClick()
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("routine_added_weight_field_0").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Added (kg)").assertIsDisplayed()
     }
 
     @Test
-    fun `an exercise without an added-weight field has no defaults button`() {
+    fun `an exercise without an added-weight field still has a tune button but no added-weight field`() {
         setContent(item(20.0), fields = listOf(ExerciseField.REPS))
 
-        composeTestRule.onNodeWithTag("routine_exercise_defaults_0").assertDoesNotExist()
+        // The tune button is on every exercise now (it opens the exercise-defaults panel);
+        // the added-weight field itself only appears for added-weight exercises.
+        composeTestRule.onNodeWithTag("routine_exercise_defaults_0").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("routine_exercise_defaults_0").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Added (kg)").assertDoesNotExist()
     }
 
     @Test

@@ -1,0 +1,176 @@
+{
+  "schema": "ironpulse.exercise-batch-split-manifest/v1",
+  "generated_for": "Seven-language i18n mission (split source artifacts, not translated)",
+  "source_manifest": "docs/i18n/translations/exercise-batches/manifest.json",
+  "definitions": {
+    "characters": "Sum of len() over all translatable source fields: name, category, equipment, target, secondaryMuscles (joined with '; '), instructions",
+    "instruction_characters": "Sum of len(instructions) only",
+    "sha256": "SHA-256 of the exact UTF-8 bytes of the batch JSON file"
+  },
+  "split_count": 20,
+  "total_records": 1334,
+  "total_characters": 694452,
+  "total_instruction_characters": 608727,
+  "splits": [
+    {
+      "source_batch": "batch-01.json",
+      "split_file": "batch-01-a.json",
+      "record_count": 66,
+      "instruction_characters": 30466,
+      "total_characters": 34828,
+      "sha256": "94feebbd02180532a08842a8cab6cc4699321386b508aed82196300d7ee62b9f"
+    },
+    {
+      "source_batch": "batch-01.json",
+      "split_file": "batch-01-b.json",
+      "record_count": 66,
+      "instruction_characters": 30466,
+      "total_characters": 34765,
+      "sha256": "228c5957cb6469f9af15e3986c8b2c95fcad605b9f06f5f88442d8cbb619da42"
+    },
+    {
+      "source_batch": "batch-02.json",
+      "split_file": "batch-02-a.json",
+      "record_count": 66,
+      "instruction_characters": 30456,
+      "total_characters": 34837,
+      "sha256": "691b01b67cc5696daec4e4ea2f125b331bd01fcd15bb9ffcb9f467d8c35e11fc"
+    },
+    {
+      "source_batch": "batch-02.json",
+      "split_file": "batch-02-b.json",
+      "record_count": 66,
+      "instruction_characters": 30456,
+      "total_characters": 34660,
+      "sha256": "5a1ee9155e5b838b1f7e9edfcb9bf6bfa47e20dfd9b2296efbfe57e50d8f1bf6"
+    },
+    {
+      "source_batch": "batch-03.json",
+      "split_file": "batch-03-a.json",
+      "record_count": 66,
+      "instruction_characters": 30459,
+      "total_characters": 34639,
+      "sha256": "13e68bb4238bde30dffe5c925bdb50a611c821b1696aac0b94a3d15e3574f38b"
+    },
+    {
+      "source_batch": "batch-03.json",
+      "split_file": "batch-03-b.json",
+      "record_count": 66,
+      "instruction_characters": 30459,
+      "total_characters": 34617,
+      "sha256": "4cb69097d83f6db30c4ecdbda68233e5f8e354184bcf0e87fa5b5f62667fd8e0"
+    },
+    {
+      "source_batch": "batch-04.json",
+      "split_file": "batch-04-a.json",
+      "record_count": 66,
+      "instruction_characters": 30447,
+      "total_characters": 34734,
+      "sha256": "8625834ad3837b7d234e729ef95c9e1df6815eb7a6189657eb8b0ffd27176a1b"
+    },
+    {
+      "source_batch": "batch-04.json",
+      "split_file": "batch-04-b.json",
+      "record_count": 66,
+      "instruction_characters": 30446,
+      "total_characters": 34766,
+      "sha256": "cd8d36b865670b803ba0837f072ce5db2725b8feae30fd5b949fb631eedbaefa"
+    },
+    {
+      "source_batch": "batch-05.json",
+      "split_file": "batch-05-a.json",
+      "record_count": 66,
+      "instruction_characters": 30471,
+      "total_characters": 34558,
+      "sha256": "894bae5940d6686aa668342a81ad4071f7f5f6d6e6f94f139bd47d071d3488cb"
+    },
+    {
+      "source_batch": "batch-05.json",
+      "split_file": "batch-05-b.json",
+      "record_count": 66,
+      "instruction_characters": 30472,
+      "total_characters": 34946,
+      "sha256": "87cc8bd02b633c1a5447f14815ed5b8af77867acf7a194aa2033d6360bbd613c"
+    },
+    {
+      "source_batch": "batch-06.json",
+      "split_file": "batch-06-a.json",
+      "record_count": 66,
+      "instruction_characters": 30443,
+      "total_characters": 34612,
+      "sha256": "9fa6c3fe4c3eb637d564ef4519d52ccb65e8dff1b7bcfbde52aa4c3a21ca8a65"
+    },
+    {
+      "source_batch": "batch-06.json",
+      "split_file": "batch-06-b.json",
+      "record_count": 66,
+      "instruction_characters": 30443,
+      "total_characters": 34749,
+      "sha256": "d648ac7926390ce0dbb5882a3bbcc7047d412e0c031abac742948d8b9518e1ed"
+    },
+    {
+      "source_batch": "batch-07.json",
+      "split_file": "batch-07-a.json",
+      "record_count": 66,
+      "instruction_characters": 30475,
+      "total_characters": 34740,
+      "sha256": "b5d79a5e2c34c5546c17d91413137b6b61a952f018d9ca631728f89f1ff68a2b"
+    },
+    {
+      "source_batch": "batch-07.json",
+      "split_file": "batch-07-b.json",
+      "record_count": 66,
+      "instruction_characters": 30476,
+      "total_characters": 34601,
+      "sha256": "dfbb2e05418855c1d7fee1f02815d0c0bf3f203539d353e896b73b8b819013c8"
+    },
+    {
+      "source_batch": "batch-08.json",
+      "split_file": "batch-08-a.json",
+      "record_count": 70,
+      "instruction_characters": 30342,
+      "total_characters": 34691,
+      "sha256": "e052d4c541f9e80a5cff311bb046b98d8eb5f31951ce376ab46867b02d5205ea"
+    },
+    {
+      "source_batch": "batch-08.json",
+      "split_file": "batch-08-b.json",
+      "record_count": 69,
+      "instruction_characters": 30341,
+      "total_characters": 34914,
+      "sha256": "b91efc5d8612c9f70f31ec95016c060d0784ab1c5d30ad72380a284f727aef52"
+    },
+    {
+      "source_batch": "batch-09.json",
+      "split_file": "batch-09-a.json",
+      "record_count": 66,
+      "instruction_characters": 30463,
+      "total_characters": 34772,
+      "sha256": "58bf94bc5723edc016d5abfbd39477794b94db4af09c03706fc7eb7c11f59c40"
+    },
+    {
+      "source_batch": "batch-09.json",
+      "split_file": "batch-09-b.json",
+      "record_count": 66,
+      "instruction_characters": 30463,
+      "total_characters": 34600,
+      "sha256": "6b36e5c766f4882c5dc475ab2d1595e7eedd6cdcb4e7cb040e937f794ec6d9ee"
+    },
+    {
+      "source_batch": "batch-10.json",
+      "split_file": "batch-10-a.json",
+      "record_count": 70,
+      "instruction_characters": 30342,
+      "total_characters": 34854,
+      "sha256": "59a6a2853035445076968ec73a9a363eae0544f3721aa10d8b53ccea0f623a44"
+    },
+    {
+      "source_batch": "batch-10.json",
+      "split_file": "batch-10-b.json",
+      "record_count": 69,
+      "instruction_characters": 30341,
+      "total_characters": 34569,
+      "sha256": "c4b4fb4f07d2d3c8086f4dfc6a4a6985b2925ade462ee2ab71797d2d47f6626e"
+    }
+  ]
+}

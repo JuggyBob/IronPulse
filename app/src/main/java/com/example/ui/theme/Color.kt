@@ -305,7 +305,8 @@ object AppPalettes {
         borderSubtle = Color(0xFF21262D),
         textPrimary = Color(0xFFF0F6FC),
         textSecondary = Color(0xFF8B949E),
-        textDisabled = Color(0xFF6E7681),
+        // 35-002: lightened until textDisabled reaches 4.5:1 against surfaceVariant.
+        textDisabled = Color(0xFF878E97),
         accentPrimary = Color(0xFF58A6FF),
         accentSecondary = Color(0xFF3FB950),
         accentTertiary = Color(0xFFF78166),
@@ -314,7 +315,8 @@ object AppPalettes {
         danger = Color(0xFFF85149),
         aiAccent = Color(0xFF7CC4F5),
         onAccent = Color(0xFF0D1117),
-        onDanger = Color(0xFFFFFFFF),
+        // 35-002: dark page tone on the red danger fill passes AA where white did not.
+        onDanger = Color(0xFF0D1117),
         successFlash = Color(0xFFB4FFCB),
         chart = ChartPalette(
             grid = Color(0xFF30363D),
@@ -371,7 +373,8 @@ object AppPalettes {
         borderSubtle = Color(0xFF2A2A2A),
         textPrimary = Color(0xFFF2F2F2),
         textSecondary = Color(0xFFA6A6A6),
-        textDisabled = Color(0xFF7A7A7A),
+        // 35-002: lightened until textDisabled reaches 4.5:1 against surfaceVariant.
+        textDisabled = Color(0xFF929292),
         accentPrimary = Color(0xFF58A6FF),
         accentSecondary = Color(0xFF3FB950),
         accentTertiary = Color(0xFFF78166),
@@ -380,7 +383,7 @@ object AppPalettes {
         danger = Color(0xFFF85149),
         aiAccent = Color(0xFF8CC8F5),
         onAccent = Color(0xFF121212),
-        onDanger = Color(0xFFFFFFFF),
+        onDanger = Color(0xFF121212),
         successFlash = Color(0xFFB4FFCB),
         chart = ChartPalette(
             grid = Color(0xFF3A3A3A),
@@ -439,12 +442,14 @@ object AppPalettes {
         borderSubtle = Color(0xFFE4E8EC),
         textPrimary = Color(0xFF1F2328),
         textSecondary = Color(0xFF57606A),
-        textDisabled = Color(0xFF8C959F),
-        accentPrimary = Color(0xFF0969DA),
-        accentSecondary = Color(0xFF1A7F37),
-        accentTertiary = Color(0xFFBC4C00),
-        accentPurple = Color(0xFF8250DF),
-        accentAmber = Color(0xFF9A6700),
+        // 35-002: darkened until textDisabled reaches 4.5:1 against surfaceVariant.
+        textDisabled = Color(0xFF656B73),
+        // 35-003: each accent darkened only enough to reach 4.5:1 against surfaceVariant.
+        accentPrimary = Color(0xFF0866D8),
+        accentSecondary = Color(0xFF197B35),
+        accentTertiary = Color(0xFFB64900),
+        accentPurple = Color(0xFF7E4CD8),
+        accentAmber = Color(0xFF926100),
         danger = Color(0xFFCF222E),
         aiAccent = Color(0xFF0B5CAD),
         onAccent = Color(0xFFFFFFFF),
@@ -505,7 +510,8 @@ object AppPalettes {
         borderSubtle = Color(0xFF1F1F1F),
         textPrimary = Color(0xFFF2F2F2),
         textSecondary = Color(0xFF9BA1A6),
-        textDisabled = Color(0xFF6E7681),
+        // 35-002: lightened until textDisabled reaches 4.5:1 against surfaceVariant.
+        textDisabled = Color(0xFF7C848E),
         accentPrimary = Color(0xFF58A6FF),
         accentSecondary = Color(0xFF3FB950),
         accentTertiary = Color(0xFFF78166),
@@ -514,7 +520,7 @@ object AppPalettes {
         danger = Color(0xFFF85149),
         aiAccent = Color(0xFF8CC8F5),
         onAccent = Color(0xFF000000),
-        onDanger = Color(0xFFFFFFFF),
+        onDanger = Color(0xFF000000),
         successFlash = Color(0xFFB4FFCB),
         chart = ChartPalette(
             grid = Color(0xFF2C2C2C),
@@ -628,7 +634,7 @@ val TextDim: Color get() = ThemeRuntime.palette.textDisabled
  */
 val OnAccent: Color get() = ThemeRuntime.palette.onAccent
 
-/** Content placed on a destructive (FireRed) surface. White in every theme. */
+/** Content placed on a destructive (FireRed) surface. Page-tone in dark themes (35-002), white in Light. */
 val OnDanger: Color get() = ThemeRuntime.palette.onDanger
 
 /** The green flash of a fresh auto save. */

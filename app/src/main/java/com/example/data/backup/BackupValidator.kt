@@ -11,12 +11,16 @@ import com.example.data.DisplayText
 import com.example.data.ai.AiProviderId
 import com.example.data.ai.AiToolMode
 import com.example.data.model.ChatMessageKind
+import com.example.data.locale.AppLanguage
 import com.example.data.model.ChatMessageStatus
 import com.example.data.model.ExerciseFieldCatalog
 import com.example.data.model.EffortDisplay
 import com.example.data.model.ExerciseType
 import com.example.data.model.Weekday
+import com.example.ui.theme.AccentColors
+import com.example.ui.theme.AppFont
 import com.example.ui.theme.ThemeMode
+import com.example.util.LauncherIconOption
 
 /**
  * Validates a fully parsed snapshot before any destination data is modified.
@@ -74,6 +78,44 @@ object BackupValidator {
             EffortDisplay.entries.none { it.name == prefs.effortDisplay }
         ) {
             invalid(display, R.string.data_err_unknown_effort_display)
+        }
+        // Language and accent are canonicalized on apply/read-back, so only the exact canonical
+        // form survives verification; reject anything else here instead of failing after restore.
+        if (prefs.languageTag != null &&
+            AppLanguage.entries.none { it.tag == prefs.languageTag }
+        ) {
+            invalid(display, R.string.data_err_malformed_data)
+        }
+        if (prefs.accentColor != null &&
+            AccentColors.normalizeHex(prefs.accentColor) != prefs.accentColor
+        ) {
+            invalid(display, R.string.data_err_malformed_data)
+        }
+        // 19-011/35-005 fields are canonicalized on apply/read-back exactly like accentColor.
+        if (prefs.font != null && AppFont.fromKey(prefs.font).storageKey != prefs.font) {
+            invalid(display, R.string.data_err_malformed_data)
+        }
+        if (prefs.launcherIcon != null && LauncherIconOption.fromKey(prefs.launcherIcon).key != prefs.launcherIcon) {
+            invalid(display, R.string.data_err_malformed_data)
+        }
+        prefs.savedCustomAccents?.let { raw ->
+            val entries = runCatching {
+                val array = org.json.JSONArray(raw)
+                (0 until array.length()).map { array.optString(it) }
+            }.getOrNull()
+            if (entries == null || entries.any { AccentColors.normalizeHex(it) != it }) {
+                invalid(display, R.string.data_err_malformed_data)
+            }
+        }
+        prefs.exerciseDefaultRestsJson?.let { raw ->
+            val valid = runCatching {
+                val obj = org.json.JSONObject(raw)
+                obj.keys().asSequence().all { key ->
+                    key.toLongOrNull() != null &&
+                        (obj.opt(key) as? Number)?.let { it.toDouble() > 0 && it.toDouble() % 1.0 == 0.0 } == true
+                }
+            }.getOrDefault(false)
+            if (!valid) invalid(display, R.string.data_err_malformed_data)
         }
         if (prefs.autoSaveIntervalSeconds != null && prefs.autoSaveIntervalSeconds !in 5..300) {
             invalid(display, R.string.data_err_autosave_range)
@@ -159,6 +201,8 @@ object BackupValidator {
 
     private fun validateDashboard(snapshot: UserDataSnapshot, display: DisplayText) {
         val dashboard = snapshot.dashboard
+        validateWidgetIds(dashboard.widgetOrder, display)
+        validateWidgetIds(dashboard.hiddenWidgetIds, display)
         dashboard.weeklyGoal?.let {
             if (it !in 1..7) invalid(display, R.string.data_err_home_goal_range)
         }
@@ -187,6 +231,18 @@ object BackupValidator {
             if (!hasExpectedSignature) invalid(display, R.string.data_err_home_photo_signature)
         } else if (snapshot.widgetPhoto != null) {
             invalid(display, R.string.data_err_home_photo_undeclared)
+        }
+    }
+
+    private fun validateWidgetIds(ids: List<String>?, display: DisplayText) {
+        if (ids == null) return
+        // Apply joins ids with "," and read-back splits/trims/filters them, so accepted ids must
+        // survive that round trip unchanged.
+        if (ids.any { it.isBlank() || it != it.trim() || it.contains(',') }) {
+            invalid(display, R.string.data_err_malformed_data)
+        }
+        if (ids.size != ids.toSet().size) {
+            invalid(display, R.string.data_err_malformed_data)
         }
     }
 
@@ -293,6 +349,38 @@ object BackupValidator {
                 invalid(display, R.string.data_err_set_superset_id_invalid)
             }
         }
+        // Drop-set identity uses the post-derivation UIDs BackupMapper persists: a blank DTO uid
+        // becomes "legacy-<id>", which can collide with an explicit uid of the same form.
+        val effectiveUids = snapshot.sets.map { set ->
+            set.setUid.ifBlank { if (set.id > 0L) "legacy-${set.id}" else "legacy-${set.sessionId}-${set.timestamp}-${set.exerciseId}-${set.setNumber}-${set.dropIndex}" }
+        }
+        if (effectiveUids.any { it.isBlank() }) invalid(display, R.string.data_err_set_id_invalid)
+        if (effectiveUids.size != effectiveUids.toSet().size) {
+            invalid(display, R.string.data_err_set_duplicate_id)
+        }
+        val setsByEffectiveUid = effectiveUids.zip(snapshot.sets).toMap()
+        for ((index, set) in snapshot.sets.withIndex()) {
+            val effectiveParentUid = set.parentSetUid?.takeIf { it.isNotBlank() }
+            if (set.restSecondsOverride != null && set.restSecondsOverride !in 0..3600) {
+                invalid(display, R.string.data_err_malformed_data)
+            }
+            if (effectiveParentUid == null) {
+                if (set.dropIndex != 0) invalid(display, R.string.data_err_set_number_invalid)
+            } else {
+                if (set.dropIndex < 1) invalid(display, R.string.data_err_set_number_invalid)
+                if (effectiveParentUid == effectiveUids[index]) {
+                    invalid(display, R.string.data_err_set_orphan, code = BackupErrorCode.RELATIONSHIP_ERROR)
+                }
+                val parent = setsByEffectiveUid[effectiveParentUid]
+                    ?: invalid(display, R.string.data_err_set_orphan, code = BackupErrorCode.RELATIONSHIP_ERROR)
+                if (!parent.parentSetUid.isNullOrBlank() ||
+                    parent.sessionId != set.sessionId ||
+                    parent.exerciseId != set.exerciseId
+                ) {
+                    invalid(display, R.string.data_err_set_orphan, code = BackupErrorCode.RELATIONSHIP_ERROR)
+                }
+            }
+        }
         val groups = snapshot.sets
             .filter { !it.supersetGroupId.isNullOrBlank() }
             .groupBy { it.supersetGroupId!! }
@@ -320,6 +408,7 @@ object BackupValidator {
                     if (node !is JsonNode.Obj && node !is JsonNode.Arr) {
                         invalid(display, R.string.data_err_routine_exercises_shape)
                     }
+                    validateRoutineNumericTargets(node, display)
                 } catch (e: BackupException) {
                     invalid(display, R.string.data_err_routine_exercises_invalid_json, cause = e)
                 } catch (e: Exception) {
@@ -480,6 +569,41 @@ object BackupValidator {
             lower.contains("token=") ||
             lower.contains("key=")
     }
+
+    // Routine targets are re-parsed by RoutineParser on load, which coerces numeric strings and
+    // overflowing literals like "1e999" to non-finite doubles. Reject those at the backup boundary.
+    private fun validateRoutineNumericTargets(node: JsonNode, display: DisplayText, numericKey: Boolean = false) {
+        when (node) {
+            is JsonNode.Obj -> node.values.forEach { (key, value) ->
+                validateRoutineNumericTargets(value, display, key in routineNumericKeys)
+            }
+            is JsonNode.Arr -> node.values.forEach {
+                validateRoutineNumericTargets(it, display, numericKey)
+            }
+            is JsonNode.Num -> {
+                val parsed = node.literal.toDoubleOrNull()
+                if (parsed == null || !parsed.isFinite()) {
+                    invalid(display, R.string.data_err_malformed_data)
+                }
+            }
+            is JsonNode.Str -> {
+                if (numericKey) {
+                    val parsed = node.value.trim().toDoubleOrNull()
+                    if (parsed != null && !parsed.isFinite()) {
+                        invalid(display, R.string.data_err_malformed_data)
+                    }
+                }
+            }
+            else -> Unit
+        }
+    }
+
+    private val routineNumericKeys = setOf(
+        "sets", "targetSets", "reps", "targetReps", "weight", "targetWeight",
+        "addedWeight", "targetAddedWeight", "targetAddedWeightKg",
+        "holdSeconds", "targetHoldSeconds", "distanceKm", "distance", "targetDistanceKm",
+        "restSeconds", "targetRestSeconds", "targetEffortRpe", "effortRpe"
+    )
 
     private val supersetIdPattern = Regex("[A-Za-z0-9_-]{1,80}")
 

@@ -53,6 +53,9 @@ object ImageCropper {
             context.contentResolver.openInputStream(uri)?.use {
                 BitmapFactory.decodeStream(it, null, options)
             }
+        } catch (e: OutOfMemoryError) {
+            Log.w(TAG, "not enough memory to decode the picked picture", e)
+            null
         } catch (e: Exception) {
             Log.w(TAG, "could not decode the picked picture", e)
             null
@@ -64,9 +67,8 @@ object ImageCropper {
     /** The power of two that brings the picture down to roughly [MAX_DECODED_EDGE]. */
     private fun sampleSizeFor(width: Int, height: Int): Int {
         var sample = 1
-        var longest = maxOf(width, height)
-        while (longest / 2 >= MAX_DECODED_EDGE) {
-            longest /= 2
+        val longest = maxOf(width, height)
+        while (longest / sample > MAX_DECODED_EDGE) {
             sample *= 2
         }
         return sample
@@ -159,9 +161,9 @@ object ImageCropper {
 
         // The framing is clamped so the picture always covers the square, but a rounding error can
         // still push an edge out by a pixel, and a crop outside the picture is not a crop.
-        cropLeft = cropLeft.coerceIn(0, (width - 1).coerceAtLeast(0))
-        cropTop = cropTop.coerceIn(0, (height - 1).coerceAtLeast(0))
-        cropSide = cropSide.coerceIn(1, minOf(width - cropLeft, height - cropTop))
+        cropSide = cropSide.coerceIn(1, minOf(width, height))
+        cropLeft = cropLeft.coerceIn(0, (width - cropSide).coerceAtLeast(0))
+        cropTop = cropTop.coerceIn(0, (height - cropSide).coerceAtLeast(0))
 
         return try {
             Bitmap.createBitmap(source, cropLeft, cropTop, cropSide, cropSide)

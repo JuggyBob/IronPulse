@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -88,6 +89,11 @@ fun PredefinedRoutinesSheet(
     onDismiss: () -> Unit
 ) {
     var selected by remember { mutableStateOf<PredefinedRoutines.Template?>(null) }
+
+    // 34-003: system Back mirrors the header button instead of popping the AI Coach screen.
+    BackHandler {
+        if (selected != null) selected = null else onDismiss()
+    }
 
     // Fades in rather than sliding up. The sheet it replaces slid in from the bottom edge, which is
     // what made it read as a panel; a page has nowhere to slide from, so it just arrives.
@@ -284,6 +290,14 @@ private fun TemplatePreview(
     onBack: () -> Unit,
     onAdopt: () -> Unit
 ) {
+    // 34-004: surface unresolved catalog entries in the preview, not only by icon.
+    val missing = remember(template, allExercises) { remember_missing(template, allExercises) }
+    val missingText = if (missing.isEmpty()) null else pluralStringResource(
+        R.plurals.plan_predefined_missing_movements,
+        missing.size,
+        missing.size
+    )
+
     // Scrolls the whole page, including the button. It used to be capped at 420 dp with the button
     // inside the cap, so on a long routine the call to action ended up out of reach.
     Column(
@@ -345,7 +359,8 @@ private fun TemplatePreview(
                 ) {
                     Icon(
                         imageVector = if (inCatalog) Icons.Default.Check else Icons.Default.Add,
-                        contentDescription = null,
+                        // Screen readers announce the same missing-movement warning shown below.
+                        contentDescription = if (inCatalog) null else missingText,
                         tint = if (inCatalog) MintGreen else TextMuted,
                         modifier = Modifier.size(14.dp)
                     )
@@ -367,6 +382,16 @@ private fun TemplatePreview(
         }
 
         Spacer(modifier = Modifier.height(4.dp))
+        if (missingText != null) {
+            Text(
+                text = missingText,
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+                    .testTag("predefined_preview_missing_movements")
+            )
+        }
         Button(
             onClick = onAdopt,
             colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = OnAccent),

@@ -24337,22 +24337,6 @@
     ]
   },
   {
-    "id": "5210",
-    "name": "Weighted Muscle-up",
-    "category": "Back",
-    "bodyPart": "back",
-    "equipment": "Dip Belt / Pull-up Bar",
-    "target": "Back",
-    "secondaryMuscles": [],
-    "instructions": "",
-    "gifUrl": "",
-    "exerciseType": "STANDARD_WEIGHT",
-    "fields": [
-      "reps",
-      "addedWeight"
-    ]
-  },
-  {
     "id": "3290",
     "name": "Weighted One Hand Pull Up",
     "category": "Back",
@@ -24452,22 +24436,6 @@
     "instructions": "Grab the pull-up bar with an overhand grip, slightly wider than shoulder-width apart. Hang from the bar with your arms fully extended and your body straight. Engage your back muscles and pull your body up towards the bar, keeping your elbows close to your body. Continue pulling until your chin is above the bar. Pause for a moment at the top, then slowly lower your body back down to the starting position. Repeat for the desired number of repetitions.",
     "gifUrl": "videos/0841-HMzLjXx.gif",
     "exerciseType": "ADDED_WEIGHT",
-    "fields": [
-      "reps",
-      "addedWeight"
-    ]
-  },
-  {
-    "id": "5202",
-    "name": "Weighted Pull-up",
-    "category": "Back",
-    "bodyPart": "back",
-    "equipment": "Dip Belt / Pull-up Bar",
-    "target": "Back",
-    "secondaryMuscles": [],
-    "instructions": "",
-    "gifUrl": "",
-    "exerciseType": "STANDARD_WEIGHT",
     "fields": [
       "reps",
       "addedWeight"

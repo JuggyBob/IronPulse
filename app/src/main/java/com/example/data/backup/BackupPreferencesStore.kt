@@ -41,17 +41,24 @@ open class BackupPreferencesStore(private val context: Context) {
         val widgetPhotoPath: String
     )
 
-    open suspend fun readSnapshot(): Snapshot {
+    open suspend fun readSnapshot(): Snapshot =
+        readSnapshotInternal(tolerateUnrecognizedProvider = false)
+
+    /** Rollback snapshot for a restore: an unrecognized stored AI provider must not brick recovery. */
+    open suspend fun readSnapshotForRollback(): Snapshot =
+        readSnapshotInternal(tolerateUnrecognizedProvider = true)
+
+    private suspend fun readSnapshotInternal(tolerateUnrecognizedProvider: Boolean): Snapshot {
         val prefs = context.userDataStore.data.first()
         return Snapshot(
             dataStoreProfile = readProfile(prefs),
-            preferences = readPreferences(prefs),
+            preferences = readPreferences(prefs, tolerateUnrecognizedProvider),
             dashboard = readDashboard(prefs),
             widgetPhotoPath = prefs[UserPreferencesRepository.HOME_WIDGET_PHOTO_PATH].orEmpty()
         )
     }
 
-    suspend fun readWidgetPhoto(path: String): WidgetPhotoData? {
+    suspend fun readWidgetPhoto(path: String, tolerateMissing: Boolean = false): WidgetPhotoData? {
         if (path.isBlank()) return null
         val file = File(path)
         val widgetDirectory = runCatching {
@@ -59,12 +66,14 @@ open class BackupPreferencesStore(private val context: Context) {
         }.getOrNull()
         val canonicalFile = runCatching { file.canonicalFile }.getOrNull()
         if (widgetDirectory == null || canonicalFile == null || canonicalFile.parentFile != widgetDirectory) {
+            if (tolerateMissing) return null
             throw BackupException(
                 "The saved Home photo does not point at the app's widget photo storage, so the export was stopped.",
                 BackupErrorCode.INVALID_DATA
             )
         }
         if (!file.isFile || file.length() <= 0L) {
+            if (tolerateMissing) return null
             throw BackupException(
                 "The saved Home photo is missing from this device, so the export was stopped. Choose the photo again or remove it, then export.",
                 BackupErrorCode.IO_ERROR
@@ -156,10 +165,46 @@ open class BackupPreferencesStore(private val context: Context) {
                     prefs[UserPreferencesRepository.ACCENT_COLOR] = it
                 }
             }
+            preferences.font?.let {
+                prefs[UserPreferencesRepository.APP_FONT] = com.example.ui.theme.AppFont.fromKey(it).storageKey
+            }
+            preferences.savedCustomAccents?.let { raw ->
+                // Stored form is a JSON array string (see UserPreferencesRepository).
+                val normalized = runCatching {
+                    val array = org.json.JSONArray(raw)
+                    (0 until array.length()).mapNotNull { AccentColors.normalizeHex(array.optString(it)) }
+                }.getOrDefault(emptyList())
+                if (normalized.isNotEmpty()) {
+                    prefs[UserPreferencesRepository.SAVED_CUSTOM_ACCENTS] =
+                        org.json.JSONArray(normalized).toString()
+                }
+            }
+            preferences.launcherIcon?.let {
+                prefs[UserPreferencesRepository.LAUNCHER_ICON] =
+                    com.example.util.LauncherIconOption.fromKey(it).key
+            }
+            preferences.exerciseDefaultRestsJson?.let { raw ->
+                val normalized = runCatching {
+                    val obj = org.json.JSONObject(raw)
+                    org.json.JSONObject().apply {
+                        obj.keys().forEach { key ->
+                            val id = key.toLongOrNull() ?: return@forEach
+                            val seconds = obj.optInt(key, 0)
+                            if (seconds > 0) put(id.toString(), seconds.coerceIn(1, 3600))
+                        }
+                    }.toString()
+                }.getOrNull()
+                if (normalized != null) {
+                    prefs[UserPreferencesRepository.EXERCISE_DEFAULT_RESTS_JSON] = normalized
+                }
+            }
             preferences.onboardingCompleted?.let { prefs[UserPreferencesRepository.ONBOARDING_COMPLETED] = it }
             preferences.activeWorkoutDraft?.let { prefs[UserPreferencesRepository.ACTIVE_WORKOUT_DRAFT] = it }
             preferences.weekStartsOnMonday?.let { prefs[UserPreferencesRepository.WEEK_STARTS_ON_MONDAY] = it }
             preferences.autoSaveIntervalSeconds?.let { prefs[UserPreferencesRepository.AUTO_SAVE_INTERVAL_SECONDS] = it }
+            preferences.autoPauseWorkoutOnClose?.let { prefs[UserPreferencesRepository.AUTO_PAUSE_WORKOUT_ON_CLOSE] = it }
+            preferences.autoPauseWorkoutInactivityEnabled?.let { prefs[UserPreferencesRepository.AUTO_PAUSE_WORKOUT_INACTIVITY_ENABLED] = it }
+            preferences.workoutInactivityTimeoutSeconds?.let { prefs[UserPreferencesRepository.WORKOUT_INACTIVITY_TIMEOUT_SECONDS] = it.coerceIn(60, 600) }
             preferences.autoCheckUpdatesOnStart?.let { prefs[UserPreferencesRepository.AUTO_CHECK_UPDATES_ON_START] = it }
             preferences.aiWorkoutDataAccess?.let { prefs[UserPreferencesRepository.AI_WORKOUT_DATA_ACCESS] = it }
             preferences.postWorkoutAiSummaries?.let { prefs[UserPreferencesRepository.POST_WORKOUT_AI_SUMMARIES] = it }
@@ -275,7 +320,10 @@ open class BackupPreferencesStore(private val context: Context) {
         )
     }
 
-    private fun readPreferences(prefs: Preferences): PreferencesSectionV1 {
+    private fun readPreferences(
+        prefs: Preferences,
+        tolerateUnrecognizedProvider: Boolean = false
+    ): PreferencesSectionV1 {
         val timers = prefs[UserPreferencesRepository.SAVED_REST_TIMERS_JSON]?.let { raw ->
             if (raw.isBlank()) null else parseRestTimers(raw)
         }
@@ -307,10 +355,14 @@ open class BackupPreferencesStore(private val context: Context) {
         val activeProviderRaw = prefs[AiConfigurationRepository.ACTIVE_PROVIDER]
         val activeProvider = activeProviderRaw?.takeIf { it.isNotBlank() }?.let { raw ->
             AiProviderId.entries.firstOrNull { it.storageKey == raw }?.storageKey
-                ?: throw BackupException(
-                    "The saved AI provider setting is not recognized, so the export was stopped.",
-                    BackupErrorCode.INVALID_DATA
-                )
+                ?: if (tolerateUnrecognizedProvider) {
+                    null
+                } else {
+                    throw BackupException(
+                        "The saved AI provider setting is not recognized, so the export was stopped.",
+                        BackupErrorCode.INVALID_DATA
+                    )
+                }
         }
         val customBaseUrl = prefs[AiConfigurationRepository.CUSTOM_BASE_URL]
             ?.takeIf { it.isNotBlank() && !BackupValidator.containsEmbeddedCredentials(it) }
@@ -344,10 +396,18 @@ open class BackupPreferencesStore(private val context: Context) {
             accentColor = AccentColors.normalizeHex(
                 prefs[UserPreferencesRepository.ACCENT_COLOR]
             ),
+            font = prefs[UserPreferencesRepository.APP_FONT]
+                ?.let { com.example.ui.theme.AppFont.fromKey(it).storageKey },
+            savedCustomAccents = prefs[UserPreferencesRepository.SAVED_CUSTOM_ACCENTS],
+            launcherIcon = prefs[UserPreferencesRepository.LAUNCHER_ICON],
+            exerciseDefaultRestsJson = prefs[UserPreferencesRepository.EXERCISE_DEFAULT_RESTS_JSON],
             onboardingCompleted = prefs[UserPreferencesRepository.ONBOARDING_COMPLETED],
             activeWorkoutDraft = prefs[UserPreferencesRepository.ACTIVE_WORKOUT_DRAFT]?.takeIf { it.isNotBlank() },
             weekStartsOnMonday = prefs[UserPreferencesRepository.WEEK_STARTS_ON_MONDAY],
             autoSaveIntervalSeconds = prefs[UserPreferencesRepository.AUTO_SAVE_INTERVAL_SECONDS],
+            autoPauseWorkoutOnClose = prefs[UserPreferencesRepository.AUTO_PAUSE_WORKOUT_ON_CLOSE],
+            autoPauseWorkoutInactivityEnabled = prefs[UserPreferencesRepository.AUTO_PAUSE_WORKOUT_INACTIVITY_ENABLED],
+            workoutInactivityTimeoutSeconds = prefs[UserPreferencesRepository.WORKOUT_INACTIVITY_TIMEOUT_SECONDS],
             autoCheckUpdatesOnStart = prefs[UserPreferencesRepository.AUTO_CHECK_UPDATES_ON_START],
             aiWorkoutDataAccess = prefs[UserPreferencesRepository.AI_WORKOUT_DATA_ACCESS],
             postWorkoutAiSummaries = prefs[UserPreferencesRepository.POST_WORKOUT_AI_SUMMARIES],
@@ -437,6 +497,8 @@ open class BackupPreferencesStore(private val context: Context) {
         private const val LIBRARY_EDITED_IDS_KEY = "edited_exercise_ids"
         private const val MAX_WIDGET_PHOTO_BYTES = 20L * 1024 * 1024
 
+        // 19-011/35-005: font, saved custom accents, launcher icon and per-exercise default
+        // rests ARE exported (PreferencesSectionV1 fields) and cleared on apply like the rest.
         private val EXPORTABLE_KEYS = listOf(
             UserPreferencesRepository.PROFILE_IS_SAVED,
             UserPreferencesRepository.PROFILE_NAME,
@@ -464,6 +526,10 @@ open class BackupPreferencesStore(private val context: Context) {
             UserPreferencesRepository.FULLSCREEN_MODE,
             UserPreferencesRepository.THEME_MODE,
             UserPreferencesRepository.ACCENT_COLOR,
+            UserPreferencesRepository.APP_FONT,
+            UserPreferencesRepository.SAVED_CUSTOM_ACCENTS,
+            UserPreferencesRepository.LAUNCHER_ICON,
+            UserPreferencesRepository.EXERCISE_DEFAULT_RESTS_JSON,
             UserPreferencesRepository.ONBOARDING_COMPLETED,
             UserPreferencesRepository.ACTIVE_WORKOUT_DRAFT,
             UserPreferencesRepository.WEEK_STARTS_ON_MONDAY,

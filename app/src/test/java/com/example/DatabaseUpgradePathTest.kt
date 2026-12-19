@@ -61,35 +61,26 @@ class DatabaseUpgradePathTest {
         /**
          * The migrations the app registers, in the app's order.
          *
-         * Read from the companion rather than written out here, so this test cannot drift from the
-         * app when a migration is added later. A hand-written list would quietly stop covering the
-         * new step, which is exactly how the original break got past the suite.
+         * Single shared test helper (39-002): TestMigrations references the production
+         * AppDatabase.MIGRATION_* values directly, and every upgrade test registers from
+         * there. A migration added to production but not to the helper is the one place to
+         * fix, and the contiguity test below fails until it is added.
          */
-        fun migrations() = arrayOf(
-            AppDatabase.MIGRATION_1_2,
-            AppDatabase.MIGRATION_2_3,
-            AppDatabase.MIGRATION_3_4,
-            AppDatabase.MIGRATION_4_5,
-            AppDatabase.MIGRATION_5_6,
-            AppDatabase.MIGRATION_6_7,
-            AppDatabase.MIGRATION_7_8,
-            AppDatabase.MIGRATION_8_9,
-            AppDatabase.MIGRATION_9_10,
-            AppDatabase.MIGRATION_10_11,
-            AppDatabase.MIGRATION_11_12,
-            AppDatabase.MIGRATION_12_13,
-            AppDatabase.MIGRATION_13_14,
-            AppDatabase.MIGRATION_14_15,
-                AppDatabase.MIGRATION_15_16,
-                AppDatabase.MIGRATION_16_17,
-                AppDatabase.MIGRATION_17_18,
-                AppDatabase.MIGRATION_18_19,
-                AppDatabase.MIGRATION_19_20,
-                AppDatabase.MIGRATION_20_21
-        )
+        fun migrations(): Array<androidx.room.migration.Migration> = TestMigrations.ALL
 
         /** The target version, taken from the last registered step rather than hardcoded. */
-        fun currentVersion(): Int = migrations().last().endVersion
+        fun currentVersion(): Int = TestMigrations.currentVersion()
+
+        /** The registered chain must be contiguous 1 -> current with no gaps or duplicates. */
+        fun assertChainContiguous() {
+            val chain = TestMigrations.ALL
+            assertEquals("chain must start at 1 -> 2", 1, chain.first().startVersion)
+            chain.toList().zipWithNext().forEach { (a, b) ->
+                assertEquals("migration ${a.startVersion}->${a.endVersion} must step by one", a.startVersion + 1, a.endVersion)
+                assertEquals("chain must be contiguous at ${a.endVersion}", a.endVersion, b.startVersion)
+            }
+            assertEquals(chain.last().endVersion, chain.last().startVersion + 1)
+        }
 
         /** Tables that existed from v1 and never changed shape. */
         fun createBaseTables(db: SupportSQLiteDatabase) {
@@ -277,6 +268,12 @@ class DatabaseUpgradePathTest {
     }
 
     @Test
+    fun `the shared migration chain is contiguous from v1 to the current version`() {
+        assertChainContiguous()
+        assertEquals(TestMigrations.ALL.last().endVersion, currentVersion())
+    }
+
+    @Test
     fun `upgrading an installed v6 database to the current version opens without throwing`() = runBlocking {
         createVersion6Database()
 
@@ -421,192 +418,8 @@ class DatabaseUpgradePathTest {
         }
     }
 
-    /**
-     * The 10 -> 11 step on its own.
-     *
-     * The v6 test above also runs it, but only as the tail of a long chain; this isolates the
-     * backfill so a failure points at the body weight snapshot instead of any earlier migration.
-     * The database is built at the current schema, filled the way the previous release would have
-     * left it (bodyWeightKg = 0), then stamped back to version 10 so Room takes the real upgrade.
-     */
-    @Test
-    fun `migration 10 to 11 stamps the historical body weight on old sets`() = runBlocking {
-        val created = openCurrent()
-        created.workoutDao().insertSession(
-            WorkoutSession(title = "Old Pull Day", startTime = 1000, endTime = 2000)
-        )
-        created.workoutDao().insertSet(
-            LoggedSet(
-                sessionId = 1,
-                exerciseId = 1,
-                exerciseName = "Pull-up",
-                exerciseType = ExerciseType.PURE_BODYWEIGHT,
-                setNumber = 1,
-                reps = 10,
-                timestamp = 1500,
-                bodyWeightKg = 0.0
-            )
-        )
-        created.bodyWeightDao().insertWeightLog(
-            BodyWeightLog(weightKg = 81.5, timestamp = 900, note = "Morning weigh-in")
-        )
-        created.close()
-
-        // What the shipped v2.0.1 database looked like: same tables, version 10, no snapshots.
-        val file = context.getDatabasePath(DB_NAME)
-        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { raw ->
-            raw.execSQL("PRAGMA user_version = 10")
-        }
-
-        val upgraded = openCurrent()
-        try {
-            // The 10 -> 11 step is isolated by stamping 10, but every later migration still runs, so
-            // the version is read from the registered chain instead of being pinned to 11.
-            assertEquals(currentVersion(), versionOf(upgraded))
-            val set = upgraded.workoutDao().getAllSets().single()
-            assertEquals(81.5, set.bodyWeightKg, 0.001)
-            // The set's own load is untouched: only the snapshot is filled.
-            assertEquals(0.0, set.weight, 0.001)
-            assertEquals(10, set.reps)
-        } finally {
-            upgraded.close()
-        }
-    }
-
-    /**
-     * The 11 -> 12 step on its own: the hot-query indexes.
-     *
-     * The database is created at the current schema, the new indexes are dropped and the version is
-     * stamped back to 11. Reopening must recreate them, because Room validates the entity's declared
-     * indexes at open time and would otherwise throw on the first query.
-     */
-    @Test
-    fun `migration 11 to 12 adds the hot query indexes`() = runBlocking {
-        val created = openCurrent()
-        created.workoutDao().insertSession(
-            WorkoutSession(title = "Indexed Session", startTime = 1000, endTime = 2000)
-        )
-        created.workoutDao().insertSet(
-            LoggedSet(
-                sessionId = 1,
-                exerciseId = 1,
-                exerciseName = "Pull-up",
-                exerciseType = ExerciseType.PURE_BODYWEIGHT,
-                setNumber = 1,
-                reps = 8,
-                timestamp = 1500
-            )
-        )
-        created.close()
-
-        val expected = listOf(
-            "index_workout_sessions_startTime",
-            "index_logged_sets_sessionId",
-            "index_logged_sets_exerciseName",
-            "index_logged_sets_timestamp",
-            "index_saved_routines_createdAt",
-            "index_body_weight_logs_timestamp",
-            "index_chat_sessions_lastUpdatedAt",
-            "index_chat_messages_sessionId",
-            "index_chat_messages_timestamp"
-        )
-
-        val file = context.getDatabasePath(DB_NAME)
-        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { raw ->
-            expected.forEach { raw.execSQL("DROP INDEX IF EXISTS `$it`") }
-            raw.execSQL("PRAGMA user_version = 11")
-        }
-
-        val upgraded = openCurrent()
-        try {
-            assertEquals(currentVersion(), versionOf(upgraded))
-            val indexes = mutableSetOf<String>()
-            upgraded.query("SELECT name FROM sqlite_master WHERE type = 'index'", emptyArray()).use { cursor ->
-                while (cursor.moveToNext()) indexes.add(cursor.getString(0))
-            }
-            expected.forEach { index ->
-                assertTrue("migration 11 -> 12 must create $index", index in indexes)
-            }
-
-            // The index must cover the column the DAO actually filters on, not merely exist.
-            val columns = mutableListOf<String>()
-            upgraded.query("PRAGMA index_info(`index_logged_sets_sessionId`)", emptyArray()).use { cursor ->
-                while (cursor.moveToNext()) columns.add(cursor.getString(2))
-            }
-            assertEquals(listOf("sessionId"), columns)
-
-            // The data the athlete already had is still there after the index rebuild.
-            assertEquals(1, upgraded.workoutDao().getAllSets().size)
-            assertEquals("Indexed Session", upgraded.workoutDao().getAllSessions().first().single().title)
-        } finally {
-            upgraded.close()
-        }
-    }
-
-    /**
-     * The 12 -> 13 step: the session-to-schedule link and the materialized schedule table.
-     *
-     * The test creates the current schema, removes the new schema objects, stamps 12, and reopens.
-     * That proves the migration creates exactly what Room expects and that existing sessions keep
-     * the honest 0 defaults rather than being assigned a guessed routine day.
-     */
-    @Test
-    fun `migration 12 to 13 adds streak schedule columns and table`() = runBlocking {
-        val created = openCurrent()
-        created.workoutDao().insertSession(
-            WorkoutSession(title = "Legacy Session", startTime = 1000, endTime = 2000)
-        )
-        created.close()
-
-        val file = context.getDatabasePath(DB_NAME)
-        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { raw ->
-            raw.execSQL("ALTER TABLE `workout_sessions` DROP COLUMN `plannedDate`")
-            raw.execSQL("ALTER TABLE `workout_sessions` DROP COLUMN `routineWeekday`")
-            raw.execSQL("ALTER TABLE `workout_sessions` DROP COLUMN `routineId`")
-            raw.execSQL("DROP TABLE IF EXISTS `scheduled_workout_days`")
-            raw.execSQL("PRAGMA user_version = 12")
-        }
-
-        val upgraded = openCurrent()
-        try {
-            assertEquals(currentVersion(), versionOf(upgraded))
-            val columns = mutableListOf<String>()
-            upgraded.query("PRAGMA table_info(`workout_sessions`)", emptyArray()).use { cursor ->
-                while (cursor.moveToNext()) columns.add(cursor.getString(1))
-            }
-            assertTrue("routineId" in columns)
-            assertTrue("routineWeekday" in columns)
-            assertTrue("plannedDate" in columns)
-            assertTrue("plannedDateKey" in columns)
-            val scheduleColumns = mutableListOf<String>()
-            upgraded.query("PRAGMA table_info(`scheduled_workout_days`)", emptyArray()).use { cursor ->
-                while (cursor.moveToNext()) scheduleColumns.add(cursor.getString(1))
-            }
-            assertTrue("dateKey" in scheduleColumns)
-
-            val legacy = upgraded.workoutDao().getAllSessions().first().single()
-            assertEquals(0L, legacy.routineId)
-            assertEquals(0, legacy.routineWeekday)
-            assertEquals(0L, legacy.plannedDate)
-
-            upgraded.scheduleDao().insertScheduleDays(
-                listOf(
-                    ScheduledWorkoutDay(
-                        dateStart = 86_400_000L,
-                        routineId = 7L,
-                        weekday = 3,
-                        dayTitle = "Upper Body",
-                        exerciseCount = 4,
-                        capturedAt = 1_000L
-                    )
-                )
-            )
-            val schedule = upgraded.scheduleDao().getAllScheduleDaysOnce().single()
-            assertEquals(7L, schedule.routineId)
-            assertEquals(3, schedule.weekday)
-            assertEquals(4, schedule.exerciseCount)
-        } finally {
-            upgraded.close()
-        }
-    }
+    // Per-step migrations 10 -> 11, 11 -> 12 and 12 -> 13 are covered against true
+    // predecessor schemas in IsolatedMigrationStepsTest (39-013). The stamped
+    // current-schema versions of those tests were removed: they ran against hybrid
+    // schemas no shipped build ever had.
 }

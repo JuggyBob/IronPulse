@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">目標戦略 *</string>
     <string name="routine_week_schedule_section" translatable="true">週間スケジュール</string>
     <string name="routine_rest_day_label" translatable="true">休養日</string>
+    <string name="routine_stepper_increase">%1$sを増やす</string>
+    <string name="routine_stepper_decrease">%1$sを減らす</string>
     <string name="routine_week_schedule_hint" translatable="true">エクササイズがない日は休養日です。日付をタップして開くと、新しいエクササイズはタップした日に追加されます。</string>
     <string name="routine_description_label" translatable="true">説明 / コーチングメモ（任意）</string>
     <string name="routine_description_placeholder" translatable="true">例：爆発的な懸垂とストリクトなフォームのディップに集中する...</string>

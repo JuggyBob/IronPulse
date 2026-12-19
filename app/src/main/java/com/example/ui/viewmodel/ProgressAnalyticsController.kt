@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -157,9 +158,20 @@ class ProgressAnalyticsController(
         .flowOn(Dispatchers.Default)
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    // 05-011: false until the Progress tab is actually shown (MainViewModel/UI calls
+    // [setProgressVisible]); WhileSubscribed upstreams then stop retaining the full
+    // exercise history for the ViewModel's whole lifetime.
+    private val progressVisible = MutableStateFlow(false)
+
+    fun setProgressVisible(visible: Boolean) {
+        progressVisible.value = visible
+    }
+
     init {
         scope.launch {
-            distinctLoggedExercises.collect { list ->
+            progressVisible.flatMapLatest { visible ->
+                if (visible) distinctLoggedExercises else emptyFlow()
+            }.collect { list ->
                 val currentSelection = selectedExerciseForProgress.value
                 when {
                     list.isEmpty() -> {
@@ -178,9 +190,15 @@ class ProgressAnalyticsController(
         }
 
         scope.launch {
-            availableAddedWeights.collect { available ->
+            progressVisible.flatMapLatest { visible ->
+                if (visible) availableAddedWeights else emptyFlow()
+            }.collect { available ->
                 val selected = selectedAddedWeightFilter.value
-                if (selected != null && available.isNotEmpty() && available.none { it == selected }) {
+                // 05-010: tolerance, not exact equality — a kg value round-tripped through
+                // lb display can differ in the last bits and must not clear the filter.
+                if (selected != null && available.isNotEmpty() &&
+                    available.none { kotlin.math.abs(it - selected) < 0.05 }
+                ) {
                     selectedAddedWeightFilter.value = null
                 }
             }

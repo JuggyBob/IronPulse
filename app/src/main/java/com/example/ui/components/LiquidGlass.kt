@@ -494,12 +494,15 @@ suspend fun PointerInputScope.detectLiquidGlassLensGesture(
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         val downPosition = down.position
         var lastPosition = downPosition
+        // 34-007: activation timing derives from event uptimes (the frame clock in tests),
+        // not SystemClock, so hold/slop behaviour is deterministic under scripted events.
+        var lastUptimeMillis = down.uptimeMillis
         var active = false
         var released = false
 
         try {
             while (true) {
-                val elapsed = SystemClock.uptimeMillis() - down.uptimeMillis
+                val elapsed = lastUptimeMillis - down.uptimeMillis
                 val remaining = activationDelayMs - elapsed
                 val event = if (!active && remaining > 0L) {
                     withTimeoutOrNull(remaining) {
@@ -517,6 +520,7 @@ suspend fun PointerInputScope.detectLiquidGlassLensGesture(
                 }
 
                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                lastUptimeMillis = change.uptimeMillis
                 lastPosition = change.position
                 if (!change.pressed) {
                     // The release position is the destination. Consume the up so the item under

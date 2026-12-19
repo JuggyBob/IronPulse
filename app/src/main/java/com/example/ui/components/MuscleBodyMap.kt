@@ -156,6 +156,74 @@ private data class MuscleShape(
     }
 }
 
+/**
+ * Whether [point] (body units) lies inside this shape as drawn, optionally mirrored.
+ * Cubics are flattened to a polyline; each closed sub-path is tested separately.
+ */
+private fun MuscleShape.containsPoint(point: Offset, mirror: Boolean): Boolean {
+    fun mx(x: Float): Float = if (mirror) BODY_WIDTH - x else x
+
+    var polygon = mutableListOf<Offset>()
+    var current = Offset.Zero
+    var inside = false
+
+    fun finishPolygon() {
+        if (polygon.size >= 3 && pointInPolygon(point, polygon)) inside = true
+        polygon = mutableListOf()
+    }
+
+    ops.forEach { op ->
+        when (op) {
+            is BodyOp.Move -> {
+                finishPolygon()
+                polygon.add(Offset(mx(op.x), op.y))
+                current = Offset(op.x, op.y)
+            }
+
+            is BodyOp.Line -> {
+                polygon.add(Offset(mx(op.x), op.y))
+                current = Offset(op.x, op.y)
+            }
+
+            is BodyOp.Cubic -> {
+                val x0 = current.x
+                val y0 = current.y
+                for (i in 1..16) {
+                    val t = i / 16f
+                    val u = 1f - t
+                    val px = u * u * u * x0 + 3 * u * u * t * op.x1 +
+                        3 * u * t * t * op.x2 + t * t * t * op.x3
+                    val py = u * u * u * y0 + 3 * u * u * t * op.y1 +
+                        3 * u * t * t * op.y2 + t * t * t * op.y3
+                    polygon.add(Offset(mx(px), py))
+                }
+                current = Offset(op.x3, op.y3)
+            }
+
+            BodyOp.Close -> finishPolygon()
+        }
+    }
+    finishPolygon()
+    return inside
+}
+
+/** Even-odd ray cast for one flattened sub-path. */
+private fun pointInPolygon(point: Offset, polygon: List<Offset>): Boolean {
+    var inside = false
+    var j = polygon.lastIndex
+    for (i in polygon.indices) {
+        val a = polygon[i]
+        val b = polygon[j]
+        if ((a.y > point.y) != (b.y > point.y) &&
+            point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x
+        ) {
+            inside = !inside
+        }
+        j = i
+    }
+    return inside
+}
+
 // ---------------------------------------------------------------------------
 // Muscle anatomy
 // ---------------------------------------------------------------------------
@@ -568,9 +636,13 @@ private fun BodyFigure(
                         val offsetY = (size.height - BODY_HEIGHT * scale) / 2f
                         val bodyX = (tap.x - offsetX) / scale
                         val bodyY = (tap.y - offsetY) / scale
-                        val hit = shapes.firstOrNull { shape ->
-                            shape.hit.contains(Offset(bodyX, bodyY)) ||
-                                shape.hit.contains(Offset(BODY_CENTER_X * 2f - bodyX, bodyY))
+                        // 34-006: hit-test the drawn paths in body units, topmost
+                        // (last drawn) shape first, so corners/gaps outside a belly
+                        // no longer select the muscle painted underneath.
+                        val point = Offset(bodyX, bodyY)
+                        val hit = shapes.asReversed().firstOrNull { shape ->
+                            shape.containsPoint(point, mirror = false) ||
+                                (shape.mirrored && shape.containsPoint(point, mirror = true))
                         }
                         if (hit != null) currentOnSelect.value?.invoke(hit.part)
                     }

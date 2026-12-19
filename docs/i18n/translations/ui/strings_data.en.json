@@ -1,0 +1,1964 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_data.xml",
+  "entry_count": 188,
+  "entries": [
+    {
+      "key": "data_err_active_routine_id_invalid",
+      "en": "The active routine identifier is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_active_schedule_id_invalid",
+      "en": "The active Schedule identifier is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_duplicate_id",
+      "en": "Two AI messages share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_no_id",
+      "en": "An AI message has no identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_orphan",
+      "en": "An AI message belongs to a conversation that is not in the backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_ai_message_timestamp_invalid",
+      "en": "An AI message has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_unknown_kind",
+      "en": "An AI message has an unknown kind.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_unknown_sender",
+      "en": "An AI message has an unknown sender.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_message_unknown_status",
+      "en": "An AI message has an unknown approval state.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_model_empty_name",
+      "en": "The backup contains an empty AI model name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_model_unknown_provider",
+      "en": "The backup contains an AI model for an unknown provider.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_duplicate_id",
+      "en": "Two saved AI summaries share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_id_invalid",
+      "en": "A saved AI summary has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_negative_counts",
+      "en": "A saved AI summary has negative counts.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_no_exercise",
+      "en": "A saved AI summary has no exercise name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_timestamp_invalid",
+      "en": "A saved AI summary has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_trend_invalid",
+      "en": "A saved AI summary has an invalid trend.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_summary_window_invalid",
+      "en": "A saved AI summary has an invalid window.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_ai_tool_mode_unknown_provider",
+      "en": "The backup contains an AI tool mode for an unknown provider.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_autosave_range",
+      "en": "The autosave interval is outside the supported range.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_conversation_duplicate_id",
+      "en": "Two conversations share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_conversation_no_id",
+      "en": "A conversation has no identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_conversation_timestamp_invalid",
+      "en": "A conversation has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_custom_endpoint_credentials",
+      "en": "The custom AI endpoint contains embedded credentials and cannot be imported.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_custom_endpoint_empty",
+      "en": "The custom AI endpoint is empty.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_custom_exercise_media_ref",
+      "en": "A custom exercise still references an excluded media file.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_edited_exercise_id_invalid",
+      "en": "An edited library exercise identifier is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_edited_exercise_not_included",
+      "en": "The backup lists an edited library exercise that is not included.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_edited_exercise_user_owned",
+      "en": "An edited library exercise is marked as user-owned.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_endpoint_ack_without_endpoint",
+      "en": "The backup has an endpoint acknowledgement without an endpoint.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_exercise_duplicate_field",
+      "en": "An exercise lists a field twice.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_duplicate_id",
+      "en": "Two exercises share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_duplicate_name",
+      "en": "Two exercises have the same name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_empty_fields",
+      "en": "An exercise has an empty explicit field list.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_hold_time_combo",
+      "en": "An exercise combines hold and time.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_id_collision",
+      "en": "The backup contains an exercise identifier that belongs to a different exercise on this device, so nothing was changed.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_exercise_id_invalid",
+      "en": "An exercise has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_no_category",
+      "en": "An exercise has no category.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_no_name",
+      "en": "An exercise has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_unknown_field",
+      "en": "An exercise has an unknown field identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_unknown_type",
+      "en": "An exercise has an unknown type.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_unsafe_media_path",
+      "en": "An exercise contains an unsafe media path.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_exercise_weight_combo",
+      "en": "An exercise combines weight and added weight.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_goal_range",
+      "en": "The Home weekly goal is outside the supported range.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_empty",
+      "en": "The Home photo in the backup is empty.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_manifest_mismatch",
+      "en": "The Home photo reference in the backup does not match its manifest.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_home_photo_missing",
+      "en": "The Home photo is missing from the backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_restore_failed",
+      "en": "The Home photo could not be restored.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_signature",
+      "en": "The Home photo does not match its declared image type.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_type",
+      "en": "The Home photo has an unsupported image type.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_home_photo_undeclared",
+      "en": "The backup contains a Home photo its manifest does not declare.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_import_rolled_back",
+      "en": "The import failed. Your previous data was restored. %1$s",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_library_exercise_in_backup",
+      "en": "The backup contains a library exercise that is not part of the user\\'s data.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_malformed_data",
+      "en": "The backup\\'s data is malformed or contains values this app cannot read. Nothing was changed.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_named_value_invalid",
+      "en": "The %1$s is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_named_value_negative",
+      "en": "The %1$s is negative.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Validation errors with named format arguments."
+      ]
+    },
+    {
+      "key": "data_err_profile_age_invalid",
+      "en": "The profile age is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_profile_unit_invalid",
+      "en": "The profile weight unit is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_rest_timer_duplicate_id",
+      "en": "Two saved rest timers share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_rest_timer_duration_invalid",
+      "en": "A saved rest timer has an invalid duration.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_rest_timer_no_id",
+      "en": "A saved rest timer has no identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_rest_timer_no_name",
+      "en": "A saved rest timer has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_restore_mismatch",
+      "en": "The restored %1$s did not match the backup, so the import was rolled back.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_rollback_failed",
+      "en": "The import failed and the previous data could not be fully restored. Do not continue using the app until you restore a backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_routine_day_count_invalid",
+      "en": "A saved routine has an invalid day count.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_routine_duplicate_id",
+      "en": "Two saved routines share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_routine_exercises_invalid_json",
+      "en": "A saved routine\\'s exercise data is not valid JSON.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash"
+      ]
+    },
+    {
+      "key": "data_err_routine_exercises_shape",
+      "en": "A saved routine\\'s exercise data is not a JSON object or array.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_routine_id_invalid",
+      "en": "A saved routine has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_routine_no_name",
+      "en": "A saved routine has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_routine_proposal_no_status",
+      "en": "A routine proposal has no approval state.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_routine_timestamp_invalid",
+      "en": "A saved routine has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_saved_profile_no_name",
+      "en": "The saved profile has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Validation errors surfaced to the athlete."
+      ]
+    },
+    {
+      "key": "data_err_schedule_day_missing_schedule",
+      "en": "A Schedule day refers to a missing Schedule.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_day_routine_missing",
+      "en": "A Schedule day refers to a Routine that is not in the backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_schedule_day_routine_ref_invalid",
+      "en": "A Schedule day has an invalid Routine reference.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_day_weekday_invalid",
+      "en": "A Schedule day has an invalid weekday.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_duplicate_id",
+      "en": "Two Schedules share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_id_invalid",
+      "en": "A Schedule has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_no_name",
+      "en": "A Schedule has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_no_slots",
+      "en": "A Schedule in the backup has no weekday slots.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_schedule_seven_slots",
+      "en": "Every Schedule must contain exactly seven distinct weekday slots.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_schedule_timestamp_invalid",
+      "en": "A Schedule has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_count_negative",
+      "en": "A scheduled day has a negative exercise count.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_date_invalid",
+      "en": "A scheduled day has an invalid date.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_duplicate_date",
+      "en": "Two scheduled days share a date.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_routine_ref_invalid",
+      "en": "A scheduled day has an invalid routine reference.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_timestamp_invalid",
+      "en": "A scheduled day has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_scheduled_day_weekday_invalid",
+      "en": "A scheduled day has an invalid weekday.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_section_count_mismatch",
+      "en": "The backup\\'s %1$s section does not match the record count in its manifest.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_section_not_object",
+      "en": "A backup section is not a JSON object and cannot be migrated.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Additional errors thrown by the mapper and the orchestration manager."
+      ]
+    },
+    {
+      "key": "data_err_session_duplicate_id",
+      "en": "Two workout sessions share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_id_invalid",
+      "en": "A workout session has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_no_title",
+      "en": "A workout session has no title.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_planned_date_invalid",
+      "en": "A workout session has an invalid planned date.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_planned_date_key_invalid",
+      "en": "A workout session has an invalid planned date key.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_routine_ref_invalid",
+      "en": "A workout session has an invalid routine reference.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_timestamp_invalid",
+      "en": "A workout session has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_session_weekday_invalid",
+      "en": "A workout session has an invalid weekday.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_duplicate_id",
+      "en": "Two logged sets share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_effort_invalid",
+      "en": "A logged set has an invalid effort rating.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_exercise_ref_invalid",
+      "en": "A logged set has an invalid exercise reference.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_id_invalid",
+      "en": "A logged set has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_negative_measurement",
+      "en": "A logged set has a negative measurement.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_no_exercise_name",
+      "en": "A logged set has no exercise name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_number_invalid",
+      "en": "A logged set has an invalid set number.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_orphan",
+      "en": "A logged set belongs to a workout that is not in the backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_set_superset_id_invalid",
+      "en": "A logged set has an invalid superset identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_timestamp_invalid",
+      "en": "A logged set has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_set_unknown_exercise_type",
+      "en": "A logged set has an unknown exercise type.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_stored_profile_age_invalid",
+      "en": "The stored profile age is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_stored_profile_id_invalid",
+      "en": "The stored profile has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_stored_profile_no_name",
+      "en": "The stored profile has no name.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_stored_profile_unit_invalid",
+      "en": "The stored profile weight unit is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_superset_pair",
+      "en": "A superset must contain exactly two exercises in one workout.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_unknown_ai_provider",
+      "en": "The backup contains an unknown AI provider.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_unknown_ai_tool_mode",
+      "en": "The backup contains an unknown AI tool mode.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_unknown_effort_display",
+      "en": "The backup contains an unknown effort display preference.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_unknown_theme",
+      "en": "The backup contains an unknown theme.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_unknown_widget_theme",
+      "en": "The backup contains an unknown Android widget theme for %1$s.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_weigh_in_duplicate_id",
+      "en": "Two weigh-ins share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_weigh_in_id_invalid",
+      "en": "A weigh-in has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_weigh_in_timestamp_invalid",
+      "en": "A weigh-in has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_weigh_in_weight_invalid",
+      "en": "A weigh-in has an invalid weight.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_weight_unit_invalid",
+      "en": "The weight unit is invalid.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_widget_photo_missing",
+      "en": "The backup is missing its widget photo.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_draft_empty",
+      "en": "The saved workout draft is empty.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_draft_invalid_json",
+      "en": "The saved workout draft is not valid JSON.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_draft_not_object",
+      "en": "The saved workout draft is not a JSON object.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_summary_duplicate_id",
+      "en": "Two post-workout summaries share an identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_summary_duplicate_workout",
+      "en": "Two post-workout summaries are attached to the same workout.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_workout_summary_id_invalid",
+      "en": "A post-workout summary has an invalid identifier.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_summary_missing_comparison",
+      "en": "A post-workout summary references a missing comparison workout.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_workout_summary_no_text",
+      "en": "A post-workout summary has no text.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_err_workout_summary_orphan",
+      "en": "A post-workout summary belongs to a workout that is not in the backup.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "data_err_workout_summary_timestamp_invalid",
+      "en": "A post-workout summary has an invalid timestamp.",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_ai_conversations",
+      "en": "AI conversations",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_ai_messages",
+      "en": "AI messages",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_bench_pull_up_added_weight",
+      "en": "pull-up added weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_bench_pull_up_record",
+      "en": "pull-up record",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_bench_push_up_added_weight",
+      "en": "push-up added weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_bench_push_up_record",
+      "en": "push-up record",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Localizable labels substituted into \"%1$s\" error slots."
+      ]
+    },
+    {
+      "key": "data_label_bench_split_squat_added_weight",
+      "en": "split squat added weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_bench_split_squat_record",
+      "en": "split squat record",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_custom_exercise_library",
+      "en": "custom exercise library",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_home_dashboard_configuration",
+      "en": "Home dashboard configuration",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_home_photo",
+      "en": "Home photo",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_home_photo_reference",
+      "en": "Home photo reference",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_logged_sets",
+      "en": "logged sets",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_post_workout_summaries",
+      "en": "post-workout summaries",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_preferences",
+      "en": "preferences",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_profile",
+      "en": "profile",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_profile_height",
+      "en": "profile height",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_profile_preferences",
+      "en": "profile preferences",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_profile_target_weight",
+      "en": "profile target weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_profile_weight",
+      "en": "profile weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_routines",
+      "en": "routines",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_saved_ai_summaries",
+      "en": "saved AI summaries",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_saved_ai_summary_estimate",
+      "en": "saved AI summary estimate",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_schedule",
+      "en": "schedule",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_schedule_days",
+      "en": "Schedule days",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_schedules",
+      "en": "Schedules",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_set_added_weight",
+      "en": "set added weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_set_body_weight",
+      "en": "set body weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_set_distance",
+      "en": "set distance",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_set_weight",
+      "en": "set weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_stored_profile_height",
+      "en": "stored profile height",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_stored_profile_target_weight",
+      "en": "stored profile target weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_stored_profile_weight",
+      "en": "stored profile weight",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_weigh_ins",
+      "en": "weigh-ins",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_widget_profile",
+      "en": "profile",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_widget_streak",
+      "en": "streak",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_widget_weekly",
+      "en": "weekly",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_label_workout_history",
+      "en": "workout history",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_applying_database",
+      "en": "Replacing database",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_applying_preferences",
+      "en": "Restoring preferences",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_cleaning_up",
+      "en": "Cleaning up",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_collecting_files",
+      "en": "Collecting files",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_completed",
+      "en": "Completed",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_compressing",
+      "en": "Compressing archive",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_failed",
+      "en": "Failed",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_preparing",
+      "en": "Preparing",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: still used by current UI call sites; displayLabel() exposes the resource for integration."
+      ]
+    },
+    {
+      "key": "data_phase_reading_user_data",
+      "en": "Reading your data",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_restoring_files",
+      "en": "Restoring files",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_serializing",
+      "en": "Serializing",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_staging",
+      "en": "Staging replacement",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_validating",
+      "en": "Validating backup",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "data_phase_verifying",
+      "en": "Verifying archive",
+      "feature_file": "strings_data.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

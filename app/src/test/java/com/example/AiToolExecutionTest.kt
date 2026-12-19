@@ -7,6 +7,7 @@ import com.example.data.ai.AiErrorKind
 import com.example.data.ai.AiException
 import com.example.data.ai.AiExerciseName
 import com.example.data.ai.AiExerciseSearch
+import com.example.data.ai.AiFinishReason
 import com.example.data.ai.AiMessage
 import com.example.data.ai.AiProvider
 import com.example.data.ai.AiProviderConfiguration
@@ -1098,6 +1099,172 @@ class AiToolExecutionTest {
         assertEquals(AiErrorKind.PARSE, error.kind)
     }
 
+    @Test
+    fun `a compatibility new-routine envelope is never returned as the chat text`() = runBlocking {
+        val provider = ScriptedProvider { _, callNumber ->
+            if (callNumber == 1) {
+                Result.success(
+                    AiResponse(
+                        text = """{"tool_calls":[{"name":"propose_new_routine","arguments":{"routineName":"Two Day Plan","goal":"Strength","days":[{"weekday":1,"focus":"Push","exercises":[{"name":"Barbell Bench Press","exerciseId":1,"sets":3,"reps":8}]}]}}]}"""
+                    )
+                )
+            } else {
+                Result.success(AiResponse(text = "This follow-up must not happen."))
+            }
+        }
+
+        val result = engine(provider).run(
+            configuration = configuration(AiToolMode.COMPATIBILITY),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "Build me a two day plan"))
+        )
+
+        assertTrue(result.newRoutineProposal != null)
+        assertEquals("I prepared a new routine for your approval.", result.text)
+        assertFalse(result.text.contains("tool_calls"))
+        assertEquals(1, provider.callCount)
+    }
+
+    @Test
+    fun `a tool-limit final envelope in AUTO mode becomes a human sentence`() = runBlocking {
+        val provider = ScriptedProvider { _, _ ->
+            Result.success(
+                AiResponse(
+                    text = """{"tool_calls":[{"name":"list_routines","arguments":{"limit":5}}]}"""
+                )
+            )
+        }
+
+        val result = engine(provider, maxRounds = 1).run(
+            configuration = configuration(AiToolMode.AUTO),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "List my routines"))
+        )
+
+        assertTrue(result.usedCompatibilityFallback)
+        assertEquals(
+            "I gathered the available data but reached the tool limit before I could finish the " +
+                "answer. Please ask a narrower question.",
+            result.text
+        )
+        assertFalse(result.text.contains("tool_calls"))
+    }
+
+    @Test
+    fun `an envelope with tools disabled gets a correction turn not a leaked answer`() = runBlocking {
+        val provider = ScriptedProvider { _, callNumber ->
+            if (callNumber == 1) {
+                Result.success(
+                    AiResponse(
+                        text = """{"tool_calls":[{"name":"list_routines","arguments":{"limit":5}}]}"""
+                    )
+                )
+            } else {
+                Result.success(AiResponse(text = "Plain structured result."))
+            }
+        }
+
+        val result = engine(provider).run(
+            configuration = configuration(),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "Summarize this workout")),
+            enableTools = false
+        )
+
+        assertEquals("Plain structured result.", result.text)
+        assertFalse(result.text.contains("tool_calls"))
+        assertEquals(2, provider.callCount)
+        assertEquals(0, result.toolCallsExecuted)
+        val correction = provider.requests[1].messages[2]
+        assertEquals(AiRole.USER, correction.role)
+        assertTrue(correction.text.contains("TOOL PROTOCOL CORRECTION"))
+    }
+
+    @Test
+    fun `tool calls from a LENGTH-truncated response are never executed`() = runBlocking {
+        val provider = ScriptedProvider { _, callNumber ->
+            if (callNumber == 1) {
+                Result.success(
+                    AiResponse(
+                        text = "",
+                        toolCalls = listOf(call(AiToolCatalog.SEARCH_EXERCISES, """{"query":"bench"}""")),
+                        finishReason = AiFinishReason.LENGTH
+                    )
+                )
+            } else {
+                Result.success(AiResponse(text = "This follow-up must not happen."))
+            }
+        }
+
+        val error = assertThrows(AiException::class.java) {
+            runBlocking {
+                engine(provider).run(
+                    configuration = configuration(),
+                    systemInstruction = "coach",
+                    messages = listOf(AiMessage(AiRole.USER, "search"))
+                )
+            }
+        }
+        assertEquals(AiErrorKind.PARSE, error.kind)
+        assertTrue(error.message.orEmpty().contains("stopped before finishing"))
+        assertEquals(1, provider.callCount)
+    }
+
+    @Test
+    fun `truncated and filtered plain answers carry an incomplete note`() = runBlocking {
+        val truncated = engine(
+            ScriptedProvider { _, _ ->
+                Result.success(AiResponse(text = "A partial answer", finishReason = AiFinishReason.LENGTH))
+            }
+        ).run(
+            configuration = configuration(),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "hello"))
+        )
+        assertEquals(
+            "A partial answer\n\n(Note: the provider cut this answer off before it finished, " +
+                "so it may be incomplete. Please ask again or narrow the question.)",
+            truncated.text
+        )
+        assertEquals(AiFinishReason.LENGTH, truncated.finishReason)
+
+        val filtered = engine(
+            ScriptedProvider { _, _ ->
+                Result.success(
+                    AiResponse(text = "Filtered partial", finishReason = AiFinishReason.CONTENT_FILTER)
+                )
+            }
+        ).run(
+            configuration = configuration(),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "hello"))
+        )
+        assertTrue(filtered.text.startsWith("Filtered partial"))
+        assertTrue(filtered.text.contains("provider cut this answer off"))
+        assertEquals(AiFinishReason.CONTENT_FILTER, filtered.finishReason)
+    }
+
+    @Test
+    fun `a truncated answer with tools disabled fails instead of returning partial text`() = runBlocking {
+        val provider = ScriptedProvider { _, _ ->
+            Result.success(
+                AiResponse(text = "Partial structured output", finishReason = AiFinishReason.LENGTH)
+            )
+        }
+
+        val error = assertThrows(AiException::class.java) {
+            runBlocking {
+                engine(provider).run(
+                    configuration = configuration(),
+                    systemInstruction = "coach",
+                    messages = listOf(AiMessage(AiRole.USER, "summarize")),
+                    enableTools = false
+                )
+            }
+        }
+        assertEquals(AiErrorKind.PARSE, error.kind)
+        assertTrue(error.message.orEmpty().contains("stopped before finishing its answer"))
+    }
     @Test
     fun `tools are not offered when the caller disables them`() = runBlocking {
         val provider = ScriptedProvider { _, _ -> Result.success(AiResponse(text = "Plain answer.")) }

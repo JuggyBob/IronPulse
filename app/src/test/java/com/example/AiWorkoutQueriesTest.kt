@@ -417,6 +417,217 @@ class AiWorkoutQueriesTest {
     }
 
     @Test
+    fun `a repeated call after mid-loop revocation is not served from the cache`() = runBlocking {
+        var access = AiAccessPolicy.all
+        val requests = mutableListOf<AiRequest>()
+        val provider = object : AiProvider {
+            override val id: AiProviderId = AiProviderId.GOOGLE
+            private var call = 0
+
+            override fun resolveBaseUrl(config: AiProviderConfiguration): Result<String> =
+                Result.success("https://generativelanguage.googleapis.com")
+
+            override suspend fun listModels(
+                config: AiProviderConfiguration
+            ): Result<List<com.example.data.ai.AiModelDescriptor>> = Result.success(emptyList())
+
+            override suspend fun testConnection(
+                config: AiProviderConfiguration
+            ): Result<Unit> = Result.success(Unit)
+
+            override suspend fun generate(request: AiRequest): Result<AiResponse> {
+                requests += request
+                call++
+                return when (call) {
+                    1 -> Result.success(
+                        AiResponse(
+                            text = "",
+                            toolCalls = listOf(
+                                AiToolCall(
+                                    id = "cache-first",
+                                    name = AiToolCatalog.SEARCH_RECENT_WORKOUTS,
+                                    argumentsJson = """{"daysBack":30}"""
+                                )
+                            )
+                        )
+                    )
+                    2 -> {
+                        // The athlete revokes access while this reply is in flight; the repeat
+                        // of the identical call must be re-checked, not answered from cache.
+                        access = AiAccessPolicy.disabled
+                        Result.success(
+                            AiResponse(
+                                text = "",
+                                toolCalls = listOf(
+                                    AiToolCall(
+                                        id = "cache-second",
+                                        name = AiToolCatalog.SEARCH_RECENT_WORKOUTS,
+                                        argumentsJson = """{"daysBack":30}"""
+                                    )
+                                )
+                            )
+                        )
+                    }
+                    else -> Result.success(AiResponse(text = "I cannot access that data now."))
+                }
+            }
+        }
+        val engine = AiConversationEngine(
+            dispatcher = dispatcher(),
+            providerResolver = { provider }
+        )
+        val result = engine.run(
+            configuration = com.example.data.ai.AiProviderConfiguration(
+                provider = AiProviderId.GOOGLE,
+                apiKey = "test-key",
+                model = "test-model",
+                toolMode = AiToolMode.NATIVE
+            ),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "Show my recent workouts")),
+            accessPolicy = AiAccessPolicy.all,
+            accessPolicyProvider = { access }
+        )
+
+        assertEquals("I cannot access that data now.", result.text)
+        // Both rounds dispatched for real: the second was not a cache hit.
+        assertEquals(2, result.toolCallsExecuted)
+        val toolResults = requests[2].messages
+            .filter { it.role == AiRole.TOOL }
+            .flatMap { it.toolResults }
+        assertEquals(2, toolResults.size)
+        assertFalse(toolResults[0].isError)
+        assertTrue(toolResults[1].isError)
+        assertTrue(toolResults[1].contentJson.contains("permission_denied"))
+    }
+
+    @Test
+    fun `a permission denial is not cached once access is granted`() = runBlocking {
+        var access = AiAccessPolicy.disabled
+        val requests = mutableListOf<AiRequest>()
+        val provider = object : AiProvider {
+            override val id: AiProviderId = AiProviderId.GOOGLE
+            private var call = 0
+
+            override fun resolveBaseUrl(config: AiProviderConfiguration): Result<String> =
+                Result.success("https://generativelanguage.googleapis.com")
+
+            override suspend fun listModels(
+                config: AiProviderConfiguration
+            ): Result<List<com.example.data.ai.AiModelDescriptor>> = Result.success(emptyList())
+
+            override suspend fun testConnection(
+                config: AiProviderConfiguration
+            ): Result<Unit> = Result.success(Unit)
+
+            override suspend fun generate(request: AiRequest): Result<AiResponse> {
+                requests += request
+                call++
+                return when (call) {
+                    1 -> Result.success(
+                        AiResponse(
+                            text = "",
+                            toolCalls = listOf(
+                                AiToolCall(
+                                    id = "grant-first",
+                                    name = AiToolCatalog.SEARCH_RECENT_WORKOUTS,
+                                    argumentsJson = """{"daysBack":30}"""
+                                )
+                            )
+                        )
+                    )
+                    2 -> {
+                        access = AiAccessPolicy.all
+                        Result.success(
+                            AiResponse(
+                                text = "",
+                                toolCalls = listOf(
+                                    AiToolCall(
+                                        id = "grant-second",
+                                        name = AiToolCatalog.SEARCH_RECENT_WORKOUTS,
+                                        argumentsJson = """{"daysBack":30}"""
+                                    )
+                                )
+                            )
+                        )
+                    }
+                    else -> Result.success(AiResponse(text = "Here is your data."))
+                }
+            }
+        }
+        val engine = AiConversationEngine(
+            dispatcher = dispatcher(),
+            providerResolver = { provider }
+        )
+        val result = engine.run(
+            configuration = com.example.data.ai.AiProviderConfiguration(
+                provider = AiProviderId.GOOGLE,
+                apiKey = "test-key",
+                model = "test-model",
+                toolMode = AiToolMode.NATIVE
+            ),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "Show my recent workouts")),
+            accessPolicy = AiAccessPolicy.disabled,
+            accessPolicyProvider = { access }
+        )
+
+        assertEquals("Here is your data.", result.text)
+        assertEquals(2, result.toolCallsExecuted)
+        val toolResults = requests[2].messages
+            .filter { it.role == AiRole.TOOL }
+            .flatMap { it.toolResults }
+        assertEquals(2, toolResults.size)
+        assertTrue(toolResults[0].isError)
+        assertTrue(toolResults[0].contentJson.contains("permission_denied"))
+        assertFalse(toolResults[1].isError)
+        assertTrue(toolResults[1].contentJson.contains("Push-up"))
+    }
+
+    @Test
+    fun `a compatibility proposal envelope is never returned as the chat text`() = runBlocking {
+        val provider = object : AiProvider {
+            override val id: AiProviderId = AiProviderId.GOOGLE
+
+            override fun resolveBaseUrl(config: AiProviderConfiguration): Result<String> =
+                Result.success("https://generativelanguage.googleapis.com")
+
+            override suspend fun listModels(
+                config: AiProviderConfiguration
+            ): Result<List<com.example.data.ai.AiModelDescriptor>> = Result.success(emptyList())
+
+            override suspend fun testConnection(
+                config: AiProviderConfiguration
+            ): Result<Unit> = Result.success(Unit)
+
+            override suspend fun generate(request: AiRequest): Result<AiResponse> =
+                Result.success(
+                    AiResponse(
+                        text = """{"tool_calls":[{"name":"propose_routine_modification","arguments":{"weekday":1,"removeExerciseName":"Push-up","replacementExerciseName":"Dip","reason":"Shoulder-friendly replacement"}}]}"""
+                    )
+                )
+        }
+        val engine = AiConversationEngine(
+            dispatcher = dispatcher(),
+            providerResolver = { provider }
+        )
+        val result = engine.run(
+            configuration = com.example.data.ai.AiProviderConfiguration(
+                provider = AiProviderId.GOOGLE,
+                apiKey = "test-key",
+                model = "test-model",
+                toolMode = AiToolMode.COMPATIBILITY
+            ),
+            systemInstruction = "coach",
+            messages = listOf(AiMessage(AiRole.USER, "Swap push-up for a shoulder-friendly move")),
+            accessPolicy = AiAccessPolicy.all
+        )
+
+        assertTrue(result.routineProposal != null)
+        assertEquals("I prepared a routine change for your approval.", result.text)
+        assertFalse(result.text.contains("tool_calls"))
+    }
+    @Test
     fun `invalid arguments are a structured error and never reach a handler`() = runBlocking {
         val result = dispatcher().dispatch(
             call(AiToolCatalog.SEARCH_RECENT_WORKOUTS, """{"daysBack":9999}"""),

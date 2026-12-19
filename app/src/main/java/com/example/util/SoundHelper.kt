@@ -32,9 +32,11 @@ object SoundHelper {
      * Plays the rest timer alert (~3 seconds):
      * "beep - beep - beep" (three short beeps) -> 1 second pause -> "beeeeeep" (one long beep).
      *
-     * Routes through the media stream so it stays audible on headphones and phone speakers.
+     * Uses the alarm stream so silent/DND profiles cannot suppress it, matching the
+     * alarm-usage vibration played beside it.
      */
     fun playRestDing(context: Context) {
+        var track: AudioTrack? = null
         try {
             val totalMs = ALERT_DURATION_MS
             val numSamples = (totalMs * SAMPLE_RATE) / 1000
@@ -51,7 +53,7 @@ object SoundHelper {
             writeTone(buffer, cursorMs, LONG_BEEP_MS, LONG_BEEP_FREQ, volume = 0.75)
 
             val audioAttributes = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
 
@@ -61,26 +63,33 @@ object SoundHelper {
                 .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                 .build()
 
-            val track = AudioTrack.Builder()
+            val created = AudioTrack.Builder()
                 .setAudioAttributes(audioAttributes)
                 .setAudioFormat(audioFormat)
                 .setBufferSizeInBytes(buffer.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
+            track = created
 
-            track.write(buffer, 0, buffer.size)
-            track.setVolume(1.0f)
-            track.play()
+            val written = created.write(buffer, 0, buffer.size)
+            if (written != buffer.size || created.state != AudioTrack.STATE_INITIALIZED) {
+                throw IllegalStateException("AudioTrack could not be written")
+            }
+            created.setVolume(1.0f)
+            created.play()
 
             // Automatically release the AudioTrack once the full alert has been played
             CoroutineScope(Dispatchers.Default).launch {
                 delay(totalMs + 300L)
                 try {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
+                    if (created.playState == AudioTrack.PLAYSTATE_PLAYING) created.stop()
+                    created.release()
                 } catch (_: Exception) {}
             }
         } catch (_: Exception) {
+            try {
+                track?.release()
+            } catch (_: Exception) {}
             playFallbackToneSequence()
         }
     }
@@ -122,7 +131,7 @@ object SoundHelper {
      */
     private fun playFallbackToneSequence() {
         try {
-            val toneGen = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+            val toneGen = ToneGenerator(AudioManager.STREAM_ALARM, 100)
             CoroutineScope(Dispatchers.Default).launch {
                 try {
                     repeat(3) {

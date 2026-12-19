@@ -59,13 +59,30 @@ data class AppVersion(
             if (parts.isEmpty() || parts.any { it.isEmpty() || it.toIntOrNull() == null }) return null
             val numbers = parts.map { it.toInt() }
 
-            // Anything after the numbers is the prerelease marker: "-beta.1", "+build.7", "rc2".
+            // Anything after the numbers is the prerelease/build suffix: "-beta.1", "+build.7",
+            // "rc2". Per SemVer, build metadata after '+' never affects precedence, so it is
+            // validated and dropped here; '-' introduces the prerelease. An empty prerelease or
+            // build ("5.2.0-", "5.2.0+") is malformed, not a stable version.
             val rest = cleaned.substring(numericPart.length).trim()
-            val prerelease = rest
-                .removePrefix("-")
-                .removePrefix("+")
-                .trim()
-                .takeIf { it.isNotEmpty() }
+            val prerelease: String?
+            when {
+                rest.isEmpty() -> prerelease = null
+                rest.startsWith("+") -> {
+                    if (!isValidDotIdentifiers(rest.drop(1))) return null
+                    prerelease = null
+                }
+                else -> {
+                    val withoutDash = rest.removePrefix("-")
+                    val pre = withoutDash.substringBefore('+')
+                    if (!isValidDotIdentifiers(pre)) return null
+                    if (withoutDash.contains('+') &&
+                        !isValidDotIdentifiers(withoutDash.substringAfter('+'))
+                    ) {
+                        return null
+                    }
+                    prerelease = pre
+                }
+            }
 
             return AppVersion(
                 numbers = numbers,
@@ -92,17 +109,77 @@ data class AppVersion(
             for (index in 0 until length) {
                 val myPart = myParts.getOrNull(index) ?: return -1
                 val theirPart = theirParts.getOrNull(index) ?: return 1
-                val myNumber = myPart.toIntOrNull()
-                val theirNumber = theirPart.toIntOrNull()
-                val comparison = when {
-                    myNumber != null && theirNumber != null -> myNumber.compareTo(theirNumber)
-                    myNumber != null -> -1
-                    theirNumber != null -> 1
-                    else -> myPart.compareTo(theirPart)
-                }
+                val comparison = compareIdentifier(myPart, theirPart)
                 if (comparison != 0) return comparison
             }
             return 0
+        }
+
+        /** A valid dot-separated identifier list: every part non-empty ASCII letter/digit/hyphen. */
+        private fun isValidDotIdentifiers(value: String): Boolean =
+            value.isNotEmpty() && value.split('.').all { part ->
+                part.isNotEmpty() && part.all { char ->
+                    char in '0'..'9' || char in 'A'..'Z' || char in 'a'..'z' || char == '-'
+                }
+            }
+
+        private fun isNumericIdentifier(value: String): Boolean =
+            value.isNotEmpty() && value.all { it in '0'..'9' }
+
+        /** Length-aware numeric compare for digit strings of any size (no Int/Long overflow). */
+        private fun compareNumericStrings(mine: String, theirs: String): Int {
+            val myTrimmed = mine.trimStart('0')
+            val theirTrimmed = theirs.trimStart('0')
+            if (myTrimmed.length != theirTrimmed.length) {
+                return myTrimmed.length.compareTo(theirTrimmed.length)
+            }
+            return myTrimmed.compareTo(theirTrimmed)
+        }
+
+        /**
+         * Compares one prerelease identifier. Pure-numeric identifiers compare numerically and
+         * sort before alphanumeric ones (SemVer); alphanumeric identifiers compare by their
+         * letter/digit runs, so "rc10" is newer than "rc2" instead of sorting lexicographically.
+         */
+        private fun compareIdentifier(mine: String, theirs: String): Int {
+            val myNumeric = isNumericIdentifier(mine)
+            val theirNumeric = isNumericIdentifier(theirs)
+            return when {
+                myNumeric && theirNumeric -> compareNumericStrings(mine, theirs)
+                myNumeric -> -1
+                theirNumeric -> 1
+                else -> compareIdentifierRuns(mine, theirs)
+            }
+        }
+
+        private fun compareIdentifierRuns(mine: String, theirs: String): Int {
+            val myRuns = splitRuns(mine)
+            val theirRuns = splitRuns(theirs)
+            val length = minOf(myRuns.size, theirRuns.size)
+            for (index in 0 until length) {
+                val (myDigit, myRun) = myRuns[index]
+                val (theirDigit, theirRun) = theirRuns[index]
+                val comparison = when {
+                    myDigit && theirDigit -> compareNumericStrings(myRun, theirRun)
+                    myDigit != theirDigit -> if (myDigit) -1 else 1
+                    else -> myRun.compareTo(theirRun)
+                }
+                if (comparison != 0) return comparison
+            }
+            return myRuns.size.compareTo(theirRuns.size)
+        }
+
+        private fun splitRuns(value: String): List<Pair<Boolean, String>> {
+            val runs = mutableListOf<Pair<Boolean, String>>()
+            var start = 0
+            while (start < value.length) {
+                val digit = value[start] in '0'..'9'
+                var end = start + 1
+                while (end < value.length && (value[end] in '0'..'9') == digit) end++
+                runs += digit to value.substring(start, end)
+                start = end
+            }
+            return runs
         }
     }
 }

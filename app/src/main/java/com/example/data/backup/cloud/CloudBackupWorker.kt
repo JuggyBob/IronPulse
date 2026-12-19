@@ -6,6 +6,7 @@
  */
 package com.example.data.backup.cloud
 
+import com.example.data.locale.AppLocale
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -22,16 +23,19 @@ class CloudBackupWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun doWork(): Result {
-        val preferences = CloudBackupPreferences(applicationContext)
+        // 22-002: cold background entry point - resolve strings in the persisted app
+        // language on pre-33 devices instead of the system locale.
+        val localizedContext = AppLocale.wrapPersisted(applicationContext)
+        val preferences = CloudBackupPreferences(localizedContext)
         val config = preferences.config.value
         if (!config.isConfigured || !config.autoBackupEnabled) return Result.success()
 
         val backupManager = UserDataBackupManager(
-            context = applicationContext,
+            context = localizedContext,
             db = AppDatabase.getInstance(applicationContext)
         )
         val runner = CloudBackupRunner(
-            context = applicationContext,
+            context = localizedContext,
             backupManager = backupManager,
             preferences = preferences
         )

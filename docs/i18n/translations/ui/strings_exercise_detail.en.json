@@ -1,0 +1,334 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_exercise_detail.xml",
+  "entry_count": 29,
+  "entries": [
+    {
+      "key": "exercise_detail_add_own_media",
+      "en": "Add your own photo / video",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Own media actions."
+      ]
+    },
+    {
+      "key": "exercise_detail_add_set",
+      "en": "Add Set",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_added_weight",
+      "en": "Added weight",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise type tags."
+      ]
+    },
+    {
+      "key": "exercise_detail_ai_generated",
+      "en": "AI generated",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_body_parts_trained",
+      "en": "BODY PARTS TRAINED",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_detail_bodyweight",
+      "en": "Bodyweight",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_choose_body_part",
+      "en": "Choose a body part",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_clear",
+      "en": "Clear",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_created_by_you",
+      "en": "Created by you",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_default_rest",
+      "en": "DEFAULT REST",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_detail_done",
+      "en": "Done",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_edit_exercise_a11y",
+      "en": "Edit this exercise",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_equipment_category",
+      "en": "%1$s • %2$s",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "exercise_detail_fields_you_log",
+      "en": "FIELDS YOU LOG",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Section titles."
+      ]
+    },
+    {
+      "key": "exercise_detail_instructions_title",
+      "en": "INSTRUCTIONS",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_detail_muscle_filter_hint",
+      "en": "The exercise list is filtered to the muscles you pick.",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_no_automatic_rest",
+      "en": "No automatic rest",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_no_muscle_match",
+      "en": "No muscle matches \\\"%1$s\\\".",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "exercise_detail_off",
+      "en": "Off",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_remove_media",
+      "en": "Remove",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_replace_media",
+      "en": "Replace",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_rest_explanation",
+      "en": "Used when this exercise starts a quick workout or a new routine. A saved routine\\'s own rest setting still wins.",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "exercise_detail_rest_seconds_after_each_set",
+      "en": "Rest %1$ds after each set",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Per-exercise default rest."
+      ]
+    },
+    {
+      "key": "exercise_detail_rest_step_hint",
+      "en": "15-second steps",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_search_muscle_hint",
+      "en": "Search a muscle (e.g. glutes)",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_seconds_short",
+      "en": "%1$ds",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_standard_weight",
+      "en": "Standard weight",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_detail_targets_title",
+      "en": "TARGETS",
+      "feature_file": "strings_exercise_detail.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    }
+  ]
+}

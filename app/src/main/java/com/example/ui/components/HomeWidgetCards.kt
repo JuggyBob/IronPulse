@@ -261,6 +261,7 @@ fun HomeWeeklyGoalWidget(
     workouts: Int,
     goal: Int,
     onCustomize: () -> Unit,
+    expressive: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val safeGoal = goal.coerceIn(1, 7)
@@ -317,8 +318,9 @@ fun HomeWeeklyGoalWidget(
             }
 
             Row(verticalAlignment = Alignment.Bottom) {
-                Text(
+                AnimatedCounterText(
                     text = workouts.toString(),
+                    expressive = expressive,
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                     color = TextWhite
                 )
@@ -337,15 +339,15 @@ fun HomeWeeklyGoalWidget(
                 )
             }
 
-            LinearProgressIndicator(
-                progress = { progress },
+            ExpressiveProgressBar(
+                progress = progress,
+                expressive = expressive,
+                color = if (reached) MintGreen else ElectricCyan,
+                trackColor = DarkSurfaceVariant,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(6.dp)
-                    .clip(CircleShape)
                     .testTag("home_goal_progress"),
-                color = if (reached) MintGreen else ElectricCyan,
-                trackColor = DarkSurfaceVariant
+                height = 6.dp
             )
 
             Text(
@@ -502,59 +504,4 @@ internal fun WeeklyGoalStepper(
 }
 
 /** The goal card's own customization dialog, opened from its tune button. */
-@Composable
-fun WeeklyGoalDialog(
-    goal: Int,
-    onDismiss: () -> Unit,
-    onSave: (Int) -> Unit
-) {
-    var draft by remember(goal) { mutableStateOf(goal.coerceIn(1, 7)) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        modifier = Modifier.testTag("weekly_goal_dialog"),
-        title = {
-            Text(
-                text = stringResource(R.string.home_goal_dialog_title),
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = TextWhite
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    text = stringResource(R.string.home_goal_dialog_message),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted
-                )
-                WeeklyGoalStepper(goal = draft, onGoalChange = { draft = it })
-                Text(
-                    text = stringResource(R.string.home_goal_target_note),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { onSave(draft) },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = ElectricCyan,
-                    contentColor = OnAccent
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("weekly_goal_save")
-            ) {
-                Text(stringResource(R.string.home_save), color = OnAccent, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("weekly_goal_cancel")
-            ) {
-                Text(stringResource(R.string.home_cancel), color = TextMuted)
-            }
-        }
-    )
-}
+

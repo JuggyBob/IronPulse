@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "zh-CN",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "身体直立，双手各握一只哑铃，掌心朝前。上臂贴近身体，手肘收拢。保持手腕挺直，缓慢将哑铃向上弯举至肩部。在顶点稍作停顿，然后缓慢将哑铃放回起始位置。重复至目标次数。"
     },
     {
-      "id": "5202",
-      "name": "负重引体向上",
-      "category": "背",
-      "equipment": "负重腰带 / 引体向上杆",
-      "target": "背阔肌",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "负重反握引体向上",
       "category": "背",
@@ -15853,15 +15844,6 @@
       "name": "负重反向划船",
       "category": "背",
       "equipment": "杠铃 & 负重背心",
-      "target": "背阔肌",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "负重双力臂",
-      "category": "背",
-      "equipment": "负重腰带 / 引体向上杆",
       "target": "背阔肌",
       "secondaryMuscles": [],
       "instructions": ""

@@ -93,15 +93,25 @@ class WarmupMetricTest {
 
     @Test
     fun `classification is independent per set`() {
+        // The previous version filtered its own input list and asserted counts, calling no
+        // production code. Exercise the production classification: only set 2 is a working
+        // set, and reclassifying one set never changes its neighbours' treatment.
         val sets = listOf(
             set(reps = 10, weight = 40.0, warmup = true, setNumber = 1),
             set(reps = 8, weight = 80.0, setNumber = 2),
             set(reps = 8, weight = 80.0, warmup = true, setNumber = 3)
         )
-        assertEquals(setOf(1, 3), sets.filter { it.isWarmup }.map { it.setNumber }.toSet())
-        assertEquals(listOf(2), sets.filter { !it.isWarmup }.map { it.setNumber })
-        // Reading or changing one set never changes its neighbours.
-        assertEquals(2, sets.count { it.isWarmup })
-        assertEquals(1, sets.count { !it.isWarmup })
+        assertEquals(listOf(2), WorkoutMetrics.workingSets(sets).map { it.setNumber })
+        assertEquals(8, WorkoutMetrics.maxWorkingReps(sets))
+        assertEquals(80.0, WorkoutMetrics.bestWorkingSet(sets) { 75.0 }!!.weight, 0.001)
+
+        // Flipping set 3 to a working set (and set 2 to a warm-up) moves only those sets.
+        val flipped = listOf(
+            sets[0],
+            sets[1].copy(isWarmup = true),
+            sets[2].copy(isWarmup = false)
+        )
+        assertEquals(listOf(3), WorkoutMetrics.workingSets(flipped).map { it.setNumber })
+        assertEquals(listOf(2), WorkoutMetrics.workingSets(sets).map { it.setNumber })
     }
 }

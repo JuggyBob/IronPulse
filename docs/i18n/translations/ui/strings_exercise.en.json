@@ -1,0 +1,906 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_exercise.xml",
+  "entry_count": 82,
+  "entries": [
+    {
+      "key": "exercise_bmi_unavailable",
+      "en": "—",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "non-ASCII symbol(s) present: — - preserve code points",
+        "xml context: Placeholder used when no BMI can be computed. Not a word."
+      ]
+    },
+    {
+      "key": "exercise_body_part_back",
+      "en": "Back",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_chest",
+      "en": "Chest",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Body-part display labels. Keys map from the stored canonical Title Case value."
+      ]
+    },
+    {
+      "key": "exercise_body_part_lower_arms",
+      "en": "Lower Arms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_lower_legs",
+      "en": "Lower Legs",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_neck",
+      "en": "Neck",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_shoulders",
+      "en": "Shoulders",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_upper_arms",
+      "en": "Upper Arms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_upper_legs",
+      "en": "Upper Legs",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_body_part_waist",
+      "en": "Waist",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_arms",
+      "en": "Arms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_back",
+      "en": "Back",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_calisthenics",
+      "en": "Calisthenics",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_chest",
+      "en": "Chest",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Muscle-group filter chips and muscle-map region labels."
+      ]
+    },
+    {
+      "key": "exercise_category_core",
+      "en": "Core",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_legs",
+      "en": "Legs",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_category_shoulders",
+      "en": "Shoulders",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_effort_empty",
+      "en": "-",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_effort_hold",
+      "en": "%1$ss hold",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_effort_minutes",
+      "en": "%1$s min",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_effort_minutes_seconds",
+      "en": "%1$s:%2$s min",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_effort_none",
+      "en": "None",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_effort_not_logged",
+      "en": "Not logged",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: the descriptive words are translated."
+      ]
+    },
+    {
+      "key": "exercise_effort_reps",
+      "en": "%1$s reps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Recorded-effort text assembled by WorkoutMetrics."
+      ]
+    },
+    {
+      "key": "exercise_effort_rir_max",
+      "en": "RIR 4+",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_effort_rir_value",
+      "en": "RIR %1$s",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_effort_rpe_value",
+      "en": "RPE %1$s",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "exercise_effort_seconds",
+      "en": "%1$ss",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_field_added_unit",
+      "en": "Added (%1$s)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_added_weight",
+      "en": "Added weight",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_distance",
+      "en": "Distance",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_distance_unit",
+      "en": "Distance (%1$s)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_hold_seconds",
+      "en": "Hold (seconds)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_hold_short",
+      "en": "Hold (s)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_reps",
+      "en": "Reps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise field labels: metadata panels and the workout/editor inputs."
+      ]
+    },
+    {
+      "key": "exercise_field_time_seconds",
+      "en": "Time (minutes)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_time_short",
+      "en": "Time (min)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_weight",
+      "en": "Weight",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_field_weight_unit",
+      "en": "Weight (%1$s)",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_load_added",
+      "en": "+%1$s %2$s",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_load_body_weight_note",
+      "en": "\" (+%1$s %2$s BW)\"",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "Android quoted value - leading/trailing space is significant",
+        "xml context: Quoted to preserve the leading space before the parenthetical body-weight note."
+      ]
+    },
+    {
+      "key": "exercise_load_body_weight_only",
+      "en": "%1$s %2$s BW",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "exercise_load_own_body_weight",
+      "en": "Own body weight",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_load_value",
+      "en": "%1$s %2$s",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Load text assembled by WorkoutMetrics."
+      ]
+    },
+    {
+      "key": "exercise_muscle_arms",
+      "en": "Arms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_back",
+      "en": "Back",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_chest",
+      "en": "Chest",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_core",
+      "en": "Core",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_forearms",
+      "en": "Forearms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_full_body",
+      "en": "Full Body",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_glutes",
+      "en": "Glutes",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_legs",
+      "en": "Legs",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_shoulders",
+      "en": "Shoulders",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_muscle_traps",
+      "en": "Traps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_abdominals",
+      "en": "Abdominals",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_abductors",
+      "en": "Abductors",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_adductors",
+      "en": "Adductors",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_ankles",
+      "en": "Ankles",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_biceps",
+      "en": "Biceps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_calves",
+      "en": "Calves",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_cardiovascular_system",
+      "en": "Cardiovascular System",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_deltoids",
+      "en": "Deltoids",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_forearms",
+      "en": "Forearms",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_full_body",
+      "en": "Full Body",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_glutes",
+      "en": "Glutes",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_hamstrings",
+      "en": "Hamstrings",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_hip_flexors",
+      "en": "Hip Flexors",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_lats",
+      "en": "Lats",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_lower_back",
+      "en": "Lower Back",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_neck",
+      "en": "Neck",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_obliques",
+      "en": "Obliques",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_pectorals",
+      "en": "Pectorals",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Target-muscle display labels for the exercise editor dropdown."
+      ]
+    },
+    {
+      "key": "exercise_target_quadriceps",
+      "en": "Quadriceps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_rotator_cuff",
+      "en": "Rotator Cuff",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_serratus_anterior",
+      "en": "Serratus Anterior",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_soleus",
+      "en": "Soleus",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_tibialis",
+      "en": "Tibialis",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_trapezius",
+      "en": "Trapezius",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_triceps",
+      "en": "Triceps",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_target_upper_back",
+      "en": "Upper Back",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "exercise_tracked_sets",
+      "en": "Sets",
+      "feature_file": "strings_exercise.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

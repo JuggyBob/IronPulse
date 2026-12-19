@@ -307,6 +307,7 @@
     <!-- App font picker. Family names are brand names and stay untranslated. -->
     <string name="settings_font_title" translatable="true">Font</string>
     <string name="settings_font_subtitle" translatable="true">Choose the typeface used across IronPulse.</string>
+    <string name="settings_font_two_weights_note">Bundled fonts ship Regular and Bold faces; Medium and SemiBold use the nearest available face.</string>
     <string name="settings_font_current" translatable="true">Current: %1$s</string>
     <string name="settings_font_default_name" translatable="true">System default</string>
     <string name="settings_font_dialog_title" translatable="true">App font</string>
@@ -349,6 +350,13 @@
     <string name="settings_autosave_subtitle" translatable="true">How often the workout in progress is saved. The timer in the workout flashes its cloud on every save.</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">Pause workout timer when app closes</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">Freezes the elapsed timer when you leave the app. The workout itself is restored as before; tap the timer to resume it.</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">Auto-pause after inactivity</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">Pauses the workout timer when nothing is logged or changed for the chosen time. Rest timers keep running.</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">Pause after</string>
+    <string name="workout_timer_pause_a11y" translatable="true">Pause workout timer</string>
+    <string name="workout_timer_resume_a11y" translatable="true">Resume workout timer</string>
     <string name="settings_rest_vibration_title" translatable="true">Rest timer vibration</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">Vibrate when a rest period finishes.</string>
     <string name="settings_rest_sound_title" translatable="true">Rest timer sound</string>
@@ -359,6 +367,9 @@
 
     <!-- Revert to original database card and confirmation. -->
     <string name="settings_revert_catalog_title" translatable="true">Revert to Original Database</string>
+    <string name="settings_revert_failed">The revert did not finish. Please check the exercise library.</string>
+    <string name="settings_revert_done">Catalog reverted: %1$d restored, %2$d user-created removed, %3$d AI-created removed.</string>
+    <string name="settings_revert_running">Reverting catalog…</string>
     <string name="settings_revert_catalog_description" translatable="true">Restores every IronPulse library exercise to the values it shipped with, undoing any library edits. Use this if an edit went wrong.</string>
     <string name="settings_keep_after_reverting" translatable="true">KEEP AFTER REVERTING</string>
     <string name="settings_keep_my_exercises_title" translatable="true">My custom exercises</string>

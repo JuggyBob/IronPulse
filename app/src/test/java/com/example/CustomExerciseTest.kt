@@ -183,47 +183,10 @@ class CustomExerciseTest {
         assertNull(repository.getEditableExerciseById(builtInId))
     }
 
-    @Test
-    fun `the backfill only flags exercises that are not part of the shipped library`() = runBlocking {
-        val builtIn = builtInExercise()
-        val builtInId = db.exerciseDao().insert(builtIn)
-        val aiId = db.exerciseDao().insert(
-            Exercise(
-                name = "Legacy AI Exercise",
-                category = MuscleCategory.LEGS,
-                exerciseType = ExerciseType.STANDARD_WEIGHT,
-                equipment = "Barbell"
-            )
-        )
-        val userId = repository.createUserExercise(
-            Exercise(
-                name = "Z-Bar Curl",
-                category = MuscleCategory.ARMS,
-                exerciseType = ExerciseType.STANDARD_WEIGHT,
-                equipment = "EZ-Bar"
-            )
-        )
-
-        // This is exactly what MainViewModel.backfillAiGeneratedExercises does on start up
-        val builtInNames = setOf(builtInExercise().name.trim())
-        suspend fun runBackfill() {
-            db.exerciseDao().getAllExercises().first()
-                .filter { !it.isCustom && !it.isAiGenerated && it.name.trim() !in builtInNames }
-                .forEach { repository.markExerciseAsAiGenerated(it.id) }
-        }
-        runBackfill()
-
-        val byId = db.exerciseDao().getAllExercises().first().associateBy { it.id }
-        assertFalse("the shipped library must stay locked", byId[builtInId]!!.isAiGenerated)
-        assertTrue("the exercise stored by an older AI parse must be flagged", byId[aiId]!!.isAiGenerated)
-        assertFalse("the user's own exercise must not be re-flagged", byId[userId]!!.isAiGenerated)
-        assertEquals(listOf("Legacy AI Exercise"), repository.getAiGeneratedExercises().first().map { it.name })
-
-        // Running it again on the next app start changes nothing
-        runBackfill()
-        assertFalse(db.exerciseDao().getAllExercises().first().first { it.id == userId }.isAiGenerated)
-        assertEquals(listOf("Legacy AI Exercise"), repository.getAiGeneratedExercises().first().map { it.name })
-    }
+    // The startup backfill is covered end-to-end against the production
+    // MainViewModel.backfillAiGeneratedExercises in BackfillAiGeneratedExercisesTest
+    // (39-005). The previous version of this test re-implemented the production
+    // filter inline here, so a production predicate change passed undetected.
 
     @Test
     fun `delete app data keeps every exercise in the database`() = runBlocking {
@@ -270,6 +233,26 @@ class CustomExerciseTest {
         // A different, more specific exercise already exists
         assertEquals("Weighted Pull-up", RoutineParser.findMatchingExercise("pull up", library)?.name)
         assertEquals("Barbell Bench Press", RoutineParser.findMatchingExercise("barbell bench", library)?.name)
+    }
+
+    @Test
+    fun `a more specific exercise name is not a duplicate`() {
+        val library = listOf(
+            Exercise(id = 1, name = "Handstand Push-Up", category = MuscleCategory.SHOULDERS, exerciseType = ExerciseType.PURE_BODYWEIGHT, equipment = "Bodyweight"),
+            Exercise(id = 2, name = "Dumbbell Row", category = MuscleCategory.BACK, exerciseType = ExerciseType.STANDARD_WEIGHT, equipment = "Dumbbell")
+        )
+
+        // Adding a qualifier describes a different movement. The parser matcher is generous on
+        // purpose; the duplicate check must not borrow that generosity or the athlete cannot store
+        // the variation they actually train.
+        assertNull(RoutineParser.findDuplicateExercise("Wall Supported Handstand Push-Up", library))
+        assertNull(RoutineParser.findDuplicateExercise("Single Arm Dumbbell Row", library))
+        assertNull(RoutineParser.findDuplicateExercise("Deficit Handstand Push-Up", library))
+
+        // Equivalent spelling, plurals and word order are still duplicates.
+        assertEquals("Handstand Push-Up", RoutineParser.findDuplicateExercise("handstand push up", library)?.name)
+        assertEquals("Handstand Push-Up", RoutineParser.findDuplicateExercise("Push-Up Handstand", library)?.name)
+        assertEquals("Dumbbell Row", RoutineParser.findDuplicateExercise("dumbbell rows", library)?.name)
     }
 
     @Test

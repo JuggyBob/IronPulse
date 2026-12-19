@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import android.content.Context
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +22,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -42,167 +46,7 @@ import com.example.ui.theme.OnAccent
 /**
  * Dialog allowing user to select which specific day's workout to start from a multi-day routine.
  */
-@Composable
-fun SelectRoutineDayDialog(
-    routineName: String,
-    days: List<RoutineDay>,
-    onSelectDay: (RoutineDay) -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        titleContentColor = TextWhite,
-        textContentColor = TextMuted,
-        shape = RoundedCornerShape(20.dp),
-        modifier = Modifier.testTag("select_routine_day_dialog"),
-        title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(ElectricCyan.copy(alpha = 0.15f), CircleShape)
-                        .border(1.dp, ElectricCyan.copy(alpha = 0.4f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.FitnessCenter,
-                        contentDescription = null,
-                        tint = ElectricCyan,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                Column {
-                    Text(
-                        text = stringResource(R.string.routine_select_training_day_title),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = TextWhite
-                    )
-                    Text(
-                        text = routineName,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = ElectricCyan,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        },
-        text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = pluralStringResource(
-                        R.plurals.routine_select_training_day_message, days.size, days.size
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 380.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    items(days, key = { it.weekday }) { day ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onSelectDay(day) }
-                                .testTag("select_day_item_${day.weekday}"),
-                            colors = CardDefaults.cardColors(containerColor = DarkSurfaceVariant),
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, DarkBorder)
-                        ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(30.dp)
-                                                .background(DarkBg, CircleShape)
-                                                .border(1.dp, ElectricCyan, CircleShape),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = Weekday.initial(day.weekday),
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = ElectricCyan
-                                            )
-                                        }
-                                        Column {
-                                            Text(
-                                                text = RoutineSchedule.dayLabel(day),
-                                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                                color = TextWhite
-                                            )
-                                            Text(
-                                                text = pluralStringResource(
-                                                    R.plurals.routine_prescribed_exercises,
-                                                    day.exercises.size, day.exercises.size
-                                                ),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MintGreen
-                                            )
-                                        }
-                                    }
-                                    Button(
-                                        onClick = { onSelectDay(day) },
-                                        colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                        shape = RoundedCornerShape(8.dp),
-                                        modifier = Modifier.height(34.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.PlayArrow,
-                                            contentDescription = null,
-                                            tint = OnAccent,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text(
-                                            text = stringResource(R.string.routine_start_button),
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = OnAccent
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = day.exercises.joinToString(" • ") { "${it.exerciseName} (${RoutineParser.shortPrescription(it.prescription, it.equipment).ifBlank { "${it.targetSets}x${it.targetReps}" }})" },
-                                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp),
-                                    color = TextMuted,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("dismiss_select_day_button")
-            ) {
-                Text(stringResource(R.string.routine_cancel_button), color = TextMuted)
-            }
-        }
-    )
-}
+
 
 /**
  * Formats routine exercises for display, replacing raw JSON with a clean, structured UI.
@@ -218,6 +62,7 @@ fun RoutineExerciseListDisplay(
     onToggleExpand: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val days = remember(routine.exercisesJson, allExercises) {
         RoutineParser.parseDays(routine.exercisesJson, allExercises)
     }
@@ -243,7 +88,7 @@ fun RoutineExerciseListDisplay(
                                 Text(
                                     text = stringResource(
                                         R.string.routine_day_exercise_count_short,
-                                        Weekday.shortName(day.weekday), day.exercises.size
+                                        Weekday.shortName(context, day.weekday), day.exercises.size
                                     ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = ElectricCyan,
@@ -260,7 +105,7 @@ fun RoutineExerciseListDisplay(
                     Text(
                         text = stringResource(
                             R.string.routine_day_preview,
-                            Weekday.name(trainingDays.first().weekday), firstDayPreview
+                            Weekday.name(context, trainingDays.first().weekday), firstDayPreview
                         ) + if (trainingDays.first().exercises.size > 3 || trainingDays.size > 1) " ..." else "",
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
                         color = TextWhite,
@@ -310,7 +155,7 @@ fun RoutineExerciseListDisplay(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = RoutineSchedule.dayLabel(day),
+                                        text = localizedDayLabel(context, day),
                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                         color = TextWhite,
                                         maxLines = 1,
@@ -443,7 +288,7 @@ private fun localizedExerciseNames(
     return names
 }
 
-private fun formatExerciseNameForWrap(name: String): String {
+internal fun formatExerciseNameForWrap(name: String): String {
     if (name.isBlank()) return name
     return name.split(" ").joinToString(" ") { word ->
         if (word.contains("-") || word.contains("\u00AD") || word.length < 8) {
@@ -469,7 +314,7 @@ private fun formatExerciseNameForWrap(name: String): String {
 }
 
 @Composable
-private fun RoutineExerciseItemRow(
+internal fun RoutineExerciseItemRow(
     index: Int,
     item: RoutineExerciseItem,
     allExercises: List<Exercise>
@@ -508,6 +353,7 @@ private fun RoutineExerciseItemRow(
     } else {
         null
     }
+    val fontScale = LocalDensity.current.fontScale
 
     Surface(
         color = DarkBg.copy(alpha = 0.65f),
@@ -520,12 +366,14 @@ private fun RoutineExerciseItemRow(
                 .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 8.dp)
         ) {
-            // Estimate the combined tag width in dp based on labelSmall bold (~6.6dp per char)
-            // plus the small gap and the two lots of chip padding/borders.
-            val estimatedTagWidth = remember(displayPrescription, restLabel) {
+            // Estimate the combined tag width in dp based on labelSmall bold (~6.6dp per char
+            // at fontScale 1.0: sp text scales with the user's font setting, dp estimates must
+            // too, or tags overflow at large font scales). The rest tag's timer icon plus its
+            // spacing (~14dp, unscaled) is counted when a rest label is present.
+            val estimatedTagWidth = remember(displayPrescription, restLabel, fontScale) {
                 val restChars = restLabel?.length ?: 0
-                ((displayPrescription.length + restChars) * 6.6f).dp +
-                    (if (restLabel != null) 4.dp else 0.dp) + 22.dp
+                ((displayPrescription.length + restChars) * 6.6f * fontScale).dp +
+                    (if (restLabel != null) 18.dp else 0.dp) + 22.dp
             }
 
             // Total available width for content minus the index "$index." (~24dp) and spacers (~10dp)
@@ -536,7 +384,7 @@ private fun RoutineExerciseItemRow(
             // i.e., remaining space for the exercise name is squashed so much that it becomes completely
             // unreadable (less than 80dp, which is where 2-3 character lines occur).
             // Normal squashing (e.g. 90dp-200dp) is completely readable and stays on the same line.
-            val shouldStackTag = remainingForName < 80.dp || (estimatedTagWidth > (rowAvailableWidth * 0.68f) && rowAvailableWidth < 300.dp)
+            val shouldStackTag = remainingForName < (80.dp * fontScale) || (estimatedTagWidth > (rowAvailableWidth * 0.68f) && rowAvailableWidth < 300.dp)
 
             if (shouldStackTag) {
                 // Stacked layout: Exercise details on top, green tag on new line underneath
@@ -685,6 +533,17 @@ private fun RoutineRestTag(label: String) {
 }
 
 /** Formats a rest duration as `45s`, `2m` or `1m 30s`. */
+/** Localized equivalent of RoutineSchedule.dayLabel: weekday name in the app locale, with the
+ *  day's own title appended unless it merely repeats the weekday (in either language). */
+internal fun localizedDayLabel(context: Context, day: RoutineDay): String {
+    val name = Weekday.name(context, day.weekday)
+    val title = day.dayTitle.trim()
+    val repeatsWeekday = title.isEmpty() ||
+        title.equals(name, ignoreCase = true) ||
+        title.equals(Weekday.name(day.weekday), ignoreCase = true)
+    return if (repeatsWeekday) name else "$name: $title"
+}
+
 internal fun formatRestDuration(seconds: Int): String {
     val safe = seconds.coerceAtLeast(0)
     return when {

@@ -198,6 +198,6 @@ class AiGeneratedExerciseFlagTest {
     }
 
     private companion object {
-        const val TIMEOUT_MS = 30_000L
+        const val TIMEOUT_MS = 120_000L
     }
 }

@@ -2,6 +2,7 @@ package com.example.data.model
 
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 /**
  * Turns the JSON an AI answer carries into the seven weekday slots of a routine.
@@ -21,6 +22,16 @@ import org.json.JSONObject
  * The result always has seven days. A day with no exercises in it is a rest day.
  */
 object AiRoutineSchedule {
+
+    // Generous caps so a runaway answer cannot amplify into an unbounded object graph.
+    private const val MAX_DAYS = 31
+    private const val MAX_EXERCISES_PER_DAY = 100
+    private const val MAX_EXERCISES = 500
+    private const val MAX_DROP_SETS_PER_EXERCISE = 50
+    private val supersetIdPattern = Regex("[A-Za-z0-9_-]{1,80}")
+
+    private fun finiteInRange(value: Double, max: Double): Double =
+        if (value.isFinite()) value.coerceIn(0.0, max) else 0.0
 
     /**
      * The outcome of reading an AI answer.
@@ -96,7 +107,7 @@ object AiRoutineSchedule {
         // it is a rest day and is kept as such.
         val daysArray = root.optJSONArray("days")
         if (daysArray != null && daysArray.length() > 0) {
-            for (d in 0 until daysArray.length()) {
+            for (d in 0 until minOf(daysArray.length(), MAX_DAYS)) {
                 val dayObj = daysArray.optJSONObject(d) ?: continue
                 val weekday = weekdayNamedIn(dayObj)
                 val focus = dayObj.optString(
@@ -105,7 +116,7 @@ object AiRoutineSchedule {
                 )
                 val note = RoutineParser.cleanNoteText(dayObj.optString("note", ""))
                 val exercises = dayObj.optJSONArray("exercises") ?: JSONArray()
-                for (j in 0 until exercises.length()) {
+                for (j in 0 until minOf(exercises.length(), MAX_EXERCISES_PER_DAY)) {
                     val exObj = exercises.optJSONObject(j) ?: continue
                     val item = readExercise(exObj, resolveExercise, weekday, focus, note)
                     if (item != null) {
@@ -125,20 +136,25 @@ object AiRoutineSchedule {
 
         // The flat form: one list of exercises, each saying which day it belongs to.
         if (items.isEmpty()) {
-            val notesByWeekday = readDayNotes(root.optJSONArray("day_notes"))
+            val (notesByWeekday, notesBySlot) = readDayNotes(root.optJSONArray("day_notes"))
             val exercises = root.optJSONArray("exercises")
             if (exercises != null) {
                 var slot = 1
-                for (i in 0 until exercises.length()) {
+                for (i in 0 until minOf(exercises.length(), MAX_EXERCISES)) {
                     val exObj = exercises.optJSONObject(i) ?: continue
                     val weekday = weekdayNamedIn(exObj)
                     val focus = exObj.optString("dayTitle", "")
                     val item = readExercise(exObj, resolveExercise, weekday, focus, "")
                     if (item != null) {
                         val itemSlot = slotOf(exObj, slot)
+                        val note = if (weekday > 0) {
+                            notesByWeekday[weekday].orEmpty()
+                        } else {
+                            notesBySlot[itemSlot].orEmpty()
+                        }
                         items.add(
                             ScheduledWorkout(
-                                item = item.copy(dayNote = notesByWeekday[weekday].orEmpty()),
+                                item = item.copy(dayNote = note),
                                 weekday = weekday,
                                 slot = itemSlot
                             )
@@ -165,7 +181,10 @@ object AiRoutineSchedule {
         return Parsed(
             routineName = root.optString("routine_name", ""),
             routineGoal = root.optString("routine_goal", ""),
-            days = RoutineSchedule.buildDays(items, weekStartsOnMonday),
+            // AI-supplied superset ids are untrusted: keep only valid adjacent same-day pairs.
+            days = RoutineSchedule.buildDays(items, weekStartsOnMonday).map { day ->
+                day.copy(exercises = SupersetRules.normalize(day.exercises))
+            },
             isValid = true,
             errorReason = ""
         )
@@ -189,8 +208,10 @@ object AiRoutineSchedule {
             val raw = obj.opt("day")
             if (raw is String) {
                 val text = raw.trim()
+                // A number written as a string is still a position, not a weekday. This must be
+                // checked before fromName, which would read "3" as the ISO weekday Wednesday.
+                if (text.toIntOrNull() != null) return 0
                 Weekday.fromName(text)?.let { return it }
-                // A number written as a string is still a position, not a weekday.
                 return 0
             }
             // A number: the old position in the routine, which the schedule fills in from the
@@ -200,18 +221,28 @@ object AiRoutineSchedule {
         return 0
     }
 
-    /** The notes the answer attached to its days, keyed by weekday. */
-    private fun readDayNotes(notes: JSONArray?): Map<Int, String> {
-        if (notes == null) return emptyMap()
-        val result = mutableMapOf<Int, String>()
+    /**
+     * The notes the answer attached to its days, keyed by weekday and by numeric day position.
+     * Position-keyed notes are resolved through the same slot logic as the exercises, so a note
+     * addressed to old-style day 2 is not silently dropped.
+     */
+    private fun readDayNotes(notes: JSONArray?): Pair<Map<Int, String>, Map<Int, String>> {
+        if (notes == null) return emptyMap<Int, String>() to emptyMap()
+        val byWeekday = mutableMapOf<Int, String>()
+        val bySlot = mutableMapOf<Int, String>()
         for (i in 0 until notes.length()) {
             val obj = notes.optJSONObject(i) ?: continue
-            val weekday = weekdayNamedIn(obj)
-            if (weekday <= 0) continue
             val note = RoutineParser.cleanNoteText(obj.optString("note", ""))
-            if (note.isNotBlank()) result[weekday] = note
+            if (note.isBlank()) continue
+            val weekday = weekdayNamedIn(obj)
+            if (weekday > 0) {
+                byWeekday[weekday] = note
+            } else {
+                val slot = slotOf(obj, 0)
+                if (slot > 0) bySlot[slot] = note
+            }
         }
-        return result
+        return byWeekday to bySlot
     }
 
     /**
@@ -260,20 +291,23 @@ object AiRoutineSchedule {
         fun supports(field: ExerciseField): Boolean = fields == null || field in fields
 
         val sets = obj.optInt("sets", 3).coerceIn(1, 10)
-        var hold = obj.optInt("holdSeconds", 0).coerceAtLeast(0)
-        var reps = obj.optInt("reps", 8).coerceAtLeast(0)
+        var hold = obj.optInt("holdSeconds", 0).coerceIn(0, 86400)
+        var reps = obj.optInt("reps", 8).coerceIn(0, 100)
         // A rep based movement must never end up as a hold only set.
         if (reps <= 0 && hold <= 0) reps = 8
-        var weight = obj.optDouble("weight", 0.0).coerceAtLeast(0.0)
-        var addedWeight = obj.optDouble("addedWeight", 0.0).coerceAtLeast(0.0)
-        var distanceKm = obj.optDouble("distanceKm", 0.0).coerceAtLeast(0.0)
+        var weight = finiteInRange(obj.optDouble("weight", 0.0), 1000.0)
+        var addedWeight = finiteInRange(obj.optDouble("addedWeight", 0.0), 1000.0)
+        var distanceKm = finiteInRange(obj.optDouble("distanceKm", 0.0), 1000.0)
         if (!supports(ExerciseField.REPS)) reps = 0
         if (!supports(ExerciseField.HOLD_SECONDS) && !supports(ExerciseField.TIME_SECONDS)) hold = 0
         if (!supports(ExerciseField.WEIGHT)) weight = 0.0
         if (!supports(ExerciseField.ADDED_WEIGHT)) addedWeight = 0.0
         if (!supports(ExerciseField.DISTANCE_KM)) distanceKm = 0.0
+        // Field gating must not leave an all-zero set behind (e.g. a hold prescription for an
+        // exercise resolved without a hold field): fall back to the default rep prescription.
+        if (reps <= 0 && hold <= 0 && distanceKm <= 0.0 && supports(ExerciseField.REPS)) reps = 8
 
-        val equipment = matched?.equipment ?: obj.optString("equipment", "")
+        val equipment = matched?.equipment ?: obj.optString("equipment", "").trim()
 
         val prescription = RoutineParser.shortPrescription(
             obj.optString("prescription", ""),
@@ -292,18 +326,23 @@ object AiRoutineSchedule {
                 EffortScale.normalize(obj.optDouble("targetEffortRpe", Double.NaN))
             obj.has("rpe") && !obj.isNull("rpe") ->
                 EffortScale.normalize(obj.optDouble("rpe", Double.NaN))
-            obj.has("rir") && !obj.isNull("rir") ->
-                EffortScale.rirToRpe(obj.optInt("rir", 0))
+            obj.has("rir") && !obj.isNull("rir") -> {
+                val rir = obj.optDouble("rir", Double.NaN)
+                if (rir.isFinite()) EffortScale.rirToRpe(rir.roundToInt()) else null
+            }
             else -> null
         }
-        val supersetGroupId = obj.optString("supersetGroupId").takeIf { it.isNotBlank() }
+        val supersetGroupId = obj.optString("supersetGroupId").trim()
+            .takeIf { supersetIdPattern.matches(it) }
+        val exerciseType = matched?.exerciseType
+            ?: obj.optString("type", ExerciseType.STANDARD_WEIGHT).trim().uppercase()
+                .takeIf { it in ExerciseType.ALL } ?: ExerciseType.STANDARD_WEIGHT
 
         val item = RoutineExerciseItem(
             exerciseId = matched?.id ?: obj.optLong("id", 0L),
             exerciseName = matched?.name ?: name,
-            exerciseType = matched?.exerciseType
-                ?: obj.optString("type", ExerciseType.STANDARD_WEIGHT),
-            category = matched?.category ?: obj.optString("category", ""),
+            exerciseType = exerciseType,
+            category = matched?.category ?: obj.optString("category", "").trim(),
             equipment = equipment,
             targetSets = sets,
             targetReps = reps,
@@ -343,7 +382,7 @@ object AiRoutineSchedule {
         val array = obj.optJSONArray("dropSets") ?: return emptyList()
         val result = mutableListOf<RoutineDropSet>()
         fun supports(field: ExerciseField): Boolean = fields == null || field in fields
-        for (i in 0 until array.length()) {
+        for (i in 0 until minOf(array.length(), MAX_DROP_SETS_PER_EXERCISE)) {
             val drop = array.optJSONObject(i) ?: continue
             val mainSet = drop.optInt(
                 "mainSet",
@@ -365,21 +404,23 @@ object AiRoutineSchedule {
                     0
                 },
                 targetDistanceKm = if (supports(ExerciseField.DISTANCE_KM)) {
-                    drop.optDouble("distanceKm", 0.0).coerceAtLeast(0.0)
+                    finiteInRange(drop.optDouble("distanceKm", 0.0), 1000.0)
                 } else {
                     0.0
                 },
                 targetWeight = if (supports(ExerciseField.WEIGHT)) {
-                    drop.optDouble("weight", drop.optDouble("weightKg", 0.0))
-                        .coerceAtLeast(0.0)
+                    finiteInRange(drop.optDouble("weight", drop.optDouble("weightKg", 0.0)), 1000.0)
                 } else {
                     0.0
                 },
                 targetAddedWeightKg = if (supports(ExerciseField.ADDED_WEIGHT)) {
-                    drop.optDouble(
-                        "addedWeight",
-                        drop.optDouble("addedWeightKg", 0.0)
-                    ).coerceAtLeast(0.0)
+                    finiteInRange(
+                        drop.optDouble(
+                            "addedWeight",
+                            drop.optDouble("addedWeightKg", 0.0)
+                        ),
+                        1000.0
+                    )
                 } else {
                     0.0
                 },

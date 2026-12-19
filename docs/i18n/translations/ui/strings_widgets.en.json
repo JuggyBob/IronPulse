@@ -1,0 +1,315 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_widgets.xml",
+  "entry_count": 26,
+  "entries": [
+    {
+      "key": "widget_action_open",
+      "en": "Open",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_action_start",
+      "en": "Start",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_bmi_label",
+      "en": "BMI",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_profile_height_label",
+      "en": "HEIGHT",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_profile_height_value",
+      "en": "%1$d cm",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_initial_placeholder",
+      "en": "IP",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate"
+      ]
+    },
+    {
+      "key": "widget_profile_missing",
+      "en": "No profile yet",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_name_fallback",
+      "en": "Athlete",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_picker_description",
+      "en": "Name, weight, height and BMI",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_subtitle_label",
+      "en": "Profile",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_profile_title",
+      "en": "Workout Profile",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Profile widget"
+      ]
+    },
+    {
+      "key": "widget_profile_weight_label",
+      "en": "WEIGHT",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "widget_streak_best",
+      "en": "Best: %1$d workout day",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Best: %1$d workout day",
+        "other": "Best: %1$d workout days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "xml context: The leading number is the best streak, already shown as the large count above the label."
+      ]
+    },
+    {
+      "key": "widget_streak_best_preview",
+      "en": "Best: 0 workout days",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_streak_broken",
+      "en": "streak broken",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_streak_count_placeholder",
+      "en": "0",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Preview-only values. The updater replaces them with plural/localized text on first render."
+      ]
+    },
+    {
+      "key": "widget_streak_days",
+      "en": "workout day",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": {
+        "one": "workout day",
+        "other": "workout days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "widget_streak_days_preview",
+      "en": "workout days",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_streak_flame_description",
+      "en": "Workout streak flame",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_streak_picker_description",
+      "en": "Current and best streak with the alive or burnt-out flame",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: ownership; those labels are already resource-backed, not hardcoded."
+      ]
+    },
+    {
+      "key": "widget_streak_title",
+      "en": "WORKOUT STREAK",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Streak widget"
+      ]
+    },
+    {
+      "key": "widget_today_rest",
+      "en": "Today is a rest day",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "widget_today_workout",
+      "en": "Today: %1$s",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Weekly widget"
+      ]
+    },
+    {
+      "key": "widget_value_unavailable",
+      "en": "—",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "non-ASCII symbol(s) present: — - preserve code points"
+      ]
+    },
+    {
+      "key": "widget_weekly_day_initial_fallback",
+      "en": "?",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Used only when a localized weekday name is unexpectedly empty."
+      ]
+    },
+    {
+      "key": "widget_weekly_picker_description",
+      "en": "Seven training days and today\\'s workout",
+      "feature_file": "strings_widgets.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash"
+      ]
+    }
+  ]
+}

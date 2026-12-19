@@ -7,6 +7,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
+import java.util.Locale
 
 /**
  * How an exercise is logged, which decides which inputs a set shows.
@@ -38,7 +39,7 @@ object ExerciseType {
 
     /** Whether [type] is one of the bodyweight types. */
     fun isBodyweight(type: String?): Boolean =
-        type != null && BODYWEIGHT.contains(type)
+        type != null && BODYWEIGHT.any { it.equals(type.trim(), ignoreCase = true) }
 
     /** The types that record a distance alongside the time. */
     val DISTANCE_BASED = setOf(CARDIO)
@@ -61,7 +62,7 @@ object ExerciseType {
      */
     fun isCardio(bodyPart: String, equipment: String, target: String): Boolean {
         if (bodyPart.trim().equals("cardio", ignoreCase = true)) return true
-        if (equipment.trim().lowercase() in CARDIO_EQUIPMENT) return true
+        if (equipment.trim().lowercase(Locale.ROOT) in CARDIO_EQUIPMENT) return true
         return target.trim().equals("cardiovascular system", ignoreCase = true)
     }
 }
@@ -81,7 +82,12 @@ object MuscleCategory {
 @Immutable
 @Entity(
     tableName = "exercises",
-    indices = [Index(value = ["name"], unique = true)]
+    indices = [
+        Index(value = ["name"]),
+        Index(value = ["normalizedName"], unique = true),
+        Index(value = ["sourceId"]),
+        Index(value = ["sourceIdKey"], unique = true)
+    ]
 )
 data class Exercise(
     @PrimaryKey(autoGenerate = true)
@@ -144,7 +150,21 @@ data class Exercise(
      * Tags/type never override a non-empty explicit configuration.
      */
     @ColumnInfo(defaultValue = "")
-    val supportedFields: String = ""
+    val supportedFields: String = "",
+    /**
+     * name.trim().lowercase(Locale.ROOT), the identity the app matches exercises by.
+     * Stored so that identity is enforceable by a unique index (08-003) instead of being
+     * re-derived (and silently deduplicated) on every database open.
+     */
+    @ColumnInfo(defaultValue = "")
+    val normalizedName: String = name.trim().lowercase(Locale.ROOT),
+    /**
+     * Partial-unique mirror of [sourceId] (08-004): the non-blank sourceId, or null for the
+     * many legacy/custom rows whose sourceId is "". SQLite unique indexes treat NULLs as
+     * distinct, so the unique index on this column enforces sourceId uniqueness exactly
+     * where a plain unique index on sourceId itself would collide on the shared "" value.
+     */
+    val sourceIdKey: String? = sourceId.ifBlank { null }
 ) {
     /** The authoritative ordered fields this exercise can record. */
     val exerciseFields: List<ExerciseField>
@@ -190,26 +210,59 @@ data class Exercise(
             val current = StringBuilder()
             var inQuotes = false
             var escaped = false
-            for (index in 1 until trimmed.length - 1) {
+            var segmentQuoted = false
+
+            fun flushSegment() {
+                val segment = current.toString()
+                // Quoted segments keep their spaces; unquoted segments are trimmed.
+                val value = if (segmentQuoted) segment else segment.trim()
+                if (value.isNotEmpty()) result += value
+                current.setLength(0)
+                segmentQuoted = false
+            }
+
+            var index = 1
+            val end = trimmed.length - 1
+            while (index < end) {
                 val char = trimmed[index]
                 when {
                     escaped -> {
-                        // Only \" and \\ reach here; every other escape is passed through as typed.
-                        current.append(if (char == '"' || char == '\\') char else char)
+                        when (char) {
+                            'n' -> current.append('\n')
+                            't' -> current.append('\t')
+                            'r' -> current.append('\r')
+                            'b' -> current.append('\b')
+                            'f' -> current.append('\u000C')
+                            'u' -> {
+                                val hex = trimmed.substring(index + 1, (index + 5).coerceAtMost(end))
+                                if (hex.length != 4 ||
+                                    hex.any { it !in '0'..'9' && it !in 'a'..'f' && it !in 'A'..'F' }
+                                ) {
+                                    return emptyList()
+                                }
+                                current.append(hex.toInt(16).toChar())
+                                index += 4
+                            }
+                            else -> current.append(char)
+                        }
                         escaped = false
                     }
                     char == '\\' && inQuotes -> escaped = true
-                    char == '"' -> inQuotes = !inQuotes
-                    char == ',' && !inQuotes -> {
-                        val value = current.toString().trim()
-                        if (value.isNotEmpty()) result += value
-                        current.setLength(0)
+                    char == '"' -> {
+                        if (!inQuotes) {
+                            if (current.toString().isBlank()) current.setLength(0)
+                            segmentQuoted = true
+                        }
+                        inQuotes = !inQuotes
                     }
-                    inQuotes -> current.append(char)
+                    char == ',' && !inQuotes -> flushSegment()
+                    else -> current.append(char)
                 }
+                index++
             }
-            val last = current.toString().trim()
-            if (last.isNotEmpty()) result += last
+            // An unterminated string (or trailing escape) is malformed, not a shorter list.
+            if (inQuotes || escaped) return emptyList()
+            flushSegment()
             return result
         }
     }
@@ -273,12 +326,16 @@ data class WorkoutSession(
     indices = [Index(value = ["routineId"])]
 )
 data class ScheduledWorkoutDay(
-    /** Local midnight of the planned date. One plan per date. */
-    @PrimaryKey
+    /**
+     * Local midnight of the planned date, kept for display/order only. Identity is [dateKey]:
+     * after a timezone move the same calendar date gets a different epoch, so keying on this
+     * value would duplicate the day.
+     */
     val dateStart: Long,
     /** Timezone-stable `yyyyMMdd` date key; 0 on rows written before the key existed. */
-    @ColumnInfo(defaultValue = "0")
+    @PrimaryKey
     val dateKey: Long = 0L,
+    /** Owning SchedulePlan id (single active-schedule materialization), despite the name. */
     val routineId: Long,
     /** 1 = Monday ... 7 = Sunday. */
     val weekday: Int,
@@ -346,6 +403,7 @@ data class SessionWithSets(
     tableName = "logged_sets",
     indices = [
         Index(value = ["sessionId"]),
+        Index(value = ["exerciseId"]),
         Index(value = ["exerciseName"]),
         Index(value = ["timestamp"])
     ]
@@ -438,7 +496,8 @@ data class LoggedSet(
     val effortRpe: Double? = null
 ) {
     /** Whether this set records a distance rather than a load. */
-    val isDistanceBased: Boolean get() = ExerciseType.DISTANCE_BASED.contains(exerciseType)
+    val isDistanceBased: Boolean get() =
+        ExerciseType.DISTANCE_BASED.any { it.equals(exerciseType.trim(), ignoreCase = true) }
 
     /** A drop set is any row with an explicit parent reference. */
     val isDropSet: Boolean get() = !parentSetUid.isNullOrBlank()
@@ -455,12 +514,11 @@ data class UserProfile(
     val id: Int = 1,
     val name: String = "Athlete",
     val heightCm: Double = 178.0,
-    val currentWeightKg: Double = 75.0,
+    val currentWeightKg: Double = 0.0,
     val targetWeightKg: Double = 78.0,
     val age: Int = 26,
     val preferredUnit: String = "kg",
-    val fitnessLevel: String = "Intermediate",
-    val customApiKey: String = ""
+    val fitnessLevel: String = "Intermediate"
 )
 
 @Immutable

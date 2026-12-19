@@ -36,8 +36,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,7 +50,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.widget.WorkoutWidgetDataSource
 import com.example.R
 import com.example.data.model.ActivityHeatmap
 import com.example.data.model.AndroidWidgetKind
@@ -92,9 +97,20 @@ fun WidgetAppearanceScreen(
     val activeDays by viewModel.activeRoutineDays.collectAsStateWithLifecycle()
     val workoutHistory by viewModel.workoutHistory.collectAsStateWithLifecycle()
     val weekdayPattern = stringResource(R.string.widget_appearance_weekday_pattern)
-    val weeklyPreviewDays = remember(workoutHistory, weekdayPattern, Locale.getDefault()) {
+    val widgetContext = LocalContext.current
+    var widgetSnapshot by remember { mutableStateOf<com.example.widget.WidgetSnapshot?>(null) }
+    LaunchedEffect(Unit) {
+        widgetSnapshot = runCatching {
+            WorkoutWidgetDataSource.load(widgetContext.applicationContext)
+        }.getOrNull()
+    }
+    val snapshotWeekly = widgetSnapshot?.weekly
+    // Fallback only until the snapshot loads; its predicate matches the widget data source
+    // (a day counts only when a session that day has a completed set).
+    val fallbackWeeklyPreviewDays = remember(workoutHistory, weekdayPattern, Locale.getDefault()) {
         val today = HomeDashboard.startOfDay(System.currentTimeMillis())
         val trained = workoutHistory
+            .filter { wrapper -> wrapper.sets.any { it.isCompleted } }
             .map { HomeDashboard.startOfDay(it.session.startTime) }
             .toSet()
         (6 downTo 0).map { offset ->
@@ -108,12 +124,16 @@ fun WidgetAppearanceScreen(
             label to trained.contains(day)
         }
     }
+    val weeklyPreviewDays = snapshotWeekly?.days?.map { it.label to it.completed }
+        ?: fallbackWeeklyPreviewDays
     val todayPlan = activeDays.firstOrNull {
         it.weekday == LocalDateKey.isoDayOfWeek(LocalDateKey.keyOf(System.currentTimeMillis())) &&
             it.exercises.isNotEmpty()
     }
-    val weeklyWorkoutDay = todayPlan != null
-    val weeklyTitle = todayPlan?.let { it.dayTitle.ifBlank { it.dayName } }.orEmpty()
+    // The snapshot carries the widget's own legacy-schedule fallback; prefer it when loaded.
+    val weeklyWorkoutDay = snapshotWeekly?.workoutDay ?: (todayPlan != null)
+    val weeklyTitle = snapshotWeekly?.workoutName?.takeIf { it.isNotBlank() }
+        ?: todayPlan?.let { it.dayTitle.ifBlank { it.dayName } }.orEmpty()
     val unit = WeightUnit.fromLabel(profile.preferredUnit)
 
     LazyColumn(

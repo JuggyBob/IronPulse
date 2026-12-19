@@ -1,0 +1,2866 @@
+{
+  "schema": "ironpulse.glossary/v1",
+  "version": "1.0.0",
+  "generated": "2026-11-29",
+  "source_locale": "en",
+  "status": "source-only — no target-language translations; seven glossary agents translate this file",
+  "usage": [
+    "Read every term's context and constraints before translating.",
+    "Translate the 'term' value only; keys, ids, raw_key, maps_to, kind and short_label placeholders are metadata.",
+    "Return a file with the same schema and section ids, replacing 'term' with the locale equivalent.",
+    "Flag any term that has no natural equivalent instead of borrowing an unrelated word."
+  ],
+  "global_constraints": [
+    "Do not translate brand names (IronPulse, Gemini) or technical tokens (AI, API, URL, BMI, 1RM, kg, lb, km, mi).",
+    "Preserve placeholders and punctuation exactly; ${unit} is a placeholder in field labels.",
+    "Use one consistent equivalent per term across all files; no synonyms per locale.",
+    "Use the anatomical register for muscle names and the everyday register for buttons and status text."
+  ],
+  "section_count": 12,
+  "term_count": 327,
+  "sections": [
+    {
+      "id": "equipment",
+      "title": "Equipment values",
+      "scope": "Closed dataset vocabulary: 37 values from exercises.csv.",
+      "rules": [
+        "Translate the display label only; the stored equipment string is unchanged.",
+        "Keep separators such as '/' and '&' visible; they separate distinct equipment options.",
+        "Keep machine brand-style tokens (Bosu, Skierg, Smith, Trap) as proper nouns unless the locale has an established translation."
+      ],
+      "terms": [
+        {
+          "term": "Assisted",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Band",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Bar & Vest",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Barbell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Bodyweight",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Bosu ball",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Cable",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Dip Belt / Parallel Bars",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Dip Belt / Pull-up Bar",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Dumbbell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Dumbbell / Barbell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Elliptical machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Ez barbell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Gymnastic Rings & Vest",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Hammer",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Kettlebell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Leverage machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Medicine ball",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Olympic barbell",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Resistance band",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Rings / Dip Belt",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Roller",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Rope",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Skierg machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Sled machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Smith machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Stability ball",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Stationary bike",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Stepmill machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Tire",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Trap bar",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Upper body ergometer",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Weight Plate",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Weight Plate / Machine",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Weight Plate / Vest",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Weighted",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        },
+        {
+          "term": "Wheel roller",
+          "context": "Equipment shown on exercise cards, detail tags and the editor dropdown.",
+          "constraints": [
+            "Use title case where the locale has title case; avoid inventing abbreviations."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bodyParts",
+      "title": "Body parts",
+      "scope": "Ten canonical body-part labels, each with the lower-case dataset key.",
+      "rules": [
+        "The raw_key is a machine key for the body map and must never be translated.",
+        "The term is the user-visible label shown in the editor dropdown."
+      ],
+      "terms": [
+        {
+          "term": "Chest",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "chest"
+        },
+        {
+          "term": "Back",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "back"
+        },
+        {
+          "term": "Shoulders",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "shoulders"
+        },
+        {
+          "term": "Upper Arms",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "upper arms"
+        },
+        {
+          "term": "Lower Arms",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "lower arms"
+        },
+        {
+          "term": "Waist",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "waist"
+        },
+        {
+          "term": "Upper Legs",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "upper legs"
+        },
+        {
+          "term": "Lower Legs",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "lower legs"
+        },
+        {
+          "term": "Cardio",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "cardio"
+        },
+        {
+          "term": "Neck",
+          "context": "Body-map region and exercise editor dropdown label.",
+          "constraints": [
+            "Translate the display label; never alter raw_key.",
+            "Do not merge 'Waist' with 'Core'."
+          ],
+          "raw_key": "neck"
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "title": "Categories / muscle-group chips",
+      "scope": "Seven IronPulse categories from MuscleCategory.ALL.",
+      "rules": [
+        "Category values are also filter keys; translate the label only."
+      ],
+      "terms": [
+        {
+          "term": "Chest",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Back",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Legs",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Shoulders",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Arms",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Core",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        },
+        {
+          "term": "Calisthenics",
+          "context": "Filter chip and exercise card subtitle.",
+          "constraints": [
+            "Keep the term short enough for a filter chip.",
+            "Do not translate as an anatomical muscle name."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exerciseTypes",
+      "title": "Exercise types",
+      "scope": "Four stable enum keys with two display-label variants in the current UI.",
+      "rules": [
+        "The key is never translated or rewritten.",
+        "Both display variants must be translated consistently."
+      ],
+      "terms": [
+        {
+          "term": "Standard weight / Standard Wt",
+          "context": "Load is an external weight (barbell, dumbbell, machine).",
+          "constraints": [
+            "Keep the key unchanged; translate display labels only.",
+            "Badge labels must remain short."
+          ],
+          "key": "STANDARD_WEIGHT"
+        },
+        {
+          "term": "Added weight / Added Wt",
+          "context": "Bodyweight movement performed with extra load (vest, belt, dumbbell).",
+          "constraints": [
+            "Keep the key unchanged; translate display labels only.",
+            "Badge labels must remain short."
+          ],
+          "key": "ADDED_WEIGHT"
+        },
+        {
+          "term": "Bodyweight",
+          "context": "No external load; the athlete's own mass is the resistance.",
+          "constraints": [
+            "Keep the key unchanged; translate display labels only.",
+            "Badge labels must remain short."
+          ],
+          "key": "PURE_BODYWEIGHT"
+        },
+        {
+          "term": "Cardio",
+          "context": "Distance/duration work: running, cycling, rowing, stair and elliptical machines.",
+          "constraints": [
+            "Keep the key unchanged; translate display labels only.",
+            "Badge labels must remain short."
+          ],
+          "key": "CARDIO"
+        }
+      ]
+    },
+    {
+      "id": "muscleGroupsTargets",
+      "title": "Muscle groups / primary targets",
+      "scope": "26 canonical target labels from ExerciseSchema.TARGET_MUSCLES.",
+      "rules": [
+        "Use the anatomical register; these labels appear in the TARGETS section and editor dropdown.",
+        "One canonical term per muscle; do not introduce synonyms into the display vocabulary."
+      ],
+      "terms": [
+        {
+          "term": "Pectorals",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Lats",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Upper Back",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Lower Back",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Trapezius",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Deltoids",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Rotator Cuff",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Biceps",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Triceps",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Forearms",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Abdominals",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Obliques",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Serratus Anterior",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Hip Flexors",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Adductors",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Abductors",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Glutes",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Hamstrings",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Quadriceps",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Calves",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Soleus",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Tibialis",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Ankles",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Neck",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Cardiovascular System",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        },
+        {
+          "term": "Full Body",
+          "context": "Primary muscle display label for an exercise.",
+          "constraints": [
+            "Use the anatomical singular where the locale has one.",
+            "Keep term distinct from colloquial aliases."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "targetAliases",
+      "title": "Dataset target aliases",
+      "scope": "41 dataset synonyms resolved by ExerciseSchema.canonicalTarget().",
+      "rules": [
+        "These are source values, not display labels; they exist so translators can recognise raw data.",
+        "Translate the meaning consistently with maps_to; do not translate the raw source value in the database."
+      ],
+      "terms": [
+        {
+          "term": "abdominals",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "abductors",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Abductors"
+        },
+        {
+          "term": "abs",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "adductors",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Adductors"
+        },
+        {
+          "term": "ankles",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Ankles"
+        },
+        {
+          "term": "back",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lats"
+        },
+        {
+          "term": "biceps",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Biceps"
+        },
+        {
+          "term": "calves",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Calves"
+        },
+        {
+          "term": "cardiovascular system",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Cardiovascular System"
+        },
+        {
+          "term": "chest",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Pectorals"
+        },
+        {
+          "term": "core",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "deltoids",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "delts",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "forearms",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "full body",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Full Body"
+        },
+        {
+          "term": "glutes",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Glutes"
+        },
+        {
+          "term": "hamstrings",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Hamstrings"
+        },
+        {
+          "term": "hip flexors",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Hip Flexors"
+        },
+        {
+          "term": "latissimus dorsi",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lats"
+        },
+        {
+          "term": "lats",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lats"
+        },
+        {
+          "term": "legs",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Quadriceps"
+        },
+        {
+          "term": "levator scapulae",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Neck"
+        },
+        {
+          "term": "lower back",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lower Back"
+        },
+        {
+          "term": "neck",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Neck"
+        },
+        {
+          "term": "obliques",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Obliques"
+        },
+        {
+          "term": "pecs",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Pectorals"
+        },
+        {
+          "term": "pectorals",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Pectorals"
+        },
+        {
+          "term": "quadriceps",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Quadriceps"
+        },
+        {
+          "term": "quads",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Quadriceps"
+        },
+        {
+          "term": "rotator cuff",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Rotator Cuff"
+        },
+        {
+          "term": "serratus anterior",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Serratus Anterior"
+        },
+        {
+          "term": "shoulders",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "soleus",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Soleus"
+        },
+        {
+          "term": "spinal erectors",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lower Back"
+        },
+        {
+          "term": "spine",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Lower Back"
+        },
+        {
+          "term": "tibialis",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Tibialis"
+        },
+        {
+          "term": "trapezius",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Trapezius"
+        },
+        {
+          "term": "traps",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Trapezius"
+        },
+        {
+          "term": "triceps",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Triceps"
+        },
+        {
+          "term": "upper back",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Upper Back"
+        },
+        {
+          "term": "waist",
+          "context": "Raw dataset target value resolved to a canonical display muscle.",
+          "constraints": [
+            "Keep case as stored (lower case).",
+            "Ensure the translation matches the maps_to entry."
+          ],
+          "maps_to": "Abdominals"
+        }
+      ]
+    },
+    {
+      "id": "secondaryMuscleValues",
+      "title": "Secondary muscle values",
+      "scope": "40 raw secondary-muscle strings present in exercises.csv.",
+      "rules": [
+        "These values are stored as a JSON array string in the canonical DB and are display-only after translation.",
+        "Translate consistently with the mapped canonical target; where maps_to is null, the reviewer chooses the closest canonical term."
+      ],
+      "terms": [
+        {
+          "term": "Abdominals",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "Ankle stabilizers",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Ankles"
+        },
+        {
+          "term": "Ankles",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Ankles"
+        },
+        {
+          "term": "Back",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Upper Back"
+        },
+        {
+          "term": "Biceps",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Biceps"
+        },
+        {
+          "term": "Brachialis",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Biceps"
+        },
+        {
+          "term": "Calves",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Calves"
+        },
+        {
+          "term": "Chest",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Pectorals"
+        },
+        {
+          "term": "Core",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "Deltoids",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "Feet",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Ankles"
+        },
+        {
+          "term": "Forearms",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "Glutes",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Glutes"
+        },
+        {
+          "term": "Grip muscles",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "Groin",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Adductors"
+        },
+        {
+          "term": "Hamstrings",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Hamstrings"
+        },
+        {
+          "term": "Hands",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "Hip flexors",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Hip Flexors"
+        },
+        {
+          "term": "Inner thighs",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Adductors"
+        },
+        {
+          "term": "Latissimus dorsi",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Lats"
+        },
+        {
+          "term": "Lats",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Lats"
+        },
+        {
+          "term": "Lower abs",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Abdominals"
+        },
+        {
+          "term": "Lower back",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Lower Back"
+        },
+        {
+          "term": "Obliques",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Obliques"
+        },
+        {
+          "term": "Quadriceps",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Quadriceps"
+        },
+        {
+          "term": "Rear deltoids",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "Rhomboids",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Upper Back"
+        },
+        {
+          "term": "Rotator cuff",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Rotator Cuff"
+        },
+        {
+          "term": "Shins",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Tibialis"
+        },
+        {
+          "term": "Shoulders",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Deltoids"
+        },
+        {
+          "term": "Soleus",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Soleus"
+        },
+        {
+          "term": "Sternocleidomastoid",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Neck"
+        },
+        {
+          "term": "Trapezius",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Trapezius"
+        },
+        {
+          "term": "Traps",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Trapezius"
+        },
+        {
+          "term": "Triceps",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Triceps"
+        },
+        {
+          "term": "Upper back",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Upper Back"
+        },
+        {
+          "term": "Upper chest",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Pectorals"
+        },
+        {
+          "term": "Wrist extensors",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "Wrist flexors",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        },
+        {
+          "term": "Wrists",
+          "context": "Synergist muscle shown in the TARGETS tag row and body map.",
+          "constraints": [
+            "Never translate the stored array itself; only the display value is translated.",
+            "Keep the same register as the canonical target entry."
+          ],
+          "maps_to": "Forearms"
+        }
+      ]
+    },
+    {
+      "id": "fieldLabels",
+      "title": "Field labels",
+      "scope": "Six stable field ids with plain and short display labels from ExerciseFields.kt.",
+      "rules": [
+        "The id is a storage key and is never translated.",
+        "${unit} in a display label is a placeholder for the unit token (kg/lb/km/mi); it becomes %1$s in Android resources.",
+        "Never bake 'kg' or 'lb' into a translated label; the unit comes from user preferences."
+      ],
+      "terms": [
+        {
+          "term": "Reps",
+          "context": "Repetitions; whole number.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "reps",
+          "short_label": "Weight (${unit})"
+        },
+        {
+          "term": "Weight",
+          "context": "External load; unit is kg or lb from user preferences.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "weight",
+          "short_label": "Weight (${unit})"
+        },
+        {
+          "term": "Added weight",
+          "context": "Extra load on a bodyweight movement; never the athlete's body weight.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "addedWeight",
+          "short_label": "Added (${unit})"
+        },
+        {
+          "term": "Hold (seconds)",
+          "context": "Isometric hold duration in seconds; whole number.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "holdSeconds",
+          "short_label": "Hold (s)"
+        },
+        {
+          "term": "Time (minutes)",
+          "context": "Exercise duration; stored in seconds, displayed as minutes.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "timeSeconds",
+          "short_label": "Time (min)"
+        },
+        {
+          "term": "Distance",
+          "context": "Cardio distance; stored in km, displayed in km or mi.",
+          "constraints": [
+            "Translate the label; keep the id unchanged.",
+            "Keep the unit placeholder positional and reorderable."
+          ],
+          "id": "distanceKm",
+          "short_label": "Distance (${unit})"
+        }
+      ]
+    },
+    {
+      "id": "weekdaysMonths",
+      "title": "Weekdays and months",
+      "scope": "7 weekdays + 12 months, each with a compact abbreviation.",
+      "rules": [
+        "Weekday order in the source is Monday-first; locale first-day-of-week is handled by code, not by reordering strings.",
+        "Abbreviations are what SimpleDateFormat 'EEE' / 'MMM' produce today; one-character truncation is unsafe for non-Latin scripts."
+      ],
+      "terms": [
+        {
+          "term": "Monday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Mon"
+        },
+        {
+          "term": "Tuesday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Tue"
+        },
+        {
+          "term": "Wednesday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Wed"
+        },
+        {
+          "term": "Thursday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Thu"
+        },
+        {
+          "term": "Friday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Fri"
+        },
+        {
+          "term": "Saturday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Sat"
+        },
+        {
+          "term": "Sunday",
+          "context": "Weekday label in the planner and widget.",
+          "constraints": [
+            "Full name for planning views; abbreviation for compact widget headers."
+          ],
+          "abbreviation": "Sun"
+        },
+        {
+          "term": "January",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Jan"
+        },
+        {
+          "term": "February",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Feb"
+        },
+        {
+          "term": "March",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Mar"
+        },
+        {
+          "term": "April",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Apr"
+        },
+        {
+          "term": "May",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "May"
+        },
+        {
+          "term": "June",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Jun"
+        },
+        {
+          "term": "July",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Jul"
+        },
+        {
+          "term": "August",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Aug"
+        },
+        {
+          "term": "September",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Sep"
+        },
+        {
+          "term": "October",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Oct"
+        },
+        {
+          "term": "November",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Nov"
+        },
+        {
+          "term": "December",
+          "context": "Month label in progress and history views.",
+          "constraints": [
+            "Full name for headings; abbreviation for compact headers."
+          ],
+          "abbreviation": "Dec"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "title": "Units and numeric tokens",
+      "scope": "14 measurement and count tokens.",
+      "rules": [
+        "Unit tokens (kg, lb, km, mi) are stable preference tokens; do not translate them.",
+        "Translate the surrounding words in options such as 'Kilograms (kg)' but keep the token in parentheses."
+      ],
+      "terms": [
+        {
+          "term": "kg",
+          "context": "Kilograms; weight-unit preference token, kept lowercase.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "lb",
+          "context": "Pounds; weight-unit preference token, kept lowercase.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "km",
+          "context": "Kilometres; distance token used when the unit preference is kg.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "mi",
+          "context": "Miles; distance token used when the unit preference is lb.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "s",
+          "context": "Seconds; compact duration token (hold).",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "min",
+          "context": "Minutes; compact duration token (time).",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "second",
+          "context": "Singular duration word; use with the plural form 'seconds' in a <plurals> resource.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "minute",
+          "context": "Singular duration word; use with the plural form 'minutes' in a <plurals> resource.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "rep",
+          "context": "Singular count word; plural is 'reps'.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "set",
+          "context": "Singular count word; plural is 'sets'.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "1RM",
+          "context": "One-repetition maximum; keep the numeral and letter case unchanged.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "BMI",
+          "context": "Body Mass Index abbreviation; do not translate.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "%",
+          "context": "Percent sign; in Android resources escape as %% when formatted.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        },
+        {
+          "term": "°",
+          "context": "Degree sign, e.g. 45-degree angle; preserve the symbol.",
+          "constraints": [
+            "Preserve case and symbol exactly where the term is a token."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workoutUiVerbsNouns",
+      "title": "Common workout and UI verbs / nouns",
+      "scope": "80 recurring screen, button and status expressions.",
+      "rules": [
+        "These are source expressions for the UI catalog, not final resource keys.",
+        "Keep buttons short; preserve trailing punctuation such as the period in error messages and the question mark in prompts.",
+        "Brand and technical tokens (AI, API, URL, BMI, 1RM) stay uppercase."
+      ],
+      "terms": [
+        {
+          "term": "Start",
+          "context": "Begin a workout or timer.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Continue",
+          "context": "Resume an interrupted action.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Cancel",
+          "context": "Dismiss without saving.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Save",
+          "context": "Persist changes.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Discard",
+          "context": "Permanently drop unsaved changes.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Close",
+          "context": "Dismiss a dialog or sheet.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Back",
+          "context": "Navigate to the previous screen; also a content description.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Next",
+          "context": "Advance to the next step.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Skip",
+          "context": "Omit the current item.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Done",
+          "context": "Finish an action.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "OK",
+          "context": "Acknowledgement; keep short.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "button"
+        },
+        {
+          "term": "Got it",
+          "context": "Acknowledgement with a conversational tone.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "button"
+        },
+        {
+          "term": "Edit",
+          "context": "Modify an existing item.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Delete",
+          "context": "Remove an item.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Add",
+          "context": "Create a new item.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Remove",
+          "context": "Detach an item.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Log",
+          "context": "Record a set or workout; noun form is 'log'.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Log workout",
+          "context": "Open the workout logging screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "action"
+        },
+        {
+          "term": "Rest",
+          "context": "Recovery interval between sets.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/verb"
+        },
+        {
+          "term": "Rest timer",
+          "context": "Countdown between sets; notification and widget text.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Repeat",
+          "context": "Perform again; also used for recurring schedule entries.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Complete",
+          "context": "Mark a set, day or workout as finished.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/adjective"
+        },
+        {
+          "term": "Finish",
+          "context": "End the current workout.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Resume",
+          "context": "Continue a paused or restored session.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Pause",
+          "context": "Temporarily stop a timer.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Reset",
+          "context": "Return a value or timer to its initial state.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb"
+        },
+        {
+          "term": "Settings",
+          "context": "Application preferences screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Workout",
+          "context": "A training session.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Workout history",
+          "context": "List of previously logged sessions.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Exercise",
+          "context": "A single movement in the catalog.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Exercises",
+          "context": "Exercise library screen title.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Routine",
+          "context": "A planned set of exercises for a training day.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Set",
+          "context": "One group of repetitions; distinguish from the verb 'set'.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Rep",
+          "context": "One repetition; plural 'reps' is the logged field label.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Weight",
+          "context": "External load logged for a set.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Duration",
+          "context": "Time spent on an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Distance",
+          "context": "Cardio distance.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Speed",
+          "context": "Pace metric on cardio exercises.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Streak",
+          "context": "Consecutive days with a workout.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Current streak",
+          "context": "Active consecutive-day count.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Best streak",
+          "context": "Longest consecutive-day count ever reached.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Profile",
+          "context": "Athlete profile screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Progress",
+          "context": "Charts and statistics screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Home",
+          "context": "Main landing screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Plan",
+          "context": "Weekly training schedule screen.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "AI Coach",
+          "context": "Assistant feature; 'AI' stays uppercase.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/screen"
+        },
+        {
+          "term": "Today",
+          "context": "Current calendar day in widgets and plans.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Rest day",
+          "context": "Scheduled day with no training.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Week",
+          "context": "Seven-day planning unit.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Month",
+          "context": "Calendar month unit.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Day",
+          "context": "A single calendar day.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Calendar",
+          "context": "Date picker and schedule view.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Reminder",
+          "context": "Scheduled notification.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Notification",
+          "context": "System alert.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Widget",
+          "context": "Home-screen widget.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Appearance",
+          "context": "Theme and accent settings section.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/section"
+        },
+        {
+          "term": "Accent color",
+          "context": "Theme accent choice.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/section"
+        },
+        {
+          "term": "Theme",
+          "context": "Light/dark appearance mode.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Language",
+          "context": "App language selector.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/section"
+        },
+        {
+          "term": "Unit",
+          "context": "Weight/distance measurement system.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Kilograms (kg)",
+          "context": "Weight-unit option; keep the parenthesised token.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "option label"
+        },
+        {
+          "term": "Pounds (lb)",
+          "context": "Weight-unit option; keep the parenthesised token.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "option label"
+        },
+        {
+          "term": "Body weight",
+          "context": "Athlete's own mass; also a target-muscle-adjacent concept, do not confuse with 'Bodyweight' exercise type.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Target",
+          "context": "Primary muscle of an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Secondary muscles",
+          "context": "Synergist muscles of an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Fields you log",
+          "context": "Input controls configured for an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "section label"
+        },
+        {
+          "term": "Instructions",
+          "context": " coaching paragraph shown for an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/section"
+        },
+        {
+          "term": "Default rest",
+          "context": "Suggested recovery interval for an exercise.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun/section"
+        },
+        {
+          "term": "Muscle group",
+          "context": "Broad filter chip such as Chest or Legs.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Body map",
+          "context": "Anatomical illustration used for filtering.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Check for updates",
+          "context": "Version-check action in settings.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "action"
+        },
+        {
+          "term": "Update available",
+          "context": "Notification that a newer version exists.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "status"
+        },
+        {
+          "term": "API key",
+          "context": "Provider credential label; 'API' stays uppercase.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Endpoint URL",
+          "context": "Provider address label; 'URL' stays uppercase.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Model",
+          "context": "AI model selection label.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "noun"
+        },
+        {
+          "term": "Hide",
+          "context": "Conceal a value, usually a credential.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Show",
+          "context": "Reveal a hidden value.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "verb/button"
+        },
+        {
+          "term": "Invalid endpoint URL.",
+          "context": "Validation error; keep the trailing period.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "error"
+        },
+        {
+          "term": "Unfinished workout",
+          "context": "Prompt for a workout restored after an app close.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "status"
+        },
+        {
+          "term": "Continue?",
+          "context": "Confirmation suffix; keep the question mark.",
+          "constraints": [
+            "Use the same register in every screen that reuses this expression.",
+            "Keep punctuation and any embedded uppercase token."
+          ],
+          "kind": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "ambiguousFitnessTerms",
+      "title": "Ambiguous fitness terms",
+      "scope": "43 terms with a high risk of wrong-sense translation.",
+      "rules": [
+        "The 'context' text disambiguates the intended meaning; the constraint is binding for all seven locale agents.",
+        "Where an acronym has an established local equivalent, keep the acronym and add a gloss only if the UI allows it."
+      ],
+      "terms": [
+        {
+          "term": "Set",
+          "context": "A group of reps, not the verb 'to set'. Never translate as 'configuration'.",
+          "constraints": [
+            "Use the workout-noun sense everywhere."
+          ]
+        },
+        {
+          "term": "Reps",
+          "context": "Repetitions per set.",
+          "constraints": [
+            "Plural countnoun; keep numeric association."
+          ]
+        },
+        {
+          "term": "Bodyweight",
+          "context": "Exercise type with no external load.",
+          "constraints": [
+            "Do not translate as 'body weight' (the athlete's mass)."
+          ]
+        },
+        {
+          "term": "Added weight",
+          "context": "Extra load on a bodyweight exercise.",
+          "constraints": [
+            "Must remain distinct from 'Weight'."
+          ]
+        },
+        {
+          "term": "Calisthenics",
+          "context": "Category of bodyweight gymnastic movements.",
+          "constraints": [
+            "Do not substitute 'gymnastics' unless the locale convention requires it."
+          ]
+        },
+        {
+          "term": "Cardio",
+          "context": "Distance/duration exercise type.",
+          "constraints": [
+            "Keep the widely used loanword where the locale convention allows."
+          ]
+        },
+        {
+          "term": "Core",
+          "context": "Muscle-group chip for abdominal and trunk work.",
+          "constraints": [
+            "Distinct from dataset body-part 'Waist'."
+          ]
+        },
+        {
+          "term": "Abs",
+          "context": "Colloquial synonym for Abdominals.",
+          "constraints": [
+            "Use the informal register; Anatomical 'Abdominals' is the canonical display target."
+          ]
+        },
+        {
+          "term": "Waist",
+          "context": "Dataset body-part key; app-facing muscle label is Core/Abdominals.",
+          "constraints": [
+            "Keep as a body-part label, not a clothing measurement."
+          ]
+        },
+        {
+          "term": "Full Body",
+          "context": "Target muscle label for total-body movements.",
+          "constraints": [
+            "Not the body-part 'Cardio'."
+          ]
+        },
+        {
+          "term": "Band",
+          "context": "Resistance band equipment.",
+          "constraints": [
+            "Distinguish from 'Resistance band' and 'Dip Belt'."
+          ]
+        },
+        {
+          "term": "Resistance band",
+          "context": "Elastic band used for resistance.",
+          "constraints": [
+            "Do not shorten to 'Band' in running text."
+          ]
+        },
+        {
+          "term": "Trap bar",
+          "context": "Hexagonal barbell for deadlifts.",
+          "constraints": [
+            "Not the muscle 'Traps'."
+          ]
+        },
+        {
+          "term": "EZ barbell",
+          "context": "Curved barbell.",
+          "constraints": [
+            "Keep 'EZ' as a product-style token."
+          ]
+        },
+        {
+          "term": "Smith machine",
+          "context": "Guided barbell machine.",
+          "constraints": [
+            "Keep the proper-name 'Smith'."
+          ]
+        },
+        {
+          "term": "Dip belt",
+          "context": "Belt used to add load to dips or pull-ups.",
+          "constraints": [
+            "Keep the slash-separated equipment variants intact."
+          ]
+        },
+        {
+          "term": "Parallel bars",
+          "context": "Dip station equipment.",
+          "constraints": [
+            "Not a generic barbell."
+          ]
+        },
+        {
+          "term": "Spotter",
+          "context": "Person assisting a lift.",
+          "constraints": [
+            "Do not translate as 'observer'."
+          ]
+        },
+        {
+          "term": "Failure",
+          "context": "Training to the point of muscular failure.",
+          "constraints": [
+            "Use the training sense, not 'error'."
+          ]
+        },
+        {
+          "term": "Tempo",
+          "context": "Speed of each repetition phase.",
+          "constraints": [
+            "Not the music sense."
+          ]
+        },
+        {
+          "term": "Superset",
+          "context": "Two exercises performed back to back.",
+          "constraints": [
+            "Not 'set' in the database sense."
+          ]
+        },
+        {
+          "term": "Drop set",
+          "context": "Set continued with reduced load.",
+          "constraints": [
+            "Keep the compound as a unit."
+          ]
+        },
+        {
+          "term": "1RM",
+          "context": "One-repetition maximum.",
+          "constraints": [
+            "Keep the numeral and letter case."
+          ]
+        },
+        {
+          "term": "PR",
+          "context": "Personal record.",
+          "constraints": [
+            "Keep the abbreviation where the locale uses it; otherwise spell out."
+          ]
+        },
+        {
+          "term": "Warm-up",
+          "context": "Preparation before the main work.",
+          "constraints": [
+            "Keep the hyphen."
+          ]
+        },
+        {
+          "term": "Cool-down",
+          "context": "Recovery after training.",
+          "constraints": [
+            "Keep the hyphen."
+          ]
+        },
+        {
+          "term": "Form",
+          "context": "Exercise technique.",
+          "constraints": [
+            "Not a UI form."
+          ]
+        },
+        {
+          "term": "Range of motion",
+          "context": "Extent of a movement.",
+          "constraints": [
+            "Abbreviation 'ROM' may be kept."
+          ]
+        },
+        {
+          "term": "Neutral grip",
+          "context": "Hand position between pronated and supinated.",
+          "constraints": [
+            "Do not translate as 'default grip'."
+          ]
+        },
+        {
+          "term": "Kipping",
+          "context": "Momentum-assisted repetition style.",
+          "constraints": [
+            "Distinct from 'strict'."
+          ]
+        },
+        {
+          "term": "Strict",
+          "context": "Repetition performed without momentum.",
+          "constraints": [
+            "Training sense only."
+          ]
+        },
+        {
+          "term": "Negative",
+          "context": "Eccentric phase of a repetition.",
+          "constraints": [
+            "Do not translate as 'negative number'."
+          ]
+        },
+        {
+          "term": "Isometric",
+          "context": "Hold without movement.",
+          "constraints": [
+            "Distinct from 'plyometric'."
+          ]
+        },
+        {
+          "term": "Plyometric",
+          "context": "Explosive jump-based movement.",
+          "constraints": [
+            "Distinct from 'isometric'."
+          ]
+        },
+        {
+          "term": "Concentric",
+          "context": "Shortening phase of a muscle contraction.",
+          "constraints": [
+            "Anatomical register."
+          ]
+        },
+        {
+          "term": "Eccentric",
+          "context": "Lengthening phase of a muscle contraction.",
+          "constraints": [
+            "Anatomical register."
+          ]
+        },
+        {
+          "term": "AMRAP",
+          "context": "As many reps/rounds as possible.",
+          "constraints": [
+            "Keep the acronym; add a gloss on first use if the UI allows."
+          ]
+        },
+        {
+          "term": "EMOM",
+          "context": "Every minute on the minute.",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        },
+        {
+          "term": "HIIT",
+          "context": "High-intensity interval training.",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        },
+        {
+          "term": "RPE",
+          "context": "Rate of perceived exertion.",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        },
+        {
+          "term": "RIR",
+          "context": "Reps in reserve.",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        },
+        {
+          "term": "TUT",
+          "context": "Time under tension.",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        },
+        {
+          "term": "BPM",
+          "context": "Beats per minute (tempo/cadence).",
+          "constraints": [
+            "Keep the acronym."
+          ]
+        }
+      ]
+    }
+  ]
+}

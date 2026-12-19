@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,8 +32,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.delay
+import java.util.Calendar
 import com.example.R
 import com.example.data.model.ActivityDay
 import com.example.data.model.ActivityHeatmap
@@ -70,7 +75,8 @@ fun ActivityHeatmapCard(
 ) {
     var useVolume by remember { mutableStateOf(false) }
 
-    val today = remember(days) { System.currentTimeMillis() }
+    val today = rememberActivityTodayMillis()
+    val todayStart = remember(today) { ActivityHeatmap.startOfDay(today) }
     val weeks = remember(today) { ActivityHeatmap.weeksEndingAt(today) }
     val monthLabels = remember(weeks) { ActivityHeatmap.monthLabels(weeks) }
     // Keys are normalised to local midnight: a day can be handed over with any time of day
@@ -196,11 +202,8 @@ fun ActivityHeatmapCard(
                                 useVolume = useVolume
                             )
                         } ?: 0f
-                        val isToday = dayStart == ActivityHeatmap.startOfDay(today)
-                        val color by animateColorAsState(
-                            targetValue = activityColor(intensity),
-                            label = "activity_cell"
-                        )
+                        val isToday = dayStart == todayStart
+                        val color = activityColor(intensity)
                         Box(
                             modifier = Modifier
                                 .size(CELL_SIZE)
@@ -287,6 +290,41 @@ private fun HeatmapToggle(
             color = if (selected) ElectricCyan else TextMuted
         )
     }
+}
+
+/**
+ * Today, refreshed at local midnight (calendar arithmetic, so DST still wakes on time)
+ * and on resume, so a card left composed overnight never keeps yesterday's outline.
+ */
+@Composable
+private fun rememberActivityTodayMillis(): Long {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(lifecycleOwner) {
+        while (true) {
+            val current = System.currentTimeMillis()
+            now = current
+            val nextDay = Calendar.getInstance().apply {
+                timeInMillis = current
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+                add(Calendar.DAY_OF_YEAR, 1)
+            }
+            delay((nextDay.timeInMillis - current).coerceAtLeast(60_000L))
+        }
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                now = System.currentTimeMillis()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    return now
 }
 
 /** Dim for a rest day, then progressively more vivid green up to fully saturated. */

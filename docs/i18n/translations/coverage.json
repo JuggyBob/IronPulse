@@ -1,0 +1,1299 @@
+{
+  "schema": "ironpulse.exercise-translations-coverage/v1",
+  "generated_at": "2026-11-29T00:00:00Z",
+  "canonical_total": 1334,
+  "split_units_total": 20,
+  "locales": {
+    "de": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "d5b640572ad13403da3cc3cfb33dfe705397660e78f6d6425ba88e0e7b073149",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "7b27ed1237db55c1c1ee817b52d7537cbaf8d47505952ddc82df72f72dbd9b54",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "4a45c84fe30e372cb07d962837def21e0dde6c5bffdc79f3767b8ad2be6fc660",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "f992c2e19407e6664c9d465bbee740d9dfcaadcf85236bb0fa56fed277657a74",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "4b0e2a9f1cdccdc2c4e6248e799f71150467086e9cc7208c3a13751f7bfe1a0f",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "1af1c7d1e3d21e2b1f70ecac2f0804e0f56f3ed6c2285a1910850a8044bcf3b5",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "dfa67865d92a9a9f4b8d9686535f7671b8566633c965f38b6c22c4fa370d263c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "d18c9e7107d3d3051511ffc688e730c208404cbedeea209457af6f57c53acea7",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "3dbc3c9a37b503e642e23d039cb84e5da16e08c2d9b512632920c27762de2f66",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "a173e4179d9563ba3b2b814e374b335f57c53e8c3d8818fd28c993ca44b24f9d",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "a37de70ca498c879fc8034ebec38b60a2ec0507c082ef59dcf42000406da904c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "a7a76634b56f507abc45e16b147cbffb62f3cf18e96eb6f264f5b59cefd30ad7",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "04baa63e384b55a2aeb7d23563de346105f0372ca2979636fbe8b8a951e64947",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "5cdb8b87c52cdc05e0413e9914ffbe5e5cc5e4b00d861141b4d70b9c21a76343",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "be0743a8e7f7fe458ece4741e75df2ce28e5d721641bf6efe8db897cd34046a0",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "7723854fdedafaf79c3de15c23f06fad691988c4fbbb5651053203209615b14d",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "1fb631d7e623a51665397fc8fa3e218d5edc59c77070407272af22293ad59947",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "e1565bfcf5f3c8730601f0a1186c8b7cacadd510ae8f90ea0151c55ea526c17f",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "4cf717359f5c98de68cc89b7599e5fb358f0f619480c60bc5c5aaf90415340f0",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/de/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "e621db7c725b7d96c20c469b4e11e136bd8e6c5990606622dfc799e0387b7728",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "fr": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "1b235ff14d8134a6f613a72113642b119d3f76f9e9e1751300a9b28127b4d6d2",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "73ce902ceddf68510d8f674144b380bea36cd1b42f134783b1ae053323aec3d8",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "f73572856cb7154b85b4d806d50579c00fa4cb821ccdbc770363b2a3229c3c00",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "164b21562808bfeebe93e7f0fa22d53aeeccc59fc53db13b77816b282a22d0c0",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "34d51e117989a469e77c7d0233cbd5cef8f3d34df73e4ea278049a8dbed025af",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "8636b12fa53f6ad2c60673d3025a74a02e9a970aa7918c1d37695c5ee87f89e5",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "865e5dffb749971200f42b0d954037dd642db3becc8b7dc8f98d9e0cac0960d4",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "5171d7fb4efb2c7f4f6498eb9d1c9d944a9db44c2ce5888e41acde83d37639a3",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "3108f04c739b9a56e5e2261f08cf70ecc1e6a8a439dd012f9c6cf0016a06c824",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "5100b1ed22c50d205a5e26bad72faea7c6a1ccfd99d49b9878794634728b9a4e",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "3d502cc63f212342521d77ec66da9c74b00a128c3d2ae3a4a4a9c2e551cbaef3",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "1c29ce1c426f1c1b10bb419bca2b39e4f10750c580d02b5ebeab0b7f961179c2",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "98d6bd82be392abe38e6836c48628ac936d7cdf0c7a77935d9a9729380102fc5",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "2ad6bb11d26828e78c7f7de02e338f99ff428a6e11ac4c373ceedfddf9d1190f",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "5e88296d72e07cba43662fd276dfe95359e23c53faf49ff3b7a72bff03f30711",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "a14a377347f1b6705fb9e14d3daa978752f3d3dd9bb77c3c1084713b38651f03",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "5861ca2c395bf207ab1e5f839d4027f8d7b579e9f3379a98af635527532a71d1",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "b0ba27efc3fdeda8da9867434751e81fdddb9b14028978dc8a262856ce34ca02",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "ce31ce48eb575beae3a089aa84e64dd338c78d2733a2b5e7b73af761ea3f2e23",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/fr/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "5b16547343422e3a799bcf3b4a10b998ba8d7ea7c5edac349cac158059aacea7",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "it": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "00fa1c627be6f68b7d5433f168c767d301c19c64969e3c28562327d45d5feb08",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "4d0996800d2100c5a296f11bf3acfb853315955d0e8cfa1e9c616f9bba381e84",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "0c746eda6f42efee2ca043cba158addf3706d828995a28fa5f4a142ebd217c68",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "69cf3c0d836dbad4203edcba4e6161ca02430ed3dc216d6bbdcedb8935b9d3b3",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "243385e567a1c7aced1edd5fb077e8063ab29f042cbad6d6725eb6db0ff1adc4",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "60ac168688974b639cf1681ee1d26b692ed3c96ca7064573e6c382060a8b2e16",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "0e04bf23f162f1a4f991cade18c41a78dba27756ef18b9027a5961ea890cd86c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "923fac2dd8c698c9255de95dc4c24dba8660e0f2abc9f1a16dceae2b06427c29",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "4fe3d1d3f163975bdc8359d3cc1331e090e7648db78f10559896637ff5116197",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "a8ed79b9782375f3beb7a595089433352663c49488e8bf9a82d04850312cca21",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "ba3a353ef7d542909b47ee5b75e3c2f508d0d34e28330447bc60cad675ea68db",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "bf89dfaef15b79eda123de57f124813fb72d87ec9a00d8757f83ae8fe0a7a868",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "3b887e85428bbd2684985528876a28608ab05cbddc6620651630f08aed15bc80",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "0e9d70475b947db7cc78d5a21e20c1fc13eaf8e1cf426a147ecf6c5c0aae066b",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "e51435cf49137bcb7134911851d87b4ccbdfb7a67b91bf0c7a7f18419264be22",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "4ce4489a27518c43d608c99bdc4214dfba7b49acf2f0579c0273d4aec7991a0e",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "af84766c358411de2380553303a5e3321bede7001514e6317d636571ec78b615",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "572935d13277d180f2231b11d6d3e128cc3b7fc45977e4f2b51fad291b431801",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "66f09f8227ac091cc691124cbd70feb516460e748bb42f9ff04394768bd86677",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/it/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "e9a92b9324b0e7a7cae21a781b58689f4f6c0bd52de6f4d332058874f66ea80f",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "zh-CN": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "56b26c1dcce404d976906cec06a7d0086baf17994934384255bace9d81086a1e",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "d82bc6c51380518e40458ed9449b085fa7db9e15ea31f302b68b9728703b189e",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "ee8c06637e80194577d48a3bbc2c45b77bae8398d3871d39673df025ec69fb9b",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "aae81bc38ba55c62366eb7ee7b07d805f20bd42975554e16ba1147614c6b4945",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "877bbbcefe7c8a74cdac8f3e94378fe24f709500e95242e601e6735ee0043296",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "ab37145bd18d984e5d3e40e8f77a851eabadd691329c6716126a5ac7530de7a6",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "3150434d5c94b8e872c560ee365433c83bc82aabd195fed680bac4f6a63e2d1e",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "4ce1b8e818c59e1df16c4c5159b56cee94fae2fa362bf8fdb734a3abd6ff0f22",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "97677345e5068bb105dfb4993181402a41738f409026df03ebad53078abc25f8",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "bcbff5204a8959b60a7adbd46446b821937eab5fd146712accac4f38ed41c388",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "4d7608d140c8239a3a6a03619fbcca4a45966a85d4d099ce503880749d47c77e",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "235fa8625f86054cb52b3c123490937f36683ea3a9712c667ea6da0f1d5351ff",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "6012d4e9d8afa68024f3f1028e7a1e6b695a5414651b65e0721ec6ec07c67cba",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "5d1c73f0c4b74329559fbf057003e9de53f92e11963016da0688fa12d2a9aa12",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "ab06a009a6b9ad9f9bcc920992d6055bd5a893a858400223a7eb1a8cce934414",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "113c5f7569710c6686cfde4e7bbc448c44945a0645c8f1dbc233df1eebc243e3",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "75d9cefefe703b074dc658cc42b4b70bf140f180d5827da060b1e78b96f9c8f0",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "13145dc7d23c5582150bc9eca0e58b9a1e84a89b72399317943cdc472e7a62fd",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "9c473529a29988d0bc18806b56ab519789ba91b5b80aec2c847e45ab4e86cc9f",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/zh-CN/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "2f8f278ec571173a8d6c74898956285e6c8fd4fc6375b13afa9f58238969d1b5",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "ja": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "eab2430643c51b88c2a4c240ff65168134f212a3466eafccf71e6723946e6033",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "c088a7a517ded427bdb80b15e2fd6476d9887051a065e8fd0eaf8f15be5b8dbe",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "34bf733b88d729d02995da5b142d0614ffe435fd805d877554e4138632b1d637",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "e817ecb6247105189d658c42be7c3e876ec1b278fef644451fce43df09595cc1",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "e94be822ada84069a00b8f95ed5c0532ae792d724a69dba0115ed86e966a47b2",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "cfcf78fc8e66bb458e59689d747ede9ff7285540cce41d982f43eab05038818b",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "a07bf6fa6bb11c9b84621f3352006f6981f419cbd32bd912386abcf9468d6503",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "b352d03d34c7b452e840a745b604117e63cebf158b66082ef08a5251c6c9bbd4",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "e225bf11c9820270d8d7a4f40db3b64acccbf56cb5526069b254653095322e34",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "c4b5a1561961cf264fffc8bc2e457a3059732777a76afc39daacd6ddbeaeecdc",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "e7eae5c7b68b3565ca8638eba53d81e166b88ee61f042e025c65c4ad84eb27e9",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "08f3031c47f4bb916243651c5dafd241e93219ab8d595331fab4a4bda20baeef",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "4a1ceda66927f50d1306f3ffd5ea30a7be87f8e479a8314d8b1c1942728fb857",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "dc036fe4b4e941ef4b4e5ade388eb9980681a377df0e37f87462b8bb06de5f5c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "d261672b15d0381f9763f30281526f44ccd40b520eb80beeb4430d553896d5a9",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "5c5edbda36ebceab91c515f2b1d44cc96ea45a01f9aa10f084541efb4eb07297",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "67f09db2f9069d3bbff93ef2213a9fbeeb172aadfe1d7152b82231d1f9698946",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "b727ef4e30593a5ab206aeae5f7c7948f405af8ec56536b42caad75af149727b",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "e8616c68a01f77f9f2d823056e8cfe0cad1391b05b0cfb212983f008fabf84af",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/ja/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "05c440d8c98c3798031584cb0f62b7a64d719630d0b0ec5bc386daf186b851e9",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "pt-BR": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "0d1c48e6f171ad1420f42b107d629cb7ae7bf7da052c18c91caf2d3b6b66fb89",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "45cb28a57b352f915ee8c454c64210f2075355cf33a0b2f716117278e7fe9b78",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "e7b78c3165c2de377293071fb99a5130a89d280c4aa8c2d7e2fcc8092e37753c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "77a0c0413e2ace06f1e1c75518a4e4064337988ebe7c9e1f336b77622d9dd270",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "8c2d5a0aad67e659174cb27f3fcd8364fa160b1965e52a81ea5bfb21532218e9",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "93488d3fd6411f718b11644a031c229262634ad51c03d0f323c7dda838e233cc",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "9dc4a73f693414bb644b443a25a02b20e4974681996307f448e184b95ec2dd6d",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "1291f13b5aa759137d68186113b3443bed075a6da48e85e1091302b8a486501c",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "33430081f04a320b7a7b10318214cbb787ba546f1bd38baaa284cc65d794aee7",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "1f0a0f6af9606d7dafe6246dea6a37a19626657298ba88d8abcd6bdabfa31408",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "93d29aff2d1891bfc9d035cca13f7390e8527709b761b81e8b9e754a5b6527cf",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "7d166e375a925059e525f1032e9f0bf9b74573e09b493cfc8dd282383381bb50",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "18471420123c9572e69a4e1b7f2f29d52ff796e205f5bb6f223a2a86fb37273d",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "967f4f69faed2ef203f85d10903e125552f306d0400d1b0c182777342b2a481d",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "d1eae458430230d4897fd9d21c424eeb2efaa7d4a28bc388a7b906eab0ab4b0b",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "c21eabf7b9fbf0f1ad0effa40199cf3dcf93334fdadbb562b07afc798a08d8f6",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "56c6c7e2292b5ae918179792965d2631fda1c35df9d563b2aa2e03d0aea32307",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "4619c80edb0fdfc8f609ec9236a5fd7a506c702c8cb0c22b9ebd6d1a194c12c7",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "eab99666bb49d670aab80281ccba5c33b0c41b8f6acb94d36e20509698288a32",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/pt-BR/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "315f5fa21c85925315d64b1358e003e0d9bf31986cf02a4ba5ae6ef76d57fd21",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    },
+    "es": {
+      "translated_ids": 1334,
+      "canonical_total": 1334,
+      "coverage": 1.0,
+      "missing_ids": 0,
+      "complete_batches": [
+        "batch-01-a",
+        "batch-01-b",
+        "batch-02-a",
+        "batch-02-b",
+        "batch-03-a",
+        "batch-03-b",
+        "batch-04-a",
+        "batch-04-b",
+        "batch-05-a",
+        "batch-05-b",
+        "batch-06-a",
+        "batch-06-b",
+        "batch-07-a",
+        "batch-07-b",
+        "batch-08-a",
+        "batch-08-b",
+        "batch-09-a",
+        "batch-09-b",
+        "batch-10-a",
+        "batch-10-b"
+      ],
+      "source_files": [
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-01-a.json",
+          "batch_id": "batch-01-a",
+          "sha256": "a50ece06ad7d9623027ea0b37b40e31c0c91cc3a80883fbd12460a1406efb1aa",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-01-b.json",
+          "batch_id": "batch-01-b",
+          "sha256": "5c234796ae95f3754bb91c8cf90e33178c91f3916faca7a48264f74069fa8733",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-02-a.json",
+          "batch_id": "batch-02-a",
+          "sha256": "732a0b0294c01f33812d32c3dcb5a0a13a8819a6a334977402c5e2b01e807db9",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-02-b.json",
+          "batch_id": "batch-02-b",
+          "sha256": "87e8948683ed6e18a43a70abc70836e92dae9faf466de5564b6f8c11f8635b86",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-03-a.json",
+          "batch_id": "batch-03-a",
+          "sha256": "4d423d396ab11a81c7fc98a1e78500ee273f4922dc62000159746592a2749ee8",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-03-b.json",
+          "batch_id": "batch-03-b",
+          "sha256": "bbde74d2263e009517789144a4567e8f53c9fb4b2cd726c6957355b85825f194",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-04-a.json",
+          "batch_id": "batch-04-a",
+          "sha256": "f0260aee9c87ab0928f360fc4a4d4da135582b18b8bfad78bc293fdd946d10a9",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-04-b.json",
+          "batch_id": "batch-04-b",
+          "sha256": "e5abe563edfbc660b35dd86e9a414d7604c6dcf6f0d6bba9303fbe9c2e3f24b3",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-05-a.json",
+          "batch_id": "batch-05-a",
+          "sha256": "4a2dcc63e72ccdebcb80a216ba19830e632a1d7f727bff60c414c24a59fbdc79",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-05-b.json",
+          "batch_id": "batch-05-b",
+          "sha256": "599e4d3894bc22e4baf13617ae6d6339d64dbe316e2fa9aa939253777a0d3980",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-06-a.json",
+          "batch_id": "batch-06-a",
+          "sha256": "fd065bcb82a94cfb459b779b822fc5faa9558c206b8697da38eaab62202010e3",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-06-b.json",
+          "batch_id": "batch-06-b",
+          "sha256": "81aa2512be6ab65837c2606db752ccd4188e45e05faf97fe349853904bcb1f34",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-07-a.json",
+          "batch_id": "batch-07-a",
+          "sha256": "e83979d395dc0d322cdd2eb5e0fbdd1cc6fbb74f647db54ba471fc106bea87c1",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-07-b.json",
+          "batch_id": "batch-07-b",
+          "sha256": "fb24b069d6bf77b5ae568e6a194b6d90597c258f2491fc51aeb89ac1911f04ec",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-08-a.json",
+          "batch_id": "batch-08-a",
+          "sha256": "f15181c2aa8cad0a2aa57e2fbdbc989d1f8a37ed9e1ac3d012d396586962b2fb",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-08-b.json",
+          "batch_id": "batch-08-b",
+          "sha256": "1287f39b2c305a9dcd3ad18a74c887c9116a669875f526ce39bc4f842f3f232b",
+          "record_count": 69
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-09-a.json",
+          "batch_id": "batch-09-a",
+          "sha256": "78032fb2512cc009a2a028f7e261bef98f9166468fe141a41b70f167ea6a5045",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-09-b.json",
+          "batch_id": "batch-09-b",
+          "sha256": "3678567d70d7b89a6a98f4a07590c3f016aed8a750a0dc5f2b375a4639a7863b",
+          "record_count": 66
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-10-a.json",
+          "batch_id": "batch-10-a",
+          "sha256": "e18025896f2b0c18cc8c86d2a44ed18b2625e4c760bdd690b9e11f92dcba31b3",
+          "record_count": 70
+        },
+        {
+          "file": "docs/i18n/translations/exercises/es/batch-10-b.json",
+          "batch_id": "batch-10-b",
+          "sha256": "97208995cc1764d5bbbdae3ce95d37da23b1bd5bf179ae6a4635b9cf70d5e442",
+          "record_count": 69
+        }
+      ],
+      "missing_batch_units": [],
+      "missing_batch_unit_count": 0,
+      "duplicates": 0,
+      "fields_complete": true,
+      "bad_files": []
+    }
+  },
+  "validation": {
+    "all_ids_exist_in_exercises_json": true,
+    "no_duplicates": true,
+    "all_required_fields_nonempty": true,
+    "json_parses": true,
+    "utf8_no_bom": true,
+    "problems": []
+  },
+  "asset_sha256": {
+    "app/src/main/assets/exercise-translations/de.json": "dd3c1bf1e684489dab4bb1dff05cff7087f38ad10a0cf219df371122fa46d6f2",
+    "app/src/main/assets/exercise-translations/fr.json": "2bbc14ea7fe59b7505564886423d4414e290d4ee7549e8f8804609c3f149cd1a",
+    "app/src/main/assets/exercise-translations/it.json": "cdccc47e3dfc0d58eacfcbe1539791bc90345e1b7f219654cc501693ff5c67af",
+    "app/src/main/assets/exercise-translations/zh-CN.json": "9d719ac364a05dc3662168246b36436008de9b6830ac8f4280f105545b4ca5a9",
+    "app/src/main/assets/exercise-translations/ja.json": "2bbe67a1f3f110676b19b5a96414afb0cb738495e241ba71ec1fe50452e36a5a",
+    "app/src/main/assets/exercise-translations/pt-BR.json": "878ee55f3901308e039b70f915aac9813bbfec2f4a3f2e653fc0b2e2d279ba91",
+    "app/src/main/assets/exercise-translations/es.json": "3e4087cc31f64cd01fc0849e634912f936a894c4a1914301371ad5e2bfe9db1f"
+  },
+  "determinism_check": {
+    "runs": 2,
+    "same_sha256": true,
+    "asset_sha256_run_1": {
+      "app/src/main/assets/exercise-translations/de.json": "dd3c1bf1e684489dab4bb1dff05cff7087f38ad10a0cf219df371122fa46d6f2",
+      "app/src/main/assets/exercise-translations/fr.json": "2bbc14ea7fe59b7505564886423d4414e290d4ee7549e8f8804609c3f149cd1a",
+      "app/src/main/assets/exercise-translations/it.json": "cdccc47e3dfc0d58eacfcbe1539791bc90345e1b7f219654cc501693ff5c67af",
+      "app/src/main/assets/exercise-translations/zh-CN.json": "9d719ac364a05dc3662168246b36436008de9b6830ac8f4280f105545b4ca5a9",
+      "app/src/main/assets/exercise-translations/ja.json": "2bbe67a1f3f110676b19b5a96414afb0cb738495e241ba71ec1fe50452e36a5a",
+      "app/src/main/assets/exercise-translations/pt-BR.json": "878ee55f3901308e039b70f915aac9813bbfec2f4a3f2e653fc0b2e2d279ba91",
+      "app/src/main/assets/exercise-translations/es.json": "3e4087cc31f64cd01fc0849e634912f936a894c4a1914301371ad5e2bfe9db1f"
+    },
+    "asset_sha256_run_2": {
+      "app/src/main/assets/exercise-translations/de.json": "dd3c1bf1e684489dab4bb1dff05cff7087f38ad10a0cf219df371122fa46d6f2",
+      "app/src/main/assets/exercise-translations/fr.json": "2bbc14ea7fe59b7505564886423d4414e290d4ee7549e8f8804609c3f149cd1a",
+      "app/src/main/assets/exercise-translations/it.json": "cdccc47e3dfc0d58eacfcbe1539791bc90345e1b7f219654cc501693ff5c67af",
+      "app/src/main/assets/exercise-translations/zh-CN.json": "9d719ac364a05dc3662168246b36436008de9b6830ac8f4280f105545b4ca5a9",
+      "app/src/main/assets/exercise-translations/ja.json": "2bbe67a1f3f110676b19b5a96414afb0cb738495e241ba71ec1fe50452e36a5a",
+      "app/src/main/assets/exercise-translations/pt-BR.json": "878ee55f3901308e039b70f915aac9813bbfec2f4a3f2e653fc0b2e2d279ba91",
+      "app/src/main/assets/exercise-translations/es.json": "3e4087cc31f64cd01fc0849e634912f936a894c4a1914301371ad5e2bfe9db1f"
+    }
+  },
+  "source_snapshot": {
+    "description": "Transient frozen copy used by both merge runs; SHA-256 per file.",
+    "file_count": 161,
+    "files": {
+      "app/src/main/assets/exercises.json": "c59c0f3a28fb16db42b1cc0e1884ea35df593188582174226186853ca5d53bcc",
+      "docs/i18n/translations/exercise-batches/split/batch-01-a.json": "94feebbd02180532a08842a8cab6cc4699321386b508aed82196300d7ee62b9f",
+      "docs/i18n/translations/exercise-batches/split/batch-01-b.json": "228c5957cb6469f9af15e3986c8b2c95fcad605b9f06f5f88442d8cbb619da42",
+      "docs/i18n/translations/exercise-batches/split/batch-02-a.json": "691b01b67cc5696daec4e4ea2f125b331bd01fcd15bb9ffcb9f467d8c35e11fc",
+      "docs/i18n/translations/exercise-batches/split/batch-02-b.json": "5a1ee9155e5b838b1f7e9edfcb9bf6bfa47e20dfd9b2296efbfe57e50d8f1bf6",
+      "docs/i18n/translations/exercise-batches/split/batch-03-a.json": "13e68bb4238bde30dffe5c925bdb50a611c821b1696aac0b94a3d15e3574f38b",
+      "docs/i18n/translations/exercise-batches/split/batch-03-b.json": "4cb69097d83f6db30c4ecdbda68233e5f8e354184bcf0e87fa5b5f62667fd8e0",
+      "docs/i18n/translations/exercise-batches/split/batch-04-a.json": "8625834ad3837b7d234e729ef95c9e1df6815eb7a6189657eb8b0ffd27176a1b",
+      "docs/i18n/translations/exercise-batches/split/batch-04-b.json": "cd8d36b865670b803ba0837f072ce5db2725b8feae30fd5b949fb631eedbaefa",
+      "docs/i18n/translations/exercise-batches/split/batch-05-a.json": "894bae5940d6686aa668342a81ad4071f7f5f6d6e6f94f139bd47d071d3488cb",
+      "docs/i18n/translations/exercise-batches/split/batch-05-b.json": "87cc8bd02b633c1a5447f14815ed5b8af77867acf7a194aa2033d6360bbd613c",
+      "docs/i18n/translations/exercise-batches/split/batch-06-a.json": "9fa6c3fe4c3eb637d564ef4519d52ccb65e8dff1b7bcfbde52aa4c3a21ca8a65",
+      "docs/i18n/translations/exercise-batches/split/batch-06-b.json": "d648ac7926390ce0dbb5882a3bbcc7047d412e0c031abac742948d8b9518e1ed",
+      "docs/i18n/translations/exercise-batches/split/batch-07-a.json": "b5d79a5e2c34c5546c17d91413137b6b61a952f018d9ca631728f89f1ff68a2b",
+      "docs/i18n/translations/exercise-batches/split/batch-07-b.json": "dfbb2e05418855c1d7fee1f02815d0c0bf3f203539d353e896b73b8b819013c8",
+      "docs/i18n/translations/exercise-batches/split/batch-08-a.json": "e052d4c541f9e80a5cff311bb046b98d8eb5f31951ce376ab46867b02d5205ea",
+      "docs/i18n/translations/exercise-batches/split/batch-08-b.json": "b91efc5d8612c9f70f31ec95016c060d0784ab1c5d30ad72380a284f727aef52",
+      "docs/i18n/translations/exercise-batches/split/batch-09-a.json": "58bf94bc5723edc016d5abfbd39477794b94db4af09c03706fc7eb7c11f59c40",
+      "docs/i18n/translations/exercise-batches/split/batch-09-b.json": "6b36e5c766f4882c5dc475ab2d1595e7eedd6cdcb4e7cb040e937f794ec6d9ee",
+      "docs/i18n/translations/exercise-batches/split/batch-10-a.json": "59a6a2853035445076968ec73a9a363eae0544f3721aa10d8b53ccea0f623a44",
+      "docs/i18n/translations/exercise-batches/split/batch-10-b.json": "c4b4fb4f07d2d3c8086f4dfc6a4a6985b2925ade462ee2ab71797d2d47f6626e",
+      "docs/i18n/translations/exercises/de/batch-01-a.json": "d5b640572ad13403da3cc3cfb33dfe705397660e78f6d6425ba88e0e7b073149",
+      "docs/i18n/translations/exercises/de/batch-01-b.json": "7b27ed1237db55c1c1ee817b52d7537cbaf8d47505952ddc82df72f72dbd9b54",
+      "docs/i18n/translations/exercises/de/batch-02-a.json": "4a45c84fe30e372cb07d962837def21e0dde6c5bffdc79f3767b8ad2be6fc660",
+      "docs/i18n/translations/exercises/de/batch-02-b.json": "f992c2e19407e6664c9d465bbee740d9dfcaadcf85236bb0fa56fed277657a74",
+      "docs/i18n/translations/exercises/de/batch-03-a.json": "4b0e2a9f1cdccdc2c4e6248e799f71150467086e9cc7208c3a13751f7bfe1a0f",
+      "docs/i18n/translations/exercises/de/batch-03-b.json": "1af1c7d1e3d21e2b1f70ecac2f0804e0f56f3ed6c2285a1910850a8044bcf3b5",
+      "docs/i18n/translations/exercises/de/batch-04-a.json": "dfa67865d92a9a9f4b8d9686535f7671b8566633c965f38b6c22c4fa370d263c",
+      "docs/i18n/translations/exercises/de/batch-04-b.json": "d18c9e7107d3d3051511ffc688e730c208404cbedeea209457af6f57c53acea7",
+      "docs/i18n/translations/exercises/de/batch-05-a.json": "3dbc3c9a37b503e642e23d039cb84e5da16e08c2d9b512632920c27762de2f66",
+      "docs/i18n/translations/exercises/de/batch-05-b.json": "a173e4179d9563ba3b2b814e374b335f57c53e8c3d8818fd28c993ca44b24f9d",
+      "docs/i18n/translations/exercises/de/batch-06-a.json": "a37de70ca498c879fc8034ebec38b60a2ec0507c082ef59dcf42000406da904c",
+      "docs/i18n/translations/exercises/de/batch-06-b.json": "a7a76634b56f507abc45e16b147cbffb62f3cf18e96eb6f264f5b59cefd30ad7",
+      "docs/i18n/translations/exercises/de/batch-07-a.json": "04baa63e384b55a2aeb7d23563de346105f0372ca2979636fbe8b8a951e64947",
+      "docs/i18n/translations/exercises/de/batch-07-b.json": "5cdb8b87c52cdc05e0413e9914ffbe5e5cc5e4b00d861141b4d70b9c21a76343",
+      "docs/i18n/translations/exercises/de/batch-08-a.json": "be0743a8e7f7fe458ece4741e75df2ce28e5d721641bf6efe8db897cd34046a0",
+      "docs/i18n/translations/exercises/de/batch-08-b.json": "7723854fdedafaf79c3de15c23f06fad691988c4fbbb5651053203209615b14d",
+      "docs/i18n/translations/exercises/de/batch-09-a.json": "1fb631d7e623a51665397fc8fa3e218d5edc59c77070407272af22293ad59947",
+      "docs/i18n/translations/exercises/de/batch-09-b.json": "e1565bfcf5f3c8730601f0a1186c8b7cacadd510ae8f90ea0151c55ea526c17f",
+      "docs/i18n/translations/exercises/de/batch-10-a.json": "4cf717359f5c98de68cc89b7599e5fb358f0f619480c60bc5c5aaf90415340f0",
+      "docs/i18n/translations/exercises/de/batch-10-b.json": "e621db7c725b7d96c20c469b4e11e136bd8e6c5990606622dfc799e0387b7728",
+      "docs/i18n/translations/exercises/es/batch-01-a.json": "a50ece06ad7d9623027ea0b37b40e31c0c91cc3a80883fbd12460a1406efb1aa",
+      "docs/i18n/translations/exercises/es/batch-01-b.json": "5c234796ae95f3754bb91c8cf90e33178c91f3916faca7a48264f74069fa8733",
+      "docs/i18n/translations/exercises/es/batch-02-a.json": "732a0b0294c01f33812d32c3dcb5a0a13a8819a6a334977402c5e2b01e807db9",
+      "docs/i18n/translations/exercises/es/batch-02-b.json": "87e8948683ed6e18a43a70abc70836e92dae9faf466de5564b6f8c11f8635b86",
+      "docs/i18n/translations/exercises/es/batch-03-a.json": "4d423d396ab11a81c7fc98a1e78500ee273f4922dc62000159746592a2749ee8",
+      "docs/i18n/translations/exercises/es/batch-03-b.json": "bbde74d2263e009517789144a4567e8f53c9fb4b2cd726c6957355b85825f194",
+      "docs/i18n/translations/exercises/es/batch-04-a.json": "f0260aee9c87ab0928f360fc4a4d4da135582b18b8bfad78bc293fdd946d10a9",
+      "docs/i18n/translations/exercises/es/batch-04-b.json": "e5abe563edfbc660b35dd86e9a414d7604c6dcf6f0d6bba9303fbe9c2e3f24b3",
+      "docs/i18n/translations/exercises/es/batch-05-a.json": "4a2dcc63e72ccdebcb80a216ba19830e632a1d7f727bff60c414c24a59fbdc79",
+      "docs/i18n/translations/exercises/es/batch-05-b.json": "599e4d3894bc22e4baf13617ae6d6339d64dbe316e2fa9aa939253777a0d3980",
+      "docs/i18n/translations/exercises/es/batch-06-a.json": "fd065bcb82a94cfb459b779b822fc5faa9558c206b8697da38eaab62202010e3",
+      "docs/i18n/translations/exercises/es/batch-06-b.json": "81aa2512be6ab65837c2606db752ccd4188e45e05faf97fe349853904bcb1f34",
+      "docs/i18n/translations/exercises/es/batch-07-a.json": "e83979d395dc0d322cdd2eb5e0fbdd1cc6fbb74f647db54ba471fc106bea87c1",
+      "docs/i18n/translations/exercises/es/batch-07-b.json": "fb24b069d6bf77b5ae568e6a194b6d90597c258f2491fc51aeb89ac1911f04ec",
+      "docs/i18n/translations/exercises/es/batch-08-a.json": "f15181c2aa8cad0a2aa57e2fbdbc989d1f8a37ed9e1ac3d012d396586962b2fb",
+      "docs/i18n/translations/exercises/es/batch-08-b.json": "1287f39b2c305a9dcd3ad18a74c887c9116a669875f526ce39bc4f842f3f232b",
+      "docs/i18n/translations/exercises/es/batch-09-a.json": "78032fb2512cc009a2a028f7e261bef98f9166468fe141a41b70f167ea6a5045",
+      "docs/i18n/translations/exercises/es/batch-09-b.json": "3678567d70d7b89a6a98f4a07590c3f016aed8a750a0dc5f2b375a4639a7863b",
+      "docs/i18n/translations/exercises/es/batch-10-a.json": "e18025896f2b0c18cc8c86d2a44ed18b2625e4c760bdd690b9e11f92dcba31b3",
+      "docs/i18n/translations/exercises/es/batch-10-b.json": "97208995cc1764d5bbbdae3ce95d37da23b1bd5bf179ae6a4635b9cf70d5e442",
+      "docs/i18n/translations/exercises/fr/batch-01-a.json": "1b235ff14d8134a6f613a72113642b119d3f76f9e9e1751300a9b28127b4d6d2",
+      "docs/i18n/translations/exercises/fr/batch-01-b.json": "73ce902ceddf68510d8f674144b380bea36cd1b42f134783b1ae053323aec3d8",
+      "docs/i18n/translations/exercises/fr/batch-02-a.json": "f73572856cb7154b85b4d806d50579c00fa4cb821ccdbc770363b2a3229c3c00",
+      "docs/i18n/translations/exercises/fr/batch-02-b.json": "164b21562808bfeebe93e7f0fa22d53aeeccc59fc53db13b77816b282a22d0c0",
+      "docs/i18n/translations/exercises/fr/batch-03-a.json": "34d51e117989a469e77c7d0233cbd5cef8f3d34df73e4ea278049a8dbed025af",
+      "docs/i18n/translations/exercises/fr/batch-03-b.json": "8636b12fa53f6ad2c60673d3025a74a02e9a970aa7918c1d37695c5ee87f89e5",
+      "docs/i18n/translations/exercises/fr/batch-04-a.json": "865e5dffb749971200f42b0d954037dd642db3becc8b7dc8f98d9e0cac0960d4",
+      "docs/i18n/translations/exercises/fr/batch-04-b.json": "5171d7fb4efb2c7f4f6498eb9d1c9d944a9db44c2ce5888e41acde83d37639a3",
+      "docs/i18n/translations/exercises/fr/batch-05-a.json": "3108f04c739b9a56e5e2261f08cf70ecc1e6a8a439dd012f9c6cf0016a06c824",
+      "docs/i18n/translations/exercises/fr/batch-05-b.json": "5100b1ed22c50d205a5e26bad72faea7c6a1ccfd99d49b9878794634728b9a4e",
+      "docs/i18n/translations/exercises/fr/batch-06-a.json": "3d502cc63f212342521d77ec66da9c74b00a128c3d2ae3a4a4a9c2e551cbaef3",
+      "docs/i18n/translations/exercises/fr/batch-06-b.json": "1c29ce1c426f1c1b10bb419bca2b39e4f10750c580d02b5ebeab0b7f961179c2",
+      "docs/i18n/translations/exercises/fr/batch-07-a.json": "98d6bd82be392abe38e6836c48628ac936d7cdf0c7a77935d9a9729380102fc5",
+      "docs/i18n/translations/exercises/fr/batch-07-b.json": "2ad6bb11d26828e78c7f7de02e338f99ff428a6e11ac4c373ceedfddf9d1190f",
+      "docs/i18n/translations/exercises/fr/batch-08-a.json": "5e88296d72e07cba43662fd276dfe95359e23c53faf49ff3b7a72bff03f30711",
+      "docs/i18n/translations/exercises/fr/batch-08-b.json": "a14a377347f1b6705fb9e14d3daa978752f3d3dd9bb77c3c1084713b38651f03",
+      "docs/i18n/translations/exercises/fr/batch-09-a.json": "5861ca2c395bf207ab1e5f839d4027f8d7b579e9f3379a98af635527532a71d1",
+      "docs/i18n/translations/exercises/fr/batch-09-b.json": "b0ba27efc3fdeda8da9867434751e81fdddb9b14028978dc8a262856ce34ca02",
+      "docs/i18n/translations/exercises/fr/batch-10-a.json": "ce31ce48eb575beae3a089aa84e64dd338c78d2733a2b5e7b73af761ea3f2e23",
+      "docs/i18n/translations/exercises/fr/batch-10-b.json": "5b16547343422e3a799bcf3b4a10b998ba8d7ea7c5edac349cac158059aacea7",
+      "docs/i18n/translations/exercises/it/batch-01-a.json": "00fa1c627be6f68b7d5433f168c767d301c19c64969e3c28562327d45d5feb08",
+      "docs/i18n/translations/exercises/it/batch-01-b.json": "4d0996800d2100c5a296f11bf3acfb853315955d0e8cfa1e9c616f9bba381e84",
+      "docs/i18n/translations/exercises/it/batch-02-a.json": "0c746eda6f42efee2ca043cba158addf3706d828995a28fa5f4a142ebd217c68",
+      "docs/i18n/translations/exercises/it/batch-02-b.json": "69cf3c0d836dbad4203edcba4e6161ca02430ed3dc216d6bbdcedb8935b9d3b3",
+      "docs/i18n/translations/exercises/it/batch-03-a.json": "243385e567a1c7aced1edd5fb077e8063ab29f042cbad6d6725eb6db0ff1adc4",
+      "docs/i18n/translations/exercises/it/batch-03-b.json": "60ac168688974b639cf1681ee1d26b692ed3c96ca7064573e6c382060a8b2e16",
+      "docs/i18n/translations/exercises/it/batch-04-a.json": "0e04bf23f162f1a4f991cade18c41a78dba27756ef18b9027a5961ea890cd86c",
+      "docs/i18n/translations/exercises/it/batch-04-b.json": "923fac2dd8c698c9255de95dc4c24dba8660e0f2abc9f1a16dceae2b06427c29",
+      "docs/i18n/translations/exercises/it/batch-05-a.json": "4fe3d1d3f163975bdc8359d3cc1331e090e7648db78f10559896637ff5116197",
+      "docs/i18n/translations/exercises/it/batch-05-b.json": "a8ed79b9782375f3beb7a595089433352663c49488e8bf9a82d04850312cca21",
+      "docs/i18n/translations/exercises/it/batch-06-a.json": "ba3a353ef7d542909b47ee5b75e3c2f508d0d34e28330447bc60cad675ea68db",
+      "docs/i18n/translations/exercises/it/batch-06-b.json": "bf89dfaef15b79eda123de57f124813fb72d87ec9a00d8757f83ae8fe0a7a868",
+      "docs/i18n/translations/exercises/it/batch-07-a.json": "3b887e85428bbd2684985528876a28608ab05cbddc6620651630f08aed15bc80",
+      "docs/i18n/translations/exercises/it/batch-07-b.json": "0e9d70475b947db7cc78d5a21e20c1fc13eaf8e1cf426a147ecf6c5c0aae066b",
+      "docs/i18n/translations/exercises/it/batch-08-a.json": "e51435cf49137bcb7134911851d87b4ccbdfb7a67b91bf0c7a7f18419264be22",
+      "docs/i18n/translations/exercises/it/batch-08-b.json": "4ce4489a27518c43d608c99bdc4214dfba7b49acf2f0579c0273d4aec7991a0e",
+      "docs/i18n/translations/exercises/it/batch-09-a.json": "af84766c358411de2380553303a5e3321bede7001514e6317d636571ec78b615",
+      "docs/i18n/translations/exercises/it/batch-09-b.json": "572935d13277d180f2231b11d6d3e128cc3b7fc45977e4f2b51fad291b431801",
+      "docs/i18n/translations/exercises/it/batch-10-a.json": "66f09f8227ac091cc691124cbd70feb516460e748bb42f9ff04394768bd86677",
+      "docs/i18n/translations/exercises/it/batch-10-b.json": "e9a92b9324b0e7a7cae21a781b58689f4f6c0bd52de6f4d332058874f66ea80f",
+      "docs/i18n/translations/exercises/ja/batch-01-a.json": "eab2430643c51b88c2a4c240ff65168134f212a3466eafccf71e6723946e6033",
+      "docs/i18n/translations/exercises/ja/batch-01-b.json": "c088a7a517ded427bdb80b15e2fd6476d9887051a065e8fd0eaf8f15be5b8dbe",
+      "docs/i18n/translations/exercises/ja/batch-02-a.json": "34bf733b88d729d02995da5b142d0614ffe435fd805d877554e4138632b1d637",
+      "docs/i18n/translations/exercises/ja/batch-02-b.json": "e817ecb6247105189d658c42be7c3e876ec1b278fef644451fce43df09595cc1",
+      "docs/i18n/translations/exercises/ja/batch-03-a.json": "e94be822ada84069a00b8f95ed5c0532ae792d724a69dba0115ed86e966a47b2",
+      "docs/i18n/translations/exercises/ja/batch-03-b.json": "cfcf78fc8e66bb458e59689d747ede9ff7285540cce41d982f43eab05038818b",
+      "docs/i18n/translations/exercises/ja/batch-04-a.json": "a07bf6fa6bb11c9b84621f3352006f6981f419cbd32bd912386abcf9468d6503",
+      "docs/i18n/translations/exercises/ja/batch-04-b.json": "b352d03d34c7b452e840a745b604117e63cebf158b66082ef08a5251c6c9bbd4",
+      "docs/i18n/translations/exercises/ja/batch-05-a.json": "e225bf11c9820270d8d7a4f40db3b64acccbf56cb5526069b254653095322e34",
+      "docs/i18n/translations/exercises/ja/batch-05-b.json": "c4b5a1561961cf264fffc8bc2e457a3059732777a76afc39daacd6ddbeaeecdc",
+      "docs/i18n/translations/exercises/ja/batch-06-a.json": "e7eae5c7b68b3565ca8638eba53d81e166b88ee61f042e025c65c4ad84eb27e9",
+      "docs/i18n/translations/exercises/ja/batch-06-b.json": "08f3031c47f4bb916243651c5dafd241e93219ab8d595331fab4a4bda20baeef",
+      "docs/i18n/translations/exercises/ja/batch-07-a.json": "4a1ceda66927f50d1306f3ffd5ea30a7be87f8e479a8314d8b1c1942728fb857",
+      "docs/i18n/translations/exercises/ja/batch-07-b.json": "dc036fe4b4e941ef4b4e5ade388eb9980681a377df0e37f87462b8bb06de5f5c",
+      "docs/i18n/translations/exercises/ja/batch-08-a.json": "d261672b15d0381f9763f30281526f44ccd40b520eb80beeb4430d553896d5a9",
+      "docs/i18n/translations/exercises/ja/batch-08-b.json": "5c5edbda36ebceab91c515f2b1d44cc96ea45a01f9aa10f084541efb4eb07297",
+      "docs/i18n/translations/exercises/ja/batch-09-a.json": "67f09db2f9069d3bbff93ef2213a9fbeeb172aadfe1d7152b82231d1f9698946",
+      "docs/i18n/translations/exercises/ja/batch-09-b.json": "b727ef4e30593a5ab206aeae5f7c7948f405af8ec56536b42caad75af149727b",
+      "docs/i18n/translations/exercises/ja/batch-10-a.json": "e8616c68a01f77f9f2d823056e8cfe0cad1391b05b0cfb212983f008fabf84af",
+      "docs/i18n/translations/exercises/ja/batch-10-b.json": "05c440d8c98c3798031584cb0f62b7a64d719630d0b0ec5bc386daf186b851e9",
+      "docs/i18n/translations/exercises/pt-BR/batch-01-a.json": "0d1c48e6f171ad1420f42b107d629cb7ae7bf7da052c18c91caf2d3b6b66fb89",
+      "docs/i18n/translations/exercises/pt-BR/batch-01-b.json": "45cb28a57b352f915ee8c454c64210f2075355cf33a0b2f716117278e7fe9b78",
+      "docs/i18n/translations/exercises/pt-BR/batch-02-a.json": "e7b78c3165c2de377293071fb99a5130a89d280c4aa8c2d7e2fcc8092e37753c",
+      "docs/i18n/translations/exercises/pt-BR/batch-02-b.json": "77a0c0413e2ace06f1e1c75518a4e4064337988ebe7c9e1f336b77622d9dd270",
+      "docs/i18n/translations/exercises/pt-BR/batch-03-a.json": "8c2d5a0aad67e659174cb27f3fcd8364fa160b1965e52a81ea5bfb21532218e9",
+      "docs/i18n/translations/exercises/pt-BR/batch-03-b.json": "93488d3fd6411f718b11644a031c229262634ad51c03d0f323c7dda838e233cc",
+      "docs/i18n/translations/exercises/pt-BR/batch-04-a.json": "9dc4a73f693414bb644b443a25a02b20e4974681996307f448e184b95ec2dd6d",
+      "docs/i18n/translations/exercises/pt-BR/batch-04-b.json": "1291f13b5aa759137d68186113b3443bed075a6da48e85e1091302b8a486501c",
+      "docs/i18n/translations/exercises/pt-BR/batch-05-a.json": "33430081f04a320b7a7b10318214cbb787ba546f1bd38baaa284cc65d794aee7",
+      "docs/i18n/translations/exercises/pt-BR/batch-05-b.json": "1f0a0f6af9606d7dafe6246dea6a37a19626657298ba88d8abcd6bdabfa31408",
+      "docs/i18n/translations/exercises/pt-BR/batch-06-a.json": "93d29aff2d1891bfc9d035cca13f7390e8527709b761b81e8b9e754a5b6527cf",
+      "docs/i18n/translations/exercises/pt-BR/batch-06-b.json": "7d166e375a925059e525f1032e9f0bf9b74573e09b493cfc8dd282383381bb50",
+      "docs/i18n/translations/exercises/pt-BR/batch-07-a.json": "18471420123c9572e69a4e1b7f2f29d52ff796e205f5bb6f223a2a86fb37273d",
+      "docs/i18n/translations/exercises/pt-BR/batch-07-b.json": "967f4f69faed2ef203f85d10903e125552f306d0400d1b0c182777342b2a481d",
+      "docs/i18n/translations/exercises/pt-BR/batch-08-a.json": "d1eae458430230d4897fd9d21c424eeb2efaa7d4a28bc388a7b906eab0ab4b0b",
+      "docs/i18n/translations/exercises/pt-BR/batch-08-b.json": "c21eabf7b9fbf0f1ad0effa40199cf3dcf93334fdadbb562b07afc798a08d8f6",
+      "docs/i18n/translations/exercises/pt-BR/batch-09-a.json": "56c6c7e2292b5ae918179792965d2631fda1c35df9d563b2aa2e03d0aea32307",
+      "docs/i18n/translations/exercises/pt-BR/batch-09-b.json": "4619c80edb0fdfc8f609ec9236a5fd7a506c702c8cb0c22b9ebd6d1a194c12c7",
+      "docs/i18n/translations/exercises/pt-BR/batch-10-a.json": "eab99666bb49d670aab80281ccba5c33b0c41b8f6acb94d36e20509698288a32",
+      "docs/i18n/translations/exercises/pt-BR/batch-10-b.json": "315f5fa21c85925315d64b1358e003e0d9bf31986cf02a4ba5ae6ef76d57fd21",
+      "docs/i18n/translations/exercises/zh-CN/batch-01-a.json": "56b26c1dcce404d976906cec06a7d0086baf17994934384255bace9d81086a1e",
+      "docs/i18n/translations/exercises/zh-CN/batch-01-b.json": "d82bc6c51380518e40458ed9449b085fa7db9e15ea31f302b68b9728703b189e",
+      "docs/i18n/translations/exercises/zh-CN/batch-02-a.json": "ee8c06637e80194577d48a3bbc2c45b77bae8398d3871d39673df025ec69fb9b",
+      "docs/i18n/translations/exercises/zh-CN/batch-02-b.json": "aae81bc38ba55c62366eb7ee7b07d805f20bd42975554e16ba1147614c6b4945",
+      "docs/i18n/translations/exercises/zh-CN/batch-03-a.json": "877bbbcefe7c8a74cdac8f3e94378fe24f709500e95242e601e6735ee0043296",
+      "docs/i18n/translations/exercises/zh-CN/batch-03-b.json": "ab37145bd18d984e5d3e40e8f77a851eabadd691329c6716126a5ac7530de7a6",
+      "docs/i18n/translations/exercises/zh-CN/batch-04-a.json": "3150434d5c94b8e872c560ee365433c83bc82aabd195fed680bac4f6a63e2d1e",
+      "docs/i18n/translations/exercises/zh-CN/batch-04-b.json": "4ce1b8e818c59e1df16c4c5159b56cee94fae2fa362bf8fdb734a3abd6ff0f22",
+      "docs/i18n/translations/exercises/zh-CN/batch-05-a.json": "97677345e5068bb105dfb4993181402a41738f409026df03ebad53078abc25f8",
+      "docs/i18n/translations/exercises/zh-CN/batch-05-b.json": "bcbff5204a8959b60a7adbd46446b821937eab5fd146712accac4f38ed41c388",
+      "docs/i18n/translations/exercises/zh-CN/batch-06-a.json": "4d7608d140c8239a3a6a03619fbcca4a45966a85d4d099ce503880749d47c77e",
+      "docs/i18n/translations/exercises/zh-CN/batch-06-b.json": "235fa8625f86054cb52b3c123490937f36683ea3a9712c667ea6da0f1d5351ff",
+      "docs/i18n/translations/exercises/zh-CN/batch-07-a.json": "6012d4e9d8afa68024f3f1028e7a1e6b695a5414651b65e0721ec6ec07c67cba",
+      "docs/i18n/translations/exercises/zh-CN/batch-07-b.json": "5d1c73f0c4b74329559fbf057003e9de53f92e11963016da0688fa12d2a9aa12",
+      "docs/i18n/translations/exercises/zh-CN/batch-08-a.json": "ab06a009a6b9ad9f9bcc920992d6055bd5a893a858400223a7eb1a8cce934414",
+      "docs/i18n/translations/exercises/zh-CN/batch-08-b.json": "113c5f7569710c6686cfde4e7bbc448c44945a0645c8f1dbc233df1eebc243e3",
+      "docs/i18n/translations/exercises/zh-CN/batch-09-a.json": "75d9cefefe703b074dc658cc42b4b70bf140f180d5827da060b1e78b96f9c8f0",
+      "docs/i18n/translations/exercises/zh-CN/batch-09-b.json": "13145dc7d23c5582150bc9eca0e58b9a1e84a89b72399317943cdc472e7a62fd",
+      "docs/i18n/translations/exercises/zh-CN/batch-10-a.json": "9c473529a29988d0bc18806b56ab519789ba91b5b80aec2c847e45ab4e86cc9f",
+      "docs/i18n/translations/exercises/zh-CN/batch-10-b.json": "2f8f278ec571173a8d6c74898956285e6c8fd4fc6375b13afa9f58238969d1b5"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "it",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "Stai dritto con un manubrio in ogni mano, palmi rivolti verso l'alto. Mantieni le braccia superiori vicine al corpo e i gomiti raccolti. Piega lentamente i manubri verso le spalle, mantenendo i polsi dritti. Pausa un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza. Ripeti per il numero di ripetizioni desiderato."
     },
     {
-      "id": "5202",
-      "name": "Trazione zavorrata",
-      "category": "Schiena",
-      "equipment": "Cinturone per dip / Barra per trazioni",
-      "target": "latissimo del dorso",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "Trazione zavorrata a presa supina",
       "category": "Schiena",
@@ -15853,15 +15844,6 @@
       "name": "Remata invertita zavorrata",
       "category": "Schiena",
       "equipment": "Barra & Gilet",
-      "target": "latissimo del dorso",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "Muscle-up zavorrato",
-      "category": "Schiena",
-      "equipment": "Cinturone per dip / Barra per trazioni",
       "target": "latissimo del dorso",
       "secondaryMuscles": [],
       "instructions": ""

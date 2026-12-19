@@ -348,7 +348,7 @@ class LibraryExerciseEditingTest {
         LibraryEditTracker.recordEdit(context, original.id)
 
         // Exactly what AppDatabase.onOpen does in a fresh process.
-        DatasetSeeder.seed(context, repository().exerciseDaoForReseed())
+        DatasetSeeder.seedFresh(context, repository().exerciseDaoForReseed())
 
         val after = db.exerciseDao().getAllExercisesList().first { it.id == original.id }
         assertEquals(
@@ -379,7 +379,7 @@ class LibraryExerciseEditingTest {
             secondaryMuscles = "[]",
             supportedFields = control.supportedFields
         )
-        DatasetSeeder.seed(context, repository().exerciseDaoForReseed())
+        DatasetSeeder.seedFresh(context, repository().exerciseDaoForReseed())
 
         val after = db.exerciseDao().getAllExercisesList().first { it.id == control.id }
         assertEquals("an untouched row is restored from the dataset", control.name, after.name)
@@ -398,7 +398,7 @@ class LibraryExerciseEditingTest {
         LibraryEditTracker.recordEdit(context, original.id)
 
         LibraryEditTracker.clearAll(context)
-        DatasetSeeder.seed(context, repository().exerciseDaoForReseed())
+        DatasetSeeder.seedFresh(context, repository().exerciseDaoForReseed())
 
         val after = db.exerciseDao().getAllExercisesList().first { it.id == original.id }
         assertEquals("the revert must give back the shipped type", originalType, after.exerciseType)

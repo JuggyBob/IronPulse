@@ -43,7 +43,7 @@ object RoutineScheduleMigration {
      * The routine as it looks after the migration.
      *
      * @return the routine to write back, or null when it needs nothing: it is already in the seven
-     *         day format, or it holds no exercise at all.
+     *         day format, or its payload could not be parsed (flag left at 0 for a retry).
      */
     fun migrate(routine: SavedRoutine): SavedRoutine? {
         if (routine.scheduleVersion >= SCHEDULE_VERSION) return null
@@ -64,7 +64,9 @@ object RoutineScheduleMigration {
             weekStartsOnMonday = MIGRATION_WEEK_STARTS_ON_MONDAY
         )
         if (workouts.isEmpty()) {
-            return routine.copy(scheduleVersion = SCHEDULE_VERSION)
+            // Non-empty JSON the parser cannot read is not empty data: leave the flag at 0 so a
+            // later parser fix can retry instead of freezing the old format as "migrated".
+            return null
         }
 
         val trainingDays = workouts.map { it.weekday }.distinct().size.coerceAtLeast(1)

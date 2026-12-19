@@ -1,0 +1,1658 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_workout.xml",
+  "entry_count": 153,
+  "entries": [
+    {
+      "key": "workout_add_30s",
+      "en": "+30s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_add_custom_exercise_a11y",
+      "en": "Add Custom Exercise",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_add_drop_set",
+      "en": "Add drop set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_add_exercise_a11y",
+      "en": "Add exercise to this workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_add_set",
+      "en": "Add Set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_add_set_hint",
+      "en": "Add a set to start logging this exercise.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_added_to_workout",
+      "en": "Added to workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_ai_exercise_banner",
+      "en": "Showing %1$d AI generated exercise - not made by you, but you can edit or delete them",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Showing %1$d AI generated exercise - not made by you, but you can edit or delete them",
+        "other": "Showing %1$d AI generated exercises - not made by you, but you can edit or delete them"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_ai_generated",
+      "en": "AI generated",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_all_category",
+      "en": "All",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_badge_added_wt_cali",
+      "en": "Added Wt / Cali",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_badge_bodyweight",
+      "en": "Bodyweight",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_badge_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_badge_standard_wt",
+      "en": "Standard Wt",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_body_part_sets_completed",
+      "en": "%1$d / %2$d sets completed",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_body_parts_a11y",
+      "en": "Body parts trained",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_body_parts_subtitle",
+      "en": "Completed sets across this workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_body_parts_title",
+      "en": "Body Parts Trained",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_choose_body_part_a11y",
+      "en": "Choose the body part to train",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_clear",
+      "en": "Clear",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_clear_a11y",
+      "en": "Clear",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_clear_ai_filter_a11y",
+      "en": "Clear ai_generated filter",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_clear_effort",
+      "en": "Clear effort",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_clear_user_filter_a11y",
+      "en": "Clear user_generated filter",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_close_a11y",
+      "en": "Close",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_close_superset_a11y",
+      "en": "Close superset dialog",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_collapsed_state",
+      "en": "Collapsed",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_complete_set_a11y",
+      "en": "Complete set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_complete_workout",
+      "en": "Complete Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_completed_state",
+      "en": "Completed",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_continue_workout",
+      "en": "Continue Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_create_it",
+      "en": "create it!",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_created_by_you",
+      "en": "Created by you",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_custom_exercise_banner",
+      "en": "Showing your %1$d custom exercise - you can edit or delete them",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "Showing your %1$d custom exercise - you can edit or delete them",
+        "other": "Showing your %1$d custom exercises - you can edit or delete them"
+      },
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory",
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Kept as plurals: the source appended an \"s\" only for the singular case."
+      ]
+    },
+    {
+      "key": "workout_custom_timer_default_name",
+      "en": "%1$dm %2$ds Rest",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_decrease_value_a11y",
+      "en": "Decrease value",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_delete_a11y",
+      "en": "Delete",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_delete_exercise_a11y",
+      "en": "Delete your exercise",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_delete_set_a11y",
+      "en": "Delete set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_drop_set_number",
+      "en": "D%1$d",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_drop_set_options_a11y",
+      "en": "Drop set %1$d of set %2$d options",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_edit_exercise_a11y",
+      "en": "Edit your exercise",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_effort_for_set",
+      "en": "Effort for this set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_elapsed",
+      "en": "Elapsed: %1$s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_equipment_category",
+      "en": "%1$s • %2$s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "workout_exercise_count",
+      "en": "%1$d exercises",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exercise_missing_prefix",
+      "en": "Your exercise does not exist, let\\'s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "escaped apostrophe \\' - keep the backslash"
+      ]
+    },
+    {
+      "key": "workout_exercise_number_a11y",
+      "en": "Exercise %1$d",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exercises_title",
+      "en": "Exercises",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exit",
+      "en": "Exit",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exit_confirmation",
+      "en": "Are you sure you want to stop this workout? Any in-progress sets from this session will be discarded.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_exit_start_quick",
+      "en": "Exit &amp; Start Quick Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "workout_exit_workout_a11y",
+      "en": "Exit Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exit_workout_confirm",
+      "en": "Exit Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_exit_workout_question",
+      "en": "Exit Workout?",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_expand_timer_a11y",
+      "en": "Expand timer",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_expand_workout_a11y",
+      "en": "Expand Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_expanded_state",
+      "en": "Expanded",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_fields_sets_prefix",
+      "en": "Fields: Sets",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_finish",
+      "en": "Finish",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_finish_confirmation",
+      "en": "You ticked %1$d of %2$d sets as done. Only the ticked sets are saved to your history and the Progress page.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_finish_notes_hint",
+      "en": "Felt strong, hit PR on pull-ups...",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_full_screen_a11y",
+      "en": "Full Screen",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_half_screen_a11y",
+      "en": "Half Screen",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_hide_timer_a11y",
+      "en": "Hide timer into border",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_hide_workout_a11y",
+      "en": "Hide Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_increase_value_a11y",
+      "en": "Increase value",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_inherited_rest",
+      "en": "Inherited: %1$ds",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_keep_routine_workout",
+      "en": "Keep Routine Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_link_following",
+      "en": "Link following",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_link_previous",
+      "en": "Link previous",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_link_superset_a11y",
+      "en": "Link superset",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_loading_more",
+      "en": "Loading more exercises...",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_manage_superset_a11y",
+      "en": "Manage superset",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_manual_rest",
+      "en": "Manual — no timer unless set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: — - preserve code points"
+      ]
+    },
+    {
+      "key": "workout_media_import_failed_message",
+      "en": "The file could not be read from your gallery, so no media was attached. Try picking it again.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_media_import_failed_title",
+      "en": "Could not add that media",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_minutes",
+      "en": "Minutes",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_minutes_value",
+      "en": "%1$d min",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_more_fields_header",
+      "en": "MORE FIELDS FOR THIS EXERCISE",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "workout_name_this_workout",
+      "en": "Name this workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_no_ai_exercises",
+      "en": "No AI generated exercise yet. They appear here when the AI adds a new one to a routine.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_no_custom_exercises",
+      "en": "You have not created any exercise yet. Tap + to add one.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_no_exercises_yet",
+      "en": "No exercises in this workout yet.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_no_muscle_data",
+      "en": "No muscle data for this workout yet. Add exercises with a mapped body part to see completion.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_no_saved_timers",
+      "en": "No saved timers yet.\\nCustomize and save your preferred rest times above!",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_no_sets_ticked",
+      "en": "No sets are ticked, so finishing now will not save a workout.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_no_sets_yet",
+      "en": "No sets yet",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_normal_set_a11y",
+      "en": "Normal set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_normal_set_label",
+      "en": "Normal set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_not_selected_state",
+      "en": "Not selected",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_ok",
+      "en": "OK",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_pause",
+      "en": "Pause",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_paused",
+      "en": "Paused",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_preset_2m",
+      "en": "2m",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_preset_30s",
+      "en": "30s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_preset_3m",
+      "en": "3m",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_preset_60s",
+      "en": "60s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_preset_90s",
+      "en": "90s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_quick_workout_name",
+      "en": "Quick Workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise catalog and quick-workout tray (LogWorkoutScreen.kt)."
+      ]
+    },
+    {
+      "key": "workout_remove_exercise",
+      "en": "Remove exercise",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_removed_from_workout",
+      "en": "%1$s removed from this workout",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Active workout: snackbars, supersets and set editor (ActiveWorkoutInterface.kt)."
+      ]
+    },
+    {
+      "key": "workout_rest_duration",
+      "en": "Rest Duration",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_rest_finished",
+      "en": "Rest Finished! 📳",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 📳 - preserve code points"
+      ]
+    },
+    {
+      "key": "workout_rest_for_set",
+      "en": "Rest for this set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_rest_seconds_suffix",
+      "en": "s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_rest_timer_default_name",
+      "en": "Rest Timer",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_rest_timer_dialog_title",
+      "en": "Workout Rest Timer",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_resting_default_name",
+      "en": "Resting",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_resting_status",
+      "en": "Resting...",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_resume",
+      "en": "Resume",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_routine_exit_message",
+      "en": "You currently have an active routine workout in progress. Would you like to exit it to start a Quick Workout?",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_routine_in_progress",
+      "en": "Routine in Progress",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_save",
+      "en": "Save",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_save_to_history",
+      "en": "Save to History",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_saved_tab",
+      "en": "Saved (%1$d)",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_search_a11y",
+      "en": "Search",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_search_exercise_hint",
+      "en": "Search exercise",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_seconds",
+      "en": "Seconds",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_seconds_value",
+      "en": "%1$d sec",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_selected_state",
+      "en": "Selected",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_set_column_header",
+      "en": "SET",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "workout_set_only_rest",
+      "en": "Set for this set only",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_set_options_a11y",
+      "en": "Set %1$d options",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_set_timer_tab",
+      "en": "Set Timer",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_set_type",
+      "en": "Set type",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_sets_completed",
+      "en": "%1$d / %2$d Sets Completed",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_sets_done_minimized",
+      "en": "%1$d / %2$d Sets Done",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_start",
+      "en": "Start",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_start_timer",
+      "en": "Start Timer",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_superset_description",
+      "en": "Link this exercise with an adjacent exercise. Each keeps its own sets.",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "workout_superset_exercise_number_a11y",
+      "en": "Superset exercise %1$d",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_superset_title",
+      "en": "Superset",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_target_prescription",
+      "en": "Target: %1$s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_timer_done",
+      "en": "Done! 📳",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: 📳 - preserve code points",
+        "xml context: Rest timer: docked button and dialog (RestTimerComponents.kt)."
+      ]
+    },
+    {
+      "key": "workout_timer_name_hint",
+      "en": "Timer Name (Optional, e.g. Compound)",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_training_muscle",
+      "en": "Training %1$s",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_type_added_weight",
+      "en": "Added Weight / Calisthenics",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Exercise type badges (WorkoutBadges.kt and the exercise cards in LogWorkoutScreen.kt)."
+      ]
+    },
+    {
+      "key": "workout_type_bodyweight",
+      "en": "Bodyweight",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_type_cardio",
+      "en": "Cardio",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_type_standard_weight",
+      "en": "Standard Weight",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_uncomplete_set_a11y",
+      "en": "Uncomplete set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_undo",
+      "en": "Undo",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_unlink_superset",
+      "en": "Unlink superset",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_use_inherited_rest_a11y",
+      "en": "Use inherited rest",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_volume_not_a_pr",
+      "en": "Volume, not a PR",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_warmup_badge_compact",
+      "en": "WARM",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "workout_warmup_badge_full",
+      "en": "WARM-UP",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "workout_warmup_set_a11y",
+      "en": "Warm-up set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_warmup_set_label",
+      "en": "Warm-up set",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_warmup_state",
+      "en": "Warm-up",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "workout_workout_name",
+      "en": "Workout name",
+      "feature_file": "strings_workout.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

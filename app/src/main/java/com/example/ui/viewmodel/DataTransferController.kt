@@ -19,17 +19,21 @@ import com.example.data.backup.BackupProgress
 import com.example.data.backup.DataTransferState
 import com.example.data.backup.PreparedImport
 import com.example.data.backup.UserDataBackupManager
-import com.example.data.backup.copyWithLimit
+import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 import java.util.Locale
 
 /**
@@ -83,12 +87,20 @@ class DataTransferController(
                         "The selected destination could not be opened for writing.",
                         com.example.data.backup.BackupErrorCode.IO_ERROR
                     )
+                // 05-007: the manager already reported COMPLETED (8/8); show the destination
+                // copy as step 7 of 8 instead of sitting at 100% while it runs.
+                _dataTransferState.value = DataTransferState.Running(
+                    BackupOperation.EXPORT,
+                    BackupProgress(BackupPhase.COMPLETED, 7, 8)
+                )
                 output.use { stream ->
                     temp.inputStream().use { input ->
-                        copyWithLimit(input, stream, BackupArchiveLimits().maxArchiveBytes)
+                        copyCancellable(input, stream, BackupArchiveLimits().maxArchiveBytes) { }
                     }
                     stream.flush()
                 }
+                // 05-007: a cancel requested during the copy must not be overridden by Success.
+                ensureActive()
                 destinationWritten = true
                 val reportedSize = queryDocumentSize(uri)
                 if (reportedSize != null && reportedSize != summary.sizeBytes) {
@@ -105,6 +117,8 @@ class DataTransferController(
                     detail = "$displayName • ${formatBytes(summary.sizeBytes)}"
                 )
             } catch (e: CancellationException) {
+                // 05-007: remove a destination file the cancelled copy only partly wrote.
+                if (!destinationWritten) deleteDestinationDocument(uri)
                 _dataTransferState.value = DataTransferState.Cancelled(
                     "Export cancelled. No completed backup was left in IronPulse."
                 )
@@ -147,9 +161,18 @@ class DataTransferController(
                         "The selected backup could not be opened.",
                         com.example.data.backup.BackupErrorCode.IO_ERROR
                     )
+                val totalHint = queryDocumentSize(uri)
                 input.use { stream ->
                     temp.outputStream().use { output ->
-                        copyWithLimit(stream, output, BackupArchiveLimits().maxArchiveBytes)
+                        copyCancellable(stream, output, BackupArchiveLimits().maxArchiveBytes) { copied ->
+                            if (totalHint != null && totalHint > 0L) {
+                                val completed = ((copied * 4L) / totalHint).toInt().coerceIn(0, 4)
+                                _dataTransferState.value = DataTransferState.Running(
+                                    BackupOperation.IMPORT,
+                                    BackupProgress(BackupPhase.VALIDATING, completed, 5)
+                                )
+                            }
+                        }
                     }
                 }
                 val prepared = backupManager.inspectFile(
@@ -195,11 +218,12 @@ class DataTransferController(
                 val summary = backupManager.applyImport(prepared) { progress ->
                     _dataTransferState.value = DataTransferState.Running(BackupOperation.IMPORT, progress)
                 }
-                withContext(Dispatchers.Main.immediate) {
-                    onImportSettled()
-                }
-                onWidgetsChanged()
-                onImportCompleted()
+                // 05-012: data is replaced now; settle/widget failures must not flip the result.
+                runImportSettled()
+                runCatching { onWidgetsChanged() }
+                    .onFailure { Log.e("DataTransferController", "widget refresh after import failed", it) }
+                runCatching { onImportCompleted() }
+                    .onFailure { Log.e("DataTransferController", "import completion callback failed", it) }
                 _dataTransferState.value = DataTransferState.Success(
                     operation = BackupOperation.IMPORT,
                     title = "Backup restored",
@@ -207,17 +231,14 @@ class DataTransferController(
                         "on ${summary.preview.exportedAt}. API keys and your profile picture were kept on this device."
                 )
             } catch (e: CancellationException) {
-                withContext(Dispatchers.Main.immediate) {
-                    onImportSettled()
-                }
+                // 05-012: NonCancellable inside runImportSettled so the Cancelled state is set.
+                runImportSettled()
                 _dataTransferState.value = DataTransferState.Cancelled(
                     "Import cancelled. Your previous data was restored."
                 )
                 throw e
             } catch (e: Exception) {
-                withContext(Dispatchers.Main.immediate) {
-                    onImportSettled()
-                }
+                runImportSettled()
                 _dataTransferState.value = DataTransferState.Error(
                     message = friendlyBackupError(e, importOperation = true),
                     destinationPreserved = (e as? BackupException)?.dataPreserved ?: false
@@ -260,6 +281,45 @@ class DataTransferController(
             transfer.operation == BackupOperation.IMPORT
     }
 
+    /** 05-012: runs even on a cancelled coroutine and never lets a settle failure escape. */
+    private suspend fun runImportSettled() {
+        try {
+            withContext(Dispatchers.Main.immediate + NonCancellable) {
+                onImportSettled()
+            }
+        } catch (e: CancellationException) {
+            Log.w("DataTransferController", "import settled callback cancelled", e)
+        } catch (e: Exception) {
+            Log.e("DataTransferController", "import settled callback failed", e)
+        }
+    }
+
+    /** 05-007: chunked copy that observes cancellation per chunk (copyWithLimit blocks). */
+    private suspend fun CoroutineScope.copyCancellable(
+        input: InputStream,
+        output: OutputStream,
+        maxBytes: Long,
+        onBytesCopied: (Long) -> Unit
+    ) {
+        val buffer = ByteArray(64 * 1024)
+        var totalCopied = 0L
+        while (true) {
+            ensureActive()
+            val read = input.read(buffer)
+            if (read < 0) break
+            totalCopied += read
+            if (totalCopied > maxBytes) {
+                throw BackupException(
+                    "The selected file is larger than this app can import safely.",
+                    com.example.data.backup.BackupErrorCode.TOO_LARGE
+                )
+            }
+            output.write(buffer, 0, read)
+            onBytesCopied(totalCopied)
+        }
+        ensureActive()
+    }
+
     private fun queryDocumentName(uri: Uri): String? = runCatching {
         application.contentResolver.query(
             uri,
@@ -295,7 +355,8 @@ class DataTransferController(
     private fun friendlyBackupError(error: Throwable, importOperation: Boolean): String {
         if (error is BackupException) return error.message ?: "The backup operation failed."
         return if (importOperation) {
-            "The import failed unexpectedly. Your existing data was not replaced."
+            // 05-012: never claim data was preserved/unpreserved for a failure we cannot classify.
+            "The import failed unexpectedly."
         } else {
             "The export failed unexpectedly. Your existing IronPulse data was not changed."
         }

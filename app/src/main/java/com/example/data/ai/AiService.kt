@@ -167,7 +167,10 @@ class AiService(
             provider = provider,
             model = model.ifBlank {
                 if (provider == AiProviderId.GOOGLE) GeminiProtocol.DEFAULT_MODEL else ""
-            }
+            },
+            // The single stored custom base URL must never be carried into a fixed provider's
+            // configuration; fixed providers resolve their own origin.
+            baseUrl = if (provider.isCustomEndpoint) baseUrl else ""
         )
 
     /**

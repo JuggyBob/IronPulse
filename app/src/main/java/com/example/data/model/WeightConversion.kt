@@ -122,9 +122,9 @@ object WeightConversion {
         }
 
         val value = raw.toDoubleOrNull() ?: return null
-        if (value <= 0.0) return null
+        if (!value.isFinite() || value <= 0.0) return null
 
-        return toKg(value, typedUnit ?: defaultUnit)
+        return toKg(value, typedUnit ?: defaultUnit).takeIf { it.isFinite() }
     }
 
     /** Longest first, so "lbs" is never mistaken for "lb" plus a stray "s". */

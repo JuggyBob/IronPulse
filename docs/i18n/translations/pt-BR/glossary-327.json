@@ -1,0 +1,1676 @@
+{
+  "schema": "ironpulse.glossary/v1",
+  "locale": "pt-BR",
+  "source": "docs/i18n/translations/glossary-terms.json",
+  "term_count": 327,
+  "sections": [
+    {
+      "id": "equipment",
+      "terms": [
+        {
+          "term": "Assisted",
+          "translation": "Assistido",
+          "notes": "pt-BR uses sentence case; no invented abbreviation."
+        },
+        {
+          "term": "Band",
+          "translation": "Faixa",
+          "notes": "Generic band equipment; kept distinct from \"Faixa de resistência\" (Resistance band)."
+        },
+        {
+          "term": "Bar & Vest",
+          "translation": "Barra & colete",
+          "notes": "Separator \"&\" preserved verbatim; pt-BR sentence case."
+        },
+        {
+          "term": "Barbell",
+          "translation": "Barra",
+          "notes": "Standard Brazilian gym term for barbell."
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Peso corporal",
+          "notes": "Exercise-equipment sense; distinct from \"Peso do atleta\" (Body weight)."
+        },
+        {
+          "term": "Bosu ball",
+          "translation": "Bola Bosu",
+          "notes": "Brand token \"Bosu\" retained as proper noun."
+        },
+        {
+          "term": "Cable",
+          "translation": "Cabo",
+          "notes": "Cable-machine equipment label."
+        },
+        {
+          "term": "Dip Belt / Parallel Bars",
+          "translation": "Cinto de mergulho / Barras paralelas",
+          "notes": "Slash separator preserved; \"dips\" = \"mergulho\" in pt-BR."
+        },
+        {
+          "term": "Dip Belt / Pull-up Bar",
+          "translation": "Cinto de mergulho / Barra de tração",
+          "notes": "Slash separator preserved; \"pull-up bar\" = \"barra de tração\"."
+        },
+        {
+          "term": "Dumbbell",
+          "translation": "Halter",
+          "notes": "Brazilian singular \"halter\" (plural \"halteres\")."
+        },
+        {
+          "term": "Dumbbell / Barbell",
+          "translation": "Halter / Barra",
+          "notes": "Slash separator preserved."
+        },
+        {
+          "term": "Elliptical machine",
+          "translation": "Aparelho elíptico"
+        },
+        {
+          "term": "Ez barbell",
+          "translation": "Barra EZ",
+          "notes": "Source key \"Ez barbell\" preserved; \"EZ\" retained as product-style token."
+        },
+        {
+          "term": "Gymnastic Rings & Vest",
+          "translation": "Anéis de ginástica & colete",
+          "notes": "Ampersand separator preserved."
+        },
+        {
+          "term": "Hammer",
+          "translation": "Martelo"
+        },
+        {
+          "term": "Kettlebell",
+          "translation": "Kettlebell",
+          "notes": "Retained English term: \"kettlebell\" is the established Brazilian gym loanword."
+        },
+        {
+          "term": "Leverage machine",
+          "translation": "Aparelho de alavanca"
+        },
+        {
+          "term": "Medicine ball",
+          "translation": "Bola medicinal"
+        },
+        {
+          "term": "Olympic barbell",
+          "translation": "Barra olímpica"
+        },
+        {
+          "term": "Resistance band",
+          "translation": "Faixa de resistência",
+          "notes": "Not shortened to \"Faixa\"; also called \"faixa elástica\" in Brazil."
+        },
+        {
+          "term": "Rings / Dip Belt",
+          "translation": "Anéis / Cinto de mergulho",
+          "notes": "Slash separator preserved."
+        },
+        {
+          "term": "Roller",
+          "translation": "Rolo",
+          "notes": "Foam-roller sense; distinct from \"Roda abdominal\" (Wheel roller)."
+        },
+        {
+          "term": "Rope",
+          "translation": "Corda"
+        },
+        {
+          "term": "Skierg machine",
+          "translation": "Aparelho Skierg",
+          "notes": "Brand token \"Skierg\" retained as proper noun, source spelling kept."
+        },
+        {
+          "term": "Sled machine",
+          "translation": "Aparelho de trenó",
+          "notes": "\"Sled\" = \"trenó\" in Brazilian functional training."
+        },
+        {
+          "term": "Smith machine",
+          "translation": "Aparelho Smith",
+          "notes": "Proper name \"Smith\" retained."
+        },
+        {
+          "term": "Stability ball",
+          "translation": "Bola de estabilidade",
+          "notes": "Also known as \"bola suíça\"; canonical term is \"bola de estabilidade\"."
+        },
+        {
+          "term": "Stationary bike",
+          "translation": "Bicicleta ergométrica",
+          "notes": "Natural Brazilian term (\"ergométrica\"), not a literal \"estacionária\"."
+        },
+        {
+          "term": "Stepmill machine",
+          "translation": "Aparelho de escada",
+          "notes": "Stepmill/stair-climber equipment."
+        },
+        {
+          "term": "Tire",
+          "translation": "Pneu",
+          "notes": "Tire-flip equipment."
+        },
+        {
+          "term": "Trap bar",
+          "translation": "Barra Trap",
+          "notes": "Proper noun \"Trap\" retained per equipment rule; also called \"barra hexagonal\" in Brazil."
+        },
+        {
+          "term": "Upper body ergometer",
+          "translation": "Ergômetro de membros superiores",
+          "notes": "pt-BR spelling \"ergômetro\" (circumflex)."
+        },
+        {
+          "term": "Weight Plate",
+          "translation": "Anilha",
+          "notes": "Brazilian term for a weight plate; singular as display label."
+        },
+        {
+          "term": "Weight Plate / Machine",
+          "translation": "Anilha / Aparelho",
+          "notes": "Slash separator preserved."
+        },
+        {
+          "term": "Weight Plate / Vest",
+          "translation": "Anilha / Colete",
+          "notes": "Slash separator preserved."
+        },
+        {
+          "term": "Weighted",
+          "translation": "Com peso",
+          "notes": "Equipment value meaning \"with added load\"; distinct from \"Peso\"."
+        },
+        {
+          "term": "Wheel roller",
+          "translation": "Roda abdominal",
+          "notes": "Ab wheel; distinct from \"Rolo\" (foam roller)."
+        }
+      ]
+    },
+    {
+      "id": "bodyParts",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "Peito",
+          "notes": "Body-part dropdown label; everyday register, not the anatomical muscle name."
+        },
+        {
+          "term": "Back",
+          "translation": "Costas",
+          "notes": "Body-part label; not merged with \"Core\"/\"Abdômen\"."
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Ombros"
+        },
+        {
+          "term": "Upper Arms",
+          "translation": "Braços superiores"
+        },
+        {
+          "term": "Lower Arms",
+          "translation": "Braços inferiores"
+        },
+        {
+          "term": "Waist",
+          "translation": "Cintura",
+          "notes": "Kept distinct from \"Core\"; body-part sense, not a clothing measurement."
+        },
+        {
+          "term": "Upper Legs",
+          "translation": "Pernas superiores",
+          "notes": "Parallel to \"Pernas inferiores\"."
+        },
+        {
+          "term": "Lower Legs",
+          "translation": "Pernas inferiores"
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio",
+          "notes": "Retained loanword; body-part/category label."
+        },
+        {
+          "term": "Neck",
+          "translation": "Pescoço"
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "terms": [
+        {
+          "term": "Chest",
+          "translation": "Peito",
+          "notes": "Short filter-chip label; not the anatomical \"Peitoral\"."
+        },
+        {
+          "term": "Back",
+          "translation": "Costas",
+          "notes": "Short filter-chip label."
+        },
+        {
+          "term": "Legs",
+          "translation": "Pernas",
+          "notes": "Short filter-chip label."
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Ombros",
+          "notes": "Short filter-chip label."
+        },
+        {
+          "term": "Arms",
+          "translation": "Braços",
+          "notes": "Short filter-chip label."
+        },
+        {
+          "term": "Core",
+          "translation": "Core",
+          "notes": "Retained loanword; kept distinct from body part \"Cintura\"."
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "Calistenia",
+          "notes": "pt-BR term; not substituted with \"ginástica\"."
+        }
+      ]
+    },
+    {
+      "id": "exerciseTypes",
+      "terms": [
+        {
+          "term": "Standard weight / Standard Wt",
+          "translation": "Peso padrão / Peso padr.",
+          "notes": "Slash separates full and compact badge labels; compact form abbreviated to fit badge; key STANDARD_WEIGHT unchanged."
+        },
+        {
+          "term": "Added weight / Added Wt",
+          "translation": "Peso adicional / Peso adic.",
+          "notes": "Slash separates full and compact badge labels; key ADDED_WEIGHT unchanged."
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Peso corporal",
+          "notes": "No external load; not \"Peso do atleta\"; key PURE_BODYWEIGHT unchanged."
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio",
+          "notes": "Retained loanword; key CARDIO unchanged."
+        }
+      ]
+    },
+    {
+      "id": "muscleGroupsTargets",
+      "terms": [
+        {
+          "term": "Pectorals",
+          "translation": "Peitoral",
+          "notes": "Anatomical singular; distinct from colloquial chip \"Peito\"."
+        },
+        {
+          "term": "Lats",
+          "translation": "Latíssimo do dorso",
+          "notes": "Anatomical singular; canonical display for \"Lats\"."
+        },
+        {
+          "term": "Upper Back",
+          "translation": "Costas superiores",
+          "notes": "Anatomical-register region label."
+        },
+        {
+          "term": "Lower Back",
+          "translation": "Costas inferiores",
+          "notes": "Anatomical-register region label (região lombar)."
+        },
+        {
+          "term": "Trapezius",
+          "translation": "Trapézio",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Deltoids",
+          "translation": "Deltoide",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Rotator Cuff",
+          "translation": "Manguito rotador",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Biceps",
+          "translation": "Bíceps",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Triceps",
+          "translation": "Tríceps",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Forearms",
+          "translation": "Antebraço",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Abdominals",
+          "translation": "Abdômen",
+          "notes": "pt-BR spelling \"Abdômen\" (PT-PT \"abdómen\"); anatomical singular."
+        },
+        {
+          "term": "Obliques",
+          "translation": "Oblíquo",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Serratus Anterior",
+          "translation": "Serrátil anterior",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Hip Flexors",
+          "translation": "Flexores do quadril",
+          "notes": "pt-BR \"quadril\" (PT-PT \"anca\")."
+        },
+        {
+          "term": "Adductors",
+          "translation": "Adutor",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Abductors",
+          "translation": "Abdutor",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Glutes",
+          "translation": "Glúteo",
+          "notes": "Anatomical singular; not the colloquial \"bumbum\"."
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "Isquiotibial",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "Quadríceps",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Calves",
+          "translation": "Panturrilha",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Soleus",
+          "translation": "Sóleo",
+          "notes": "pt-BR spelling with acute accent."
+        },
+        {
+          "term": "Tibialis",
+          "translation": "Tibial",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Ankles",
+          "translation": "Tornozelo",
+          "notes": "Anatomical singular."
+        },
+        {
+          "term": "Neck",
+          "translation": "Pescoço"
+        },
+        {
+          "term": "Cardiovascular System",
+          "translation": "Sistema cardiovascular"
+        },
+        {
+          "term": "Full Body",
+          "translation": "Corpo inteiro",
+          "notes": "Target label for total-body movements; not the \"Cardio\" body part."
+        }
+      ]
+    },
+    {
+      "id": "targetAliases",
+      "terms": [
+        {
+          "term": "abdominals",
+          "translation": "abdômen",
+          "notes": "Raw lower-case dataset value; matches canonical \"Abdômen\"."
+        },
+        {
+          "term": "abductors",
+          "translation": "abdutor",
+          "notes": "Raw lower-case value; matches canonical \"Abdutor\"."
+        },
+        {
+          "term": "abs",
+          "translation": "abdômen",
+          "notes": "Informal \"abs\" resolves to canonical \"Abdômen\"; colloquial display uses \"Abdominais\"."
+        },
+        {
+          "term": "adductors",
+          "translation": "adutor",
+          "notes": "Raw lower-case value; matches canonical \"Adutor\"."
+        },
+        {
+          "term": "ankles",
+          "translation": "tornozelo",
+          "notes": "Raw lower-case value; matches canonical \"Tornozelo\"."
+        },
+        {
+          "term": "back",
+          "translation": "latíssimo do dorso",
+          "notes": "Dataset alias resolves to Lats (not the body part \"Costas\"); matches canonical \"Latíssimo do dorso\"."
+        },
+        {
+          "term": "biceps",
+          "translation": "bíceps",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "calves",
+          "translation": "panturrilha",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "cardiovascular system",
+          "translation": "sistema cardiovascular",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "chest",
+          "translation": "peitoral",
+          "notes": "Dataset alias resolves to Pectorals; matches canonical \"Peitoral\", not chip \"Peito\"."
+        },
+        {
+          "term": "core",
+          "translation": "abdômen",
+          "notes": "Dataset alias resolves to Abdominals; matches canonical \"Abdômen\", not body part \"Cintura\"."
+        },
+        {
+          "term": "deltoids",
+          "translation": "deltoide",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "delts",
+          "translation": "deltoide",
+          "notes": "Informal alias resolves to Deltoids."
+        },
+        {
+          "term": "forearms",
+          "translation": "antebraço",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "full body",
+          "translation": "corpo inteiro",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "glutes",
+          "translation": "glúteo",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "hamstrings",
+          "translation": "isquiotibial",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "hip flexors",
+          "translation": "flexores do quadril",
+          "notes": "Raw lower-case value; pt-BR \"quadril\"."
+        },
+        {
+          "term": "latissimus dorsi",
+          "translation": "latíssimo do dorso",
+          "notes": "Anatomical alias resolves to Lats."
+        },
+        {
+          "term": "lats",
+          "translation": "latíssimo do dorso",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "legs",
+          "translation": "quadríceps",
+          "notes": "Dataset alias resolves to Quadriceps; matches canonical \"Quadríceps\"."
+        },
+        {
+          "term": "levator scapulae",
+          "translation": "elevador da escápula",
+          "notes": "Anatomical alias; canonical display mapping is \"Pescoço\" (Neck)."
+        },
+        {
+          "term": "lower back",
+          "translation": "costas inferiores",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "neck",
+          "translation": "pescoço",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "obliques",
+          "translation": "oblíquo",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "pecs",
+          "translation": "peitoral",
+          "notes": "Informal alias resolves to Pectorals."
+        },
+        {
+          "term": "pectorals",
+          "translation": "peitoral",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "quadriceps",
+          "translation": "quadríceps",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "quads",
+          "translation": "quadríceps",
+          "notes": "Informal alias resolves to Quadriceps."
+        },
+        {
+          "term": "rotator cuff",
+          "translation": "manguito rotador",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "serratus anterior",
+          "translation": "serrátil anterior",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "shoulders",
+          "translation": "deltoide",
+          "notes": "Dataset alias resolves to Deltoids; not body part \"Ombros\"."
+        },
+        {
+          "term": "soleus",
+          "translation": "sóleo",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "spinal erectors",
+          "translation": "ertores da coluna",
+          "notes": "Anatomical alias; canonical display mapping is \"Costas inferiores\" (Lower Back)."
+        },
+        {
+          "term": "spine",
+          "translation": "coluna",
+          "notes": "Anatomical alias; canonical display mapping is \"Costas inferiores\" (Lower Back)."
+        },
+        {
+          "term": "tibialis",
+          "translation": "tibial",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "trapezius",
+          "translation": "trapézio",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "traps",
+          "translation": "trapézio",
+          "notes": "Informal alias resolves to Trapezius; not the equipment \"Barra Trap\"."
+        },
+        {
+          "term": "triceps",
+          "translation": "tríceps",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "upper back",
+          "translation": "costas superiores",
+          "notes": "Raw lower-case value."
+        },
+        {
+          "term": "waist",
+          "translation": "cintura",
+          "notes": "Body-part sense kept (\"Cintura\"); dataset display mapping resolves to Abdominals."
+        }
+      ]
+    },
+    {
+      "id": "secondaryMuscleValues",
+      "terms": [
+        {
+          "term": "Abdominals",
+          "translation": "Abdômen",
+          "notes": "Same anatomical register as canonical target."
+        },
+        {
+          "term": "Ankle stabilizers",
+          "translation": "Estabilizadores do tornozelo",
+          "notes": "Uses canonical head noun \"Tornozelo\"; resolves to Ankles."
+        },
+        {
+          "term": "Ankles",
+          "translation": "Tornozelo"
+        },
+        {
+          "term": "Back",
+          "translation": "Costas superiores",
+          "notes": "Maps to canonical \"Upper Back\" -> \"Costas superiores\"."
+        },
+        {
+          "term": "Biceps",
+          "translation": "Bíceps"
+        },
+        {
+          "term": "Brachialis",
+          "translation": "Braquial",
+          "notes": "Anatomical synergist; resolves to Biceps."
+        },
+        {
+          "term": "Calves",
+          "translation": "Panturrilha"
+        },
+        {
+          "term": "Chest",
+          "translation": "Peitoral",
+          "notes": "Maps to canonical \"Pectorals\" -> \"Peitoral\"."
+        },
+        {
+          "term": "Core",
+          "translation": "Abdômen",
+          "notes": "Maps to canonical \"Abdominals\" -> \"Abdômen\"."
+        },
+        {
+          "term": "Deltoids",
+          "translation": "Deltoide"
+        },
+        {
+          "term": "Feet",
+          "translation": "Pés",
+          "notes": "Literal synergist label; canonical display mapping resolves to \"Tornozelo\" (Ankles)."
+        },
+        {
+          "term": "Forearms",
+          "translation": "Antebraço"
+        },
+        {
+          "term": "Glutes",
+          "translation": "Glúteo"
+        },
+        {
+          "term": "Grip muscles",
+          "translation": "Músculos da pegada",
+          "notes": "Uses \"pegada\" for grip; canonical display mapping resolves to \"Antebraço\"."
+        },
+        {
+          "term": "Groin",
+          "translation": "Virilha",
+          "notes": "Canonical display mapping resolves to \"Adutor\" (Adductors)."
+        },
+        {
+          "term": "Hamstrings",
+          "translation": "Isquiotibial"
+        },
+        {
+          "term": "Hands",
+          "translation": "Mãos",
+          "notes": "Canonical display mapping resolves to \"Antebraço\" (Forearms)."
+        },
+        {
+          "term": "Hip flexors",
+          "translation": "Flexores do quadril"
+        },
+        {
+          "term": "Inner thighs",
+          "translation": "Coxas internas",
+          "notes": "Canonical display mapping resolves to \"Adutor\" (Adductors)."
+        },
+        {
+          "term": "Latissimus dorsi",
+          "translation": "Latíssimo do dorso"
+        },
+        {
+          "term": "Lats",
+          "translation": "Latíssimo do dorso"
+        },
+        {
+          "term": "Lower abs",
+          "translation": "Abdômen inferior",
+          "notes": "Synergist label; canonical mapping resolves to \"Abdômen\"."
+        },
+        {
+          "term": "Lower back",
+          "translation": "Costas inferiores"
+        },
+        {
+          "term": "Obliques",
+          "translation": "Oblíquo"
+        },
+        {
+          "term": "Quadriceps",
+          "translation": "Quadríceps"
+        },
+        {
+          "term": "Rear deltoids",
+          "translation": "Deltoide posterior",
+          "notes": "Synergist label; canonical mapping resolves to \"Deltoide\"."
+        },
+        {
+          "term": "Rhomboids",
+          "translation": "Romboides",
+          "notes": "Synergist label; canonical mapping resolves to \"Costas superiores\"."
+        },
+        {
+          "term": "Rotator cuff",
+          "translation": "Manguito rotador"
+        },
+        {
+          "term": "Shins",
+          "translation": "Canelas",
+          "notes": "Synergist label; canonical mapping resolves to \"Tibial\"."
+        },
+        {
+          "term": "Shoulders",
+          "translation": "Deltoide",
+          "notes": "Maps to canonical \"Deltoids\" -> \"Deltoide\"."
+        },
+        {
+          "term": "Soleus",
+          "translation": "Sóleo"
+        },
+        {
+          "term": "Sternocleidomastoid",
+          "translation": "Esternocleidomastóideo",
+          "notes": "Anatomical singular; canonical mapping resolves to \"Pescoço\"."
+        },
+        {
+          "term": "Trapezius",
+          "translation": "Trapézio"
+        },
+        {
+          "term": "Traps",
+          "translation": "Trapézio",
+          "notes": "Informal alias; not the equipment \"Barra Trap\"."
+        },
+        {
+          "term": "Triceps",
+          "translation": "Tríceps"
+        },
+        {
+          "term": "Upper back",
+          "translation": "Costas superiores"
+        },
+        {
+          "term": "Upper chest",
+          "translation": "Peitoral superior",
+          "notes": "Synergist label; canonical mapping resolves to \"Peitoral\"."
+        },
+        {
+          "term": "Wrist extensors",
+          "translation": "Extensores do punho",
+          "notes": "Canonical mapping resolves to \"Antebraço\"."
+        },
+        {
+          "term": "Wrist flexors",
+          "translation": "Flexores do punho",
+          "notes": "Canonical mapping resolves to \"Antebraço\"."
+        },
+        {
+          "term": "Wrists",
+          "translation": "Punhos",
+          "notes": "Canonical mapping resolves to \"Antebraço\"."
+        }
+      ]
+    },
+    {
+      "id": "fieldLabels",
+      "terms": [
+        {
+          "term": "Reps",
+          "translation": "Repetições",
+          "notes": "Field id \"reps\" unchanged. Source short label \"Weight (${unit})\" -> \"Peso (${unit})\" (appears to be a source copy artifact); ${unit} placeholder preserved."
+        },
+        {
+          "term": "Weight",
+          "translation": "Peso",
+          "notes": "Field id \"weight\" unchanged. Short label \"Weight (${unit})\" -> \"Peso (${unit})\"; ${unit} placeholder preserved, no unit baked in."
+        },
+        {
+          "term": "Added weight",
+          "translation": "Peso adicional",
+          "notes": "Extra load, never the athlete's body weight. Field id \"addedWeight\" unchanged. Short label \"Added (${unit})\" -> \"Adicional (${unit})\"."
+        },
+        {
+          "term": "Hold (seconds)",
+          "translation": "Permanência (segundos)",
+          "notes": "Field id \"holdSeconds\" unchanged. Short label \"Hold (s)\" -> \"Permanência (s)\"; compact token \"s\" kept."
+        },
+        {
+          "term": "Time (minutes)",
+          "translation": "Tempo (minutos)",
+          "notes": "Field id \"timeSeconds\" unchanged. Short label \"Time (min)\" -> \"Tempo (min)\"; compact token \"min\" kept."
+        },
+        {
+          "term": "Distance",
+          "translation": "Distância",
+          "notes": "Field id \"distanceKm\" unchanged. Short label \"Distance (${unit})\" -> \"Distância (${unit})\"; ${unit} placeholder preserved."
+        }
+      ]
+    },
+    {
+      "id": "weekdaysMonths",
+      "terms": [
+        {
+          "term": "Monday",
+          "translation": "Segunda-feira",
+          "abbreviation": "Seg",
+          "notes": "pt-BR compact abbreviation; Android EEE may render with a trailing period."
+        },
+        {
+          "term": "Tuesday",
+          "translation": "Terça-feira",
+          "abbreviation": "Ter"
+        },
+        {
+          "term": "Wednesday",
+          "translation": "Quarta-feira",
+          "abbreviation": "Qua"
+        },
+        {
+          "term": "Thursday",
+          "translation": "Quinta-feira",
+          "abbreviation": "Qui"
+        },
+        {
+          "term": "Friday",
+          "translation": "Sexta-feira",
+          "abbreviation": "Sex"
+        },
+        {
+          "term": "Saturday",
+          "translation": "Sábado",
+          "abbreviation": "Sáb",
+          "notes": "pt-BR acute accent. \"Sáb\" is the compact form."
+        },
+        {
+          "term": "Sunday",
+          "translation": "Domingo",
+          "abbreviation": "Dom"
+        },
+        {
+          "term": "January",
+          "translation": "Janeiro",
+          "abbreviation": "Jan"
+        },
+        {
+          "term": "February",
+          "translation": "Fevereiro",
+          "abbreviation": "Fev"
+        },
+        {
+          "term": "March",
+          "translation": "Março",
+          "abbreviation": "Mar",
+          "notes": "pt-BR spelling with ç. \"Março\" / \"Mar\"."
+        },
+        {
+          "term": "April",
+          "translation": "Abril",
+          "abbreviation": "Abr"
+        },
+        {
+          "term": "May",
+          "translation": "Maio",
+          "abbreviation": "Mai",
+          "notes": "Source abbreviation \"May\" -> pt-BR \"Mai\"."
+        },
+        {
+          "term": "June",
+          "translation": "Junho",
+          "abbreviation": "Jun"
+        },
+        {
+          "term": "July",
+          "translation": "Julho",
+          "abbreviation": "Jul"
+        },
+        {
+          "term": "August",
+          "translation": "Agosto",
+          "abbreviation": "Ago"
+        },
+        {
+          "term": "September",
+          "translation": "Setembro",
+          "abbreviation": "Set"
+        },
+        {
+          "term": "October",
+          "translation": "Outubro",
+          "abbreviation": "Out"
+        },
+        {
+          "term": "November",
+          "translation": "Novembro",
+          "abbreviation": "Nov"
+        },
+        {
+          "term": "December",
+          "translation": "Dezembro",
+          "abbreviation": "Dez"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "terms": [
+        {
+          "term": "kg",
+          "translation": "kg",
+          "notes": "Stable unit token; not translated."
+        },
+        {
+          "term": "lb",
+          "translation": "lb",
+          "notes": "Stable unit token; not translated."
+        },
+        {
+          "term": "km",
+          "translation": "km",
+          "notes": "Stable unit token; not translated."
+        },
+        {
+          "term": "mi",
+          "translation": "mi",
+          "notes": "Stable unit token; not translated."
+        },
+        {
+          "term": "s",
+          "translation": "s",
+          "notes": "Stable compact duration token; not translated."
+        },
+        {
+          "term": "min",
+          "translation": "min",
+          "notes": "Stable compact duration token; not translated."
+        },
+        {
+          "term": "second",
+          "translation": "segundo",
+          "notes": "Singular form for a <plurals> resource; plural \"segundos\"."
+        },
+        {
+          "term": "minute",
+          "translation": "minuto",
+          "notes": "Singular form for a <plurals> resource; plural \"minutos\"."
+        },
+        {
+          "term": "rep",
+          "translation": "repetição",
+          "notes": "Singular count word; plural \"repetições\"."
+        },
+        {
+          "term": "set",
+          "translation": "série",
+          "notes": "Singular count word; plural \"séries\". Workout-noun sense, never \"definir\"."
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "notes": "Retained technical acronym; numeral and letter case unchanged."
+        },
+        {
+          "term": "BMI",
+          "translation": "BMI",
+          "notes": "Retained technical acronym per global constraint; Portuguese gloss \"IMC\" exists but the token stays \"BMI\"."
+        },
+        {
+          "term": "%",
+          "translation": "%",
+          "notes": "Percent sign preserved; escape as %% in formatted Android resources."
+        },
+        {
+          "term": "°",
+          "translation": "°",
+          "notes": "Degree sign preserved."
+        }
+      ]
+    },
+    {
+      "id": "workoutUiVerbsNouns",
+      "terms": [
+        {
+          "term": "Start",
+          "translation": "Iniciar",
+          "notes": "verb/button; same register in every screen."
+        },
+        {
+          "term": "Continue",
+          "translation": "Continuar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Cancel",
+          "translation": "Cancelar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Save",
+          "translation": "Salvar",
+          "notes": "pt-BR \"Salvar\" (PT-PT \"Guardar\"); verb/button."
+        },
+        {
+          "term": "Discard",
+          "translation": "Descartar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Close",
+          "translation": "Fechar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Back",
+          "translation": "Voltar",
+          "notes": "Navigation verb; distinct from body part \"Costas\"."
+        },
+        {
+          "term": "Next",
+          "translation": "Próximo",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Skip",
+          "translation": "Pular",
+          "notes": "pt-BR \"Pular\" (PT-PT \"Saltar\"); verb."
+        },
+        {
+          "term": "Done",
+          "translation": "Concluir",
+          "notes": "Finish an action; button."
+        },
+        {
+          "term": "OK",
+          "translation": "OK",
+          "notes": "Retained acknowledgement token; kept short."
+        },
+        {
+          "term": "Got it",
+          "translation": "Entendi",
+          "notes": "Conversational acknowledgement."
+        },
+        {
+          "term": "Edit",
+          "translation": "Editar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Delete",
+          "translation": "Excluir",
+          "notes": "pt-BR \"Excluir\" (PT-PT \"Eliminar\"); verb/button."
+        },
+        {
+          "term": "Add",
+          "translation": "Adicionar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Remove",
+          "translation": "Remover",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Log",
+          "translation": "Registrar",
+          "notes": "Record a set or workout; noun form \"registro\"."
+        },
+        {
+          "term": "Log workout",
+          "translation": "Registrar treino",
+          "notes": "Action label."
+        },
+        {
+          "term": "Rest",
+          "translation": "Descanso",
+          "notes": "Recovery noun/verb; also \"Descansar\" as a verb."
+        },
+        {
+          "term": "Rest timer",
+          "translation": "Cronômetro de descanso",
+          "notes": "pt-BR \"cronômetro\" (PT-PT \"cronómetro\")."
+        },
+        {
+          "term": "Repeat",
+          "translation": "Repetir",
+          "notes": "verb; also recurring schedule entries."
+        },
+        {
+          "term": "Complete",
+          "translation": "Marcar como concluído",
+          "notes": "Mark a set/day/workout finished; distinct from \"Concluir\" (Done)."
+        },
+        {
+          "term": "Finish",
+          "translation": "Finalizar",
+          "notes": "End the current workout."
+        },
+        {
+          "term": "Resume",
+          "translation": "Retomar",
+          "notes": "Continue a paused/restored session."
+        },
+        {
+          "term": "Pause",
+          "translation": "Pausar",
+          "notes": "verb."
+        },
+        {
+          "term": "Reset",
+          "translation": "Redefinir",
+          "notes": "Return a value/timer to its initial state."
+        },
+        {
+          "term": "Settings",
+          "translation": "Configurações",
+          "notes": "Preferences screen."
+        },
+        {
+          "term": "Workout",
+          "translation": "Treino",
+          "notes": "noun."
+        },
+        {
+          "term": "Workout history",
+          "translation": "Histórico de treinos",
+          "notes": "noun."
+        },
+        {
+          "term": "Exercise",
+          "translation": "Exercício",
+          "notes": "noun."
+        },
+        {
+          "term": "Exercises",
+          "translation": "Exercícios",
+          "notes": "Library screen title."
+        },
+        {
+          "term": "Routine",
+          "translation": "Rotina",
+          "notes": "noun."
+        },
+        {
+          "term": "Set",
+          "translation": "Série",
+          "notes": "One group of repetitions; workout noun, never \"configuração\"/\"definir\"."
+        },
+        {
+          "term": "Rep",
+          "translation": "Repetição",
+          "notes": "One repetition; singular of the logged field \"Repetições\"."
+        },
+        {
+          "term": "Weight",
+          "translation": "Peso",
+          "notes": "External load logged for a set; distinct from \"Peso adicional\" and \"Peso do atleta\"."
+        },
+        {
+          "term": "Duration",
+          "translation": "Duração",
+          "notes": "noun."
+        },
+        {
+          "term": "Distance",
+          "translation": "Distância",
+          "notes": "noun."
+        },
+        {
+          "term": "Speed",
+          "translation": "Velocidade",
+          "notes": "Cardio pace metric."
+        },
+        {
+          "term": "Streak",
+          "translation": "Sequência",
+          "notes": "Consecutive days with a workout."
+        },
+        {
+          "term": "Current streak",
+          "translation": "Sequência atual",
+          "notes": "noun."
+        },
+        {
+          "term": "Best streak",
+          "translation": "Melhor sequência",
+          "notes": "noun."
+        },
+        {
+          "term": "Profile",
+          "translation": "Perfil",
+          "notes": "Screen."
+        },
+        {
+          "term": "Progress",
+          "translation": "Progresso",
+          "notes": "Charts/statistics screen."
+        },
+        {
+          "term": "Home",
+          "translation": "Início",
+          "notes": "Main landing screen."
+        },
+        {
+          "term": "Plan",
+          "translation": "Plano",
+          "notes": "Weekly training schedule screen."
+        },
+        {
+          "term": "AI Coach",
+          "translation": "Treinador IA",
+          "notes": "\"AI\" token stays uppercase."
+        },
+        {
+          "term": "Today",
+          "translation": "Hoje",
+          "notes": "noun."
+        },
+        {
+          "term": "Rest day",
+          "translation": "Dia de descanso",
+          "notes": "noun."
+        },
+        {
+          "term": "Week",
+          "translation": "Semana",
+          "notes": "noun."
+        },
+        {
+          "term": "Month",
+          "translation": "Mês",
+          "notes": "noun."
+        },
+        {
+          "term": "Day",
+          "translation": "Dia",
+          "notes": "noun."
+        },
+        {
+          "term": "Calendar",
+          "translation": "Calendário",
+          "notes": "noun."
+        },
+        {
+          "term": "Reminder",
+          "translation": "Lembrete",
+          "notes": "noun."
+        },
+        {
+          "term": "Notification",
+          "translation": "Notificação",
+          "notes": "noun."
+        },
+        {
+          "term": "Widget",
+          "translation": "Widget",
+          "notes": "Retained loanword; standard in pt-BR UI vocabulary."
+        },
+        {
+          "term": "Appearance",
+          "translation": "Aparência",
+          "notes": "Theme/accent settings section."
+        },
+        {
+          "term": "Accent color",
+          "translation": "Cor de destaque",
+          "notes": "pt-BR spelling \"cor\"; section label."
+        },
+        {
+          "term": "Theme",
+          "translation": "Tema",
+          "notes": "Light/dark appearance mode."
+        },
+        {
+          "term": "Language",
+          "translation": "Idioma",
+          "notes": "App language selector."
+        },
+        {
+          "term": "Unit",
+          "translation": "Unidade",
+          "notes": "Weight/distance measurement system."
+        },
+        {
+          "term": "Kilograms (kg)",
+          "translation": "Quilogramas (kg)",
+          "notes": "Parenthesised token \"kg\" preserved unchanged."
+        },
+        {
+          "term": "Pounds (lb)",
+          "translation": "Libras (lb)",
+          "notes": "Parenthesised token \"lb\" preserved unchanged."
+        },
+        {
+          "term": "Body weight",
+          "translation": "Peso do atleta",
+          "notes": "Athlete's own mass; distinct from \"Peso corporal\" (Bodyweight exercise type)."
+        },
+        {
+          "term": "Target",
+          "translation": "Alvo",
+          "notes": "Primary muscle of an exercise."
+        },
+        {
+          "term": "Secondary muscles",
+          "translation": "Músculos secundários",
+          "notes": "Synergist muscles."
+        },
+        {
+          "term": "Fields you log",
+          "translation": "Campos registrados",
+          "notes": "Section label for configured input controls."
+        },
+        {
+          "term": "Instructions",
+          "translation": "Instruções",
+          "notes": "Section label."
+        },
+        {
+          "term": "Default rest",
+          "translation": "Descanso padrão",
+          "notes": "Suggested recovery interval."
+        },
+        {
+          "term": "Muscle group",
+          "translation": "Grupo muscular",
+          "notes": "Broad filter chip."
+        },
+        {
+          "term": "Body map",
+          "translation": "Mapa corporal",
+          "notes": "Anatomical illustration."
+        },
+        {
+          "term": "Check for updates",
+          "translation": "Verificar atualizações",
+          "notes": "Settings action."
+        },
+        {
+          "term": "Update available",
+          "translation": "Atualização disponível",
+          "notes": "status."
+        },
+        {
+          "term": "API key",
+          "translation": "Chave de API",
+          "notes": "\"API\" token stays uppercase."
+        },
+        {
+          "term": "Endpoint URL",
+          "translation": "URL do endpoint",
+          "notes": "\"URL\" token stays uppercase; \"endpoint\" retained as technical loanword."
+        },
+        {
+          "term": "Model",
+          "translation": "Modelo",
+          "notes": "AI model selection label."
+        },
+        {
+          "term": "Hide",
+          "translation": "Ocultar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Show",
+          "translation": "Mostrar",
+          "notes": "verb/button."
+        },
+        {
+          "term": "Invalid endpoint URL.",
+          "translation": "URL do endpoint inválida.",
+          "notes": "Trailing period preserved; \"URL\"/\"endpoint\" retained."
+        },
+        {
+          "term": "Unfinished workout",
+          "translation": "Treino incompleto",
+          "notes": "Prompt for a restored workout."
+        },
+        {
+          "term": "Continue?",
+          "translation": "Continuar?",
+          "notes": "Question mark preserved."
+        }
+      ]
+    },
+    {
+      "id": "ambiguousFitnessTerms",
+      "terms": [
+        {
+          "term": "Set",
+          "translation": "Série",
+          "notes": "Workout noun (group of reps), never \"configuração\" or the verb \"definir\"."
+        },
+        {
+          "term": "Reps",
+          "translation": "Repetições",
+          "notes": "Plural count noun associated with numbers."
+        },
+        {
+          "term": "Bodyweight",
+          "translation": "Peso corporal",
+          "notes": "Exercise type with no external load; NOT \"Peso do atleta\" (Body weight)."
+        },
+        {
+          "term": "Added weight",
+          "translation": "Peso adicional",
+          "notes": "Extra load on a bodyweight exercise; distinct from \"Peso\"."
+        },
+        {
+          "term": "Calisthenics",
+          "translation": "Calistenia",
+          "notes": "Not \"ginástica\"."
+        },
+        {
+          "term": "Cardio",
+          "translation": "Cardio",
+          "notes": "Retained loanword for distance/duration exercise type."
+        },
+        {
+          "term": "Core",
+          "translation": "Core",
+          "notes": "Muscle-group chip; distinct from dataset body part \"Cintura\"."
+        },
+        {
+          "term": "Abs",
+          "translation": "Abdominais",
+          "notes": "Informal register; canonical anatomical display is \"Abdômen\"."
+        },
+        {
+          "term": "Waist",
+          "translation": "Cintura",
+          "notes": "Body-part label, not a clothing measurement; distinct from \"Core\"."
+        },
+        {
+          "term": "Full Body",
+          "translation": "Corpo inteiro",
+          "notes": "Target label for total-body movements; not the \"Cardio\" body part."
+        },
+        {
+          "term": "Band",
+          "translation": "Faixa",
+          "notes": "Equipment sense; distinct from \"Faixa de resistência\" and \"Cinto de mergulho\"."
+        },
+        {
+          "term": "Resistance band",
+          "translation": "Faixa de resistência",
+          "notes": "Not shortened to \"Faixa\" in running text."
+        },
+        {
+          "term": "Trap bar",
+          "translation": "Barra Trap",
+          "notes": "Equipment: hexagonal barbell; \"Trap\" proper noun retained, not the muscle \"Trapézio\"."
+        },
+        {
+          "term": "EZ barbell",
+          "translation": "Barra EZ",
+          "notes": "Source key \"EZ barbell\" preserved; \"EZ\" retained as product-style token."
+        },
+        {
+          "term": "Smith machine",
+          "translation": "Aparelho Smith",
+          "notes": "Proper name \"Smith\" retained."
+        },
+        {
+          "term": "Dip belt",
+          "translation": "Cinto de mergulho",
+          "notes": "In equipment entries the slash-separated variants are kept verbatim."
+        },
+        {
+          "term": "Parallel bars",
+          "translation": "Barras paralelas",
+          "notes": "Dip station; not a generic barbell."
+        },
+        {
+          "term": "Spotter",
+          "translation": "Segurador",
+          "notes": "Person assisting a lift; NOT \"observador\"."
+        },
+        {
+          "term": "Failure",
+          "translation": "Falha",
+          "notes": "Training sense (\"até a falha\" = to failure), not \"erro\"."
+        },
+        {
+          "term": "Tempo",
+          "translation": "Tempo",
+          "notes": "Training sense (speed of a rep phase); not the music sense."
+        },
+        {
+          "term": "Superset",
+          "translation": "Supersérie",
+          "notes": "Two exercises back to back; not the database \"série\"."
+        },
+        {
+          "term": "Drop set",
+          "translation": "Série drop",
+          "notes": "Compound kept as a unit: a set continued with reduced load."
+        },
+        {
+          "term": "1RM",
+          "translation": "1RM",
+          "notes": "Retained acronym; numeral and letter case unchanged."
+        },
+        {
+          "term": "PR",
+          "translation": "PR",
+          "notes": "Retained acronym; gloss \"recorde pessoal\" on first use if the UI allows."
+        },
+        {
+          "term": "Warm-up",
+          "translation": "Aquecimento",
+          "notes": "Source hyphen not needed in the pt-BR single word."
+        },
+        {
+          "term": "Cool-down",
+          "translation": "Resfriamento",
+          "notes": "Recovery after training; source hyphen not needed in pt-BR."
+        },
+        {
+          "term": "Form",
+          "translation": "Forma",
+          "notes": "Exercise technique; not a UI form (\"formulário\")."
+        },
+        {
+          "term": "Range of motion",
+          "translation": "Amplitude de movimento",
+          "notes": "Acronym \"ROM\" may be kept where the UI allows."
+        },
+        {
+          "term": "Neutral grip",
+          "translation": "Pegada neutra",
+          "notes": "Hand position between pronated and supinated; not \"pegada padrão\"."
+        },
+        {
+          "term": "Kipping",
+          "translation": "Kipping",
+          "notes": "Retained CrossFit loanword meaning momentum-assisted reps; distinct from \"Strict\"."
+        },
+        {
+          "term": "Strict",
+          "translation": "Strict",
+          "notes": "Retained training loanword meaning without momentum; distinct from \"Kipping\"."
+        },
+        {
+          "term": "Negative",
+          "translation": "Negativa",
+          "notes": "Eccentric phase / negative rep; not \"número negativo\"."
+        },
+        {
+          "term": "Isometric",
+          "translation": "Isométrico",
+          "notes": "Hold without movement; distinct from \"Pliométrico\"."
+        },
+        {
+          "term": "Plyometric",
+          "translation": "Pliométrico",
+          "notes": "Explosive jump-based movement; distinct from \"Isométrico\"."
+        },
+        {
+          "term": "Concentric",
+          "translation": "Concêntrico",
+          "notes": "Shortening phase; anatomical register, pt-BR circumflex."
+        },
+        {
+          "term": "Eccentric",
+          "translation": "Excêntrico",
+          "notes": "Lengthening phase; anatomical register, pt-BR circumflex."
+        },
+        {
+          "term": "AMRAP",
+          "translation": "AMRAP",
+          "notes": "Retained acronym; gloss \"o máximo de repetições/rodadas possível\" on first use."
+        },
+        {
+          "term": "EMOM",
+          "translation": "EMOM",
+          "notes": "Retained acronym; gloss \"a cada minuto, no minuto\"."
+        },
+        {
+          "term": "HIIT",
+          "translation": "HIIT",
+          "notes": "Retained acronym; gloss \"treino intervalado de alta intensidade\"."
+        },
+        {
+          "term": "RPE",
+          "translation": "RPE",
+          "notes": "Retained acronym; gloss \"escala de percepção de esforço\"."
+        },
+        {
+          "term": "RIR",
+          "translation": "RIR",
+          "notes": "Retained acronym; gloss \"repetições em reserva\"."
+        },
+        {
+          "term": "TUT",
+          "translation": "TUT",
+          "notes": "Retained acronym; gloss \"tempo sob tensão\"."
+        },
+        {
+          "term": "BPM",
+          "translation": "BPM",
+          "notes": "Retained acronym; gloss \"batimentos por minuto\"."
+        }
+      ]
+    }
+  ]
+}

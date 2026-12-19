@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Goal Strategy *</string>
     <string name="routine_week_schedule_section" translatable="true">WEEK SCHEDULE</string>
     <string name="routine_rest_day_label" translatable="true">Rest</string>
+    <string name="routine_stepper_increase">Increase %1$s</string>
+    <string name="routine_stepper_decrease">Decrease %1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">A day with no exercise is a rest day. Tap a day to open it, and new exercises land on the day you tap.</string>
     <string name="routine_description_label" translatable="true">Description / Coaching Notes (Optional)</string>
     <string name="routine_description_placeholder" translatable="true">e.g. Focus on explosive pull-ups and strict form dips...</string>

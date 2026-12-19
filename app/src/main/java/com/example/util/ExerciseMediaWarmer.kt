@@ -6,12 +6,15 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import com.example.data.model.Exercise
 import com.example.data.model.ExerciseMedia
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -69,10 +72,11 @@ object ExerciseMediaWarmer {
             .distinct()
             .toList()
 
-        current?.cancel()
-        if (models.isEmpty()) return
-
-        current = scope.launch {
+        synchronized(lock) {
+            current?.cancel()
+            current = null
+            if (models.isEmpty()) return
+            current = scope.launch {
             delay(SETTLE_DELAY_MS)
             val loader = IronPulseApp.stillFrames(appContext)
             models.map { model ->
@@ -87,7 +91,9 @@ object ExerciseMediaWarmer {
                             .networkCachePolicy(CachePolicy.ENABLED)
                             .build()
                         val result = runCatching { loader.execute(request) }
-                        if (result.isSuccess) {
+                        val failure = result.exceptionOrNull()
+                        if (failure is CancellationException) throw failure
+                        if (result.isSuccess && currentCoroutineContext().isActive) {
                             markWarmed(model)
                             // Debug-level breadcrumb: proves which images the routine pass
                             // resolved, whether from the network or the persistent cache.
@@ -96,6 +102,7 @@ object ExerciseMediaWarmer {
                     }
                 }
             }.awaitAll()
+            }
         }
     }
 

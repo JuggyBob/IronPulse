@@ -5,12 +5,18 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
+import com.example.MainActivity
 
 object RestTimerScheduler {
     const val ACTION_REST_TIMER_EXPIRED = "com.example.fitpulse.ACTION_REST_TIMER_EXPIRED"
     const val EXTRA_TIMER_NAME = "extra_timer_name"
     const val EXTRA_TIMER_END_TIME = "extra_timer_end_time"
     private const val REQUEST_CODE = 9021
+    private const val TAG = "RestTimerScheduler"
+    private const val PENDING_PREFS = "rest_timer_pending"
+    private const val KEY_END_TIME = "end_time"
+    private const val KEY_NAME = "name"
 
     /**
      * Schedules an exact system alarm to trigger when the rest timer duration completes.
@@ -37,6 +43,16 @@ object RestTimerScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        // Persisted so a reboot/package replacement can reschedule (or fire) this timer;
+        // alarms themselves do not survive either event.
+        runCatching {
+            context.applicationContext.getSharedPreferences(PENDING_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putLong(KEY_END_TIME, triggerAtMillis)
+                .putString(KEY_NAME, timerName)
+                .commit()
+        }
+
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (alarmManager.canScheduleExactAlarms()) {
@@ -46,9 +62,12 @@ object RestTimerScheduler {
                         pendingIntent
                     )
                 } else {
-                    // setAlarmClock does not require SCHEDULE_EXACT_ALARM permission
-                    alarmManager.setAlarmClock(
-                        AlarmManager.AlarmClockInfo(triggerAtMillis, pendingIntent),
+                    // 37-004: never hijack the system alarm-clock UI. Fall back to an inexact
+                    // wake-up alarm; the in-app countdown still fires on time while the app is active.
+                    Log.w(TAG, "exact alarm permission unavailable; scheduling rest timer inexactly")
+                    alarmManager.setAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis,
                         pendingIntent
                     )
                 }
@@ -65,21 +84,29 @@ object RestTimerScheduler {
                     pendingIntent
                 )
             }
-        } catch (_: SecurityException) {
-            // Fallback to setAlarmClock which is exempt from exact alarm permission checks
+        } catch (e: SecurityException) {
+            // 37-004: the inexact fallback needs no exact-alarm permission and never
+            // touches the system alarm-clock UI.
+            Log.w(TAG, "exact alarm scheduling denied; scheduling rest timer inexactly", e)
             try {
-                alarmManager.setAlarmClock(
-                    AlarmManager.AlarmClockInfo(triggerAtMillis, pendingIntent),
+                alarmManager.setAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    triggerAtMillis,
                     pendingIntent
                 )
-            } catch (_: Exception) {}
-        } catch (_: Exception) {}
+            } catch (fallbackError: Exception) {
+                Log.w(TAG, "could not schedule rest timer", fallbackError)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "could not schedule rest timer", e)
+        }
     }
 
     /**
      * Cancels any scheduled rest timer alarm.
      */
     fun cancelRestTimer(context: Context) {
+        clearPendingTimer(context)
         try {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             val intent = Intent(context, RestTimerReceiver::class.java).apply {
@@ -93,5 +120,22 @@ object RestTimerScheduler {
             )
             alarmManager.cancel(pendingIntent)
         } catch (_: Exception) {}
+    }
+
+    /** The persisted pending timer as (end time millis, timer name), or null when none. */
+    internal fun pendingTimer(context: Context): Pair<Long, String>? = runCatching {
+        val prefs = context.applicationContext.getSharedPreferences(PENDING_PREFS, Context.MODE_PRIVATE)
+        val endTime = prefs.getLong(KEY_END_TIME, 0L)
+        if (endTime <= 0L) null else endTime to (prefs.getString(KEY_NAME, null) ?: "")
+    }.getOrNull()
+
+    /** Drops the persisted pending timer; called when it is cancelled or has fired. */
+    internal fun clearPendingTimer(context: Context) {
+        runCatching {
+            context.applicationContext.getSharedPreferences(PENDING_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .clear()
+                .commit()
+        }
     }
 }

@@ -15,26 +15,35 @@ object OpenAiProtocol {
 
     fun buildChatRequest(request: AiRequest, includeTools: Boolean): JSONObject = JSONObject().apply {
         put("model", request.model)
+        // systemInstruction is the source of truth and must lead the list (15-001): many
+        // compatible endpoints only honour a head system message, and an in-list SYSTEM
+        // message must not suppress a differing instruction. It is inserted at index 0.
+        val serialized = serializeMessages(
+            if (request.systemInstruction.isNotBlank()) {
+                request.messages.filter { it.role != AiRole.SYSTEM }
+            } else {
+                request.messages
+            },
+            compatibility = request.toolMode == AiToolMode.COMPATIBILITY
+        )
         put(
             "messages",
-            serializeMessages(
-                request.messages,
-                compatibility = request.toolMode == AiToolMode.COMPATIBILITY
-            )
-        )
-        if (request.systemInstruction.isNotBlank()) {
-            // The system instruction is normally already the first message. Putting it here as well
-            // would duplicate it, so only add it when the caller passed messages without one.
-            val hasSystem = request.messages.any { it.role == AiRole.SYSTEM }
-            if (!hasSystem) {
-                getJSONArray("messages").put(
-                    JSONObject().put("role", "system").put("content", request.systemInstruction)
-                )
+            JSONArray().apply {
+                if (request.systemInstruction.isNotBlank()) {
+                    put(JSONObject().put("role", "system").put("content", request.systemInstruction))
+                }
+                for (index in 0 until serialized.length()) put(serialized.opt(index))
             }
+        )
+        // Non-finite or out-of-range generation values are dropped/clamped (15-008) instead
+        // of failing the whole request; production defaults are already in range.
+        request.generation.temperature.takeIf { it.isFinite() }?.let {
+            put("temperature", it.coerceIn(0.0, 2.0))
         }
-        put("temperature", request.generation.temperature)
-        put("top_p", request.generation.topP)
-        request.generation.maxOutputTokens?.let { put("max_tokens", it) }
+        request.generation.topP.takeIf { it.isFinite() }?.let {
+            put("top_p", it.coerceIn(0.0, 1.0))
+        }
+        request.generation.maxOutputTokens?.takeIf { it > 0 }?.let { put("max_tokens", it) }
         if (includeTools && request.tools.isNotEmpty()) {
             put("tools", serializeTools(request.tools))
             put("tool_choice", "auto")
@@ -57,25 +66,27 @@ object OpenAiProtocol {
                 AiRole.ASSISTANT -> {
                     val obj = JSONObject().put("role", "assistant")
                     if (compatibility) {
-                        val text = message.text.ifBlank {
-                            if (message.toolCalls.isEmpty()) "" else
-                                JSONObject().put(
-                                    "tool_calls",
-                                    JSONArray().apply {
-                                        message.toolCalls.forEach { call ->
-                                            put(
-                                                JSONObject().apply {
-                                                    put("name", call.name)
-                                                    put(
-                                                        "arguments",
-                                                        runCatching { JSONObject(call.argumentsJson) }
-                                                            .getOrElse { JSONObject() }
-                                                    )
-                                                }
-                                            )
-                                        }
+                        val envelope = if (message.toolCalls.isEmpty()) "" else
+                            JSONObject().put(
+                                "tool_calls",
+                                JSONArray().apply {
+                                    message.toolCalls.forEach { call ->
+                                        put(
+                                            JSONObject().apply {
+                                                put("name", call.name)
+                                                put("arguments", compatEnvelopeArguments(call.argumentsJson))
+                                            }
+                                        )
                                     }
-                                ).toString()
+                                }
+                            ).toString()
+                        // Pure compatibility text already is the envelope; mixed native turns
+                        // need it appended so their calls are not dropped (15-007).
+                        val text = when {
+                            message.text.isBlank() -> envelope
+                            envelope.isBlank() -> message.text
+                            AiCompatibilityProtocol.looksLikeToolRequest(message.text) -> message.text
+                            else -> message.text + "\n" + envelope
                         }
                         obj.put("content", text)
                     } else {
@@ -95,7 +106,7 @@ object OpenAiProtocol {
                                                 "function",
                                                 JSONObject().apply {
                                                     put("name", call.name)
-                                                    put("arguments", call.argumentsJson)
+                                                    put("arguments", replayArgumentsJson(call.argumentsJson))
                                                 }
                                             )
                                         }
@@ -174,10 +185,36 @@ object OpenAiProtocol {
     }
 
     fun parseChatResponse(json: JSONObject): AiResponse {
+        // Error envelopes can arrive inside HTTP 200; surface them typed (15-004) instead of
+        // collapsing them into a generic empty/parse failure.
+        json.opt("error")?.takeIf { it != JSONObject.NULL }?.let { error ->
+            val errorObject = error as? JSONObject
+            val safe = AiHttp.sanitizeErrorMessage(
+                when (error) {
+                    is JSONObject -> error.optString("message").ifBlank { error.optString("type") }
+                    is String -> error
+                    else -> ""
+                }
+            )
+            val typeAndCode = ((errorObject?.optString("type") ?: "") + " " +
+                (errorObject?.optString("code") ?: "")).lowercase()
+            val kind = when {
+                "rate" in typeAndCode || "429" in typeAndCode -> AiErrorKind.RATE_LIMIT
+                "authentication" in typeAndCode || "unauthorized" in typeAndCode ||
+                    "401" in typeAndCode -> AiErrorKind.AUTHENTICATION
+                "permission" in typeAndCode || "403" in typeAndCode -> AiErrorKind.PERMISSION
+                "not_found" in typeAndCode || "404" in typeAndCode -> AiErrorKind.MODEL_NOT_FOUND
+                "server" in typeAndCode || "500" in typeAndCode || "502" in typeAndCode ||
+                    "503" in typeAndCode -> AiErrorKind.SERVER
+                else -> AiErrorKind.INVALID_REQUEST
+            }
+            throw AiException(kind, safe.ifBlank { "The AI provider returned an error." })
+        }
         val choice = json.optJSONArray("choices")?.optJSONObject(0)
             ?: throw AiException(AiErrorKind.PARSE, "The AI provider returned no completion choices.")
         val message = choice.optJSONObject("message") ?: JSONObject()
         val text = extractContent(message)
+        val refusal = extractRefusal(message)
         val calls = mutableListOf<AiToolCall>()
 
         val toolCalls = message.optJSONArray("tool_calls")
@@ -219,9 +256,22 @@ object OpenAiProtocol {
         val finish = when (rawFinish.lowercase()) {
             "tool_calls", "function_call" -> AiFinishReason.TOOL_CALLS
             "stop" -> if (calls.isEmpty()) AiFinishReason.COMPLETE else AiFinishReason.TOOL_CALLS
-            "length" -> AiFinishReason.LENGTH
+            "length", "max_tokens" -> AiFinishReason.LENGTH
             "content_filter" -> AiFinishReason.CONTENT_FILTER
             else -> if (calls.isEmpty()) AiFinishReason.UNKNOWN else AiFinishReason.TOOL_CALLS
+        }
+        if (refusal.isNotBlank() && text.isBlank() && calls.isEmpty()) {
+            val safe = AiHttp.sanitizeErrorMessage(refusal)
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                safe.ifBlank { "The AI provider refused this request." }
+            )
+        }
+        if (finish == AiFinishReason.CONTENT_FILTER && text.isBlank() && calls.isEmpty()) {
+            throw AiException(
+                AiErrorKind.INVALID_REQUEST,
+                "The AI provider filtered this response for safety. Try rephrasing the request."
+            )
         }
         return AiResponse(
             text = text,
@@ -249,6 +299,34 @@ object OpenAiProtocol {
             else -> ""
         }
     }
+
+    private fun extractRefusal(message: JSONObject): String {
+        val refusal = StringBuilder(message.optString("refusal"))
+        val content = message.optJSONArray("content") ?: return refusal.toString()
+        for (i in 0 until content.length()) {
+            val part = content.optJSONObject(i) ?: continue
+            if (part.optString("type") == "refusal") {
+                val value = part.optString("refusal")
+                if (value.isNotBlank()) {
+                    if (refusal.isNotEmpty()) refusal.append('\n')
+                    refusal.append(value)
+                }
+            }
+        }
+        return refusal.toString()
+    }
+
+    /** Arguments value for a synthesized compatibility envelope (15-005): the parsed object
+     *  when valid, otherwise the model's original text so it stays visible in the transcript. */
+    fun compatEnvelopeArguments(raw: String): Any =
+        runCatching { JSONObject(raw) }.getOrElse { raw }
+
+    /** Valid JSON-object string for native replay (15-005/15-006): valid objects pass through
+     *  verbatim; malformed values are flagged explicitly instead of bricking the replay on
+     *  strict providers or silently becoming {}. Parse-time handling is unchanged. */
+    fun replayArgumentsJson(raw: String): String =
+        if (runCatching { JSONObject(raw) }.isSuccess) raw
+        else JSONObject().put("_invalid_arguments", raw).toString()
 
     fun normalizeArguments(raw: Any?): String = when (raw) {
         null, JSONObject.NULL -> "{}"

@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -52,6 +53,17 @@ class AppUpdateController(
     val aboutState: StateFlow<AboutState> = _aboutState.asStateFlow()
 
     private var updateJob: Job? = null
+
+    init {
+        // 21-003: startup sweep. A ReadyToInstall file cannot survive process death (its
+        // state is in-memory), so every APK/.part left in the updates directory at process
+        // start is an orphan from a download the athlete never installed or a kill mid-write.
+        scope.launch(Dispatchers.IO) {
+            if (_updateState.value == UpdateState.Idle) {
+                ApkInstaller.clearDownloads(application)
+            }
+        }
+    }
 
     /**
      * Looks for a newer release when the app starts, unless the athlete turned that off or already
@@ -105,9 +117,14 @@ class AppUpdateController(
     }
 
     fun cancelUpdate() {
+        val wasDownloading = _updateState.value is UpdateState.Downloading
         updateJob?.cancel()
         updateJob = null
         _updateState.value = UpdateState.Cancelled
+        if (wasDownloading) {
+            // 21-003: an explicit cancel drops the partial download instead of stranding it.
+            scope.launch(Dispatchers.IO) { ApkInstaller.clearDownloads(application) }
+        }
     }
 
     fun dismissUpdate() {
@@ -128,43 +145,48 @@ class AppUpdateController(
             _updateState.value = UpdateState.Downloading(available.release, asset, 0L, asset.size)
             val target = ApkInstaller.updateFile(application, asset.name)
             val lastPercent = intArrayOf(-1)
-            releaseApi.downloadAsset(asset, target) { read, total ->
+            val downloadResult = releaseApi.downloadAsset(asset, target) { read, total ->
+                if (updateJob?.isActive != true) return@downloadAsset
                 val percent = if (total > 0L) ((read * 100L) / total).toInt() else -1
                 if (percent != lastPercent[0]) {
                     lastPercent[0] = percent
                     _updateState.value = UpdateState.Downloading(available.release, asset, read, total)
                 }
-            }.onSuccess { file ->
-                val problem = verifyDownload(asset, file)
+            }
+            if (downloadResult.isSuccess) {
+                val file = downloadResult.getOrThrow()
+                // 05-006: whole-APK SHA-256 + package parse must not run on the main thread.
+                val problem = withContext(Dispatchers.IO) { verifyDownload(available.release, asset, file) }
                 if (problem == null) {
                     _updateState.value = UpdateState.ReadyToInstall(available.release, file)
                 } else {
                     file.delete()
                     _updateState.value = UpdateState.Failed(problem)
                 }
-            }.onFailure { error ->
+            } else {
                 _updateState.value = UpdateState.Failed(
-                    error.message ?: "The download did not finish."
+                    downloadResult.exceptionOrNull()?.message ?: "The download did not finish."
                 )
             }
         }
     }
 
-    private fun verifyDownload(asset: ReleaseAsset, file: File): String? {
-        val packageProblem = ApkInstaller.verify(application, file)
-            .exceptionOrNull()
-            ?.message
+    private fun verifyDownload(release: GithubRelease, asset: ReleaseAsset, file: File): String? {
+        val outcome = ApkInstaller.verify(application, file)
         return UpdateVerification.problem(
             expectedDigest = asset.sha256,
             actualDigest = sha256Of(file),
-            packageProblem = packageProblem
+            packageProblem = outcome.exceptionOrNull()?.message,
+            downloadedVersion = outcome.getOrNull()?.versionName,
+            expectedVersion = release.version,
+            installedVersion = AppVersion.parse(BuildConfig.VERSION_NAME)
         )
     }
 
     private fun sha256Of(file: File): String? = try {
         val digest = java.security.MessageDigest.getInstance("SHA-256")
         file.inputStream().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            val buffer = ByteArray(64 * 1024)
             while (true) {
                 val read = input.read(buffer)
                 if (read <= 0) break

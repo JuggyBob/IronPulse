@@ -13,6 +13,8 @@ import com.squareup.moshi.JsonReader
 import java.io.IOException
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.Buffer
 
@@ -105,7 +107,8 @@ object ExerciseTranslationSeeder {
             prefs.getInt("translation_version.$locale", 0)
 
         override fun record(locale: String, version: Int) {
-            prefs.edit().putInt("translation_version.$locale", version).apply()
+            // 13-010: commit so the gate survives process death between import and flush.
+            prefs.edit().putInt("translation_version.$locale", version).commit()
         }
     }
 
@@ -186,16 +189,41 @@ object ExerciseTranslationSeeder {
             return@withContext ImportResult.Skipped(normalized, store.versionFor(normalized))
         }
 
-        dao.deleteTranslationsForLocale(normalized)
-        if (parsed.records.isNotEmpty()) dao.upsertTranslations(parsed.records)
-        store?.record(normalized, effectiveVersion)
-        ImportResult.Imported(normalized, effectiveVersion, parsed.records.size, parsed.skipped)
+        // 13-009: never wipe a locale for a file with no usable records (or one that
+        // lost most of its declared records): refuse without deleting or stamping.
+        if (parsed.records.isEmpty()) {
+            return@withContext ImportResult.Invalid(
+                normalized,
+                "Translation file contains no usable records; refusing to replace the locale"
+            )
+        }
+        if (parsed.recordCount > 0 && parsed.records.size * 2 < parsed.recordCount) {
+            return@withContext ImportResult.Invalid(
+                normalized,
+                "Translation file truncated: " + parsed.records.size +
+                    " usable of " + parsed.recordCount + " declared records"
+            )
+        }
+
+        // 13-010: serialize imports and re-check the gate inside the lock, so a stale
+        // concurrent import cannot delete fresh rows or downgrade the recorded version.
+        importMutex.withLock {
+            if (store != null && store.versionFor(normalized) >= effectiveVersion) {
+                return@withLock ImportResult.Skipped(normalized, store.versionFor(normalized))
+            }
+            dao.replaceTranslationsForLocale(normalized, parsed.records)
+            store?.record(normalized, effectiveVersion)
+            ImportResult.Imported(normalized, effectiveVersion, parsed.records.size, parsed.skipped)
+        }
     }
+
+    private val importMutex = Mutex()
 
     private data class ParsedFile(
         val version: Int,
         val records: List<ExerciseTranslation>,
-        val skipped: Int
+        val skipped: Int,
+        val recordCount: Int = 0
     )
 
     /** A record with no version stamp yet: JSON key order is not significant. */
@@ -219,6 +247,7 @@ object ExerciseTranslationSeeder {
         var version = 0
         var fileLocale: String? = null
         var skipped = 0
+        var recordCount = 0
 
         JsonReader.of(Buffer().write(raw)).use { reader ->
             if (reader.peek() != JsonReader.Token.BEGIN_OBJECT) {
@@ -247,8 +276,10 @@ object ExerciseTranslationSeeder {
                         reader.endArray()
                     }
 
+                    // 13-009: the declared count is the truncation tripwire for the import.
+                    "record_count" -> recordCount = reader.nextInt()
                     // Merge-time metadata: meaningful to the pipeline, irrelevant at runtime.
-                    "batch_id", "source_file", "source_sha256", "record_count" -> reader.skipValue()
+                    "batch_id", "source_file", "source_sha256" -> reader.skipValue()
                     else -> reader.skipValue()
                 }
             }
@@ -274,7 +305,7 @@ object ExerciseTranslationSeeder {
                 translationVersion = version
             )
         }
-        return ParsedFile(version, records, skipped)
+        return ParsedFile(version, records, skipped, recordCount)
     }
 
     private fun readRecord(reader: JsonReader): RawRecord? {

@@ -1,9 +1,9 @@
 {
   "schema": "ironpulse.exercise-translations/v1",
   "locale": "de",
-  "translation_version": 1,
+  "translation_version": 2,
   "generated_at": "2026-11-29T00:00:00Z",
-  "record_count": 1334,
+  "record_count": 1332,
   "source_batch_count": 20,
   "source_batches": [
     "batch-01-a",
@@ -28,9 +28,9 @@
     "batch-10-b"
   ],
   "source_counts": {
-    "translated_records": 1334,
+    "translated_records": 1332,
     "source_batches": 20,
-    "canonical_total": 1334,
+    "canonical_total": 1332,
     "split_units_total": 20
   },
   "records": [
@@ -15786,15 +15786,6 @@
       "instructions": "Stehen Sie aufrecht, in jeder Hand eine Kurzhantel, die Handflächen nach vorn. Halten Sie die Oberarme dicht am Körper und die Ellenbogen eingeklemmt. Beugen Sie die Arme langsam zu den Schultern, die Handgelenke bleiben gerade. Halten Sie am höchsten Punkt kurz inne und senken Sie die Kurzhanteln langsam in die Ausgangsposition zurück. Wiederholen Sie die Übung für die gewünschte Anzahl an Wiederholungen."
     },
     {
-      "id": "5202",
-      "name": "Klimmzug mit Zusatzgewicht",
-      "category": "Rücken",
-      "equipment": "Dip-Gürtel / Klimmzugstange",
-      "target": "Latissimus dorsi",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
       "id": "5203",
       "name": "Klimmzug im Unterhandgriff mit Zusatzgewicht",
       "category": "Rücken",
@@ -15853,15 +15844,6 @@
       "name": "Umgekehrtes Rudern mit Zusatzgewicht",
       "category": "Rücken",
       "equipment": "Stange & Weste",
-      "target": "Latissimus dorsi",
-      "secondaryMuscles": [],
-      "instructions": ""
-    },
-    {
-      "id": "5210",
-      "name": "Muscle-up mit Zusatzgewicht",
-      "category": "Rücken",
-      "equipment": "Dip-Gürtel / Klimmzugstange",
       "target": "Latissimus dorsi",
       "secondaryMuscles": [],
       "instructions": ""

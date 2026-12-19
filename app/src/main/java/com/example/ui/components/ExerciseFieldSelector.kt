@@ -51,7 +51,10 @@ fun ExerciseFieldSelector(
     onUseTypeDefaults: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val ordered = selected.distinct()
+    // A legacy row can carry both halves of an incompatible pair. Display the resolved
+    // configuration (first-selected kept, the conflicting chip unchecked) instead of showing
+    // both as valid; the warning below still fires for that pair.
+    val ordered = sanitizedExerciseFields(selected)
     val incompatible = rememberIncompatibleFields(ordered)
     androidx.compose.foundation.layout.Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -175,6 +178,27 @@ private fun FieldChip(
     }
 }
 
+/**
+ * Resolves incompatible pairs explicitly: the first-selected field of each pair is kept and the
+ * later conflicting one is dropped. Callers sanitize with this before serializing so an invalid
+ * stored configuration is repaired field-by-field instead of falling back wholesale to the type
+ * defaults via safeExplicit.
+ */
+internal fun sanitizedExerciseFields(fields: List<ExerciseField>): List<ExerciseField> {
+    val kept = mutableListOf<ExerciseField>()
+    for (field in fields.distinct()) {
+        val conflict = when (field) {
+            ExerciseField.WEIGHT -> ExerciseField.ADDED_WEIGHT
+            ExerciseField.ADDED_WEIGHT -> ExerciseField.WEIGHT
+            ExerciseField.HOLD_SECONDS -> ExerciseField.TIME_SECONDS
+            ExerciseField.TIME_SECONDS -> ExerciseField.HOLD_SECONDS
+            else -> null
+        }
+        if (conflict == null || conflict !in kept) kept.add(field)
+    }
+    return kept
+}
+
 /** Which fields are blocked by an incompatible selected field. */
 private fun rememberIncompatibleFields(selected: List<ExerciseField>): Set<ExerciseField> {
     val result = mutableSetOf<ExerciseField>()
@@ -195,6 +219,15 @@ fun fieldDisplayName(field: ExerciseField): String = when (field) {
     ExerciseField.DISTANCE_KM -> stringResource(R.string.routine_field_distance_label)
 }
 
+
+/** Saver keeping a dialog's field selection across recreation (see rememberSaveable callers). */
+internal fun exerciseFieldListSaver() =
+    androidx.compose.runtime.saveable.listSaver<List<ExerciseField>, String>(
+        save = { fields -> fields.map { it.name } },
+        restore = { names ->
+            names.mapNotNull { name -> runCatching { ExerciseField.valueOf(name) }.getOrNull() }
+        }
+    )
 
 /** Convenience for dialogs: the type's suggested ordered fields. */
 fun suggestedFields(exerciseType: String): List<ExerciseField> =

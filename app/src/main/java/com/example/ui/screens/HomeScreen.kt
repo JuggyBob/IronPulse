@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import kotlinx.coroutines.flow.map
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -50,6 +51,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -116,6 +118,7 @@ import com.example.data.model.WeightConversion
 import com.example.data.model.WeightUnit
 import com.example.data.model.WorkoutMetrics
 import com.example.data.model.describeCardioSet
+import com.example.ui.components.dialogs.WeeklyGoalDialog
 import com.example.data.model.describeLoggedSetEffort
 import com.example.ui.components.AppVersionFooter
 import com.example.ui.components.HomeHeatmap
@@ -130,7 +133,7 @@ import com.example.ui.components.WarmupBadge
 import com.example.ui.components.WorkoutStreakCard
 import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.TrainingQuotes
-import com.example.ui.components.WeeklyGoalDialog
+import com.example.ui.components.dialogs.WeeklyGoalDialog
 import com.example.ui.theme.DarkBg
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkSurface
@@ -147,10 +150,14 @@ import com.example.util.PerfTrace
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.example.ui.components.dialogs.WidgetPhotoErrorDialog
+import com.example.ui.components.dialogs.TrainingDayInfoDialog
+import com.example.ui.components.dialogs.HomeLogWeightDialog
 
 /**
  * The Home dashboard.
@@ -190,6 +197,7 @@ fun HomeScreen(
     val recentWorkout by viewModel.recentWorkout.collectAsStateWithLifecycle()
     val weightLogs by viewModel.weightLogs.collectAsStateWithLifecycle()
     val workoutHistory by viewModel.workoutHistory.collectAsStateWithLifecycle()
+    val homeHistoryReady by viewModel.homeHistoryReady.collectAsStateWithLifecycle()
     val allExercises by viewModel.allExercises.collectAsStateWithLifecycle()
 
     // Display-only localized names for the canonical exercise names stored in snapshots and
@@ -243,6 +251,7 @@ fun HomeScreen(
     val widgetConfig by viewModel.homeWidgetConfig.collectAsStateWithLifecycle()
     val widgetPhotoPath by viewModel.homeWidgetPhotoPath.collectAsStateWithLifecycle()
     val weeklyGoal by viewModel.homeWidgetWeeklyGoal.collectAsStateWithLifecycle()
+    val materialExpressive3 by viewModel.appSettings.map { it.materialExpressive3 }.collectAsStateWithLifecycle(initialValue = false)
     val widgetPhotoError by viewModel.widgetPhotoError.collectAsStateWithLifecycle()
     val fullscreenEnabled by viewModel.fullscreenEnabled.collectAsStateWithLifecycle()
     val streakFocusRequest by viewModel.homeStreakFocusRequest.collectAsStateWithLifecycle()
@@ -267,12 +276,28 @@ fun HomeScreen(
         orderedWidgets.filter { it != HomeWidget.WEEK || hasWeekWidget }
     }
     val listState = rememberLazyListState()
+    var lastHandledStreakFocusRequest by remember { mutableStateOf(0) }
     LaunchedEffect(streakFocusRequest, visibleWidgets) {
         if (streakFocusRequest > 0) {
             val index = visibleWidgets.indexOf(HomeWidget.STREAK)
-            if (index >= 0) {
-                // One greeting item precedes the widget items.
-                listState.animateScrollToItem(index + 1)
+            val itemIndex = index + 1
+            // The widget config can arrive after the focus request was first handled (cold
+            // start), moving the streak card below the fold; scroll again whenever the card
+            // is not currently visible instead of honouring the request only once.
+            val alreadyVisible = index >= 0 &&
+                listState.layoutInfo.visibleItemsInfo.any { it.index == itemIndex }
+            if (index >= 0 &&
+                (streakFocusRequest != lastHandledStreakFocusRequest || !alreadyVisible)
+            ) {
+                lastHandledStreakFocusRequest = streakFocusRequest
+                // One greeting item precedes the widget items. Retry a few frames: on a cold
+                // start the list may not be laid out yet when the request first lands.
+                repeat(10) {
+                    val visibleNow = listState.layoutInfo.visibleItemsInfo.any { it.index == itemIndex }
+                    if (visibleNow) return@repeat
+                    listState.animateScrollToItem(itemIndex)
+                    kotlinx.coroutines.delay(200)
+                }
             }
         }
     }
@@ -416,20 +441,27 @@ fun HomeScreen(
     // the glide finishes, so the card cannot flash at the old position.
     LaunchedEffect(droppingWidgetId) {
         val id = droppingWidgetId ?: return@LaunchedEffect
-        // Let the final insertion index reach the list before asking where its slot is.
-        withFrameNanos { }
-        withFrameNanos { }
-        val slot = listState.layoutInfo.visibleItemsInfo
-            .firstOrNull { it.key == "widget_$id" }
-        if (slot != null) {
-            animate(
-                initialValue = dragPointerY,
-                targetValue = slot.offset - draggedCardTopOffsetPx,
-                animationSpec = tween(durationMillis = 170, easing = FastOutSlowInEasing)
-            ) { value, _ -> dragPointerY = value }
+        try {
+            // Let the final insertion index reach the list before asking where its slot is.
+            withFrameNanos { }
+            withFrameNanos { }
+            val slot = listState.layoutInfo.visibleItemsInfo
+                .firstOrNull { it.key == "widget_$id" }
+            if (slot != null) {
+                animate(
+                    initialValue = dragPointerY,
+                    targetValue = slot.offset - draggedCardTopOffsetPx,
+                    animationSpec = tween(durationMillis = 170, easing = FastOutSlowInEasing)
+                ) { value, _ -> dragPointerY = value }
+            }
+        } finally {
+            // Also runs when disposal cancels the glide; the id check keeps a drop already
+            // committed by a re-grab (onDragStart) from being committed a second time.
+            if (droppingWidgetId == id) {
+                commitWidgetDrag()
+                droppingWidgetId = null
+            }
         }
-        commitWidgetDrag()
-        droppingWidgetId = null
     }
 
     // === Edge auto-scroll ===
@@ -556,6 +588,9 @@ fun HomeScreen(
                         completedScheduledDays = completedScheduledDays,
                         shortDateFormat = shortDateFormat,
                         exerciseDisplayNames = exerciseDisplayNames,
+                        workoutInProgress = activeRoutineWorkout != null || activeSession != null,
+                        hasPendingDraft = pendingDraft != null,
+                        onResume = onOpenLogWorkout,
                         onStartDay = { day ->
                             viewModel.startScheduledWorkout(
                                 routineId = day.routineId,
@@ -577,20 +612,20 @@ fun HomeScreen(
                             label = stringResource(R.string.home_training_days),
                             accent = GoldenAmber,
                             modifier = Modifier.fillMaxWidth(),
-                            allowFullLabel = true,
+                            allowFullLabel = true, expressive = materialExpressive3,
                             onClick = { showTrainingDayInfo = true }
                         )
                         HomeStatTile(
                             value = weekTotals.workouts.toString(),
                             label = stringResource(R.string.home_workouts_this_week),
                             modifier = Modifier.fillMaxWidth(),
-                            allowFullLabel = true
+                            allowFullLabel = true, expressive = materialExpressive3
                         )
                         HomeStatTile(
                             value = formatMinutes(weekTotals.minutes),
                             label = stringResource(R.string.home_time_this_week),
                             modifier = Modifier.fillMaxWidth(),
-                            allowFullLabel = true
+                            allowFullLabel = true, expressive = materialExpressive3
                         )
                         HomeStatTile(
                             // The unit is in the label: the number is kilogram-reps, not a weight.
@@ -602,7 +637,7 @@ fun HomeScreen(
                             ),
                             label = stringResource(R.string.home_volume_this_week, unit.suffix),
                             modifier = Modifier.fillMaxWidth(),
-                            allowFullLabel = true
+                            allowFullLabel = true, expressive = materialExpressive3
                         )
                     }
                 } else {
@@ -617,13 +652,13 @@ fun HomeScreen(
                                 value = lifetimeDays.toString(),
                                 label = stringResource(R.string.home_training_days),
                                 accent = GoldenAmber,
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                modifier = Modifier.weight(1f).fillMaxHeight(), expressive = materialExpressive3,
                                 onClick = { showTrainingDayInfo = true }
                             )
                             HomeStatTile(
                                 value = weekTotals.workouts.toString(),
                                 label = stringResource(R.string.home_workouts_this_week),
-                                modifier = Modifier.weight(1f).fillMaxHeight()
+                                modifier = Modifier.weight(1f).fillMaxHeight(), expressive = materialExpressive3
                             )
                         }
                         Row(
@@ -635,7 +670,7 @@ fun HomeScreen(
                             HomeStatTile(
                                 value = formatMinutes(weekTotals.minutes),
                                 label = stringResource(R.string.home_time_this_week),
-                                modifier = Modifier.weight(1f).fillMaxHeight()
+                                modifier = Modifier.weight(1f).fillMaxHeight(), expressive = materialExpressive3
                             )
                             HomeStatTile(
                                 // The unit is in the label: the number is kilogram-reps, not a weight.
@@ -646,7 +681,7 @@ fun HomeScreen(
                                     withUnit = false
                                 ),
                                 label = stringResource(R.string.home_volume_this_week, unit.suffix),
-                                modifier = Modifier.weight(1f).fillMaxHeight()
+                                modifier = Modifier.weight(1f).fillMaxHeight(), expressive = materialExpressive3
                             )
                         }
                     }
@@ -734,7 +769,8 @@ fun HomeScreen(
                 HomeWidget.GOAL -> HomeWeeklyGoalWidget(
                     workouts = weekTotals.workouts,
                     goal = weeklyGoal,
-                    onCustomize = { showGoalDialog = true }
+                    onCustomize = { showGoalDialog = true },
+                    expressive = materialExpressive3
                 )
         }
     }
@@ -802,6 +838,18 @@ fun HomeScreen(
         }
 
         // === The reorderable widgets ===
+        // Until the history flow's first real emission, widget contents would show seeded
+        // zeros/empties indistinguishable from confirmed-empty data (24-002).
+        if (!homeHistoryReady) {
+            item(key = "home_loading") {
+                Box(
+                    Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MintGreen)
+                }
+            }
+        } else {
         items(
             items = previewWidgets,
             key = { widget -> "widget_${widget.id}" }
@@ -826,6 +874,12 @@ fun HomeScreen(
                     .pointerInput(widget.id, visibleWidgets) {
                         detectDragGesturesAfterLongPress(
                             onDragStart = { startOffset ->
+                                // Commit a drop still gliding from the previous drag first:
+                                // clearing droppingWidgetId would otherwise cancel its
+                                // LaunchedEffect before commitWidgetDrag() and lose that reorder.
+                                if (droppingWidgetId != null) {
+                                    commitWidgetDrag()
+                                }
                                 droppingWidgetId = null
                                 draggingWidgetId = widget.id
                                 val info = listState.layoutInfo.visibleItemsInfo
@@ -864,8 +918,12 @@ fun HomeScreen(
             }
         }
 
+        }
+
         // An empty Home is a valid configuration, not a broken one. The way back is right here.
-        if (orderedWidgets.isEmpty()) {
+        // WEEK is filtered out of visibleWidgets when no schedule is active, so a WEEK-only
+        // set must count as empty here even though it remains in orderedWidgets.
+        if (homeHistoryReady && visibleWidgets.isEmpty()) {
             item(key = "home_widgets_empty") {
                 HomeWidgetsEmptyState(onOpenManager = onOpenSettings)
             }
@@ -936,81 +994,22 @@ fun HomeScreen(
 
     // === A picked photo that could not be kept ===
     if (widgetPhotoError != null) {
-        AlertDialog(
-            onDismissRequest = { viewModel.clearWidgetPhotoError() },
-            containerColor = DarkSurface,
-            modifier = Modifier.testTag("widget_photo_error_dialog"),
-            title = {
-                Text(
-                    text = stringResource(R.string.home_photo_not_saved),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            },
-            text = {
-                Text(
-                    text = widgetPhotoError.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.clearWidgetPhotoError() }) {
-                    Text(stringResource(R.string.home_ok), color = ElectricCyan, fontWeight = FontWeight.Bold)
-                }
-            }
+        WidgetPhotoErrorDialog(
+            message = widgetPhotoError.orEmpty(),
+            onDismiss = { viewModel.clearWidgetPhotoError() }
         )
     }
 
     // === What counts as a training day ===
     if (showTrainingDayInfo) {
-        AlertDialog(
-            onDismissRequest = { showTrainingDayInfo = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.home_training_days),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = stringResource(R.string.home_training_day_intro),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextWhite
-                    )
-                    Text(
-                        text = stringResource(R.string.home_training_day_rule_duration),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                    Text(
-                        text = stringResource(R.string.home_training_day_rule_sets),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                    Text(
-                        text = stringResource(R.string.home_training_day_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showTrainingDayInfo = false }) {
-                    Text(stringResource(R.string.home_got_it), color = ElectricCyan)
-                }
-            }
-        )
+        TrainingDayInfoDialog(onDismiss = { showTrainingDayInfo = false })
     }
 
     // === Log a weigh-in ===
     if (showWeightDialog) {
         // The save callback is not composable, so the note is resolved here and captured.
         val weighInNote = stringResource(R.string.home_morning_weigh_in)
-        LogWeightDialog(
+        HomeLogWeightDialog(
             weightUnit = unit,
             onDismiss = { showWeightDialog = false },
             onSave = { kg ->
@@ -1196,6 +1195,9 @@ private fun WeekScheduleCard(
     completedScheduledDays: Set<Long>,
     shortDateFormat: SimpleDateFormat,
     exerciseDisplayNames: Map<String, String>,
+    workoutInProgress: Boolean,
+    hasPendingDraft: Boolean,
+    onResume: () -> Unit,
     onStartDay: (RoutineDay) -> Unit
 ) {
     val context = LocalContext.current
@@ -1246,7 +1248,9 @@ private fun WeekScheduleCard(
                             if (isToday) ElectricCyan else DarkBorder,
                             RoundedCornerShape(10.dp)
                         )
-                        .clickable(enabled = !day.isRestDay) { onStartDay(day) }
+                        .clickable(enabled = !day.isRestDay) {
+                            if (workoutInProgress || hasPendingDraft) onResume() else onStartDay(day)
+                        }
                         .padding(horizontal = 10.dp, vertical = 8.dp)
                         .testTag("home_week_day_${day.weekday}"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1804,95 +1808,7 @@ private fun PrimaryHomeButton(
  * The value is typed in the athlete's own unit and stored in kilograms, exactly like the weigh-in
  * on the Profile screen: one weight system, one place it is converted.
  */
-@Composable
-private fun LogWeightDialog(
-    weightUnit: WeightUnit,
-    onDismiss: () -> Unit,
-    onSave: (Double) -> Unit
-) {
-    var input by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
-    // The validation callback is not composable, so its message is resolved here.
-    val invalidWeightMessage = stringResource(R.string.home_invalid_weight)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = DarkSurface,
-        title = {
-            Text(
-                text = stringResource(R.string.home_log_body_weight_title),
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = TextWhite
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = stringResource(
-                        R.string.home_enter_weigh_in,
-                        weightUnit.suffix
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted
-                )
-                OutlinedTextField(
-                    value = input,
-                    onValueChange = {
-                        input = it
-                        error = null
-                    },
-                    placeholder = {
-                        Text(stringResource(R.string.home_weight_hint), color = TextMuted)
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = error != null,
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = TextWhite,
-                        unfocusedTextColor = TextWhite,
-                        focusedBorderColor = ElectricCyan,
-                        unfocusedBorderColor = DarkBorder,
-                        focusedContainerColor = DarkBg,
-                        unfocusedContainerColor = DarkBg
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("home_weight_input")
-                )
-                if (error != null) {
-                    Text(
-                        text = error.orEmpty(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = FireRed,
-                        modifier = Modifier.testTag("home_weight_error")
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val parsed = WeightConversion.parseToKg(input, weightUnit)
-                    if (parsed == null) {
-                        error = invalidWeightMessage
-                    } else {
-                        onSave(parsed)
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.testTag("home_weight_save_button")
-            ) {
-                Text(stringResource(R.string.home_save), color = OnAccent, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.home_cancel), color = TextMuted)
-            }
-        }
-    )
-}
 
 /**
  * The current time, refreshed as the day turns over and whenever the screen comes back.
@@ -1900,6 +1816,23 @@ private fun LogWeightDialog(
  * A dashboard that still said yesterday's date after midnight would be quietly wrong, so the value
  * is never captured once and left there.
  */
+/**
+ * Milliseconds from [nowMillis] to the next local midnight, by calendar arithmetic so
+ * DST spring-forward/fall-back days are 23/25 hours, not a fixed 24h hop. Extracted as a
+ * pure function so the ticker rollover is unit-testable without clock scripting.
+ */
+internal fun millisToNextMidnight(nowMillis: Long): Long {
+    val nextDay = Calendar.getInstance().apply {
+        timeInMillis = nowMillis
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+        add(Calendar.DAY_OF_YEAR, 1)
+    }
+    return nextDay.timeInMillis - nowMillis
+}
+
 @Composable
 fun rememberCurrentTimeMillis(): Long {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -1909,9 +1842,9 @@ fun rememberCurrentTimeMillis(): Long {
         while (true) {
             val current = System.currentTimeMillis()
             now = current
-            // Wake up when the day turns over, not every minute.
-            val millisToNextDay = HomeDashboard.startOfDay(current) +
-                com.example.data.model.DAY_MS - current
+            // Wake up when the day turns over, not every minute. Calendar arithmetic, not a
+            // fixed DAY_MS hop, so DST spring-forward still wakes at local midnight.
+            val millisToNextDay = millisToNextMidnight(current)
             delay(millisToNextDay.coerceAtLeast(1_000L))
         }
     }

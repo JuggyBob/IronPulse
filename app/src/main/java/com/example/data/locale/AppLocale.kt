@@ -34,9 +34,33 @@ object AppLocale {
     @Volatile
     private var activityRef: WeakReference<Activity>? = null
 
+    /** Set when a pre-33 selection lands while no activity is resumed; consumed at next resume. */
+    @Volatile
+    private var pendingRecreate = false
+
+    /**
+     * Bumped on every [setProcessDefault] call. Locale-keyed caches outside this object (for
+     * example ThreadLocal date formatters) can include it in their key so a process-global
+     * locale switch can never leave them formatting in the previous language.
+     */
+    @Volatile
+    var processDefaultEpoch: Int = 0
+        private set
+
     /** MainActivity registers itself while resumed so a pre-33 change can recreate it. */
     fun registerActivity(activity: Activity?) {
         activityRef = activity?.let(::WeakReference)
+        if (activity != null && pendingRecreate) {
+            // A selection settled while paused (e.g. a backup import finishing in the
+            // background) could not recreate anything then; reconcile now that we are resumed.
+            pendingRecreate = false
+            val decor = activity.window?.decorView
+            if (decor != null) {
+                decor.post { activity.recreate() }
+            } else {
+                activity.recreate()
+            }
+        }
     }
 
     fun unregisterActivity(activity: Activity) {
@@ -73,6 +97,25 @@ object AppLocale {
      */
     fun setProcessDefault(language: AppLanguage) {
         Locale.setDefault(language.displayLocale)
+        processDefaultEpoch++
+    }
+
+    /**
+     * A context whose resources use the persisted app language, reading the tag by blocking
+     * first access. This is the seam for cold background entry points (workers, backup/export
+     * engines built from an application context) on pre-33 devices, where the plain application
+     * context would otherwise resolve the system locale (or English) instead of the athlete's
+     * chosen language. Also makes the process default follow, as a cold process has neither.
+     */
+    fun wrapPersisted(context: Context): Context {
+        val tag = persistedTagBlocking(context)
+        val language = if (tag.isBlank()) {
+            platformLanguage(context) ?: AppLanguage.DEFAULT
+        } else {
+            AppLanguage.fromTag(tag)
+        }
+        setProcessDefault(language)
+        return wrap(context.applicationContext, language)
     }
 
     /**
@@ -134,7 +177,15 @@ object AppLocale {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             setPlatformLocales(context, language)
         } else {
-            activityRef?.get()?.recreate()
+            val activity = activityRef?.get()
+            if (activity != null && !activity.isFinishing) {
+                activity.recreate()
+            } else {
+                // No resumed activity to recreate (paused/backgrounded): remember to reconcile
+                // in registerActivity when the activity next resumes, instead of dropping the
+                // language change until process death.
+                pendingRecreate = true
+            }
         }
     }
 

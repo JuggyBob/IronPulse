@@ -1,0 +1,178 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_weekday.xml",
+  "entry_count": 16,
+  "entries": [
+    {
+      "key": "weekday_friday",
+      "en": "Friday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_friday_short",
+      "en": "Fri",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_invalid",
+      "en": "Day %1$d",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Fallback for an out-of-range weekday, mirroring Weekday.name()'s \"Day N\"."
+      ]
+    },
+    {
+      "key": "weekday_monday",
+      "en": "Monday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: case or with multi-character initials are handled correctly."
+      ]
+    },
+    {
+      "key": "weekday_monday_short",
+      "en": "Mon",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_saturday",
+      "en": "Saturday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_saturday_short",
+      "en": "Sat",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_sunday",
+      "en": "Sunday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_sunday_short",
+      "en": "Sun",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_thursday",
+      "en": "Thursday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_thursday_short",
+      "en": "Thu",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_tuesday",
+      "en": "Tuesday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_tuesday_short",
+      "en": "Tue",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_unknown",
+      "en": "?",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": false,
+      "notes": [
+        "translatable=false - keep byte-identical; do not translate",
+        "xml context: Non-word fallback used when a short name or initial is unexpectedly unavailable."
+      ]
+    },
+    {
+      "key": "weekday_wednesday",
+      "en": "Wednesday",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "weekday_wednesday_short",
+      "en": "Wed",
+      "feature_file": "strings_weekday.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    }
+  ]
+}

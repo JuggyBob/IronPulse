@@ -25,6 +25,9 @@ import com.example.data.model.UserProfile
 import com.example.data.model.WorkoutAiSummary
 import com.example.data.model.WorkoutSession
 import kotlinx.coroutines.flow.Flow
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.Locale
 
 @Dao
 interface ExerciseDao {
@@ -84,15 +87,54 @@ interface ExerciseDao {
     suspend fun getExerciseById(id: Long): Exercise?
 
     /** Finds an exercise by its dataset record id, or null when it was never imported. */
-    @Query("SELECT * FROM exercises WHERE sourceId = :sourceId LIMIT 1")
+    @Query("SELECT * FROM exercises WHERE sourceId = :sourceId ORDER BY id ASC LIMIT 1")
     suspend fun getExerciseBySourceId(sourceId: String): Exercise?
 
     /** Finds an exercise by name (case insensitive), or null. */
     @Query("SELECT * FROM exercises WHERE LOWER(TRIM(name)) = LOWER(TRIM(:name)) LIMIT 1")
     suspend fun getExerciseByName(name: String): Exercise?
 
-    @Query("DELETE FROM exercises WHERE id NOT IN (SELECT MIN(id) FROM exercises GROUP BY LOWER(TRIM(name)))")
-    suspend fun deduplicateByName()
+    @Query("UPDATE logged_sets SET exerciseId = :survivorId WHERE exerciseId = :duplicateId")
+    suspend fun repointLoggedSetsToExercise(survivorId: Long, duplicateId: Long): Int
+
+    /**
+     * Merges case/space-variant duplicate exercises into one survivor per normalized name.
+     *
+     * The survivor prefers a user-created row, then an AI-generated row, then any row carrying
+     * user edits or media; ties keep the lowest id, matching the old MIN(id) behaviour. Logged
+     * sets are repointed to the survivor before each duplicate is deleted, so history never
+     * dangles on a deleted id.
+     *
+     * @return the number of duplicate rows deleted.
+     */
+    @androidx.room.Transaction
+    suspend fun deduplicateByName(): Int {
+        val groups = getAllExercisesList().groupBy { it.name.trim().lowercase(Locale.ROOT) }
+        var deleted = 0
+        for (group in groups.values) {
+            if (group.size < 2) continue
+            val survivor = group.maxWithOrNull(
+                compareBy<Exercise> { exercise ->
+                    when {
+                        exercise.isUserCreated -> 2
+                        exercise.isAiGenerated -> 1
+                        else -> 0
+                    }
+                }.thenBy { it.customMediaUri.isNotBlank() }
+                    .thenBy { it.description.isNotBlank() }
+                    .thenBy { it.instructions.isNotBlank() }
+                    .thenBy { it.supportedFields.isNotBlank() }
+                    .thenByDescending { it.id }
+            ) ?: continue
+            for (duplicate in group) {
+                if (duplicate.id == survivor.id) continue
+                repointLoggedSetsToExercise(survivor.id, duplicate.id)
+                deleteByIds(listOf(duplicate.id))
+                deleted++
+            }
+        }
+        return deleted
+    }
 
     @Query("DELETE FROM exercises WHERE name IN (:names)")
     suspend fun deleteByNames(names: List<String>)
@@ -215,6 +257,84 @@ interface ExerciseDao {
     ): Int
 
     /**
+     * Rewrites history after a rename: logged sets keep their recorded type, but the name (and
+     * id) snapshot follows the exercise, and routine items are renamed in place. Without this a
+     * rename splits name-keyed history between the old and new names.
+     */
+    @Query("UPDATE logged_sets SET exerciseName = :newName, exerciseId = :exerciseId WHERE LOWER(TRIM(exerciseName)) = LOWER(TRIM(:oldName))")
+    suspend fun renameLoggedSetsForExercise(oldName: String, newName: String, exerciseId: Long): Int
+
+    @Query("SELECT * FROM saved_routines ORDER BY createdAt DESC")
+    suspend fun getRoutinesForExerciseRename(): List<SavedRoutine>
+
+    @Query("UPDATE saved_routines SET exercisesJson = :exercisesJson WHERE id = :id")
+    suspend fun updateRoutineExercisesJson(id: Long, exercisesJson: String): Int
+
+    suspend fun renameHistoryAfterExerciseRename(oldName: String, newName: String, exerciseId: Long) {
+        renameLoggedSetsForExercise(oldName, newName, exerciseId)
+        for (routine in getRoutinesForExerciseRename()) {
+            val rewritten = rewriteRoutineExerciseNames(
+                routine.exercisesJson, oldName, newName, exerciseId
+            )
+            if (rewritten != null && rewritten != routine.exercisesJson) {
+                updateRoutineExercisesJson(routine.id, rewritten)
+            }
+        }
+    }
+
+    /** [updateEditableExercise] plus the history rename, in one transaction. */
+    @androidx.room.Transaction
+    suspend fun updateEditableExerciseWithHistoryRename(
+        id: Long,
+        name: String,
+        category: String,
+        exerciseType: String,
+        equipment: String,
+        description: String,
+        instructions: String,
+        bodyPart: String,
+        target: String,
+        secondaryMuscles: String,
+        supportedFields: String
+    ): Boolean {
+        val oldName = getExerciseById(id)?.name
+        val updated = updateEditableExercise(
+            id, name, category, exerciseType, equipment, description,
+            instructions, bodyPart, target, secondaryMuscles, supportedFields
+        ) > 0
+        if (updated && oldName != null && oldName != name) {
+            renameHistoryAfterExerciseRename(oldName, name, id)
+        }
+        return updated
+    }
+
+    /** [updateLibraryExercise] plus the history rename, in one transaction. */
+    @androidx.room.Transaction
+    suspend fun updateLibraryExerciseWithHistoryRename(
+        id: Long,
+        name: String,
+        category: String,
+        exerciseType: String,
+        equipment: String,
+        description: String,
+        instructions: String,
+        bodyPart: String,
+        target: String,
+        secondaryMuscles: String,
+        supportedFields: String
+    ): Boolean {
+        val oldName = getExerciseById(id)?.name
+        val updated = updateLibraryExercise(
+            id, name, category, exerciseType, equipment, description,
+            instructions, bodyPart, target, secondaryMuscles, supportedFields
+        ) > 0
+        if (updated && oldName != null && oldName != name) {
+            renameHistoryAfterExerciseRename(oldName, name, id)
+        }
+        return updated
+    }
+
+    /**
      * Sets or clears the photo / video the athlete attached to one of their own exercises.
      *
      * Guarded on ownership, like every other edit. The dataset rows are locked, so this can never
@@ -289,8 +409,8 @@ interface ExerciseDao {
         SET name = :name, category = :category, bodyPart = :bodyPart, target = :target,
             secondaryMuscles = :secondaryMuscles, exerciseType = :exerciseType,
             instructions = :instructions, equipment = :equipment, mediaPath = :mediaPath,
-            sourceId = :sourceId, supportedFields = :supportedFields
-        WHERE id = :id AND isCustom = 0
+            sourceId = :sourceId, sourceIdKey = CASE WHEN :sourceId = '' THEN NULL ELSE :sourceId END, supportedFields = :supportedFields
+        WHERE id = :id AND isCustom = 0 AND isAiGenerated = 0
         """
     )
     suspend fun updateDatasetExercise(
@@ -320,7 +440,7 @@ interface ExerciseDao {
     suspend fun applyDatasetPlan(inserts: List<Exercise>, updates: List<DatasetExerciseUpdate>) {
         if (inserts.isNotEmpty()) insertAll(inserts)
         for (u in updates) {
-            updateDatasetExercise(
+            val affected = updateDatasetExercise(
                 id = u.id,
                 name = u.name,
                 category = u.category,
@@ -334,7 +454,66 @@ interface ExerciseDao {
                 sourceId = u.sourceId,
                 supportedFields = u.supportedFields
             )
+            if (affected == 0) {
+                throw IllegalStateException("Dataset update dropped for exercise id=${u.id}")
+            }
         }
+    }
+}
+
+/**
+ * Renames one exercise inside stored routine JSON, touching only matching items.
+ *
+ * Handles the current flat array and the legacy {"days": [...]} object; anything else
+ * (including prose legacy formats) is left untouched and reports null.
+ */
+private fun rewriteRoutineExerciseNames(
+    raw: String,
+    oldName: String,
+    newName: String,
+    exerciseId: Long
+): String? {
+    val trimmed = raw.trim()
+    if (trimmed.isEmpty()) return null
+    val oldKey = oldName.trim().lowercase(Locale.ROOT)
+    var changed = false
+
+    fun rewriteObject(obj: JSONObject) {
+        val itemName = obj.optString("name").ifBlank { obj.optString("exerciseName") }
+        val matchesId = exerciseId > 0L && obj.optLong("id", 0L) == exerciseId
+        val matchesName = itemName.isNotBlank() &&
+            itemName.trim().lowercase(Locale.ROOT) == oldKey
+        if (!matchesId && !matchesName) return
+        obj.put("name", newName)
+        if (obj.has("exerciseName")) obj.put("exerciseName", newName)
+        if (obj.has("id")) obj.put("id", exerciseId)
+        changed = true
+    }
+
+    return try {
+        when {
+            trimmed.startsWith("[") -> {
+                val array = JSONArray(trimmed)
+                for (i in 0 until array.length()) {
+                    array.optJSONObject(i)?.let { rewriteObject(it) }
+                }
+                if (changed) array.toString() else null
+            }
+            trimmed.startsWith("{") -> {
+                val root = JSONObject(trimmed)
+                val days = root.optJSONArray("days") ?: return null
+                for (d in 0 until days.length()) {
+                    val exercises = days.optJSONObject(d)?.optJSONArray("exercises") ?: continue
+                    for (i in 0 until exercises.length()) {
+                        exercises.optJSONObject(i)?.let { rewriteObject(it) }
+                    }
+                }
+                if (changed) root.toString() else null
+            }
+            else -> null
+        }
+    } catch (_: Exception) {
+        null
     }
 }
 
@@ -384,6 +563,13 @@ interface ExerciseTranslationDao {
     @Query("DELETE FROM exercise_translations WHERE locale = :locale")
     suspend fun deleteTranslationsForLocale(locale: String)
 
+    /** Atomic locale replacement (13-010): delete + upsert in one transaction. */
+    @androidx.room.Transaction
+    suspend fun replaceTranslationsForLocale(locale: String, translations: List<ExerciseTranslation>) {
+        deleteTranslationsForLocale(locale)
+        upsertTranslations(translations)
+    }
+
     /** How many exercises have text for a locale; 0 means fall back entirely to English. */
     @Query("SELECT COUNT(*) FROM exercise_translations WHERE locale = :locale")
     suspend fun countTranslationsForLocale(locale: String): Int
@@ -402,6 +588,14 @@ interface WorkoutDao {
     @androidx.room.Transaction
     @Query("SELECT * FROM workout_sessions ORDER BY startTime ASC")
     suspend fun getAllSessionsWithSetsOnce(): List<SessionWithSets>
+
+    /** Bounded history window for AI query tools (16-005): newest first, caller pages via offset. */
+    @androidx.room.Transaction
+    @Query(
+        "SELECT * FROM workout_sessions WHERE startTime >= :fromMillis AND startTime <= :toMillis " +
+            "ORDER BY startTime DESC LIMIT :limit OFFSET :offset"
+    )
+    suspend fun getSessionsWithSetsInRange(fromMillis: Long, toMillis: Long, limit: Int, offset: Int): List<SessionWithSets>
 
     @androidx.room.Transaction
     @Query("SELECT * FROM workout_sessions WHERE id = :id LIMIT 1")
@@ -484,6 +678,58 @@ interface WorkoutDao {
     @Query("DELETE FROM workout_sessions")
     suspend fun deleteAllSessions()
 
+    @Query("DELETE FROM saved_routines")
+    suspend fun deleteAllSavedRoutinesForWipe()
+
+    @Query("DELETE FROM schedule_days")
+    suspend fun deleteAllScheduleDaySlotsForWipe()
+
+    @Query("DELETE FROM schedules")
+    suspend fun deleteAllSchedulesForWipe()
+
+    @Query("DELETE FROM scheduled_workout_days")
+    suspend fun deleteAllScheduleDaysForWipe()
+
+    @Query("DELETE FROM body_weight_logs")
+    suspend fun deleteAllWeightLogsForWipe()
+
+    @Query("DELETE FROM chat_messages")
+    suspend fun deleteAllChatMessagesForWipe()
+
+    @Query("DELETE FROM chat_sessions")
+    suspend fun deleteAllChatSessionsForWipe()
+
+    @Query("DELETE FROM gemini_summaries")
+    suspend fun deleteAllGeminiSummariesForWipe()
+
+    @Query("DELETE FROM workout_ai_summaries")
+    suspend fun deleteAllWorkoutAiSummariesForWipe()
+
+    @Query("DELETE FROM user_profile")
+    suspend fun deleteAllProfilesForWipe()
+
+    /**
+     * Wipes every user-data table in one transaction, exercises untouched.
+     *
+     * The delete queries above live on the owning DAOs; they are repeated here because a Room
+     * transaction can only be driven from one DAO, and "delete all data" must not half-complete.
+     */
+    @androidx.room.Transaction
+    suspend fun deleteAllUserTables() {
+        deleteAllSets()
+        deleteAllSessions()
+        deleteAllSavedRoutinesForWipe()
+        deleteAllScheduleDaySlotsForWipe()
+        deleteAllSchedulesForWipe()
+        deleteAllScheduleDaysForWipe()
+        deleteAllWeightLogsForWipe()
+        deleteAllChatMessagesForWipe()
+        deleteAllChatSessionsForWipe()
+        deleteAllGeminiSummariesForWipe()
+        deleteAllWorkoutAiSummariesForWipe()
+        deleteAllProfilesForWipe()
+    }
+
     @Query("SELECT * FROM logged_sets WHERE sessionId = :sessionId ORDER BY id ASC")
     fun getSetsForSession(sessionId: Long): Flow<List<LoggedSet>>
 
@@ -549,7 +795,8 @@ interface WorkoutDao {
      * reached schema 11 without the backfill would otherwise keep its zero rows forever. The value
      * is the latest weigh-in at or before the workout's end; if there is none, the earliest weigh-in;
      * then the profile weight handed in by the caller (the live DataStore value); then the profile
-     * stored in Room; and finally the Historic fallback of 75 kg. It only touches rows that are
+     * stored in Room. Rows with no source at all keep their missing (<= 0) snapshot
+     * instead of an invented value. It only touches rows that are
      * still <= 0, so a snapshot that was already written is never rewritten.
      *
      * @return the number of repaired rows.
@@ -567,14 +814,14 @@ interface WorkoutDao {
                        WHERE s.id = logged_sets.sessionId),
                       logged_sets.timestamp
                   )
-                ORDER BY w.timestamp DESC
+                ORDER BY w.timestamp DESC, w.id DESC
                 LIMIT 1
             ),
             (
                 SELECT w.weightKg
                 FROM body_weight_logs w
                 WHERE w.weightKg > 0
-                ORDER BY w.timestamp ASC
+                ORDER BY w.timestamp ASC, w.id ASC
                 LIMIT 1
             ),
             NULLIF(:profileWeightKg, 0),
@@ -583,7 +830,7 @@ interface WorkoutDao {
                 FROM user_profile p
                 WHERE p.id = 1 AND p.currentWeightKg > 0
             ),
-            75.0
+            bodyWeightKg
         )
         WHERE bodyWeightKg <= 0
         """
@@ -618,6 +865,27 @@ interface ScheduleDao {
 
     @Query("DELETE FROM scheduled_workout_days")
     suspend fun deleteAllScheduleDays()
+
+    /**
+     * Removes materialized days owned by a deleted schedule. Despite the column name,
+     * `scheduled_workout_days.routineId` holds the owning SchedulePlan id (single active
+     * schedule materialization in PlanController), so callers pass a schedule id, never a
+     * SavedRoutine id.
+     */
+    @Query("DELETE FROM scheduled_workout_days WHERE routineId = :scheduleId")
+    suspend fun deleteScheduleDaysForOwner(scheduleId: Long)
+
+    /**
+     * 08-001: future materialized rows of every schedule whose slots referenced a deleted
+     * routine. Past rows stay as history; the materializer rebuilds future rows from the
+     * surviving slots on the next emission. `routineId` here is a SavedRoutine id.
+     */
+    @Query(
+        "DELETE FROM scheduled_workout_days " +
+            "WHERE routineId IN (SELECT scheduleId FROM schedule_days WHERE routineId = :routineId) " +
+            "AND dateStart >= :fromDate"
+    )
+    suspend fun deleteFutureScheduleDaysForRoutine(routineId: Long, fromDate: Long)
 }
 
 /**
@@ -745,7 +1013,7 @@ interface SavedRoutineDao {
      */
     @Query(
         "UPDATE saved_routines SET exercisesJson = :exercisesJson, daysPerWeek = :daysPerWeek, " +
-            "scheduleVersion = :scheduleVersion WHERE id = :id"
+            "scheduleVersion = :scheduleVersion WHERE id = :id AND scheduleVersion < 1"
     )
     suspend fun updateRoutineSchedule(
         id: Long,
@@ -758,7 +1026,7 @@ interface SavedRoutineDao {
     @Query("SELECT * FROM saved_routines WHERE modelVersion = 0")
     suspend fun getRoutinesNeedingModelMigration(): List<SavedRoutine>
 
-    @Query("UPDATE saved_routines SET modelVersion = :modelVersion WHERE id = :id")
+    @Query("UPDATE saved_routines SET modelVersion = :modelVersion WHERE id = :id AND modelVersion = 0")
     suspend fun updateRoutineModelVersion(id: Long, modelVersion: Int)
 
     @Query("DELETE FROM saved_routines WHERE id = :id")

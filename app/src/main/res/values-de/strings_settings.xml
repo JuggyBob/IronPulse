@@ -307,6 +307,7 @@
     <!-- App font picker. Family names are brand names and stay untranslated. -->
     <string name="settings_font_title" translatable="true">Schriftart</string>
     <string name="settings_font_subtitle" translatable="true">Wähle die Schriftart, die in IronPulse überall verwendet wird.</string>
+    <string name="settings_font_two_weights_note">Gebündelte Schriften enthalten Regular- und Bold-Schnitte; Medium und SemiBold nutzen die nächstgelegene verfügbare Schrift.</string>
     <string name="settings_font_current" translatable="true">Aktuell: %1$s</string>
     <string name="settings_font_default_name" translatable="true">Systemstandard</string>
     <string name="settings_font_dialog_title" translatable="true">App-Schriftart</string>
@@ -358,6 +359,9 @@
 
     <!-- Revert to original database card and confirmation. -->
     <string name="settings_revert_catalog_title" translatable="true">Zur Originaldatenbank zurückkehren</string>
+    <string name="settings_revert_failed">Die Zurücksetzung wurde nicht abgeschlossen. Bitte prüfe die Übungsbibliothek.</string>
+    <string name="settings_revert_done">Katalog zurückgesetzt: %1$d wiederhergestellt, %2$d eigene entfernt, %3$d KI-erstellte entfernt.</string>
+    <string name="settings_revert_running">Katalog wird zurückgesetzt…</string>
     <string name="settings_revert_catalog_description" translatable="true">Setzt jede IronPulse-Bibliotheksübung auf die ursprünglichen Werte zurück und macht alle Bibliotheksbearbeitungen rückgängig. Verwenden Sie dies, wenn eine Bearbeitung schiefgelaufen ist.</string>
     <string name="settings_keep_after_reverting" translatable="true">NACH DEM ZURÜCKSETZEN BEHALTEN</string>
     <string name="settings_keep_my_exercises_title" translatable="true">Meine benutzerdefinierten Übungen</string>

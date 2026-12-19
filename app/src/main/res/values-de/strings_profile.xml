@@ -81,6 +81,7 @@
     <string name="profile_accent_subtitle">Wähle einen Farbton und passe Sättigung und Helligkeit an.</string>
     <string name="profile_accent_close_content_desc">Schließen</string>
     <string name="profile_accent_live_preview">Live-Vorschau</string>
+    <string name="profile_accent_adjusted_note">Automatisch angepasst, um lesbaren Kontrast im aktuellen Design zu halten.</string>
     <string name="profile_accent_hex_label" translatable="false">HEX</string>
     <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
     <string name="profile_accent_hex_error">Gib eine sechsstellige HEX-Farbe ein, zum Beispiel #3985E8.</string>

@@ -11,8 +11,15 @@
     trusts, it only says that these are the domains the app expects to be talking to.
 -->
 <network-security-config>
-    <!-- Remote traffic is HTTPS-only. The sole exception is a local AI runner on localhost. -->
-    <base-config cleartextTrafficPermitted="false">
+    <!--
+        38-003 deliberately reconciled: cleartext stays permitted at the base layer so the
+        loopback/RFC1918/link-local HTTP AI endpoints AiEndpointValidator accepts (a LAN
+        Ollama/LM Studio runner is an intended setup) actually work instead of being refused
+        by the platform. The validator is the gate: plain HTTP is only accepted for literal
+        loopback/private addresses, built-in provider endpoints are HTTPS, and github.com
+        below stays HTTPS-only.
+    -->
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
@@ -23,9 +30,12 @@
             <certificates src="system" />
         </trust-anchors>
     </domain-config>
+    <!-- Enumerated loopback literals, kept explicit and HTTPS-trust-anchored like the rest. -->
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">localhost</domain>
         <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">::1</domain>
+        <domain includeSubdomains="false">0.0.0.0</domain>
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>

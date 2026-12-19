@@ -1,5 +1,11 @@
 package com.example.ui.screens
+import com.example.ui.components.ExpressiveProgressBar
+import com.example.ui.components.AnimatedCounterText
 
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -15,6 +21,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -49,6 +56,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -64,6 +72,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -102,12 +114,17 @@ import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextWhite
 import com.example.ui.theme.OnAccent
 import com.example.ui.theme.OnDanger
-import com.example.ui.components.ExerciseDetailDialog
+import com.example.ui.components.dialogs.ExerciseDetailDialog
 import com.example.ui.components.ExerciseEditorDialog
 import com.example.ui.components.WorkoutTimerBadge
 import kotlinx.coroutines.flow.map
 import com.example.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
+import com.example.ui.components.dialogs.ExitRoutineWorkoutDialog
+import com.example.ui.components.dialogs.FinishRoutineWorkoutDialog
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 
 @Composable
 fun RoutineWorkoutScreen(
@@ -121,8 +138,19 @@ fun RoutineWorkoutScreen(
      */
     workoutSnapshot: ActiveRoutineWorkoutState? = null
 ) {
+    val context = LocalContext.current
+    val droppedDuplicateExercise by viewModel.droppedDuplicateExercise.collectAsStateWithLifecycle()
+    val duplicateWarningText = stringResource(R.string.workout_duplicate_prescription_warning, droppedDuplicateExercise.orEmpty())
+    LaunchedEffect(droppedDuplicateExercise) {
+        if (droppedDuplicateExercise != null) {
+            Toast.makeText(context, duplicateWarningText, Toast.LENGTH_LONG).show()
+            viewModel.consumeDroppedDuplicateExercise()
+        }
+    }
+
     val liveWorkout by viewModel.activeRoutineWorkout.collectAsStateWithLifecycle()
-    val activeWorkout = workoutSnapshot ?: liveWorkout
+    // 27-003: live state wins; the snapshot is only the exit-animation fallback once live is cleared.
+    val activeWorkout = liveWorkout ?: workoutSnapshot
     val userProfile by viewModel.userProfile.collectAsStateWithLifecycle()
     // Weights live in kilograms; this is the unit the athlete reads and types in
     val weightUnit by viewModel.weightUnit.collectAsStateWithLifecycle()
@@ -175,16 +203,69 @@ fun RoutineWorkoutScreen(
         showExitDialog = true
     }
 
-    // Live elapsed session timer
-    var elapsedTimeSeconds by remember {
-        mutableLongStateOf((System.currentTimeMillis() - workout.startTime) / 1000)
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+    val currentAppSettings by rememberUpdatedState(appSettings)
+
+    // Live elapsed session timer, pausable via the badge. Elapsed excludes paused spans:
+    // banked accumulated millis plus the current running segment.
+    var elapsedTimeSeconds by remember(workout.startTime) {
+        val segmentStart = workout.timerSegmentStartMillis.takeIf { it > 0L } ?: workout.startTime
+        mutableLongStateOf(
+            if (workout.timerPaused) workout.timerAccumulatedMillis / 1000
+            else (workout.timerAccumulatedMillis +
+                (System.currentTimeMillis() - segmentStart).coerceAtLeast(0L)) / 1000
+        )
     }
 
-    LaunchedEffect(workout.startTime) {
+    LaunchedEffect(workout.startTime, workout.timerPaused, workout.timerSegmentStartMillis, workout.timerAccumulatedMillis) {
         while (true) {
-            elapsedTimeSeconds = (System.currentTimeMillis() - workout.startTime).coerceAtLeast(0) / 1000
+            val segmentStart = workout.timerSegmentStartMillis.takeIf { it > 0L } ?: workout.startTime
+            val now = System.currentTimeMillis()
+            elapsedTimeSeconds = if (workout.timerPaused) {
+                workout.timerAccumulatedMillis / 1000
+            } else {
+                (workout.timerAccumulatedMillis + (now - segmentStart).coerceAtLeast(0L)) / 1000
+            }
             delay(1000)
         }
+    }
+
+    // Inactivity auto-pause (optional, Settings): any pointer activity on this screen counts.
+    var lastInteractionMillis by remember(workout.startTime) {
+        mutableLongStateOf(System.currentTimeMillis())
+    }
+    LaunchedEffect(workout.startTime, appSettings.autoPauseWorkoutInactivityEnabled,
+        appSettings.workoutInactivityTimeoutSeconds, workout.timerPaused) {
+        if (appSettings.autoPauseWorkoutInactivityEnabled && !workout.timerPaused) {
+            while (true) {
+                delay(5000)
+                if (System.currentTimeMillis() - lastInteractionMillis >
+                    appSettings.workoutInactivityTimeoutSeconds * 1000L) {
+                    viewModel.pauseActiveWorkoutTimer()
+                    break
+                }
+            }
+        }
+    }
+
+    // 27-012: flush the draft shortly after the last edit (and on pause) instead of
+    // waiting for the periodic autosave tick, so a kill cannot lose or resurrect changes.
+    LaunchedEffect(workout) {
+        delay(1_500)
+        viewModel.saveActiveWorkoutDraftNow()
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                if (currentAppSettings.autoPauseWorkoutOnClose) {
+                    viewModel.pauseActiveWorkoutTimer()
+                }
+                lifecycleOwner.lifecycleScope.launch { viewModel.saveActiveWorkoutDraftNow() }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     val minutes = elapsedTimeSeconds / 60
@@ -199,6 +280,14 @@ fun RoutineWorkoutScreen(
         modifier = modifier
             .fillMaxSize()
             .background(DarkBg)
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                        lastInteractionMillis = System.currentTimeMillis()
+                    }
+                }
+            }
     ) {
         // The whole screen lifts with the keyboard.
         //
@@ -257,7 +346,8 @@ fun RoutineWorkoutScreen(
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TextWhite,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false
                             )
                             Text(
                                 text = pluralStringResource(
@@ -266,7 +356,7 @@ fun RoutineWorkoutScreen(
                                 ),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TextMuted,
-                                maxLines = 1
+                                maxLines = 2
                             )
                         }
 
@@ -276,21 +366,22 @@ fun RoutineWorkoutScreen(
                         WorkoutTimerBadge(
                             timerText = timerFormatted,
                             lastAutoSaveAt = lastAutoSaveAt,
-                            timerColor = MintGreen
+                            timerColor = MintGreen,
+                            isPaused = workout.timerPaused,
+                            onClick = { viewModel.toggleActiveWorkoutTimer() }
                         )
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
 
                     // Progress Bar
-                    LinearProgressIndicator(
-                        progress = { progressFraction },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp)),
+                    ExpressiveProgressBar(
+                        progress = progressFraction,
+                        expressive = materialExpressive3,
                         color = MintGreen,
-                        trackColor = DarkSurfaceVariant
+                        trackColor = DarkSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 4.dp
                     )
                 }
             }
@@ -322,8 +413,6 @@ fun RoutineWorkoutScreen(
                             text = workout.dayNote,
                             style = MaterialTheme.typography.bodySmall,
                             color = TextWhite,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -341,19 +430,39 @@ fun RoutineWorkoutScreen(
                     onAddSet = { viewModel.addSetToRoutineWorkout(it) },
                     onAddDropSet = { viewModel.addDropSetToRoutineWorkout(it) },
                     onToggleSetComplete = { setToUpdate, completed ->
-                        val wasCompleted = setToUpdate.isCompleted
-                        viewModel.toggleRoutineWorkoutSetCompletion(setToUpdate, completed)
-                        if (!wasCompleted && completed) {
-                            val index = workout.exercises.indexOfFirst {
-                                it.id == setToUpdate.exerciseId
+                        // Mirror the controller's sameSet matching so the rest timer below only
+                        // runs for a set that still exists in the live workout (27-011).
+                        fun sameSet(a: LoggedSet, b: LoggedSet): Boolean =
+                            (b.setUid.isNotBlank() && a.setUid == b.setUid) ||
+                                (b.id != 0L && a.id == b.id) ||
+                                (a.exerciseId == b.exerciseId &&
+                                    a.setNumber == b.setNumber &&
+                                    a.parentSetUid == b.parentSetUid &&
+                                    a.dropIndex == b.dropIndex)
+                        val liveSet = workout.sets.firstOrNull { sameSet(it, setToUpdate) }
+                        if (liveSet != null) {
+                            val applied = viewModel.toggleRoutineWorkoutSetCompletion(setToUpdate, completed)
+                            val parent = setToUpdate.parentSetUid?.let { uid ->
+                                workout.sets.firstOrNull { it.setUid == uid }
                             }
-                            val item = workout.routineItems.getOrNull(index)
-                            val rest = WorkoutMetrics.effectiveRestSeconds(
-                                setToUpdate,
-                                item?.restSeconds ?: 0
-                            )
-                            if (rest > 0) {
-                                viewModel.startRestTimer(rest, setToUpdate.exerciseName)
+                            val branchAlreadyCompleted = parent?.isCompleted == true
+                            val anyOtherIncomplete = workout.sets.any {
+                                !it.isCompleted && !sameSet(it, setToUpdate)
+                            }
+                            if (applied && !liveSet.isCompleted && completed && !liveSet.isWarmup &&
+                                !branchAlreadyCompleted && anyOtherIncomplete
+                            ) {
+                                val index = workout.exercises.indexOfFirst {
+                                    it.id == liveSet.exerciseId
+                                }
+                                val item = workout.routineItems.getOrNull(index)
+                                val rest = WorkoutMetrics.effectiveRestSeconds(
+                                    liveSet,
+                                    item?.restSeconds ?: 0
+                                )
+                                if (rest > 0) {
+                                    viewModel.startRestTimer(rest, liveSet.exerciseName)
+                                }
                             }
                         }
                     },
@@ -361,6 +470,7 @@ fun RoutineWorkoutScreen(
                         viewModel.updateRoutineWorkoutSet(setToUpdate, updatedSet)
                     },
                     onDeleteSet = { viewModel.deleteRoutineWorkoutSet(it) },
+                    onRestoreSets = { viewModel.restoreRoutineWorkoutSets(it) },
                     onAddExercise = { viewModel.addExerciseToRoutineWorkout(it) },
                     onRemoveExercise = { viewModel.removeExerciseFromRoutineWorkout(it) },
                     onRestoreExercise = { viewModel.restoreExerciseToRoutineWorkout(it) },
@@ -422,30 +532,31 @@ fun RoutineWorkoutScreen(
                 },
                 shadowElevation = if (glassEnabled) 0.dp else 8.dp
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(
-                                R.string.routine_workout_sets_completed,
-                                completedSetsCount, totalSetsCount
-                            ),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite
-                        )
-                        Text(
-                            text = stringResource(R.string.routine_workout_elapsed, timerFormatted),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = TextMuted
-                        )
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    // 27-015: at large font scales the counts plus both buttons no longer fit
+                    // on one row, so stack the buttons under the counts instead of clipping
+                    // the Finish button off the right edge. Unchanged at normal scales.
+                    val stackBar = LocalDensity.current.fontScale > 1.25f || maxWidth < 300.dp
+                    val counts: @Composable (Modifier) -> Unit = { countsModifier ->
+                        Column(modifier = countsModifier) {
+                            AnimatedCounterText(
+                                text = stringResource(
+                                    R.string.routine_workout_sets_completed,
+                                    completedSetsCount, totalSetsCount
+                                ),
+                                expressive = materialExpressive3,
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = if (completedSetsCount == totalSetsCount && totalSetsCount > 0) MintGreen else TextWhite
+                            )
+                            Text(
+                                text = stringResource(R.string.routine_workout_elapsed, timerFormatted),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TextMuted
+                            )
+                        }
                     }
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val buttons: @Composable () -> Unit = {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         // Stop / Exit Button
                         OutlinedButton(
                             onClick = { showExitDialog = true },
@@ -481,6 +592,29 @@ fun RoutineWorkoutScreen(
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = OnAccent
                             )
+                        }
+                        }
+                    }
+                    if (stackBar) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            counts(Modifier.fillMaxWidth())
+                            buttons()
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            counts(Modifier.weight(1f))
+                            buttons()
                         }
                     }
                 }
@@ -525,130 +659,28 @@ fun RoutineWorkoutScreen(
 
     // === EXIT CONFIRMATION DIALOG ===
     if (showExitDialog) {
-        AlertDialog(
-            onDismissRequest = { showExitDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.routine_workout_exit_dialog_title),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
+        ExitRoutineWorkoutDialog(
+            onConfirm = {
+                showExitDialog = false
+                viewModel.stopRoutineWorkout()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.routine_workout_exit_dialog_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showExitDialog = false
-                        viewModel.stopRoutineWorkout()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = FireRed, contentColor = OnDanger),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.testTag("confirm_exit_routine_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.routine_workout_exit_action),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = OnDanger
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showExitDialog = false },
-                    modifier = Modifier.testTag("cancel_exit_routine_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.routine_workout_continue_button),
-                        color = ElectricCyan
-                    )
-                }
-            }
+            onDismiss = { showExitDialog = false }
         )
     }
 
     // === FINISH WORKOUT DIALOG ===
     if (showFinishDialog) {
-        AlertDialog(
-            onDismissRequest = { showFinishDialog = false },
-            containerColor = DarkSurface,
-            title = {
-                Text(
-                    text = stringResource(R.string.routine_workout_complete_dialog_title),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextWhite
-                )
+        FinishRoutineWorkoutDialog(
+            completedSetsCount = completedSetsCount,
+            totalSetsCount = totalSetsCount,
+            timerFormatted = timerFormatted,
+            notes = finishNotes,
+            onNotesChange = { finishNotes = it },
+            onConfirm = {
+                showFinishDialog = false
+                viewModel.finishRoutineWorkout(finishNotes)
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = stringResource(
-                            R.string.routine_workout_finish_message,
-                            completedSetsCount, totalSetsCount, timerFormatted
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted
-                    )
-                    if (completedSetsCount == 0) {
-                        Text(
-                            text = stringResource(R.string.routine_workout_no_sets_ticked),
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                            color = FireRed
-                        )
-                    }
-                    OutlinedTextField(
-                        value = finishNotes,
-                        onValueChange = { finishNotes = it },
-                        label = { Text(stringResource(R.string.routine_workout_notes_label)) },
-                        placeholder = { Text(stringResource(R.string.routine_workout_notes_placeholder)) },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = TextWhite,
-                            unfocusedTextColor = TextWhite,
-                            focusedBorderColor = MintGreen,
-                            unfocusedBorderColor = DarkBorder,
-                            focusedContainerColor = DarkBg,
-                            unfocusedContainerColor = DarkBg
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("routine_finish_notes_input")
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showFinishDialog = false
-                        viewModel.finishRoutineWorkout(finishNotes)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MintGreen, contentColor = OnAccent),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.testTag("confirm_finish_routine_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.routine_workout_save_complete_button),
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = OnAccent
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showFinishDialog = false },
-                    modifier = Modifier.testTag("cancel_finish_routine_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.routine_cancel_button),
-                        color = TextMuted
-                    )
-                }
-            }
+            onDismiss = { showFinishDialog = false }
         )
     }
 }

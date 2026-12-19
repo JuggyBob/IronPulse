@@ -15,40 +15,61 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.widget.RemoteViews
+import android.util.Log
 import com.example.MainActivity
 import com.example.R
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.Calendar
 
 /** Re-renders every installed widget from the latest persisted IronPulse state. */
 object WorkoutWidgetUpdater {
 
+    private const val TAG = "WorkoutWidgetUpdater"
     private const val WIDGET_STATE = "ironpulse_widget_state"
     private const val KEY_STREAK_VALUE = "streak_last_value"
     private const val KEY_STREAK_INDEX = "streak_flipper_index"
 
+    // Serializes refreshes so a slow older snapshot can never overwrite a newer one.
+    private val updateMutex = Mutex()
+    private val updateScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     suspend fun updateAll(context: Context) = withContext(Dispatchers.IO) {
-        val manager = AppWidgetManager.getInstance(context)
-        // Do not read the database for a refresh when none of the three widgets is installed.
-        if (manager.getAppWidgetIds(streakComponent(context)).isEmpty() &&
-            manager.getAppWidgetIds(weeklyComponent(context)).isEmpty() &&
-            manager.getAppWidgetIds(profileComponent(context)).isEmpty()
-        ) {
-            return@withContext
+        updateMutex.withLock {
+            val localized = WidgetLocaleFormatting.localizedContext(context)
+            val manager = AppWidgetManager.getInstance(localized)
+            // Do not read the database for a refresh when none of the three widgets is installed.
+            if (manager.getAppWidgetIds(streakComponent(localized)).isEmpty() &&
+                manager.getAppWidgetIds(weeklyComponent(localized)).isEmpty() &&
+                manager.getAppWidgetIds(profileComponent(localized)).isEmpty()
+            ) {
+                return@withLock
+            }
+            val snapshot = runCatching { WorkoutWidgetDataSource.load(localized) }
+                .onFailure { Log.w(TAG, "widget data load failed", it) }
+                .getOrNull() ?: return@withLock
+            try {
+                renderStreak(localized, manager, snapshot)
+                renderWeekly(localized, manager, snapshot)
+                renderProfile(localized, manager, snapshot)
+            } catch (e: Exception) {
+                Log.w(TAG, "widget render failed", e)
+            }
         }
-        val snapshot = runCatching { WorkoutWidgetDataSource.load(context) }.getOrNull()
-            ?: return@withContext
-        renderStreak(context, manager, snapshot)
-        renderWeekly(context, manager, snapshot)
-        renderProfile(context, manager, snapshot)
     }
 
     fun requestUpdate(context: Context) {
-        CoroutineScope(Dispatchers.IO).launch { updateAll(context) }
+        val appContext = context.applicationContext
+        updateScope.launch {
+            runCatching { updateAll(appContext) }
+                .onFailure { Log.w(TAG, "widget update failed", it) }
+        }
     }
 
     /**
@@ -252,7 +273,7 @@ object WidgetMidnightScheduler {
     const val ACTION_MIDNIGHT = "com.example.widget.MIDNIGHT"
 
     fun schedule(context: Context) {
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val calendar = Calendar.getInstance().apply {
             add(Calendar.DAY_OF_YEAR, 1)
             set(Calendar.HOUR_OF_DAY, 0)
@@ -277,6 +298,8 @@ object WidgetMidnightScheduler {
     }
 }
 
+private const val TAG = "WorkoutWidgetProvider"
+
 /** Base provider: one implementation, three registered widget kinds. */
 abstract class BaseWorkoutWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(
@@ -287,9 +310,11 @@ abstract class BaseWorkoutWidgetProvider : AppWidgetProvider() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                WorkoutWidgetUpdater.updateAll(context)
-                WidgetMidnightScheduler.schedule(context)
+                runCatching { WorkoutWidgetUpdater.updateAll(context) }
+                    .onFailure { Log.w(TAG, "widget update failed", it) }
             } finally {
+                runCatching { WidgetMidnightScheduler.schedule(context) }
+                    .onFailure { Log.w(TAG, "midnight widget schedule failed", it) }
                 pending.finish()
             }
         }
@@ -301,13 +326,30 @@ abstract class BaseWorkoutWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         newOptions: android.os.Bundle
     ) {
-        WorkoutWidgetUpdater.requestUpdate(context)
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                runCatching { WorkoutWidgetUpdater.updateAll(context) }
+                    .onFailure { Log.w(TAG, "widget update failed", it) }
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     override fun onEnabled(context: Context) {
         super.onEnabled(context)
-        WorkoutWidgetUpdater.requestUpdate(context)
-        WidgetMidnightScheduler.schedule(context)
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                runCatching { WorkoutWidgetUpdater.updateAll(context) }
+                    .onFailure { Log.w(TAG, "widget update failed", it) }
+            } finally {
+                runCatching { WidgetMidnightScheduler.schedule(context) }
+                    .onFailure { Log.w(TAG, "midnight widget schedule failed", it) }
+                pending.finish()
+            }
+        }
     }
 }
 

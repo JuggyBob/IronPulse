@@ -16,6 +16,10 @@ import com.example.data.model.RemovedActiveExercise
 import com.example.data.model.SupersetRules
 import com.example.data.model.WorkoutSession
 import com.example.data.repository.FitnessRepository
+import android.util.Log
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,7 +53,56 @@ class QuickWorkoutSessionController(
     private val _activeSessionExercises = MutableStateFlow<List<Exercise>>(emptyList())
     val activeSessionExercises: StateFlow<List<Exercise>> = _activeSessionExercises.asStateFlow()
 
+    private val finishingSave = AtomicBoolean(false)
+    // 04-003: bumped whenever the live session is replaced/discarded, so an in-flight save
+    // cannot insert a discarded snapshot or wipe a session started during the save window.
+    private val sessionGeneration = AtomicLong(0L)
+    private val _finishFailed = MutableStateFlow(false)
+    val finishFailed: StateFlow<Boolean> = _finishFailed.asStateFlow()
+
+    private val _timerPaused = MutableStateFlow(false)
+    val timerPaused: StateFlow<Boolean> = _timerPaused.asStateFlow()
+
+    private val _timerAccumulatedMillis = MutableStateFlow(0L)
+    val timerAccumulatedMillis: StateFlow<Long> = _timerAccumulatedMillis.asStateFlow()
+
+    private val _timerSegmentStartMillis = MutableStateFlow(0L)
+    val timerSegmentStartMillis: StateFlow<Long> = _timerSegmentStartMillis.asStateFlow()
+
+    fun pauseTimer() {
+        if (_timerPaused.value) return
+        val segmentStart = _timerSegmentStartMillis.value.takeIf { it > 0L }
+            ?: _activeSession.value?.startTime ?: System.currentTimeMillis()
+        _timerAccumulatedMillis.value += (System.currentTimeMillis() - segmentStart).coerceAtLeast(0L)
+        _timerPaused.value = true
+    }
+
+    fun resumeTimer() {
+        if (!_timerPaused.value) return
+        _timerSegmentStartMillis.value = System.currentTimeMillis()
+        _timerPaused.value = false
+    }
+
+    fun toggleTimer() {
+        if (_timerPaused.value) resumeTimer() else pauseTimer()
+    }
+
+    /** Elapsed milliseconds excluding paused spans, for the saved session end time. */
+    fun elapsedMillis(now: Long = System.currentTimeMillis()): Long {
+        if (_timerPaused.value) return _timerAccumulatedMillis.value
+        val segmentStart = _timerSegmentStartMillis.value.takeIf { it > 0L }
+            ?: _activeSession.value?.startTime ?: now
+        return _timerAccumulatedMillis.value + (now - segmentStart).coerceAtLeast(0L)
+    }
+
+    fun restoreTimerState(accumulatedMillis: Long, segmentStartMillis: Long, paused: Boolean) {
+        _timerAccumulatedMillis.value = accumulatedMillis
+        _timerSegmentStartMillis.value = segmentStartMillis
+        _timerPaused.value = paused
+    }
+
     fun startNewSession(title: String = "Quick Workout") {
+        sessionGeneration.incrementAndGet()
         stopRestTimer()
         val now = System.currentTimeMillis()
         _activeSession.value = WorkoutSession(
@@ -57,6 +110,9 @@ class QuickWorkoutSessionController(
             startTime = now,
             endTime = now
         )
+        _timerPaused.value = false
+        _timerAccumulatedMillis.value = 0L
+        _timerSegmentStartMillis.value = now
         _activeSets.value = emptyList()
         _activeSessionExercises.value = emptyList()
     }
@@ -159,10 +215,11 @@ class QuickWorkoutSessionController(
         if (idx != -1) updateSet(idx, updated)
     }
 
-    fun toggleSetCompletion(setToUpdate: LoggedSet, completed: Boolean) {
+    fun toggleSetCompletion(setToUpdate: LoggedSet, completed: Boolean): Boolean {
         val current = DropSetRules.normalize(_activeSets.value)
-        val existing = current.firstOrNull { sameSet(it, setToUpdate) } ?: return
+        val existing = current.firstOrNull { sameSet(it, setToUpdate) } ?: return false
         _activeSets.value = DropSetRules.toggleCompletion(current, existing.setUid, completed)
+        return true
     }
 
     fun deleteSet(index: Int) {
@@ -191,6 +248,23 @@ class QuickWorkoutSessionController(
         } else {
             _activeSets.value = remaining
         }
+    }
+
+    /** Undo for set deletion (27-005): puts the removed branch back, re-adding the
+     *  exercise to the selector when the deleted set was its last one. */
+    fun restoreSets(removedSets: List<LoggedSet>, exercise: Exercise? = null) {
+        if (removedSets.isEmpty()) return
+        val exerciseId = removedSets.first().exerciseId
+        val exerciseToRestore = exercise
+            ?: _activeSessionExercises.value.firstOrNull { it.id == exerciseId }
+        if (exerciseToRestore != null &&
+            _activeSessionExercises.value.none { it.id == exerciseId }
+        ) {
+            _activeSessionExercises.value = _activeSessionExercises.value + exerciseToRestore
+        }
+        val removedUids = removedSets.map { it.setUid }.toSet()
+        val merged = _activeSets.value.filterNot { it.setUid in removedUids } + removedSets
+        _activeSets.value = DropSetRules.normalize(merged)
     }
 
     fun removeExercise(exerciseId: Long): RemovedActiveExercise? {
@@ -286,54 +360,100 @@ class QuickWorkoutSessionController(
     }
 
     fun finishAndSave(notes: String = "") {
-        val currentSession = _activeSession.value ?: return
+        // Re-entry guard (28-001): a second tap while the IO save is in flight must not insert
+        // the same session twice. The flag resets in finally, including on failure.
+        if (!finishingSave.compareAndSet(false, true)) return
+        val currentSession = _activeSession.value ?: run {
+            finishingSave.set(false)
+            return
+        }
         val currentSets = _activeSets.value
+        val generation = sessionGeneration.get()
         stopRestTimer()
+        _finishFailed.value = false
         scope.launch(Dispatchers.IO) {
-            val savedAt = System.currentTimeMillis()
-            val finalBodyWeightKg = resolveBodyWeightKg()
-            val repaired = SupersetRules.normalizeSets(repairCompletedChildren(currentSets))
-            val setsToSave = repaired
-                .filter { it.isCompleted }
-                .mapIndexed { index, set ->
-                    set.copy(
-                        timestamp = savedAt + index,
-                        bodyWeightKg = finalBodyWeightKg.takeIf { it > 0.0 } ?: set.bodyWeightKg
-                    )
+            try {
+                val savedAt = System.currentTimeMillis()
+                val finalBodyWeightKg = resolveBodyWeightKg()
+                // Discarded or replaced during the save window: do not insert the snapshot.
+                if (sessionGeneration.get() != generation) {
+                    Log.w("QuickWorkoutSessionController", "finishAndSave aborted: session superseded during save")
+                    return@launch
                 }
+                val repaired = SupersetRules.normalizeSets(repairCompletedChildren(currentSets))
+                // 04-009: preserve per-set timestamps; only nudge duplicates to keep list order.
+                var lastTimestamp = 0L
+                val setsToSave = repaired
+                    .filter { it.isCompleted }
+                    .map { set ->
+                        val base = set.timestamp.takeIf { it > 0L } ?: savedAt
+                        val timestamp = maxOf(base, lastTimestamp + 1L)
+                        lastTimestamp = timestamp
+                        set.copy(
+                            timestamp = timestamp,
+                            bodyWeightKg = finalBodyWeightKg.takeIf { it > 0.0 } ?: set.bodyWeightKg
+                        )
+                    }
 
-            var savedSessionId: Long? = null
-            if (setsToSave.isNotEmpty()) {
-                val finalSession = currentSession.copy(
-                    endTime = System.currentTimeMillis(),
-                    notes = notes
-                )
-                val sessionId = repository.insertSessionWithSets(finalSession, setsToSave)
-                savedSessionId = sessionId
-                refreshBenchmarks()
+                var savedSessionId: Long? = null
+                if (setsToSave.isNotEmpty()) {
+                    val finalSession = currentSession.copy(
+                        endTime = currentSession.startTime + elapsedMillis(savedAt),
+                        notes = notes
+                    )
+                    val sessionId = repository.insertSessionWithSets(finalSession, setsToSave)
+                    savedSessionId = sessionId
+                    refreshBenchmarks()
+                }
+                var stillCurrent = false
+                withContext(Dispatchers.Main) {
+                    // Do not wipe a session started during the save window (04-003). Captured
+                    // before clearLiveState() because clearing also bumps the generation.
+                    stillCurrent = sessionGeneration.get() == generation
+                    if (stillCurrent) {
+                        clearLiveState()
+                    }
+                }
+                if (stillCurrent) {
+                    clearWorkoutDraft()
+                }
+                refreshWidgets()
+                savedSessionId?.let(onSessionSaved)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Keep the live session intact so the athlete can retry from the still-open
+                // finish dialog instead of losing the workout to a failed insert.
+                Log.e("QuickWorkoutSessionController", "finishAndSave failed; session kept for retry", e)
+                _finishFailed.value = true
+            } finally {
+                finishingSave.set(false)
             }
-            withContext(Dispatchers.Main) {
-                clearLiveState()
-            }
-            clearWorkoutDraft()
-            refreshWidgets()
-            savedSessionId?.let(onSessionSaved)
         }
     }
 
     fun discard() {
+        sessionGeneration.incrementAndGet()
         stopRestTimer()
         clearLiveState()
         clearWorkoutDraft()
     }
 
     fun clearLiveState() {
+        sessionGeneration.incrementAndGet()
         _activeSession.value = null
         _activeSets.value = emptyList()
         _activeSessionExercises.value = emptyList()
+        _timerPaused.value = false
+        _timerAccumulatedMillis.value = 0L
+        _timerSegmentStartMillis.value = 0L
     }
 
     fun restore(session: WorkoutSession, exercises: List<Exercise>, sets: List<LoggedSet>) {
+        sessionGeneration.incrementAndGet()
+        _timerPaused.value = false
+        _timerAccumulatedMillis.value = 0L
+        _timerSegmentStartMillis.value = 0L
         _activeSession.value = session
         _activeSessionExercises.value = exercises
         _activeSets.value = SupersetRules.normalizeSets(DropSetRules.normalize(sets))

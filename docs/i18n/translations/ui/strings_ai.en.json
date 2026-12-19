@@ -1,0 +1,1024 @@
+{
+  "schema": "ironpulse.ui-translations/v1",
+  "locale": "en",
+  "source_locale": "en",
+  "feature_file": "strings_ai.xml",
+  "entry_count": 89,
+  "entries": [
+    {
+      "key": "ai_analyzing_loading",
+      "en": "IronPulse AI is analyzing biomechanics...",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_available_equipment",
+      "en": "AVAILABLE EQUIPMENT",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "ai_browse_starter_routines_content_desc",
+      "en": "Browse starter routines",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_cancel",
+      "en": "Cancel",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_chat_history_title",
+      "en": "Chat History",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Chat history drawer"
+      ]
+    },
+    {
+      "key": "ai_close_menu_content_desc",
+      "en": "Close Menu",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_coach_badge_content_desc",
+      "en": "IronPulse coach",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_coach_session_title",
+      "en": "IronPulse Coach",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Chat header, loading state and composer"
+      ]
+    },
+    {
+      "key": "ai_composer_placeholder",
+      "en": "Ask IronPulse AI...",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_copy_message_content_desc",
+      "en": "Copy message",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_create_new_routine",
+      "en": "Create New Routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_create_routine_content_desc",
+      "en": "Create Routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_days_unit",
+      "en": "days",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_delete",
+      "en": "Delete",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_delete_chat_content_desc",
+      "en": "Delete chat",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_delete_routine_body",
+      "en": "\\\"%1$s\\\" will be permanently removed from your saved routines.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "escaped quote \\\" - keep the backslash",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_delete_routine_irreversible",
+      "en": "This cannot be undone.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_delete_routine_title",
+      "en": "Delete Routine?",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Delete-routine dialog and saved-routine card"
+      ]
+    },
+    {
+      "key": "ai_duplicate_routine_content_desc",
+      "en": "Duplicate routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_edit_routine_content_desc",
+      "en": "Edit routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_equipment_bodyweight",
+      "en": "Pure Bodyweight / No Equipment",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_equipment_full_gym",
+      "en": "Full Gym &amp; Heavy Free Weights",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_equipment_pullup_dips_dumbbells",
+      "en": "Pull-up Bar, Dip Bars, &amp; Dumbbells",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_equipment_rings_vest",
+      "en": "Gymnastic Rings &amp; Weight Vest",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_error_dialog_confirm",
+      "en": "Got it",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Shared AI-unavailable dialog"
+      ]
+    },
+    {
+      "key": "ai_exit_start_routine",
+      "en": "Exit &amp; Start Routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_exit_workout_dialog_body",
+      "en": "You currently have a Quick Workout in progress. Would you like to exit your current workout to start this routine?",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_fitness_goal",
+      "en": "FITNESS GOAL",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "ai_formulating_program",
+      "en": "Formulating Program...",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_generate_routine",
+      "en": "Generate Structured Routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_generated_description_template",
+      "en": "AI Generated for %1$s using %2$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_generated_name_template",
+      "en": "AI %1$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_generated_program_header",
+      "en": "GENERATED PROGRAM",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing",
+        "xml context: Generated program"
+      ]
+    },
+    {
+      "key": "ai_goal_calisthenics",
+      "en": "Muscle-up &amp; Calisthenics Mastery",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_goal_fat_loss",
+      "en": "Fat Loss &amp; Conditioning",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_goal_hypertrophy",
+      "en": "Hypertrophy &amp; Muscle Mass",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource"
+      ]
+    },
+    {
+      "key": "ai_goal_strength_power",
+      "en": "Strength &amp; Power",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "XML entity in source - keep the same escape in the Android resource",
+        "xml context: Routine generator form and preset chips"
+      ]
+    },
+    {
+      "key": "ai_grant_permission",
+      "en": "Grant permission",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_keep_current_workout",
+      "en": "Keep Current Workout",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_modification_access_disabled",
+      "en": "AI workout-data access is disabled. Enable it in Settings before acting on this proposal. Nothing has been changed.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_modification_approved",
+      "en": "Approved and applied.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_modification_expired",
+      "en": "Expired or invalidated. No changes were made.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_modification_rejected",
+      "en": "Rejected. No changes were made.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_modification_title",
+      "en": "Proposed routine modification",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Routine-modification approval card"
+      ]
+    },
+    {
+      "key": "ai_modification_unreadable",
+      "en": "This proposal could not be read. No changes were made.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_new_chat",
+      "en": "New Chat",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_new_routine_access_disabled",
+      "en": "AI workout-data access is disabled. Enable it in Settings before saving this plan. Nothing has been created.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_new_routine_expired",
+      "en": "Expired or invalidated. Nothing was saved.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_new_routine_rejected",
+      "en": "Rejected. Nothing was saved.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_new_routine_saved",
+      "en": "Saved to your routines.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_new_routine_title",
+      "en": "Proposed new routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: New-routine approval card"
+      ]
+    },
+    {
+      "key": "ai_new_routine_unreadable",
+      "en": "This routine proposal could not be read. Nothing was saved.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_no_saved_chats",
+      "en": "No saved chats yet",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_no_saved_routines",
+      "en": "No saved routines yet",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_open_chat_menu_content_desc",
+      "en": "Open Chat Menu",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_parser",
+      "en": "AI Parser",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_preview_routine_name",
+      "en": "AI %1$s (%2$d-Day)",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_previous_conversations",
+      "en": "PREVIOUS CONVERSATIONS",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "ai_program_protocol",
+      "en": "AI Program Protocol",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_prompt_routine",
+      "en": "Prompt for Routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_prompt_workout_content_desc",
+      "en": "Prompt for a workout routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_proposal_day",
+      "en": "Day: %1$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_proposal_day_title_suffix",
+      "en": "\" (%1$s)\"",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "Android quoted value - leading/trailing space is significant",
+        "xml context: Quoted to keep the leading space before the parenthetical day title."
+      ]
+    },
+    {
+      "key": "ai_proposal_new_exercise_suffix",
+      "en": "\" (new AI-generated exercise)\"",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "Android quoted value - leading/trailing space is significant"
+      ]
+    },
+    {
+      "key": "ai_proposal_not_actionable",
+      "en": "This proposal is not actionable.",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_proposal_reason",
+      "en": "Reason: %1$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_proposal_remove_replace",
+      "en": "Remove: %1$s\\nReplace with: %2$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "literal \\n escape - keep two characters, not a physical newline",
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_reject",
+      "en": "Reject",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_routine_day_focus_suffix",
+      "en": "\" — %1$s\"",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: — - preserve code points",
+        "Android quoted value - leading/trailing space is significant",
+        "xml context: Quoted to keep the leading space before the em dash."
+      ]
+    },
+    {
+      "key": "ai_routine_days_per_week",
+      "en": "%1$d Days/Week • %2$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$d",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points"
+      ]
+    },
+    {
+      "key": "ai_routine_exercise_count",
+      "en": "\" • %1$d exercises\"",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: • - preserve code points",
+        "Android quoted value - leading/trailing space is significant",
+        "xml context: Quoted to keep the leading space before the bullet."
+      ]
+    },
+    {
+      "key": "ai_routine_exercise_row",
+      "en": "• %1$s — %2$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "non-ASCII symbol(s) present: — • - preserve code points"
+      ]
+    },
+    {
+      "key": "ai_routine_generator_title",
+      "en": "AI Routine Generator",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_routine_goal",
+      "en": "Goal: %1$s",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_routine_training_days",
+      "en": "%1$d training day",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$d",
+        "%1$d"
+      ],
+      "plural": {
+        "one": "%1$d training day",
+        "other": "%1$d training days"
+      },
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "plural - one item per quantity; 'other' is mandatory"
+      ]
+    },
+    {
+      "key": "ai_save",
+      "en": "Save",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_save_routine",
+      "en": "Save routine",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_saved_routines_count",
+      "en": "My Saved Routines (%1$d)",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$d"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk",
+        "xml context: Saved routines list"
+      ]
+    },
+    {
+      "key": "ai_saved_routines_empty_help",
+      "en": "Create your own custom routine using the button below or generate one with the AI Coach!",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_saved_routines_subtitle",
+      "en": "Launch workouts directly with your prescribed exercises in exact order",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": true,
+      "translatable": true,
+      "notes": [
+        "long/token-bearing string - DE/FR expansion risk"
+      ]
+    },
+    {
+      "key": "ai_schedule_this_week",
+      "en": "Schedule this week",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_scheduled_this_week",
+      "en": "Scheduled for this week",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_send_content_desc",
+      "en": "Send",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_session_name_template",
+      "en": "AI %1$s Session",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [
+        "%1$s"
+      ],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_start_workout",
+      "en": "Start Workout",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_tab_chat",
+      "en": "AI Coach Chat",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Sub-tabs"
+      ]
+    },
+    {
+      "key": "ai_tab_routine_generator",
+      "en": "Routine Generator",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": []
+    },
+    {
+      "key": "ai_training_days_per_week",
+      "en": "TRAINING DAYS PER WEEK",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "all-caps display styling - translate in normal case; typography supplies casing"
+      ]
+    },
+    {
+      "key": "ai_workout_in_progress_title",
+      "en": "Workout in Progress",
+      "feature_file": "strings_ai.xml",
+      "placeholders": [],
+      "plural": null,
+      "max_length_risk_de_fr": false,
+      "translatable": true,
+      "notes": [
+        "xml context: Active-workout confirmation dialog"
+      ]
+    }
+  ]
+}

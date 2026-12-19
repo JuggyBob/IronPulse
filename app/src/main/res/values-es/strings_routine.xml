@@ -41,6 +41,8 @@
     <string name="routine_goal_label" translatable="true">Estrategia de objetivo *</string>
     <string name="routine_week_schedule_section" translatable="true">PROGRAMA SEMANAL</string>
     <string name="routine_rest_day_label" translatable="true">Descanso</string>
+    <string name="routine_stepper_increase">Aumentar %1$s</string>
+    <string name="routine_stepper_decrease">Reducir %1$s</string>
     <string name="routine_week_schedule_hint" translatable="true">Un día sin ejercicios es un día de descanso. Toca un día para abrirlo; los ejercicios nuevos se añadirán al día que toques.</string>
     <string name="routine_description_label" translatable="true">Descripción / notas de entrenamiento (opcional)</string>
     <string name="routine_description_placeholder" translatable="true">p. ej. Céntrate en dominadas explosivas y fondos con técnica estricta...</string>

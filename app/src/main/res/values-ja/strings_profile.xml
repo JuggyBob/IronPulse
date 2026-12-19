@@ -82,6 +82,7 @@
     <string name="profile_accent_subtitle" translatable="true">色相を選び、彩度と明度を調整してください。</string>
     <string name="profile_accent_close_content_desc" translatable="true">閉じる</string>
     <string name="profile_accent_live_preview" translatable="true">ライブプレビュー</string>
+    <string name="profile_accent_adjusted_note">現在のテーマで読みやすいコントラストを保つため自動調整されました。</string>
     <string name="profile_accent_hex_label" translatable="false">HEX</string>
     <string name="profile_accent_hex_placeholder" translatable="false">#3985E8</string>
     <string name="profile_accent_hex_error" translatable="true">6桁のHEXカラーを入力してください（例：#3985E8）。</string>

@@ -21,6 +21,7 @@
     <string name="update_install_update" translatable="true">更新をインストール</string>
     <string name="update_try_again" translatable="true">再試行</string>
     <string name="update_cancelled" translatable="true">確認をキャンセルしました。</string>
+    <string name="update_cancel_download">ダウンロードをキャンセル</string>
     <string name="update_check_again" translatable="true">もう一度確認</string>
     <string name="update_close" translatable="true">閉じる</string>
 

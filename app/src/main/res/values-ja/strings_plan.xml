@@ -158,6 +158,14 @@
     <!-- Routine editor -->
     <string name="plan_standalone_workout" translatable="true">単独ワークアウト</string>
     <string name="plan_routine_back_a11y" translatable="true">戻る</string>
+    <!-- Leaving the routine editor with unsaved edits -->
+    <string name="plan_routine_unsaved_title" translatable="true">未保存の変更</string>
+    <string name="plan_routine_unsaved_message" translatable="true">このルーティンを離れる前に変更を保存しますか？破棄すると、最後に保存したバージョンが残ります。</string>
+    <string name="plan_routine_save_changes" translatable="true">変更を保存</string>
+    <string name="plan_routine_discard_changes" translatable="true">変更を破棄</string>
+    <string name="plan_routine_keep_editing" translatable="true">編集を続ける</string>
+    <string name="plan_routine_save_failed_title" translatable="true">ルーティンを保存できませんでした</string>
+    <string name="plan_routine_save_failed" translatable="true">ルーティンを保存できませんでした。変更はまだ残っています — もう一度お試しください。</string>
     <string name="plan_create_new_routine" translatable="true">新しいルーチンを作成</string>
     <string name="plan_edit_routine" translatable="true">ルーチンを編集</string>
     <string name="plan_routine_details_header" translatable="true">ルーチンの詳細</string>

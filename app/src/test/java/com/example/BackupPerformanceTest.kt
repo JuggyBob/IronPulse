@@ -26,9 +26,10 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /**
- * A reasonably large history must round-trip without loading every file twice, without quadratic
- * work and without slowing to a crawl. The time bound is generous so a slow CI machine is not
- * turned into a false failure; it exists to catch an architectural regression, not microseconds.
+ * A reasonably large history must round-trip exactly, section for section. No wall-clock
+ * bound is asserted here (39-006): a generous elapsed-time gate still flakes on loaded CI
+ * runners, and a regression that only shows as slowness belongs in a non-gating benchmark
+ * with recorded baselines, not in the unit suite.
  */
 class BackupPerformanceTest {
 
@@ -160,17 +161,30 @@ class BackupPerformanceTest {
         BackupValidator.validate(snapshot)
 
         val archive = temp.newFile("large.ironpulse")
-        val started = System.nanoTime()
         BackupTestFixtures.writeArchive(snapshot, archive)
         val restored = BackupMapper.fromPayload(BackupArchiveReader(archive).read())
-        val elapsedMillis = (System.nanoTime() - started) / 1_000_000L
 
         BackupValidator.validate(restored)
+        // Every generated section is compared after restore (39-006): the previous version
+        // verified only sessions/sets/routines/messages and asserted a wall-clock bound,
+        // which flakes on slow runners. The structural contract gated here is exact
+        // round-trip equality at scale plus the deterministic archive size bound; elapsed
+        // time belongs in a non-gating benchmark.
+        assertEquals(exercises, restored.exercises)
         assertEquals(sessions, restored.sessions)
         assertEquals(sets, restored.sets)
         assertEquals(routines, restored.routines)
+        assertEquals(schedule, restored.scheduleDays)
+        assertEquals(emptyList<Any>(), restored.schedules)
+        assertEquals(emptyList<Any>(), restored.scheduleSlots)
+        assertEquals(weights, restored.bodyWeightLogs)
+        assertEquals(chats, restored.chatSessions)
         assertEquals(messages, restored.chatMessages)
+        assertEquals(summaries, restored.geminiSummaries)
+        assertEquals(snapshot.dataStoreProfile, restored.dataStoreProfile)
+        assertEquals(snapshot.roomProfile, restored.roomProfile)
+        assertEquals(snapshot.preferences, restored.preferences)
+        assertEquals(snapshot.dashboard, restored.dashboard)
         assertTrue("archive was unexpectedly large: ${archive.length()}", archive.length() < 64L * 1024 * 1024)
-        assertTrue("large backup took ${elapsedMillis}ms", elapsedMillis < 30_000L)
     }
 }

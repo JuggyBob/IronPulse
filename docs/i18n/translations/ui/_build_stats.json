@@ -1,0 +1,993 @@
+{
+  "master": {
+    "schema": "ironpulse.ui-translations/v1",
+    "locale": "en",
+    "source_locale": "en",
+    "snapshot_date": "2026-11-29",
+    "generated_at": "2026-11-28T23:24:29+00:00",
+    "source_root": "app/src/main/res/values",
+    "source_files": [
+      "strings_about.xml",
+      "strings_ai.xml",
+      "strings_backup_ui.xml",
+      "strings_common.xml",
+      "strings_data.xml",
+      "strings_exercise.xml",
+      "strings_exercise_detail.xml",
+      "strings_export_data.xml",
+      "strings_export_ui.xml",
+      "strings_history.xml",
+      "strings_home.xml",
+      "strings_language.xml",
+      "strings_notifications.xml",
+      "strings_onboarding.xml",
+      "strings_plan.xml",
+      "strings_profile.xml",
+      "strings_progress.xml",
+      "strings_routine.xml",
+      "strings_units.xml",
+      "strings_update.xml",
+      "strings_weekday.xml",
+      "strings_widget_appearance.xml",
+      "strings_widgets.xml",
+      "strings_workout.xml"
+    ],
+    "pending_source_files": [],
+    "entry_count": 1661,
+    "string_count": 1620,
+    "plural_count": 41
+  },
+  "features": [
+    {
+      "file": "strings_about.xml",
+      "keys": 14,
+      "strings": 14,
+      "plurals": 0,
+      "nontranslatable": 2,
+      "with_placeholders": 3,
+      "risk": 1
+    },
+    {
+      "file": "strings_ai.xml",
+      "keys": 89,
+      "strings": 88,
+      "plurals": 1,
+      "nontranslatable": 0,
+      "with_placeholders": 16,
+      "risk": 9
+    },
+    {
+      "file": "strings_backup_ui.xml",
+      "keys": 26,
+      "strings": 26,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 0,
+      "risk": 8
+    },
+    {
+      "file": "strings_common.xml",
+      "keys": 12,
+      "strings": 12,
+      "plurals": 0,
+      "nontranslatable": 1,
+      "with_placeholders": 1,
+      "risk": 1
+    },
+    {
+      "file": "strings_data.xml",
+      "keys": 188,
+      "strings": 188,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 6,
+      "risk": 24
+    },
+    {
+      "file": "strings_exercise.xml",
+      "keys": 82,
+      "strings": 82,
+      "plurals": 0,
+      "nontranslatable": 12,
+      "with_placeholders": 14,
+      "risk": 0
+    },
+    {
+      "file": "strings_exercise_detail.xml",
+      "keys": 29,
+      "strings": 29,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 4,
+      "risk": 3
+    },
+    {
+      "file": "strings_export_data.xml",
+      "keys": 62,
+      "strings": 62,
+      "plurals": 0,
+      "nontranslatable": 1,
+      "with_placeholders": 19,
+      "risk": 2
+    },
+    {
+      "file": "strings_export_ui.xml",
+      "keys": 16,
+      "strings": 16,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 4,
+      "risk": 1
+    },
+    {
+      "file": "strings_history.xml",
+      "keys": 74,
+      "strings": 71,
+      "plurals": 3,
+      "nontranslatable": 0,
+      "with_placeholders": 15,
+      "risk": 5
+    },
+    {
+      "file": "strings_home.xml",
+      "keys": 208,
+      "strings": 203,
+      "plurals": 5,
+      "nontranslatable": 0,
+      "with_placeholders": 29,
+      "risk": 26
+    },
+    {
+      "file": "strings_language.xml",
+      "keys": 6,
+      "strings": 6,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 1,
+      "risk": 1
+    },
+    {
+      "file": "strings_notifications.xml",
+      "keys": 6,
+      "strings": 6,
+      "plurals": 0,
+      "nontranslatable": 1,
+      "with_placeholders": 1,
+      "risk": 1
+    },
+    {
+      "file": "strings_onboarding.xml",
+      "keys": 60,
+      "strings": 60,
+      "plurals": 0,
+      "nontranslatable": 0,
+      "with_placeholders": 2,
+      "risk": 24
+    },
+    {
+      "file": "strings_plan.xml",
+      "keys": 181,
+      "strings": 164,
+      "plurals": 17,
+      "nontranslatable": 0,
+      "with_placeholders": 38,
+      "risk": 36
+    },
+    {
+      "file": "strings_profile.xml",
+      "keys": 59,
+      "strings": 58,
+      "plurals": 1,
+      "nontranslatable": 6,
+      "with_placeholders": 6,
+      "risk": 6
+    },
+    {
+      "file": "strings_progress.xml",
+      "keys": 93,
+      "strings": 90,
+      "plurals": 3,
+      "nontranslatable": 0,
+      "with_placeholders": 30,
+      "risk": 16
+    },
+    {
+      "file": "strings_routine.xml",
+      "keys": 203,
+      "strings": 197,
+      "plurals": 6,
+      "nontranslatable": 0,
+      "with_placeholders": 33,
+      "risk": 29
+    },
+    {
+      "file": "strings_units.xml",
+      "keys": 4,
+      "strings": 4,
+      "plurals": 0,
+      "nontranslatable": 4,
+      "with_placeholders": 0,
+      "risk": 0
+    },
+    {
+      "file": "strings_update.xml",
+      "keys": 30,
+      "strings": 30,
+      "plurals": 0,
+      "nontranslatable": 1,
+      "with_placeholders": 9,
+      "risk": 9
+    },
+    {
+      "file": "strings_weekday.xml",
+      "keys": 16,
+      "strings": 16,
+      "plurals": 0,
+      "nontranslatable": 1,
+      "with_placeholders": 1,
+      "risk": 0
+    },
+    {
+      "file": "strings_widget_appearance.xml",
+      "keys": 24,
+      "strings": 23,
+      "plurals": 1,
+      "nontranslatable": 1,
+      "with_placeholders": 3,
+      "risk": 2
+    },
+    {
+      "file": "strings_widgets.xml",
+      "keys": 26,
+      "strings": 24,
+      "plurals": 2,
+      "nontranslatable": 4,
+      "with_placeholders": 3,
+      "risk": 0
+    },
+    {
+      "file": "strings_workout.xml",
+      "keys": 153,
+      "strings": 151,
+      "plurals": 2,
+      "nontranslatable": 0,
+      "with_placeholders": 22,
+      "risk": 15
+    }
+  ],
+  "issues": [],
+  "token_counter": {
+    "%1$s": 145,
+    "%2$s": 54,
+    "%2$d": 28,
+    "%1$d": 150,
+    "%1$.2f": 1,
+    "%1$.1f": 2,
+    "%3$s": 7,
+    "%2$02d": 1,
+    "%3$d": 8
+  },
+  "entries_with_literal_percent": [
+    "progress_summary_trend",
+    "update_download_progress",
+    "update_startup_downloading"
+  ],
+  "duplicate_english": {
+    "IronPulse": [
+      "about_app_name",
+      "export_data_brand"
+    ],
+    "Close": [
+      "about_close",
+      "export_ui_close",
+      "plan_action_close",
+      "profile_accent_close_content_desc",
+      "routine_close_button",
+      "routine_dropdown_close_content_desc",
+      "summary_close",
+      "summary_close_a11y",
+      "update_close",
+      "workout_close_a11y"
+    ],
+    "Open the release page": [
+      "about_open_release_page",
+      "update_open_release_page"
+    ],
+    "Try again": [
+      "about_try_again",
+      "summary_try_again",
+      "update_try_again"
+    ],
+    "Update available": [
+      "about_update_available",
+      "update_available_title"
+    ],
+    "WHAT\\'S NEW": [
+      "about_whats_new",
+      "update_whats_new"
+    ],
+    "Cancel": [
+      "ai_cancel",
+      "export_ui_cancel",
+      "history_cancel",
+      "home_cancel",
+      "language_settings_dialog_cancel",
+      "plan_action_cancel",
+      "profile_cancel",
+      "progress_cancel",
+      "routine_cancel_button",
+      "workout_cancel"
+    ],
+    "Close Menu": [
+      "ai_close_menu_content_desc",
+      "progress_cd_close_menu"
+    ],
+    "Create New Routine": [
+      "ai_create_new_routine",
+      "plan_create_new_routine",
+      "routine_create_routine_title"
+    ],
+    "Create Routine": [
+      "ai_create_routine_content_desc",
+      "plan_create_routine"
+    ],
+    "Delete": [
+      "ai_delete",
+      "history_delete",
+      "plan_action_delete",
+      "routine_delete_button",
+      "workout_delete_a11y"
+    ],
+    "Delete Routine?": [
+      "ai_delete_routine_title",
+      "plan_routines_delete_title"
+    ],
+    "Got it": [
+      "ai_error_dialog_confirm",
+      "home_got_it"
+    ],
+    "Strength &amp; Power": [
+      "ai_goal_strength_power",
+      "routine_goal_strength_power"
+    ],
+    "Goal: %1$s": [
+      "ai_routine_goal",
+      "export_data_goal"
+    ],
+    "Save": [
+      "ai_save",
+      "home_save",
+      "plan_action_save",
+      "routine_save_button",
+      "workout_save"
+    ],
+    "Start Workout": [
+      "ai_start_workout",
+      "home_start_workout",
+      "plan_start_workout"
+    ],
+    "Dismiss": [
+      "common_dismiss",
+      "onboarding_dismiss"
+    ],
+    "profile": [
+      "data_label_profile",
+      "data_label_widget_profile"
+    ],
+    "schedule": [
+      "data_label_schedule",
+      "export_ui_target_schedule"
+    ],
+    "Schedules": [
+      "data_label_schedules",
+      "plan_tab_schedules"
+    ],
+    "Completed": [
+      "data_phase_completed",
+      "history_completed_a11y",
+      "workout_completed_state"
+    ],
+    "—": [
+      "exercise_bmi_unavailable",
+      "widget_value_unavailable"
+    ],
+    "Back": [
+      "exercise_body_part_back",
+      "exercise_category_back",
+      "exercise_muscle_back",
+      "history_back_a11y",
+      "plan_routine_back_a11y",
+      "widget_appearance_back_content_desc"
+    ],
+    "Cardio": [
+      "exercise_body_part_cardio",
+      "exercise_detail_cardio",
+      "routine_custom_type_cardio",
+      "routine_editor_type_cardio",
+      "workout_badge_cardio",
+      "workout_type_cardio"
+    ],
+    "Chest": [
+      "exercise_body_part_chest",
+      "exercise_category_chest",
+      "exercise_muscle_chest"
+    ],
+    "Neck": [
+      "exercise_body_part_neck",
+      "exercise_target_neck"
+    ],
+    "Shoulders": [
+      "exercise_body_part_shoulders",
+      "exercise_category_shoulders",
+      "exercise_muscle_shoulders"
+    ],
+    "Arms": [
+      "exercise_category_arms",
+      "exercise_muscle_arms"
+    ],
+    "Core": [
+      "exercise_category_core",
+      "exercise_muscle_core"
+    ],
+    "Legs": [
+      "exercise_category_legs",
+      "exercise_muscle_legs"
+    ],
+    "Added weight": [
+      "exercise_detail_added_weight",
+      "exercise_field_added_weight",
+      "routine_editor_type_added_weight",
+      "routine_field_added_weight_label"
+    ],
+    "Distance": [
+      "exercise_field_distance",
+      "export_data_col_distance",
+      "routine_field_distance_label"
+    ],
+    "Hold (s)": [
+      "exercise_field_hold_short",
+      "routine_field_hold_seconds_label"
+    ],
+    "Reps": [
+      "exercise_field_reps",
+      "export_data_col_reps",
+      "routine_field_reps_label"
+    ],
+    "Time (min)": [
+      "exercise_field_time_short",
+      "routine_field_time_minutes_label"
+    ],
+    "Weight": [
+      "exercise_field_weight",
+      "routine_field_weight_label"
+    ],
+    "+%1$s %2$s": [
+      "exercise_load_added",
+      "progress_weight_filter_added",
+      "routine_added_weight_badge"
+    ],
+    "%1$s %2$s": [
+      "exercise_load_value",
+      "progress_chart_value_unit",
+      "progress_value_with_unit",
+      "progress_weight_filter_logged",
+      "routine_weight_badge"
+    ],
+    "Forearms": [
+      "exercise_muscle_forearms",
+      "exercise_target_forearms"
+    ],
+    "Full Body": [
+      "exercise_muscle_full_body",
+      "exercise_target_full_body"
+    ],
+    "Glutes": [
+      "exercise_muscle_glutes",
+      "exercise_target_glutes"
+    ],
+    "Sets": [
+      "exercise_tracked_sets",
+      "export_data_col_sets",
+      "routine_sets_label"
+    ],
+    "Add Set": [
+      "exercise_detail_add_set",
+      "workout_add_set"
+    ],
+    "AI generated": [
+      "exercise_detail_ai_generated",
+      "workout_ai_generated"
+    ],
+    "Bodyweight": [
+      "exercise_detail_bodyweight",
+      "routine_custom_type_bodyweight",
+      "routine_editor_type_bodyweight",
+      "workout_badge_bodyweight",
+      "workout_type_bodyweight"
+    ],
+    "Clear": [
+      "exercise_detail_clear",
+      "routine_clear_button",
+      "routine_clear_content_desc",
+      "workout_clear",
+      "workout_clear_a11y"
+    ],
+    "Created by you": [
+      "exercise_detail_created_by_you",
+      "workout_created_by_you"
+    ],
+    "Done": [
+      "exercise_detail_done",
+      "home_done",
+      "plan_search_done",
+      "progress_done"
+    ],
+    "%1$s • %2$s": [
+      "exercise_detail_equipment_category",
+      "home_recent_meta",
+      "home_today_exercise_count",
+      "plan_predefined_day_focus",
+      "progress_chart_date_detail",
+      "routine_exercise_meta",
+      "workout_equipment_category"
+    ],
+    "INSTRUCTIONS": [
+      "exercise_detail_instructions_title",
+      "export_data_instructions_heading",
+      "routine_editor_instructions_section"
+    ],
+    "Off": [
+      "exercise_detail_off",
+      "routine_off_label"
+    ],
+    "Remove": [
+      "exercise_detail_remove_media",
+      "home_remove",
+      "profile_remove",
+      "routine_media_remove_button"
+    ],
+    "Replace": [
+      "exercise_detail_replace_media",
+      "home_photo_replace",
+      "routine_media_replace_button"
+    ],
+    "%1$ds": [
+      "exercise_detail_seconds_short",
+      "export_data_rest_seconds",
+      "export_data_seconds_suffix",
+      "routine_rest_seconds_value"
+    ],
+    "Standard weight": [
+      "exercise_detail_standard_weight",
+      "routine_editor_type_standard_weight"
+    ],
+    "Rest": [
+      "export_data_col_rest",
+      "home_rest",
+      "plan_day_rest",
+      "routine_rest_day_label"
+    ],
+    "Routine": [
+      "export_data_col_routine",
+      "export_data_table_routine"
+    ],
+    "Superset": [
+      "export_data_col_superset",
+      "plan_superset_title",
+      "workout_superset_title"
+    ],
+    "Target effort": [
+      "export_data_col_target_effort",
+      "routine_target_effort_label"
+    ],
+    "Exercises": [
+      "export_data_heading_exercises",
+      "workout_exercises_title"
+    ],
+    "%1$d reps": [
+      "export_data_reps_count",
+      "progress_reps_value"
+    ],
+    "Rest day": [
+      "export_data_rest_day",
+      "home_rest_day"
+    ],
+    "Set %1$d": [
+      "export_data_set_number",
+      "progress_set_label"
+    ],
+    "Superset %1$s": [
+      "export_data_superset_label",
+      "history_superset_a11y",
+      "home_superset_a11y"
+    ],
+    "Warm-up": [
+      "export_data_type_warmup",
+      "workout_warmup_state"
+    ],
+    "Friday": [
+      "export_data_weekday_friday",
+      "weekday_friday"
+    ],
+    "Monday": [
+      "export_data_weekday_monday",
+      "weekday_monday"
+    ],
+    "Saturday": [
+      "export_data_weekday_saturday",
+      "weekday_saturday"
+    ],
+    "Sunday": [
+      "export_data_weekday_sunday",
+      "weekday_sunday"
+    ],
+    "Thursday": [
+      "export_data_weekday_thursday",
+      "weekday_thursday"
+    ],
+    "Tuesday": [
+      "export_data_weekday_tuesday",
+      "weekday_tuesday"
+    ],
+    "Wednesday": [
+      "export_data_weekday_wednesday",
+      "weekday_wednesday"
+    ],
+    "workout": [
+      "export_ui_target_workout",
+      "home_workouts_word"
+    ],
+    "Clear search": [
+      "history_clear_search_a11y",
+      "plan_search_clear_a11y",
+      "progress_cd_clear_search"
+    ],
+    "D%1$d": [
+      "history_drop_set_label",
+      "progress_drop_label",
+      "workout_drop_set_number"
+    ],
+    "Enter morning weigh-in:": [
+      "history_enter_morning_weigh_in",
+      "profile_enter_weigh_in"
+    ],
+    "Log Body Weight": [
+      "history_log_body_weight",
+      "home_log_body_weight_title",
+      "profile_log_weight_title"
+    ],
+    "Note (e.g. Fasted, post-workout)": [
+      "history_note_hint",
+      "profile_weight_note_example"
+    ],
+    "Save Weigh-in": [
+      "history_save_weigh_in",
+      "profile_save_weigh_in"
+    ],
+    "SET": [
+      "history_table_set_header",
+      "workout_set_column_header"
+    ],
+    "Workout History": [
+      "history_title",
+      "progress_cd_workout_history"
+    ],
+    "%1$s-reps": [
+      "history_volume_unit",
+      "progress_unit_total_volume"
+    ],
+    "e.g. 77.5": [
+      "history_weight_example",
+      "home_weight_hint",
+      "profile_weight_example"
+    ],
+    "Add": [
+      "home_add",
+      "plan_search_add",
+      "routine_add_button",
+      "routine_media_add_button"
+    ],
+    "Athlete": [
+      "home_athlete_placeholder",
+      "profile_name_fallback",
+      "widget_appearance_profile_fallback",
+      "widget_profile_name_fallback"
+    ],
+    "%1$d exercise": [
+      "home_exercises",
+      "plan_exercise_count"
+    ],
+    "Weekly Goal": [
+      "home_goal_dialog_title",
+      "home_widget_goal_title"
+    ],
+    "%1$d min": [
+      "home_minutes",
+      "routine_value_minutes",
+      "workout_minutes_value"
+    ],
+    "OK": [
+      "home_ok",
+      "profile_ok",
+      "routine_ok_button",
+      "workout_ok"
+    ],
+    "Fri": [
+      "home_weekday_fri",
+      "weekday_friday_short"
+    ],
+    "Mon": [
+      "home_weekday_mon",
+      "weekday_monday_short"
+    ],
+    "Wed": [
+      "home_weekday_wed",
+      "weekday_wednesday_short"
+    ],
+    "workout day": [
+      "home_workout_days_word",
+      "widget_streak_days"
+    ],
+    "Selected": [
+      "language_settings_dialog_selected",
+      "progress_cd_selected",
+      "workout_selected_state"
+    ],
+    "Workout Rest Timer": [
+      "notification_rest_channel_name",
+      "workout_rest_timer_dialog_title"
+    ],
+    "Rest Timer": [
+      "notification_rest_timer_default_name",
+      "workout_rest_timer_default_name"
+    ],
+    "Rest Finished! 📳": [
+      "notification_rest_title",
+      "workout_rest_finished"
+    ],
+    "Age": [
+      "onboarding_field_age",
+      "profile_age_label"
+    ],
+    "Height (cm)": [
+      "onboarding_field_height",
+      "profile_height_label"
+    ],
+    "Name": [
+      "onboarding_field_name",
+      "routine_editor_name_label"
+    ],
+    "Advanced": [
+      "onboarding_level_advanced",
+      "profile_fitness_advanced"
+    ],
+    "Beginner": [
+      "onboarding_level_beginner",
+      "profile_fitness_beginner"
+    ],
+    "Intermediate": [
+      "onboarding_level_intermediate",
+      "profile_fitness_intermediate"
+    ],
+    "Collapse": [
+      "plan_action_collapse",
+      "progress_cd_collapse"
+    ],
+    "Expand": [
+      "plan_action_expand",
+      "progress_cd_expand"
+    ],
+    "Saved": [
+      "plan_action_saved",
+      "routine_editor_saved_label"
+    ],
+    "Start": [
+      "plan_action_start",
+      "routine_start_button",
+      "widget_action_start",
+      "widget_appearance_start",
+      "workout_start"
+    ],
+    "Update": [
+      "plan_action_update",
+      "routine_update_button"
+    ],
+    "Add Exercise": [
+      "plan_add_exercise",
+      "routine_custom_add_button"
+    ],
+    "Edit Routine": [
+      "plan_edit_routine",
+      "plan_routine_edit_a11y",
+      "routine_edit_routine_title"
+    ],
+    "Edit Schedule": [
+      "plan_edit_schedule",
+      "plan_schedule_edit_a11y"
+    ],
+    "Goal Strategy *": [
+      "plan_goal_strategy_label",
+      "routine_goal_label"
+    ],
+    "ROUTINE DETAILS": [
+      "plan_routine_details_header",
+      "routine_details_section"
+    ],
+    "%1$d exercise added": [
+      "plan_routine_exercises_added",
+      "routine_exercises_added"
+    ],
+    "Routine Name *": [
+      "plan_routine_name_label",
+      "routine_name_label"
+    ],
+    "No exercises added yet": [
+      "plan_routine_no_exercises_added",
+      "routine_no_exercises_title"
+    ],
+    "All": [
+      "plan_search_all_category",
+      "workout_all_category"
+    ],
+    "Close superset dialog": [
+      "plan_superset_close_a11y",
+      "workout_close_superset_a11y"
+    ],
+    "Link this exercise with an adjacent exercise. Each keeps its own sets.": [
+      "plan_superset_explanation",
+      "workout_superset_description"
+    ],
+    "Link following": [
+      "plan_superset_link_following",
+      "workout_link_following"
+    ],
+    "Link previous": [
+      "plan_superset_link_previous",
+      "workout_link_previous"
+    ],
+    "Unlink superset": [
+      "plan_superset_unlink",
+      "workout_unlink_superset"
+    ],
+    "BMI": [
+      "profile_metric_bmi",
+      "widget_appearance_bmi_label",
+      "widget_profile_bmi_label"
+    ],
+    "Save Changes": [
+      "profile_save_changes",
+      "routine_custom_save_button"
+    ],
+    "Search": [
+      "progress_cd_search",
+      "routine_search_content_desc",
+      "workout_search_a11y"
+    ],
+    "Add drop set": [
+      "routine_add_drop_set_button",
+      "workout_add_drop_set"
+    ],
+    "Add Custom Exercise": [
+      "routine_custom_add_title",
+      "workout_add_custom_exercise_a11y"
+    ],
+    "Standard Weight": [
+      "routine_custom_type_standard_weight",
+      "workout_type_standard_weight"
+    ],
+    "Open": [
+      "routine_dropdown_open_content_desc",
+      "widget_action_open",
+      "widget_appearance_open"
+    ],
+    "Link superset": [
+      "routine_link_superset_content_desc",
+      "workout_link_superset_a11y"
+    ],
+    "Manage superset": [
+      "routine_manage_superset_content_desc",
+      "workout_manage_superset_a11y"
+    ],
+    "The file could not be read from your gallery, so no media was attached. Try picking it again.": [
+      "routine_media_import_failed_message",
+      "workout_media_import_failed_message"
+    ],
+    "Could not add that media": [
+      "routine_media_import_failed_title",
+      "workout_media_import_failed_title"
+    ],
+    "s": [
+      "routine_seconds_unit",
+      "workout_rest_seconds_suffix"
+    ],
+    "Complete Workout": [
+      "routine_workout_complete_dialog_title",
+      "workout_complete_workout"
+    ],
+    "Continue Workout": [
+      "routine_workout_continue_button",
+      "workout_continue_workout"
+    ],
+    "Elapsed: %1$s": [
+      "routine_workout_elapsed",
+      "workout_elapsed"
+    ],
+    "Exit Workout": [
+      "routine_workout_exit_action",
+      "workout_exit_workout_a11y",
+      "workout_exit_workout_confirm"
+    ],
+    "Exit": [
+      "routine_workout_exit_button",
+      "workout_exit"
+    ],
+    "Exit Workout?": [
+      "routine_workout_exit_dialog_title",
+      "workout_exit_workout_question"
+    ],
+    "Finish": [
+      "routine_workout_finish_button",
+      "workout_finish"
+    ],
+    "No sets are ticked, so finishing now will not save a workout.": [
+      "routine_workout_no_sets_ticked",
+      "workout_no_sets_ticked"
+    ],
+    "%1$d / %2$d Sets Completed": [
+      "routine_workout_sets_completed",
+      "workout_sets_completed"
+    ],
+    "?": [
+      "weekday_unknown",
+      "widget_weekly_day_initial_fallback"
+    ],
+    "Best: %1$d workout day": [
+      "widget_appearance_best",
+      "widget_streak_best"
+    ],
+    "HEIGHT": [
+      "widget_appearance_height_label",
+      "widget_profile_height_label"
+    ],
+    "%1$d cm": [
+      "widget_appearance_height_value",
+      "widget_profile_height_value"
+    ],
+    "Profile": [
+      "widget_appearance_profile_label",
+      "widget_profile_subtitle_label"
+    ],
+    "streak broken": [
+      "widget_appearance_streak_broken",
+      "widget_streak_broken"
+    ],
+    "WORKOUT STREAK": [
+      "widget_appearance_streak_title",
+      "widget_streak_title"
+    ],
+    "Today is a rest day": [
+      "widget_appearance_today_rest",
+      "widget_today_rest"
+    ],
+    "Today: %1$s": [
+      "widget_appearance_today_workout",
+      "widget_today_workout"
+    ],
+    "WEIGHT": [
+      "widget_appearance_weight_label",
+      "widget_profile_weight_label"
+    ],
+    "workout days": [
+      "widget_appearance_workout_days",
+      "widget_streak_days_preview"
+    ],
+    "Normal set": [
+      "workout_normal_set_a11y",
+      "workout_normal_set_label"
+    ],
+    "Warm-up set": [
+      "workout_warmup_set_a11y",
+      "workout_warmup_set_label"
+    ]
+  }
+}

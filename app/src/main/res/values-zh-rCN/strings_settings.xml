@@ -307,6 +307,7 @@
     <!-- App font picker. Family names are brand names and stay untranslated. -->
     <string name="settings_font_title" translatable="true">字体</string>
     <string name="settings_font_subtitle" translatable="true">选择 IronPulse 全局使用的字体。</string>
+    <string name="settings_font_two_weights_note">捆绑字体仅含 Regular 和 Bold 字重；Medium 和 SemiBold 使用最接近的可用字重。</string>
     <string name="settings_font_current" translatable="true">当前：%1$s</string>
     <string name="settings_font_default_name" translatable="true">系统默认</string>
     <string name="settings_font_dialog_title" translatable="true">应用字体</string>
@@ -358,6 +359,9 @@
 
     <!-- Revert to original database card and confirmation. -->
     <string name="settings_revert_catalog_title" translatable="true">还原为原始数据库</string>
+    <string name="settings_revert_failed">还原未完成。请检查训练库。</string>
+    <string name="settings_revert_done">目录已还原：恢复 %1$d 项，移除 %2$d 项用户创建项，移除 %3$d 项 AI 创建项。</string>
+    <string name="settings_revert_running">正在还原目录…</string>
     <string name="settings_revert_catalog_description" translatable="true">将所有 IronPulse 动作库动作恢复为出厂时的值，撤销对动作库的任何编辑。如果编辑出错，请使用此功能。</string>
     <string name="settings_keep_after_reverting" translatable="true">还原后保留</string>
     <string name="settings_keep_my_exercises_title" translatable="true">我的自定义动作</string>

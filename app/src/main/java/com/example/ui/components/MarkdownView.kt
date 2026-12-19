@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -56,7 +58,27 @@ fun MarkdownView(
     modifier: Modifier = Modifier,
     baseTextColor: Color = TextWhite
 ) {
-    val lines = markdown.lines()
+    val lines = remember(markdown) { markdown.lines() }
+    val tableByStartIndex = remember(lines) {
+        buildMap {
+            var tableIndex = 0
+            while (tableIndex < lines.size) {
+                val parsed = MarkdownTableParser.parse(lines, tableIndex)
+                if (parsed != null) {
+                    put(tableIndex, parsed)
+                    tableIndex = parsed.nextIndex
+                } else {
+                    tableIndex++
+                }
+            }
+        }
+    }
+    val inlineCache = remember(markdown, baseTextColor) {
+        mutableMapOf<Pair<String, Color>, AnnotatedString>()
+    }
+    val inlineMarkdown: (String, Color) -> AnnotatedString = { text, color ->
+        inlineCache.getOrPut(text to color) { parseInlineMarkdown(text, color) }
+    }
 
     Column(modifier = modifier) {
         var inCodeBlock = false
@@ -86,9 +108,9 @@ fun MarkdownView(
                 continue
             }
 
-            val parsedTable = MarkdownTableParser.parse(lines, index)
+            val parsedTable = tableByStartIndex[index]
             if (parsedTable != null) {
-                MarkdownTable(parsedTable.table, baseTextColor)
+                MarkdownTable(parsedTable.table, baseTextColor, inlineMarkdown)
                 index = parsedTable.nextIndex
                 continue
             }
@@ -108,7 +130,7 @@ fun MarkdownView(
                 trimmed.startsWith("###### ") -> {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("###### ").trim(), TextMuted),
+                        text = inlineMarkdown(trimmed.removePrefix("###### ").trim(), TextMuted),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )
@@ -117,7 +139,7 @@ fun MarkdownView(
                 trimmed.startsWith("##### ") -> {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("##### ").trim(), TextMuted),
+                        text = inlineMarkdown(trimmed.removePrefix("##### ").trim(), TextMuted),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = TextMuted
                     )
@@ -126,7 +148,7 @@ fun MarkdownView(
                 trimmed.startsWith("#### ") -> {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("#### ").trim(), GoldenAmber),
+                        text = inlineMarkdown(trimmed.removePrefix("#### ").trim(), GoldenAmber),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = GoldenAmber
                     )
@@ -135,7 +157,7 @@ fun MarkdownView(
                 trimmed.startsWith("### ") -> {
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("### ").trim(), MintGreen),
+                        text = inlineMarkdown(trimmed.removePrefix("### ").trim(), MintGreen),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MintGreen
                     )
@@ -144,7 +166,7 @@ fun MarkdownView(
                 trimmed.startsWith("## ") -> {
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("## ").trim(), ElectricCyan),
+                        text = inlineMarkdown(trimmed.removePrefix("## ").trim(), ElectricCyan),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                         color = ElectricCyan
                     )
@@ -153,7 +175,7 @@ fun MarkdownView(
                 trimmed.startsWith("# ") -> {
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = parseInlineMarkdown(trimmed.removePrefix("# ").trim(), TextWhite),
+                        text = inlineMarkdown(trimmed.removePrefix("# ").trim(), TextWhite),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = TextWhite
                     )
@@ -162,7 +184,7 @@ fun MarkdownView(
                 trimmed.startsWith("- ") || trimmed.startsWith("* ") ||
                     trimmed.startsWith("+ ") -> {
                     val bulletContent = trimmed.substring(2).trim()
-                    BulletItem(content = bulletContent, baseColor = baseTextColor, depth = listDepth)
+                    BulletItem(content = inlineMarkdown(bulletContent, baseTextColor), baseColor = baseTextColor, depth = listDepth)
                 }
                 isNumberedItem(trimmed) -> {
                     val dotIdx = trimmed.indexOf('.')
@@ -170,18 +192,18 @@ fun MarkdownView(
                     val content = trimmed.substring(dotIdx + 1).trim()
                     NumberedItem(
                         number = number,
-                        content = content,
+                        content = inlineMarkdown(content, baseTextColor),
                         baseColor = baseTextColor,
                         depth = listDepth
                     )
                 }
                 trimmed.startsWith("> ") -> {
                     val quote = trimmed.removePrefix("> ").trim()
-                    Blockquote(quote = quote, baseColor = baseTextColor)
+                    Blockquote(quote = inlineMarkdown(quote, baseTextColor))
                 }
                 else -> {
                     Text(
-                        text = parseInlineMarkdown(line, baseTextColor),
+                        text = inlineMarkdown(line, baseTextColor),
                         style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
                         color = baseTextColor,
                         modifier = Modifier.padding(vertical = 2.dp)
@@ -200,7 +222,7 @@ fun MarkdownView(
 
 @Composable
 private fun BulletItem(
-    content: String,
+    content: AnnotatedString,
     baseColor: Color,
     depth: Int = 0
 ) {
@@ -218,7 +240,7 @@ private fun BulletItem(
         )
         Spacer(modifier = Modifier.width(10.dp))
         Text(
-            text = parseInlineMarkdown(content, baseColor),
+            text = content,
             style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
             color = baseColor,
             modifier = Modifier.weight(1f)
@@ -229,7 +251,7 @@ private fun BulletItem(
 @Composable
 private fun NumberedItem(
     number: String,
-    content: String,
+    content: AnnotatedString,
     baseColor: Color,
     depth: Int = 0
 ) {
@@ -243,11 +265,11 @@ private fun NumberedItem(
             text = stringResource(R.string.common_markdown_number, number),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = ElectricCyan,
-            modifier = Modifier.width(22.dp)
+            modifier = Modifier.widthIn(min = 22.dp)
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = parseInlineMarkdown(content, baseColor),
+            text = content,
             style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
             color = baseColor,
             modifier = Modifier.weight(1f)
@@ -257,8 +279,7 @@ private fun NumberedItem(
 
 @Composable
 private fun Blockquote(
-    quote: String,
-    baseColor: Color
+    quote: AnnotatedString
 ) {
     Row(
         modifier = Modifier
@@ -273,7 +294,7 @@ private fun Blockquote(
         )
         Spacer(modifier = Modifier.width(10.dp))
         Text(
-            text = parseInlineMarkdown(quote, baseColor),
+            text = quote,
             style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic, lineHeight = 20.sp),
             color = TextMuted
         )
@@ -313,8 +334,13 @@ private fun isHorizontalRule(line: String): Boolean {
 }
 
 @Composable
-private fun MarkdownTable(table: MarkdownTableBlock, baseColor: Color) {
-    val widths = remember(table) { tableColumnWidths(table) }
+private fun MarkdownTable(
+    table: MarkdownTableBlock,
+    baseColor: Color,
+    inlineMarkdown: (String, Color) -> AnnotatedString
+) {
+    val fontScale = LocalDensity.current.fontScale
+    val widths = remember(table, fontScale) { tableColumnWidths(table, fontScale) }
     val totalWidth = widths.fold(0.dp) { total, width -> total + width }
     Box(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -329,7 +355,8 @@ private fun MarkdownTable(table: MarkdownTableBlock, baseColor: Color) {
                 widths = widths,
                 alignments = table.alignments,
                 baseColor = baseColor,
-                header = true
+                header = true,
+                inlineMarkdown = inlineMarkdown
             )
             table.rows.forEachIndexed { index, row ->
                 HorizontalDivider(color = DarkBorder.copy(alpha = 0.65f))
@@ -339,7 +366,8 @@ private fun MarkdownTable(table: MarkdownTableBlock, baseColor: Color) {
                     alignments = table.alignments,
                     baseColor = baseColor,
                     header = false,
-                    alternate = index % 2 == 1
+                    alternate = index % 2 == 1,
+                    inlineMarkdown = inlineMarkdown
                 )
             }
         }
@@ -354,7 +382,8 @@ private fun MarkdownTableRow(
     alignments: List<MarkdownColumnAlignment>,
     baseColor: Color,
     header: Boolean,
-    alternate: Boolean = false
+    alternate: Boolean = false,
+    inlineMarkdown: (String, Color) -> AnnotatedString
 ) {
     Row(
         modifier = Modifier
@@ -379,10 +408,7 @@ private fun MarkdownTableRow(
                     .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
                 Text(
-                    text = parseInlineMarkdown(
-                        cell,
-                        if (header) ElectricCyan else baseColor
-                    ),
+                    text = inlineMarkdown(cell, if (header) ElectricCyan else baseColor),
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontWeight = if (header) FontWeight.Bold else FontWeight.Normal,
                         lineHeight = 18.sp
@@ -399,7 +425,7 @@ private fun MarkdownTableRow(
     }
 }
 
-private fun tableColumnWidths(table: MarkdownTableBlock): List<Dp> {
+private fun tableColumnWidths(table: MarkdownTableBlock, fontScale: Float = 1f): List<Dp> {
     if (table.header.isEmpty()) return emptyList()
     return table.header.indices.map { column ->
         val longest = (listOf(table.header[column]) + table.rows.map {
@@ -408,8 +434,52 @@ private fun tableColumnWidths(table: MarkdownTableBlock): List<Dp> {
         // Character-count heuristic: wide enough for the content, narrow enough that a two- or
         // three-column table fits on a phone without dominating the summary. Very wide tables
         // scroll horizontally inside their own box, never the whole summary.
-        (longest * 7 + 24).coerceIn(84, 240).dp
+        // Widths scale with fontScale: dp sizes do not follow sp text, so unscaled widths would
+        // proportionally tighten every column at large accessibility font sizes.
+        val estimated = ((longest * 7 + 24) * fontScale).toInt()
+        estimated.coerceIn((84 * fontScale).toInt(), (240 * fontScale).toInt()).dp
     }
+}
+
+private fun Char.isAsciiPunctuation(): Boolean =
+    code in 33..47 || code in 58..64 || code in 91..96 || code in 123..126
+
+private fun canOpenEmphasis(text: String, index: Int, marker: Char): Boolean {
+    if (index + 1 >= text.length || text[index + 1].isWhitespace()) return false
+    // Underscore emphasis cannot start inside a word, so identifiers such as use_snake_case stay literal.
+    if (marker == '_' && index > 0 && text[index - 1].isLetterOrDigit()) return false
+    return true
+}
+
+private fun findClosingEmphasis(text: String, marker: String, from: Int): Int {
+    var searchFrom = from
+    while (true) {
+        val end = text.indexOf(marker, searchFrom)
+        if (end == -1) return -1
+        val contentOk = end > from && !text[end - 1].isWhitespace()
+        val underscoreOk = marker[0] != '_' || end + marker.length >= text.length ||
+            !text[end + marker.length].isLetterOrDigit()
+        val singleOk = marker.length > 1 || end + 1 >= text.length || text[end + 1] != marker[0]
+        if (contentOk && underscoreOk && singleOk) return end
+        searchFrom = end + 1
+    }
+}
+
+private fun findBalancedLinkEnd(text: String, openParenIndex: Int): Int {
+    var depth = 0
+    var index = openParenIndex
+    while (index < text.length) {
+        when (text[index]) {
+            '\\' -> index++
+            '(' -> depth++
+            ')' -> {
+                depth--
+                if (depth == 0) return index
+            }
+        }
+        index++
+    }
+    return -1
 }
 
 fun parseInlineMarkdown(
@@ -420,8 +490,8 @@ fun parseInlineMarkdown(
         var i = 0
         val n = text.length
         while (i < n) {
-            // Backslash escapes: the escaped character is shown literally.
-            if (text[i] == '\\' && i + 1 < n) {
+            // Backslash escapes: only ASCII punctuation can be escaped; other backslashes stay literal.
+            if (text[i] == '\\' && i + 1 < n && text[i + 1].isAsciiPunctuation()) {
                 append(text[i + 1])
                 i += 2
                 continue
@@ -429,10 +499,11 @@ fun parseInlineMarkdown(
 
             // Bold + italic: ***text*** or ___text___
             if (i + 2 < n &&
-                ((text.startsWith("***", i)) || (text.startsWith("___", i)))
+                ((text.startsWith("***", i)) || (text.startsWith("___", i))) &&
+                canOpenEmphasis(text, i, text[i])
             ) {
                 val marker = text.substring(i, i + 3)
-                val end = text.indexOf(marker, i + 3)
+                val end = findClosingEmphasis(text, marker, i + 3)
                 if (end != -1) {
                     val content = text.substring(i + 3, end)
                     withStyle(
@@ -442,7 +513,7 @@ fun parseInlineMarkdown(
                             color = baseColor
                         )
                     ) {
-                        append(content)
+                        append(parseInlineMarkdown(content, baseColor))
                     }
                     i = end + 3
                     continue
@@ -451,14 +522,15 @@ fun parseInlineMarkdown(
 
             // Bold: **text** or __text__
             if (i + 1 < n &&
-                ((text.startsWith("**", i)) || (text.startsWith("__", i)))
+                ((text.startsWith("**", i)) || (text.startsWith("__", i))) &&
+                canOpenEmphasis(text, i, text[i])
             ) {
                 val marker = text.substring(i, i + 2)
-                val end = text.indexOf(marker, i + 2)
+                val end = findClosingEmphasis(text, marker, i + 2)
                 if (end != -1) {
                     val content = text.substring(i + 2, end)
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = baseColor)) {
-                        append(content)
+                        append(parseInlineMarkdown(content, baseColor))
                     }
                     i = end + 2
                     continue
@@ -466,8 +538,8 @@ fun parseInlineMarkdown(
             }
 
             // Strikethrough: ~~text~~
-            if (i + 1 < n && text.startsWith("~~", i)) {
-                val end = text.indexOf("~~", i + 2)
+            if (i + 1 < n && text.startsWith("~~", i) && canOpenEmphasis(text, i, '~')) {
+                val end = findClosingEmphasis(text, "~~", i + 2)
                 if (end != -1) {
                     val content = text.substring(i + 2, end)
                     withStyle(
@@ -476,28 +548,42 @@ fun parseInlineMarkdown(
                             color = baseColor
                         )
                     ) {
-                        append(content)
+                        append(parseInlineMarkdown(content, baseColor))
                     }
                     i = end + 2
                     continue
                 }
             }
 
-            // Inline link: [label](url). The label is styled; the app does not open arbitrary URLs
-            // from AI output.
-            if (text[i] == '[') {
-                val labelEnd = text.indexOf(']', i + 1)
+            // Inline link or image: [label](url) / ![alt](url), with balanced parentheses in the
+            // URL. The destination is shown but never opened: AI output must not auto-navigate.
+            if (text[i] == '[' || (text[i] == '!' && i + 1 < n && text[i + 1] == '[')) {
+                val isImage = text[i] == '!'
+                val labelStart = if (isImage) i + 2 else i + 1
+                val labelEnd = text.indexOf(']', labelStart)
                 if (labelEnd != -1 && labelEnd + 1 < n && text[labelEnd + 1] == '(') {
-                    val urlEnd = text.indexOf(')', labelEnd + 2)
+                    val urlEnd = findBalancedLinkEnd(text, labelEnd + 1)
                     if (urlEnd != -1) {
-                        val label = text.substring(i + 1, labelEnd)
-                        withStyle(
-                            SpanStyle(
-                                color = ElectricCyan,
-                                textDecoration = TextDecoration.Underline
-                            )
-                        ) {
+                        val label = text.substring(labelStart, labelEnd)
+                        val url = text.substring(labelEnd + 2, urlEnd).trim()
+                        if (isImage) {
                             append(label)
+                        } else {
+                            withStyle(
+                                SpanStyle(
+                                    color = ElectricCyan,
+                                    textDecoration = TextDecoration.Underline
+                                )
+                            ) {
+                                append(parseInlineMarkdown(label, ElectricCyan))
+                            }
+                        }
+                        if (url.isNotEmpty()) {
+                            append(" (")
+                            withStyle(SpanStyle(color = if (isImage) TextMuted else ElectricCyan)) {
+                                append(url)
+                            }
+                            append(")")
                         }
                         i = urlEnd + 1
                         continue
@@ -507,14 +593,15 @@ fun parseInlineMarkdown(
 
             // Italic: *text* or _text_ (not part of a double marker)
             if ((text[i] == '*' || text[i] == '_') &&
-                (i + 1 == n || text[i + 1] != text[i])
+                (i + 1 == n || text[i + 1] != text[i]) &&
+                canOpenEmphasis(text, i, text[i])
             ) {
                 val marker = text[i]
-                val end = text.indexOf(marker, i + 1)
-                if (end != -1 && (end + 1 == n || text[end + 1] != marker)) {
+                val end = findClosingEmphasis(text, marker.toString(), i + 1)
+                if (end != -1) {
                     val content = text.substring(i + 1, end)
                     withStyle(SpanStyle(fontStyle = FontStyle.Italic, color = baseColor)) {
-                        append(content)
+                        append(parseInlineMarkdown(content, baseColor))
                     }
                     i = end + 1
                     continue
