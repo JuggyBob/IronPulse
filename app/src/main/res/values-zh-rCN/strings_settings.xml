@@ -349,6 +349,13 @@
     <string name="settings_autosave_subtitle" translatable="true">正在进行的训练多久保存一次。训练中的计时器会在每次保存时闪烁其云朵图标。</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">关闭应用时暂停训练计时器</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">离开应用时冻结已过时间。训练本身会像以前一样恢复；点击计时器即可继续。</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">无操作后自动暂停</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">在所选时间内没有记录或更改时，暂停训练计时器。休息计时器会继续运行。</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">暂停间隔</string>
+    <string name="workout_timer_pause_a11y" translatable="true">暂停训练计时器</string>
+    <string name="workout_timer_resume_a11y" translatable="true">继续训练计时器</string>
     <string name="settings_rest_vibration_title" translatable="true">休息计时器振动</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">休息结束时振动。</string>
     <string name="settings_rest_sound_title" translatable="true">休息计时器声音</string>

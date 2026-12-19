@@ -225,15 +225,15 @@ fun FontPickerDialog(
     onSelect: (AppFont) -> Unit,
     onDismiss: () -> Unit
 ) {
-        // Keep the dialog inside the screen at any accessibility text scale. The title, the preview
-        // label and the Cancel button all grow with fontScale, so the list budget must shrink with
-        // it; capping against the screen height also protects short devices at scale 1.0.
-        val density = LocalDensity.current
-        val maxListHeight = minOf(
-            440f / density.fontScale.coerceAtLeast(1f),
-            LocalConfiguration.current.screenHeightDp * 0.5f
-        ).dp
-                IronPulseDialog(
+    // Keep the dialog inside the screen at any accessibility text scale. The title, the preview
+    // label and the Cancel button all grow with fontScale, so the list budget must shrink with
+    // it; capping against the screen height also protects short devices at scale 1.0.
+    val density = LocalDensity.current
+    val maxListHeight = minOf(
+        440f / density.fontScale.coerceAtLeast(1f),
+        LocalConfiguration.current.screenHeightDp * 0.5f
+    ).dp
+    IronPulseDialog(
         title = stringResource(R.string.settings_font_dialog_title),
         onDismiss = onDismiss,
         rightButton = IronDialogButton(

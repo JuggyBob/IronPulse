@@ -349,6 +349,13 @@
     <string name="settings_autosave_subtitle" translatable="true">Com que frequência o treino em andamento é salvo. O cronômetro no treino pisca sua nuvem a cada salvamento.</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">Pausar o cronômetro do treino ao fechar o app</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">Congela o tempo decorrido quando você sai do app. O treino em si é restaurado como antes; toque no cronômetro para retomar.</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">Pausa automática por inatividade</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">Pausa o cronômetro do treino quando nada é registrado ou alterado pelo tempo escolhido. Os cronômetros de descanso continuam funcionando.</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">Pausar após</string>
+    <string name="workout_timer_pause_a11y" translatable="true">Pausar cronômetro do treino</string>
+    <string name="workout_timer_resume_a11y" translatable="true">Retomar cronômetro do treino</string>
     <string name="settings_rest_vibration_title" translatable="true">Vibração do cronômetro de descanso</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">Vibrar quando um período de descanso terminar.</string>
     <string name="settings_rest_sound_title" translatable="true">Som do cronômetro de descanso</string>

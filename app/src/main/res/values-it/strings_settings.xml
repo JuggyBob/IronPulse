@@ -349,6 +349,13 @@
     <string name="settings_autosave_subtitle" translatable="true">Ogni quanto viene salvato l\'allenamento in corso. Il timer nell\'allenamento lampeggia con la sua nuvola a ogni salvataggio.</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">Pausa del timer di allenamento alla chiusura dell\'app</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">Congela il tempo trascorso quando esci dall\'app. L\'allenamento viene ripristinato come prima; tocca il timer per riprenderlo.</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">Pausa automatica dopo l\'inattività</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">Mette in pausa il timer dell\'allenamento quando nulla viene registrato o modificato per il tempo scelto. I timer di riposo continuano a funzionare.</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">Pausa dopo</string>
+    <string name="workout_timer_pause_a11y" translatable="true">Pausa timer allenamento</string>
+    <string name="workout_timer_resume_a11y" translatable="true">Riprendi timer allenamento</string>
     <string name="settings_rest_vibration_title" translatable="true">Vibrazione del timer di riposo</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">Vibra quando termina un periodo di riposo.</string>
     <string name="settings_rest_sound_title" translatable="true">Suono del timer di riposo</string>

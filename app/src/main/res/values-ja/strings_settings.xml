@@ -348,6 +348,13 @@
     <string name="settings_autosave_subtitle" translatable="true">進行中のワークアウトを保存する頻度です。保存のたびにワークアウト中のタイマーのクラウドアイコンが点滅します。</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">アプリを閉じるときにワークアウトタイマーを一時停止</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">アプリを離れると経過時間が止まります。ワークアウト自体はこれまでどおり復元されます。タイマーをタップすると再開します。</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">無操作で自動一時停止</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">選択した時間の間、記録も変更もされないとワークアウトタイマーを一時停止します。休息タイマーは動き続けます。</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">一時停止まで</string>
+    <string name="workout_timer_pause_a11y" translatable="true">ワークアウトタイマーを一時停止</string>
+    <string name="workout_timer_resume_a11y" translatable="true">ワークアウトタイマーを再開</string>
     <string name="settings_rest_vibration_title" translatable="true">休憩タイマーのバイブレーション</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">休憩時間が終わると振動します。</string>
     <string name="settings_rest_sound_title" translatable="true">休憩タイマーのサウンド</string>

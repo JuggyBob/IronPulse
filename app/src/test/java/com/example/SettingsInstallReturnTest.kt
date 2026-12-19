@@ -8,7 +8,7 @@ package com.example
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -20,7 +20,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.model.AppVersion
@@ -56,7 +55,7 @@ class SettingsInstallReturnTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private var hostActivity: ComponentActivity? = null
+    private var hostActivity: Activity? = null
 
     private fun updateController(viewModel: MainViewModel): Any {
         val field = MainViewModel::class.java.getDeclaredField("appUpdateController")
@@ -82,7 +81,7 @@ class SettingsInstallReturnTest {
         }
     }
 
-    private fun deliverPermissionResult(activity: ComponentActivity): String {
+    private fun deliverPermissionResult(activity: Activity): String {
         // Field names vary across AndroidX versions; locate by type instead.
         var registry: Any? = null
         var owner: Class<*>? = activity.javaClass
@@ -168,7 +167,7 @@ class SettingsInstallReturnTest {
         )
 
         composeRule.setContent {
-            hostActivity = LocalContext.current as ComponentActivity
+            hostActivity = LocalActivity.current
             MyApplicationTheme {
                 SettingsScreen(viewModel = viewModel, onBack = {})
             }

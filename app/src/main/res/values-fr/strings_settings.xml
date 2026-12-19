@@ -349,6 +349,13 @@
     <string name="settings_autosave_subtitle" translatable="true">Fréquence d\'enregistrement de l\'entraînement en cours. Le minuteur de l\'entraînement fait clignoter son nuage à chaque enregistrement.</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">Mettre le chronomètre d\'entraînement en pause à la fermeture de l\'app</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">Fige le temps écoulé lorsque vous quittez l\'application. L\'entraînement lui-même est restauré comme avant ; touchez le chronomètre pour le reprendre.</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">Pause automatique après inactivité</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">Met le chronomètre d\'entraînement en pause lorsqu\'aucune donnée n\'est enregistrée ni modifiée pendant la durée choisie. Les minuteurs de repos continuent de fonctionner.</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">Pause après</string>
+    <string name="workout_timer_pause_a11y" translatable="true">Mettre en pause le chronomètre d\'entraînement</string>
+    <string name="workout_timer_resume_a11y" translatable="true">Reprendre le chronomètre d\'entraînement</string>
     <string name="settings_rest_vibration_title" translatable="true">Vibration du minuteur de repos</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">Vibrer à la fin d\'une période de repos.</string>
     <string name="settings_rest_sound_title" translatable="true">Son du minuteur de repos</string>

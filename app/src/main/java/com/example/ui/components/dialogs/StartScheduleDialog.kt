@@ -172,7 +172,7 @@ fun StartScheduleDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-        IronPulseDialog(
+    IronPulseDialog(
         title = stringResource(R.string.plan_start_a_workout),
         subtitle = schedule.name,
         onDismiss = onDismiss,

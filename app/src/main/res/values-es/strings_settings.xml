@@ -349,6 +349,13 @@
     <string name="settings_autosave_subtitle" translatable="true">Cada cuánto se guarda el entrenamiento en curso. El temporizador del entrenamiento hace parpadear su nube en cada guardado.</string>
     <string name="settings_autosave_seconds" translatable="true">%1$ds</string>
     <string name="settings_autosave_minutes" translatable="true">%1$dm</string>
+    <string name="settings_auto_pause_close_title" translatable="true">Pausar el temporizador del entrenamiento al cerrar la app</string>
+    <string name="settings_auto_pause_close_subtitle" translatable="true">Congela el tiempo transcurrido cuando sales de la app. El entrenamiento se restaura como antes; toca el temporizador para reanudarlo.</string>
+    <string name="settings_auto_pause_inactivity_title" translatable="true">Pausa automática por inactividad</string>
+    <string name="settings_auto_pause_inactivity_subtitle" translatable="true">Pausa el temporizador del entrenamiento cuando no se registra ni se cambia nada durante el tiempo elegido. Los temporizadores de descanso siguen funcionando.</string>
+    <string name="settings_auto_pause_timeout_title" translatable="true">Pausar tras</string>
+    <string name="workout_timer_pause_a11y" translatable="true">Pausar temporizador del entrenamiento</string>
+    <string name="workout_timer_resume_a11y" translatable="true">Reanudar temporizador del entrenamiento</string>
     <string name="settings_rest_vibration_title" translatable="true">Vibración del temporizador de descanso</string>
     <string name="settings_rest_vibration_subtitle" translatable="true">Vibra cuando termina un periodo de descanso.</string>
     <string name="settings_rest_sound_title" translatable="true">Sonido del temporizador de descanso</string>

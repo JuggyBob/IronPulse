@@ -230,7 +230,7 @@ fun ImportDataConfirmationDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-        IronPulseDialog(
+    IronPulseDialog(
         title = stringResource(R.string.settings_import_dialog_title),
         icon = Icons.Default.Warning,
         iconTint = FireRed,
