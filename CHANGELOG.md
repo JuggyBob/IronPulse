@@ -19,6 +19,7 @@ IronPulse 5.2.1 is a large hardening release: the public version code is **20**.
 - **Workout header polish.** Long workout names stay on one centered line with ellipsis truncation; exercise cards with 2+ exercises no longer inflate because of the superset button.
 - **Backup repair.** Export/import now normalize orphaned superset tags (left behind when one partner's sets were deleted) instead of rejecting the whole backup.
 - **Routine-editor crash fix.** Adding the first exercise to a new routine could crash the editor; fixed (stale LazyList keys).
+- **Routine & exercise editor fixes.** Saving a routine now confirms in place and stays in the editor, so repeat saves update the same routine instead of creating copies; the X/back actions ask before discarding unsaved changes in both routine editors; and the exercise editor's Saved confirmation clears on the next edit and times out instead of staying stuck.
 
 ### Bug fixes (393 audit fixes, itemized)
 
@@ -878,6 +879,12 @@ Every HIGH/MEDIUM finding from the December 2026 full-codebase audit that was fi
 #### `app/src/test/java/com/example/AiEndpointValidatorTest.kt` (1)
 
 - [MEDIUM 40-011] Endpoint validator tests never cover query strings, which production normalization appears to retain
+
+### Routine-editor pass just before the audit (itemized by commit)
+
+- `5254151 Fix routine editor, custom exercise flow and workout tag regressions` — Save/Update confirms with a checkmark and stays in the editor (repeat saves update the same row); X/back ask before discarding unsaved changes in both routine editors; exercise editor Saved confirmation clears on the next edit and times out; quick steppers propagate to set defaults/drop sets; duplicate check only flags equivalent names.
+- `3084080 fix: routine editor tune dropdown for all sets, workout header alignment, unsaved dialog redesign, Update pop and editor fade`
+- `d27fc32 fix: restore public 5.2.0 routine editor layout exactly, tune button on every exercise editing exercise-level defaults across all sets with per-set values winning, tighter header spacing, single-line dialog labels`
 
 ### Post-audit changes (itemized by commit)
 
