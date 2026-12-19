@@ -22,7 +22,9 @@ set -uo pipefail
 
 STRONG_PATTERNS='AIza[0-9A-Za-z_-]{35}|gh[pousr]_[0-9A-Za-z]{36,255}|github_pat_[0-9A-Za-z_]{20,255}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|(^|[^A-Za-z0-9_-])(sk-ant-[0-9A-Za-z_-]{20,}|sk-proj-[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z]{32,})|ya29\.[0-9A-Za-z_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|[Bb]earer[[:space:]]([A-Za-z0-9._-]{15,}[0-9][A-Za-z0-9._-]*|[A-Za-z0-9._-]*[0-9][A-Za-z0-9._-]{15,})'
 GENERIC_PATTERNS="(api[_-]?key|apikey|secret[_-]?key|access[_-]?token|auth[_-]?token|store[_-]?password|key[_-]?password|password|passwd)[[:space:]]*[:=][[:space:]]*[\"']([A-Za-z0-9._~+/=-]{9,}[0-9][A-Za-z0-9._~+/=-]*|[0-9][A-Za-z0-9._~+/=-]{9,})[\"']|[A-Za-z0-9_.-]*(api[_-]?key|secret|password|passwd|token)[A-Za-z0-9_-]*=([^[:space:]\"',;]{7,}[0-9][^[:space:]\"',;]*|[0-9][^[:space:]\"',;]{7,})"
-ALLOW_PATHS='^scripts/scan-secrets\.sh$'
+# AiHttpTest exercises credential-shaped strings to prove they are redacted, so its
+# fake values are exempt from the GENERIC tier only; STRONG patterns still scan it.
+ALLOW_PATHS='^scripts/scan-secrets\.sh$|^app/src/test/java/com/example/AiHttpTest\.kt$'
 PLACEHOLDER_RE='YOUR_|MY_GEMINI_API_KEY|EXAMPLE|PLACEHOLDER|CHANGEME|CHANGE_ME|REDACTED|FAKE|DUMMY|SHOULD_NOT|XXXX'
 
 hits=$(mktemp)
@@ -50,7 +52,7 @@ process_worktree_hits() {
         [ -z "$hit" ] && continue
         file=${hit%%:*}
         content=${hit#*:}
-        if is_allowed_path "$file"; then
+        if [ "$tier" = generic ] && is_allowed_path "$file"; then
             continue
         fi
         if [ "$tier" = generic ] && is_placeholder_line "$content"; then
@@ -118,7 +120,7 @@ process_history_hits() {
         # Attribute the hit to the file whose diff chunk contains it, via the map of
         # chunk-start line numbers built once below.
         file=$(awk -v n="$lineno" 'BEGIN{FS="\t"} $1<=n{f=$2} END{print f}' "$history_map")
-        if [ -n "$file" ] && is_allowed_path "$file"; then
+        if [ "$tier" = generic ] && [ -n "$file" ] && is_allowed_path "$file"; then
             continue
         fi
         if [ "$tier" = generic ] && is_placeholder_line "$content"; then
