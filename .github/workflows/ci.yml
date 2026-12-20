@@ -120,6 +120,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # GitHub-hosted runners expose KVM only with the udev rule below; without it the
+      # emulator starts with -accel off, which current emulator builds refuse outright
+      # ("Software CPU emulation is not supported") and adb never connects.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       # 40-010: androidTest actually runs on an emulator (PdfWriter, editor dialog,
       # app smoke) instead of only existing as a template assert.
       - name: Run instrumented tests
