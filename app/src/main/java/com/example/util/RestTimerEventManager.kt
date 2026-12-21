@@ -44,15 +44,38 @@ object RestTimerAlertCoordinator {
     /** Total playing time of the alert, used to keep the device awake long enough. */
     const val ALERT_DURATION_MS = 3_000L
 
+    private const val KEY_LAST_ALERTED_TIMER = "last_alerted_timer_key"
+
     /**
+     * Claims the alert for [timerKey]. A key is claimed at most once, ever: the key is a
+     * timer's end time, unique per timer, and the two alert paths (in-app loop, exact-alarm
+     * broadcast) can be skewed by tens of seconds when the alarm had to fall back to inexact
+     * delivery - a short debounce window let the late path re-alert after the on-time path.
+     * The claim is persisted so a late broadcast on a fresh process is still suppressed.
+     *
      * @return true when the caller is the one allowed to play the alert for this timer.
      */
     @Synchronized
-    fun tryClaim(timerKey: String, debounceMs: Long = 5_000L): Boolean {
-        val now = System.currentTimeMillis()
-        if (timerKey == lastAlertedTimerKey && now - lastAlertedAt < debounceMs) return false
+    fun tryClaim(context: Context, timerKey: String): Boolean {
+        if (timerKey == lastAlertedTimerKey) return false
+        val persisted = runCatching {
+            context.applicationContext
+                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(KEY_LAST_ALERTED_TIMER, null)
+        }.getOrNull()
+        if (timerKey == persisted) {
+            lastAlertedTimerKey = timerKey
+            return false
+        }
         lastAlertedTimerKey = timerKey
-        lastAlertedAt = now
+        lastAlertedAt = System.currentTimeMillis()
+        runCatching {
+            context.applicationContext
+                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_LAST_ALERTED_TIMER, timerKey)
+                .apply()
+        }
         return true
     }
 
@@ -83,7 +106,7 @@ object RestTimerAlertCoordinator {
         val vibrate = prefs?.getBoolean(PREF_VIBRATION, vibrationEnabled) ?: vibrationEnabled
         val sound = prefs?.getBoolean(PREF_SOUND, soundEnabled) ?: soundEnabled
         if (!vibrate && !sound) return
-        if (!tryClaim(timerKey)) return
+        if (!tryClaim(context, timerKey)) return
         if (vibrate) VibrationHelper.vibrateRestFinished(context)
         if (sound) SoundHelper.playRestDing(context)
     }

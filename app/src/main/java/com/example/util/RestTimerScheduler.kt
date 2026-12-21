@@ -87,23 +87,18 @@ object RestTimerScheduler {
                 )
             }
         } catch (e: SecurityException) {
-            // Permission raced away: setAlarmClock needs no permission; inexact is last resort.
-            Log.w(TAG, "exact alarm scheduling denied; falling back to setAlarmClock", e)
+            // Neither exact alarms nor setAlarmClock are available (denied on current
+            // Android/MIUI builds): inexact is the last resort. The receiver reschedules
+            // silently if this is delivered early, and the coordinator de-dupes late fires.
+            Log.w(TAG, "exact alarm scheduling denied; falling back to inexact alarm", e)
             try {
-                alarmManager.setAlarmClock(
-                    AlarmManager.AlarmClockInfo(triggerAtMillis, pendingIntent),
+                alarmManager.setAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    triggerAtMillis,
                     pendingIntent
                 )
-            } catch (_: Exception) {
-                try {
-                    alarmManager.setAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        triggerAtMillis,
-                        pendingIntent
-                    )
-                } catch (fallbackError: Exception) {
-                    Log.w(TAG, "could not schedule rest timer", fallbackError)
-                }
+            } catch (fallbackError: Exception) {
+                Log.w(TAG, "could not schedule rest timer", fallbackError)
             }
         } catch (e: Exception) {
             Log.w(TAG, "could not schedule rest timer", e)
