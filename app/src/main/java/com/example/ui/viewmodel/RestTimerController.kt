@@ -266,6 +266,7 @@ class RestTimerController(
             if (current == snapshot) intended else current
         }
         if (_activeRestTimer.value != intended) return
+        restTimerJob?.cancel()
         RestTimerScheduler.cancelRestTimer(application)
         persistActiveTimer(intended)
         if (intended.hasFinished) {
@@ -358,6 +359,9 @@ class RestTimerController(
                     RestTimerScheduler.scheduleRestTimer(
                         application, newRemaining, snapshot.timerName, newEndTime
                     )
+                    // The countdown job captured the OLD end time; without relaunch its
+                    // CAS guard silently no-ops every tick and the display freezes.
+                    launchCountdown(newEndTime)
                 }
             }
             snapshot.hasFinished || !snapshot.isRunning -> {

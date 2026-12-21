@@ -46,7 +46,7 @@ class RestTimerReceiver : BroadcastReceiver() {
         internal fun channelId(context: Context, locale: Locale): String {
             val base = context.getString(R.string.notification_rest_channel_id_base)
             val tag = locale.toLanguageTag().ifBlank { "en" }.lowercase(Locale.ROOT).replace('-', '_')
-            return "${base}_$tag"
+            return "${base}_${tag}_silent"
         }
 
         private fun resolvedLocale(context: Context): Locale {
@@ -98,6 +98,10 @@ class RestTimerReceiver : BroadcastReceiver() {
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
                     description = context.getString(R.string.notification_rest_channel_description)
+                    // Silent channel: the alert sound is played by the app itself on the alarm
+                    // stream per user settings. A channel ding would double-alert and duck
+                    // music playback at timer end.
+                    setSound(null, null)
                     // The vibration is played by the app itself with a controlled pattern,
                     // so the channel must not add a second, competing buzz.
                     enableVibration(false)
@@ -133,6 +137,18 @@ class RestTimerReceiver : BroadcastReceiver() {
         }
         // This firing consumes the persisted timer (also a no-op after the boot branch above).
         RestTimerScheduler.clearPendingTimer(context)
+
+        // Inexact fallback alarms can be delivered well before the trigger time. An early
+        // broadcast must reschedule silently for the real end time instead of alerting early
+        // (the in-app loop would then alert again at the true end, double-beeping).
+        if (endTime > 0L) {
+            val remainingMs = endTime - System.currentTimeMillis()
+            if (remainingMs > 2_000L) {
+                val remainingSeconds = ((remainingMs + 999L) / 1000L).toInt().coerceAtLeast(1)
+                RestTimerScheduler.scheduleRestTimer(context, remainingSeconds, timerName, endTime)
+                return
+            }
+        }
 
         // Identifies this exact timer so the alarm broadcast and the in-app countdown loop
         // never play the alert twice for the same rest period.

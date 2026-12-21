@@ -62,12 +62,14 @@ object RestTimerScheduler {
                         pendingIntent
                     )
                 } else {
-                    // 37-004: never hijack the system alarm-clock UI. Fall back to an inexact
-                    // wake-up alarm; the in-app countdown still fires on time while the app is active.
-                    Log.w(TAG, "exact alarm permission unavailable; scheduling rest timer inexactly")
-                    alarmManager.setAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        triggerAtMillis,
+                    // No exact-alarm permission: setAlarmClock is exact and permission-exempt.
+                    // The previous inexact fallback (setAndAllowWhileIdle) was delivered up to
+                    // tens of seconds EARLY in the field, which also double-alerted (early
+                    // receiver fire + on-time in-app finish). The alarm-clock icon side effect
+                    // is accepted: timing correctness is the feature.
+                    Log.w(TAG, "exact alarm permission unavailable; falling back to setAlarmClock")
+                    alarmManager.setAlarmClock(
+                        AlarmManager.AlarmClockInfo(triggerAtMillis, pendingIntent),
                         pendingIntent
                     )
                 }
@@ -85,17 +87,23 @@ object RestTimerScheduler {
                 )
             }
         } catch (e: SecurityException) {
-            // 37-004: the inexact fallback needs no exact-alarm permission and never
-            // touches the system alarm-clock UI.
-            Log.w(TAG, "exact alarm scheduling denied; scheduling rest timer inexactly", e)
+            // Permission raced away: setAlarmClock needs no permission; inexact is last resort.
+            Log.w(TAG, "exact alarm scheduling denied; falling back to setAlarmClock", e)
             try {
-                alarmManager.setAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP,
-                    triggerAtMillis,
+                alarmManager.setAlarmClock(
+                    AlarmManager.AlarmClockInfo(triggerAtMillis, pendingIntent),
                     pendingIntent
                 )
-            } catch (fallbackError: Exception) {
-                Log.w(TAG, "could not schedule rest timer", fallbackError)
+            } catch (_: Exception) {
+                try {
+                    alarmManager.setAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis,
+                        pendingIntent
+                    )
+                } catch (fallbackError: Exception) {
+                    Log.w(TAG, "could not schedule rest timer", fallbackError)
+                }
             }
         } catch (e: Exception) {
             Log.w(TAG, "could not schedule rest timer", e)
