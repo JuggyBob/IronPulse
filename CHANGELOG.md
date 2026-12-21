@@ -7,6 +7,41 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.2.2] - 2026-12-21
+
+IronPulse 5.2.2 is a hotfix release (public version code **21**) addressing rest-timer alert timing
+regressions introduced in 5.2.1, plus the translations and CI fixes that landed after 5.2.1. Room schema
+and the .ironpulse backup format are unchanged; existing data is preserved.
+
+### Fixed
+
+- **Rest timers no longer finish early or alert twice.** 5.2.1 replaced the exact setAlarmClock fallback
+  with inexact alarms, which on some devices are delivered tens of seconds early or late. An early
+  delivery beeped mid-rest (e.g. a 90s timer alerting with 45s remaining) and the on-time in-app finish
+  alerted again seconds later. The exact alarm-clock fallback is restored as the permission-exempt exact
+  path, the broadcast receiver now silently reschedules if an inexact alarm arrives early, and each
+  timer's alert is claimed exactly once (persisted across processes) so a late alarm delivery cannot
+  re-alert after the in-app finish.
+- **Rest notifications no longer interrupt music.** The rest-timer notification channel is now silent;
+  the alert sound is played only by the app's own alarm-stream beep, per your sound setting.
+- **+30s while a rest timer runs** now keeps the countdown ticking (it previously froze the displayed
+  remaining time); pausing also stops the tick job cleanly.
+- **Translations** for the workout-timer pause/auto-pause settings in German, Spanish, French, Italian,
+  Japanese, Brazilian Portuguese and Simplified Chinese.
+- **Lint/CI fixes:** dialog indentation lint errors, LocalActivity in tests, secret-scan placeholder for
+  the credential-redaction test fixture, and KVM enablement for the emulator CI job.
+
+### Commits since 5.2.1
+
+- `1729df3` fix: secret-scan clean on redaction test fixture (FAKE marker + generic-tier path allowlist)
+- `c896eb8` fix: translations for timer auto-pause strings + lint errors
+- `4162189` docs: mention routine/exercise editor fixes in 5.2.1 notes
+- `131f077` ci: enable KVM for emulator instrumented tests
+- `a1997d0` fix: rest timer early/double alerts - exact alarm fallback, receiver early-fire guard, silent channel, addSeconds countdown relaunch
+- `b563b75` fix: claim rest-timer alert permanently per timer (late inexact alarm no longer re-alerts)
+
+---
+
 ## [5.2.1] - 2026-12-19
 
 IronPulse 5.2.1 is a large hardening release: the public version code is **20**. It rolls up two weeks of internal development since 5.2.0: a full-codebase audit whose HIGH and MEDIUM findings (393 verified fixes) are itemized below, a unified restyle of every popup/dialog, and a handful of new workout features. Room schema advances 20 to 25 with in-place migrations; the .ironpulse backup format stays at data schema 7, and existing workouts, routines, schedules, widgets and backups are preserved.
